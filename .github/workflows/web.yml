@@ -1,9 +1,6 @@
-# Publica la web en GitHub Pages cada vez que cambia el proyecto.
+# Publica la web en GitHub Pages. Se lanza a mano, porque la web principal va en Vercel (vercel.json).
 name: Web
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['**.md']
   workflow_dispatch:
 permissions:
   contents: read

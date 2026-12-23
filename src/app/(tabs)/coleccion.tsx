@@ -84,11 +84,9 @@ export default function Coleccion() {
             </View>
 
             <View>
-              <Text style={personalEstilos.nota}>
-                Tus favoritos, salas y visitas se guardan solo en este dispositivo. Nadie más los ve y no pasan a otro móvil u ordenador.
-              </Text>
+              <Text style={personalEstilos.nota}>Tus favoritos y tus salas son solo tuyos: nadie más los ve ni pasan a otro móvil.</Text>
               <Link href="/creditos" style={[estilos.enlace, { alignSelf: 'flex-start' }]}>
-                Créditos y licencias
+                Créditos
               </Link>
             </View>
           </View>

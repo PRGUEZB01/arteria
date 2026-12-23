@@ -1,57 +1,75 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { listaArtistas, recorridoCompleto, retratoDe } from '@/data/catalogo';
+import { recorridoCompleto } from '@/data/catalogo';
 import { compositorDe, piezas } from '@/data/musica';
-import type { RegistroImagen } from '@/data/tipos';
-import { CreditoPieza } from '@/features/musica/credito-pieza';
 import { Pagina, personalEstilos } from '@/features/personal/pagina';
-import { Desplegable } from '@/ui/desplegable';
 import { EnlaceWeb } from '@/ui/enlace-web';
 import { color, letra } from '@/ui/tema';
 
-function CreditoFoto({ titulo, derechos: d }: { titulo: string; derechos: RegistroImagen }) {
+interface Props {
+  titulo: string;
+  quien: string;
+  origen: string;
+  licencia: string;
+  licenciaUrl?: string;
+}
+
+/** Quien ha hecho la foto o toca la pieza. La licencia solo sale cuando obliga a citarla. */
+function Credito({ titulo, quien, origen, licencia, licenciaUrl }: Props) {
   return (
-    <View style={{ gap: 2 }}>
-      <Text style={estilos.titulo}>{titulo}</Text>
-      {d.autor_fotografia && <Text style={personalEstilos.nota}>Foto: {d.autor_fotografia}</Text>}
-      <View style={estilos.fila}>
-        <EnlaceWeb url={d.web_origen} texto="Foto original" />
-        <EnlaceWeb url={d.url_licencia} texto={d.licencia} />
-      </View>
+    <View style={estilos.credito}>
+      <EnlaceWeb url={origen} texto={titulo} />
+      <Text style={estilos.quien}>{quien}</Text>
+      {licencia.startsWith('CC BY') && licenciaUrl && <EnlaceWeb url={licenciaUrl} texto={licencia} />}
     </View>
   );
 }
 
-/** Todas las fotos y grabaciones de la app, con su autor, su origen y su licencia. */
+/**
+ * Único sitio de la app con licencias. Las CC BY obligan a nombrar al autor, enlazar la licencia y decir si se ha
+ * cambiado algo: no se puede quitar. La lista completa, con lo que es de dominio público, está en `CREDITOS.md`.
+ */
 export default function Creditos() {
-  const obras = recorridoCompleto();
-  const retratos = listaArtistas().flatMap((a) => retratoDe(a) ?? []);
   return (
-    <Pagina titulo="Créditos y licencias" volverA="/coleccion">
+    <Pagina titulo="Créditos" volverA="/coleccion">
       {() => (
         <View style={estilos.columna}>
-          <Text style={estilos.texto}>
-            ARTÉRIA es gratuita y no se vende. Solo usa fotos y grabaciones de dominio público o con licencia que permite compartirlas. Las
-            obras se ven enteras: a las fotos solo se les ha reducido el tamaño.
-          </Text>
-          <Desplegable titulo={`Fotos de las obras (${obras.length})`}>
-            {obras.map((o) => (
-              <CreditoFoto key={o.id} titulo={`${o.titulo}, de ${o.artista.nombre}`} derechos={o.derechos} />
-            ))}
-          </Desplegable>
-          <Desplegable titulo={`Retratos de artistas (${retratos.length})`}>
-            {retratos.map((r) => (
-              <CreditoFoto key={r.imagen} titulo={r.titulo} derechos={r.derechos} />
-            ))}
-          </Desplegable>
-          <Desplegable titulo={`Música (${piezas.length})`}>
+          <View>
+            <Text style={personalEstilos.subtitulo} accessibilityRole="header">
+              Músicos
+            </Text>
             {piezas.map((p) => (
-              <CreditoPieza key={p.id} pieza={p} autor={compositorDe(p).nombre} />
+              <Credito
+                key={p.id}
+                titulo={`${compositorDe(p).corto}. ${p.obra}. ${p.parte}`}
+                quien={p.interprete}
+                origen={p.fuente_url}
+                licencia={p.licencia}
+                licenciaUrl={p.licencia_url}
+              />
             ))}
-          </Desplegable>
+          </View>
+          <View>
+            <Text style={personalEstilos.subtitulo} accessibilityRole="header">
+              Fotógrafos
+            </Text>
+            {recorridoCompleto().flatMap((o) =>
+              o.derechos.autor_fotografia ? (
+                <Credito
+                  key={o.id}
+                  titulo={`${o.titulo}, de ${o.artista.nombre}`}
+                  quien={o.derechos.autor_fotografia}
+                  origen={o.derechos.web_origen}
+                  licencia={o.derechos.licencia}
+                  licenciaUrl={o.derechos.url_licencia}
+                />
+              ) : (
+                []
+              ),
+            )}
+          </View>
           <Text style={personalEstilos.nota}>
-            Los textos se han escrito para la app a partir de las fuentes que se citan en cada ficha. Letras: Cormorant Garamond y Source
-            Sans 3, con licencia SIL Open Font.
+            Las fotos se ven enteras, a menor tamaño que las originales. En la música, salvo en El Archiduque, se ha igualado el volumen.
           </Text>
         </View>
       )}
@@ -60,8 +78,7 @@ export default function Creditos() {
 }
 
 const estilos = StyleSheet.create({
-  columna: { width: '100%', maxWidth: 680, alignSelf: 'center', gap: 16 },
-  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.marfil },
-  titulo: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, color: color.marfil },
-  fila: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 18 },
+  columna: { width: '100%', maxWidth: 680, alignSelf: 'center', gap: 34 },
+  credito: { paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#2b3c56' },
+  quien: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.beige },
 });

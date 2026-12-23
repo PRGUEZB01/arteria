@@ -74,7 +74,7 @@ export default function Visor() {
                   <Text style={[estilos.enlaceTexto, { color: color.tinta }]}>Leer la ficha completa</Text>
                 </Pressable>
                 <Link href={vista.derechos.web_origen as `https://${string}`} target="_blank" style={[estilos.enlace, estilos.enlaceTexto]}>
-                  Ver la web de origen de la foto
+                  Ver la foto original
                 </Link>
                 {vista.fichaMuseo && (
                   <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={[estilos.enlace, estilos.enlaceTexto]}>
@@ -82,14 +82,7 @@ export default function Visor() {
                   </Link>
                 )}
               </View>
-              <Text style={estilos.credito}>
-                Obra auténtica. {vista.derechos.autor_fotografia ? `Foto: ${vista.derechos.autor_fotografia}. ` : ''}
-                {vista.derechos.institucion_origen},{' '}
-                <Link href={vista.derechos.url_licencia as `https://${string}`} target="_blank" style={estilos.licencia}>
-                  {vista.derechos.licencia}
-                </Link>
-                .
-              </Text>
+              {vista.derechos.autor_fotografia && <Text style={estilos.credito}>Fotografía: {vista.derechos.autor_fotografia}</Text>}
             </ScrollView>
           </>
         ) : (
@@ -133,6 +126,5 @@ const estilos = StyleSheet.create({
   enlaceTexto: { fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 20, color: color.oroClaro, textDecorationLine: 'none' },
   principal: { backgroundColor: color.oro },
   credito: { fontFamily: letra.texto, fontSize: 13, lineHeight: 18, color: color.beige, marginTop: 14 },
-  licencia: { color: color.oroClaro, textDecorationLine: 'underline' },
   cerrar: { position: 'absolute', top: 10, right: 10 },
 });

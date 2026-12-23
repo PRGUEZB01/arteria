@@ -44,59 +44,40 @@ export function Apartado({ titulo, children }: { titulo: string; children: React
   );
 }
 
-interface PropsOrigen {
-  titulo: string;
+interface PropsSaberMas {
   derechos: RegistroImagen;
-  autor: string;
-  museo: string;
-  obra?: string;
   fichaMuseo: string | null;
+  fuentes: Fuente[];
 }
 
-/** Apartado obligatorio de toda imagen: qué es, de quién, de dónde sale y con qué licencia. */
-export function OrigenImagen({ titulo, derechos, autor, museo, obra, fichaMuseo }: PropsOrigen) {
+/** Enlaces de la ficha: el museo, la foto y las fuentes. Las licencias están solo en la pantalla de créditos. */
+export function SaberMas({ derechos, fichaMuseo, fuentes }: PropsSaberMas) {
   return (
-    <View style={ficha.origen}>
-      <Text style={ficha.subtitulo} accessibilityRole="header">
-        {titulo}
-      </Text>
-      <Dato nombre="Imagen" valor="Fotografía de la obra auténtica" />
-      {obra && <Dato nombre="Obra" valor={obra} />}
-      <Dato nombre="Autor de la obra" valor={autor} />
-      <Dato nombre="Institución propietaria" valor={museo} />
-      <Dato nombre="Fotografía" valor={derechos.autor_fotografia ?? 'Autor no indicado en la fuente'} />
-      <Dato nombre="Fuente original" valor={derechos.institucion_origen} />
-      <View style={ficha.dato}>
-        <Text style={ficha.datoNombre}>Licencia</Text>
-        <Link href={enlaceWeb(derechos.url_licencia)} target="_blank" style={[ficha.datoValor, ficha.subrayado]}>
-          {derechos.licencia}
-        </Link>
-      </View>
-      <Dato nombre="Cambios" valor={derechos.modificaciones} />
+    <Apartado titulo="Para saber más">
       <View style={ficha.enlaces}>
-        <Link href={enlaceWeb(derechos.web_origen)} target="_blank" style={[ficha.boton, ficha.principal]}>
-          Ver la web de origen de la foto
-        </Link>
         {fichaMuseo && (
-          <Link href={enlaceWeb(fichaMuseo)} target="_blank" style={ficha.boton}>
+          <Link href={enlaceWeb(fichaMuseo)} target="_blank" style={[ficha.boton, ficha.principal]}>
             Ver la página del museo
           </Link>
         )}
+        <Link href={enlaceWeb(derechos.web_origen)} target="_blank" style={ficha.boton}>
+          Ver la foto original
+        </Link>
       </View>
-    </View>
+      {derechos.autor_fotografia && <Text style={ficha.nota}>Fotografía: {derechos.autor_fotografia}</Text>}
+      <View style={{ marginTop: 12 }}>
+        <Fuentes lista={fuentes} />
+      </View>
+    </Apartado>
   );
 }
 
 export function Fuentes({ lista }: { lista: Fuente[] }) {
-  return (
-    <Apartado titulo="Fuentes de esta ficha">
-      {lista.map((f) => (
-        <Link key={f.url} href={enlaceWeb(f.url)} target="_blank" style={ficha.fuente}>
-          {f.nombre}
-        </Link>
-      ))}
-    </Apartado>
-  );
+  return lista.map((f) => (
+    <Link key={f.url} href={enlaceWeb(f.url)} target="_blank" style={ficha.fuente}>
+      {f.nombre}
+    </Link>
+  ));
 }
 
 export const ficha = StyleSheet.create({
@@ -115,7 +96,6 @@ export const ficha = StyleSheet.create({
   obras: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 14 },
   obra: { width: 132, alignItems: 'center' },
   obraTitulo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.marfil, marginTop: 8, textAlign: 'center' },
-  origen: { marginTop: 34, padding: 18, borderWidth: 1, borderColor: color.oroOscuro, backgroundColor: 'rgba(5, 11, 22, 0.55)' },
   subrayado: { color: color.oroClaro, textDecorationLine: 'underline' },
   enlaces: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 16 },
   boton: {

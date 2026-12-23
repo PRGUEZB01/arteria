@@ -1,6 +1,7 @@
 {
   "name": "arteria",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "engines": { "node": ">=22.13" },
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/cormorant-garamond": "^0.4.1",

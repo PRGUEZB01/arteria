@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { artistasDestacados, caraDe, CATEGORIAS, listaArtistas, obraPorId, piezaDeObra } from '@/data/catalogo';
 import { Cuadro } from '@/ui/cuadro';
@@ -13,27 +13,16 @@ interface Hueco {
 
 const GROSOR = 11;
 
-/** Entrada de la casa: el nombre y las cuatro salas. */
+/** Entrada de la casa: las cuatro salas. Sin nombre ni lema, por deseo expreso. */
 export function Portada({ ancho, alto }: Hueco) {
   const apaisado = ancho > alto;
   const columnas = apaisado ? 4 : 2;
   const w = Math.min((ancho - 76) / columnas - 14, apaisado ? 210 : 190);
-  const altoUtil = alto - (apaisado ? 170 : 330);
-  const h = Math.max(70, Math.min(w * 1.1, altoUtil / (4 / columnas) - 54));
+  const altoUtil = alto - (apaisado ? 150 : 250);
+  const h = Math.max(70, Math.min(w * 1.25, altoUtil / (4 / columnas) - 62));
   return (
     <View style={estilos.centro}>
-      <Animated.View entering={FadeIn.duration(900)} style={{ alignItems: 'center', marginBottom: apaisado ? 10 : 20 }}>
-        <Text
-          maxFontSizeMultiplier={TOPE_LETRA}
-          style={[estilos.nombre, { fontSize: Math.min(62, ancho * 0.145) }]}
-          accessibilityRole="header">
-          ARTÉRIA
-        </Text>
-        <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.lema}>
-          Una colección privada de arte
-        </Text>
-      </Animated.View>
-      <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas }]}>
+      <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: 22 }]}>
         {CATEGORIAS.map((c, i) => {
           const obra = obraPorId(c.portada);
           return (
@@ -103,8 +92,6 @@ export function Artistas({ ancho, alto }: Hueco) {
 
 const estilos = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 96 },
-  nombre: { fontFamily: letra.titulo, letterSpacing: 8, paddingLeft: 8, color: color.oroClaro },
-  lema: { fontFamily: letra.texto, fontSize: 16, color: color.marfil },
   rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 14 },
   puerta: { alignItems: 'center' },
   categoria: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, color: color.oroClaro, marginTop: 7, textAlign: 'center' },

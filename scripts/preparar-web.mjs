@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const base = process.env.ARTERIA_BASE ?? '';
-const url = process.env.ARTERIA_URL;
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const url = process.env.ARTERIA_URL ?? (vercel && `https://${vercel}`);
 const RESUMEN = 'Una sala de museo en el móvil: 60 obras de arte clásico, sus artistas y sus historias.';
 
 const manifiesto = {

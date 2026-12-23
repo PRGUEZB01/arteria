@@ -21,7 +21,7 @@ import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { Escenario } from '@/features/ficha/escenario';
 import { HojaFicha } from '@/features/ficha/hoja';
 import { ObrasEnFila } from '@/features/ficha/obras-en-fila';
-import { Apartado, Dato, ficha, Fuentes, OrigenImagen } from '@/features/ficha/partes';
+import { Apartado, Dato, ficha, SaberMas } from '@/features/ficha/partes';
 import { Corazon } from '@/features/personal/corazon';
 import { Boton } from '@/ui/boton';
 import { IconoColeccion, IconoCompartir, IconoHecho } from '@/ui/iconos';
@@ -125,8 +125,7 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
         </ScrollView>
       </Apartado>
 
-      <OrigenImagen titulo="Origen de la imagen" derechos={obra.derechos} autor={autor} museo={obra.museo} fichaMuseo={obra.ficha_museo} />
-      <Fuentes lista={fuentesDe(obra.id)} />
+      <SaberMas derechos={obra.derechos} fichaMuseo={obra.ficha_museo} fuentes={fuentesDe(obra.id)} />
     </>
   );
 }

@@ -17,7 +17,7 @@ import { LineaDeVida } from '@/features/artista/linea-de-vida';
 import { Escenario } from '@/features/ficha/escenario';
 import { HojaFicha } from '@/features/ficha/hoja';
 import { ObrasEnFila } from '@/features/ficha/obras-en-fila';
-import { Apartado, Dato, ficha, Fuentes, OrigenImagen } from '@/features/ficha/partes';
+import { Apartado, Dato, ficha, Fuentes, SaberMas } from '@/features/ficha/partes';
 import { Desplegable } from '@/ui/desplegable';
 import { color, letra } from '@/ui/tema';
 
@@ -166,24 +166,22 @@ function Contenido({ artista }: { artista: Artista }) {
         <Text style={[ficha.nota, { marginTop: 26 }]}>La biografía completa de este artista todavía no está escrita.</Text>
       )}
 
-      <Apartado titulo="Sus obras en ARTÉRIA">
+      <Apartado titulo="Sus obras">
         <ObrasEnFila obras={obras} />
       </Apartado>
       {bio && <Relaciones lista={bio.relaciones} artista={artista.id} />}
-      {retrato && (
+      {retrato ? (
         <>
-          {retrato.nota && <Text style={[ficha.nota, { marginTop: 30, marginBottom: -18 }]}>{retrato.nota}</Text>}
-          <OrigenImagen
-            titulo="Origen del retrato"
-            obra={`${retrato.titulo}, ${retrato.fecha}`}
-            derechos={retrato.derechos}
-            autor={retrato.autor}
-            museo={retrato.museo}
-            fichaMuseo={retrato.ficha_museo ?? null}
-          />
+          <Text style={[ficha.nota, { marginTop: 30, marginBottom: -14 }]}>
+            Retrato: {retrato.titulo}, de {retrato.autor}, {retrato.fecha}. {retrato.museo}.{retrato.nota ? ` ${retrato.nota}` : ''}
+          </Text>
+          <SaberMas derechos={retrato.derechos} fichaMuseo={retrato.ficha_museo ?? null} fuentes={fuentesDeArtista(artista.id)} />
         </>
+      ) : (
+        <Apartado titulo="Para saber más">
+          <Fuentes lista={fuentesDeArtista(artista.id)} />
+        </Apartado>
       )}
-      <Fuentes lista={fuentesDeArtista(artista.id)} />
     </>
   );
 }

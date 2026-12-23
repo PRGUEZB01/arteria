@@ -35,10 +35,7 @@ export default function Favoritos() {
         obras.length > 0 ? (
           <Muro obras={obras} contenido={contenido} scroll={scroll} arriba={arriba} vista={alto} />
         ) : (
-          <Vacio
-            ancho={contenido}
-            titulo="Aún no tienes favoritos"
-            texto="Toca el corazón de una obra y quedará colgada aquí. Se guarda solo en este dispositivo.">
+          <Vacio ancho={contenido} titulo="Aún no tienes favoritos" texto="Toca el corazón de una obra y quedará colgada aquí.">
             <Boton texto="Explorar la colección" principal alPulsar={() => router.navigate('/explorar')} />
           </Vacio>
         )

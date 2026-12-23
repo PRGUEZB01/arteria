@@ -18,6 +18,7 @@
 - La app es gratuita, de solo consulta y sin cuentas de usuario.
 - Si una página del Prado pide comprobar que no eres un robot, no se intenta pasar: se busca el dato en otra fuente fiable.
 - Fuente prioritaria: Museo del Prado. Después Wikimedia Commons, Europeana, The Met, Art Institute of Chicago y otros.
+- Ambiente: la app no enseña temas burocráticos ni informáticos. Nada de licencias, dominio público, tamaños de archivo o avisos técnicos en salas, fichas, visor ni música. Las licencias que obligan a citarse están solo en la pantalla «Créditos», y la lista completa en `CREDITOS.md`. El nombre ARTÉRIA y el lema no se ven en ninguna pantalla.
 - Aspecto: pared azul oscuro, un foco por obra, marco dorado para pintura y pedestal para escultura. Los colores y letras salen de `src/ui/tema.ts`.
 - Las pantallas leen los datos solo a través de `src/data/catalogo.ts` y, para la música, `src/data/musica.ts`.
 - Árbol de relaciones: si un grupo no cabe en una fila, sale de un tronco central con ramas a los lados. Ninguna línea se sale de la pantalla ni cruza a otra persona: lo comprueba `scripts/relaciones.test.mjs`.

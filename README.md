@@ -53,10 +53,11 @@ Se abre como una app más. Las salas y las fotos ya vistas funcionan sin conexi�
 
 ## Publicar una versión nueva
 
-GitHub hace el trabajo, gratis:
+- **Web en Vercel** (plan gratuito): al importar el proyecto desde GitHub se usa `vercel.json` y no hay que configurar nada. Después se actualiza sola cada vez que se sube un cambio.
+- **Web en GitHub Pages**, como alternativa: elige «GitHub Actions» en Settings > Pages > Source y lanza «Web» desde la pestaña Actions.
+- **Android**: en la pestaña Actions, elige «Android» y pulsa «Run workflow». Antes, sube `version` y `versionCode` en `app.json`. El archivo va firmado con la clave de pruebas de Expo, que sirve para compartirlo directamente, no para Google Play.
 
-- **Web**: se actualiza sola cada vez que se sube un cambio (`.github/workflows/web.yml`). La primera vez hay que elegir «GitHub Actions» en Settings > Pages > Source.
-- **Android**: en la pestaña Actions, elige «Android» y pulsa «Run workflow» (`.github/workflows/android.yml`). Antes, sube `version` y `versionCode` en `app.json`. El archivo va firmado con la clave de pruebas de Expo, que sirve para compartirlo directamente, no para Google Play.
+Durante 2027 Google irá pidiendo más pasos para instalar en Android archivos de fuera de su tienda. La web no depende de eso: es la forma recomendada de compartirla.
 
 ## Licencias
 

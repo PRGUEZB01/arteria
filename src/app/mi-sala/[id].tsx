@@ -52,7 +52,7 @@ export default function MiSala() {
             />
           ) : modo === 'borrar' ? (
             <Confirmar
-              texto={`¿Borrar la sala «${sala.nombre}»? Las obras siguen en ARTÉRIA y tus favoritos no cambian.`}
+              texto={`¿Borrar la sala «${sala.nombre}»? Las obras siguen en la colección y tus favoritos no cambian.`}
               boton="Borrar la sala"
               alAceptar={() => {
                 if (router.canGoBack()) router.back();

@@ -171,7 +171,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
               </>
             ) : (
               <View style={estilos.vacio}>
-                <Text style={estilos.vacioTexto}>No hay ninguna obra así en ARTÉRIA</Text>
+                <Text style={estilos.vacioTexto}>No hay ninguna obra así en la colección</Text>
                 <Boton texto="Empezar de nuevo" principal alPulsar={() => limpiarBusqueda(id)} />
               </View>
             )}

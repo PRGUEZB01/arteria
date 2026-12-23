@@ -3,10 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { compositorDe, compositores, type Pieza, piezaPorId, piezasDe, reloj, tramo } from '@/data/musica';
 import { Barra } from '@/features/musica/barra';
-import { CreditoPieza } from '@/features/musica/credito-pieza';
 import { alternar, irA, saltar, tocar, useMusica } from '@/features/musica/reproductor';
 import { BotonRedondo } from '@/ui/boton-redondo';
-import { Desplegable } from '@/ui/desplegable';
 import { EnlaceWeb } from '@/ui/enlace-web';
 import { Filtro } from '@/ui/filtro';
 import { IconoPausa, IconoPiezaAnterior, IconoPiezaSiguiente, IconoReproducir } from '@/ui/iconos';
@@ -63,13 +61,14 @@ function Fila({ pieza }: { pieza: Pieza }) {
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: puesta }}
-      accessibilityLabel={`${pieza.obra} ${pieza.parte} ${reloj(hasta - desde)}. ${suena ? 'Pausar' : 'Reproducir'}`}
+      accessibilityLabel={`${pieza.obra} ${pieza.parte} ${pieza.interprete} ${reloj(hasta - desde)}. ${suena ? 'Pausar' : 'Reproducir'}`}
       onPress={() => (puesta ? alternar() : tocar(pieza.id))}
       style={({ pressed }) => [estilos.pieza, puesta && estilos.puesta, pressed && { opacity: 0.75 }]}>
       {suena ? <IconoPausa tinta={color.oroClaro} medida={22} /> : <IconoReproducir tinta={color.oro} medida={22} />}
       <View style={{ flex: 1 }}>
         <Text style={estilos.filaObra}>{pieza.obra}</Text>
         <Text style={estilos.filaParte}>{pieza.parte}</Text>
+        <Text style={estilos.interprete}>{pieza.interprete}</Text>
       </View>
       <Text style={estilos.duracion}>{reloj(hasta - desde)}</Text>
     </Pressable>
@@ -108,11 +107,6 @@ export default function Musica() {
           <Text style={estilos.credito}>{compositor.enlace.detalle}</Text>
         </View>
       )}
-      <Desplegable key={elegido} titulo="Quién toca y con qué licencia">
-        {piezasDe(elegido).map((p) => (
-          <CreditoPieza key={p.id} pieza={p} />
-        ))}
-      </Desplegable>
     </Ventana>
   );
 }
