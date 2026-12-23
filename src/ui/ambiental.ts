@@ -32,7 +32,17 @@ const mota = (lado: number): Pasos => ({
   '100%': { opacity: 0, transform: [{ translateX: lado - 11 }, { translateY: -184 }] },
 });
 
+// La lluvia baja justo lo que tarda su dibujo en repetirse.
+const lluvia = (animationDuration: number) => ({
+  animationName: { from: { transform: [{ translateY: 0 }] }, to: { transform: [{ translateY: 340 }] } },
+  animationDuration,
+  animationIterationCount: 'infinite' as const,
+  animationTimingFunction: 'linear' as const,
+});
+
 const MOVIMIENTOS = {
+  lluviaLejos: lluvia(1150),
+  lluviaCerca: lluvia(760),
   obra: vaiven({ from: giro(-1.6, 0.994), to: giro(1.6, 1.006) }, 5200),
   luz: vaiven({ from: { transform: [{ rotateZ: '-0.9deg' }] }, to: { transform: [{ rotateZ: '0.9deg' }] } }, 5200),
   columna: vaiven({ from: { transform: [{ translateX: 6 }] }, to: { transform: [{ translateX: -6 }] } }, 5200),
@@ -51,6 +61,15 @@ const MOVIMIENTOS = {
     animationIterationCount: 'infinite' as const,
     animationTimingFunction: 'ease-out' as const,
   },
+};
+/** Una gota que resbala por el cristal: se para, arranca y se pierde abajo. */
+export const caer = (alto: number) => {
+  const en = (parte: number, opacity: number) => ({ opacity, transform: [{ translateY: Math.round(alto * parte) }] });
+  return {
+    animationName: { '0%': en(0, 0), '6%': en(0.12, 1), '20%': en(0.16, 1), '34%': en(0.42, 1), '52%': en(0.46, 1), '74%': en(1, 1), '75%': en(1, 0), '100%': en(1, 0) },
+    animationIterationCount: 'infinite' as const,
+    animationTimingFunction: 'ease-in-out' as const,
+  };
 };
 export const MOTAS = [mota(-38), mota(4), mota(40)];
 

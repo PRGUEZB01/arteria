@@ -8,7 +8,7 @@ import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 import { Pedestal } from '@/ui/pedestal';
 
-import { type Colocacion, GROSOR_MARCO } from './medidas';
+import { type Colocacion, GROSOR_MARCO, SEPARACION } from './medidas';
 
 /** Una obra en su sitio, con marco o pedestal. Al pulsarla se abre el visor. */
 export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Colocacion }) {
@@ -44,16 +44,16 @@ export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Coloc
         <View style={[estilos.pie, { width: foto.ancho + GROSOR_MARCO * 2 }]}>
           <Link href={ficha} asChild>
             <Pressable accessibilityLabel={leer}>
-              <Cartela titulo={obra.titulo} detalle={detalle} ancho={Math.min(230, foto.ancho + GROSOR_MARCO * 2)} />
+              <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
             </Pressable>
           </Link>
         </View>
       )}
       {alLado && (
-        <View style={[estilos.lado, { marginLeft: sitio.luz.ancho / 2 + 26, bottom: pedestal ? pedestal.alto + 8 : 4 }]}>
+        <View style={[estilos.lado, { marginLeft: sitio.luz.ancho / 2 + SEPARACION, bottom: pedestal ? pedestal.alto + 8 : 4 }]}>
           <Link href={ficha} asChild>
             <Pressable accessibilityLabel={leer}>
-              <Cartela titulo={obra.titulo} detalle={detalle} ancho={210} />
+              <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
             </Pressable>
           </Link>
         </View>

@@ -20,9 +20,12 @@ import { color, letra } from '@/ui/tema';
 import { Columnas, ParedFondo, Polvo, Tarima } from './ambiente';
 import { colocar } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
+import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
 
 /** Obras a cada lado que se dibujan. Las demás se guardan ocultas, sin gastar nada. */
 const CERCA = 2;
+/** Lo que se deja libre a cada lado de la obra en las salas con ventanas. */
+const PARA_VENTANA = 62;
 /** En la web, lo ya cargado no se borra: así las fotos no se vuelven a pedir al volver atrás. */
 const GUARDA = Platform.OS === 'web';
 
@@ -40,14 +43,15 @@ interface PaginaProps {
   vista: number;
   alto: number;
   altoPared: number;
+  lateral: number;
 }
 
 /** Una parada del recorrido: gira y se aleja al salir, y su foco se enciende al llegar. */
-const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared }: PaginaProps) {
+const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral }: PaginaProps) {
   const respira = useAmbiental('obra');
   const oscila = useAmbiental('luz');
   const { obra } = estancia;
-  const sitio = obra && colocar(obra, { ancho: Math.min(vista, 820), alto, altoPared });
+  const sitio = obra && colocar(obra, { ancho: Math.min(vista, 820), alto, altoPared, lateral });
   return (
     <>
       <Capa
@@ -125,6 +129,21 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
   const altoSala = alto - techo;
   const altoPared = altoSala - altoSuelo;
   const ultimo = estancias.length - 1;
+  const lateral = tieneVentanas(sala) ? PARA_VENTANA : 0;
+  const obras = estancias.flatMap((e) => e.obra ?? []);
+  const ventanas =
+    lateral && alto > 0
+      ? medirVentanas(
+          obras.map((obra) => colocar(obra, { ancho: Math.min(vista, 820), alto: altoSala, altoPared, lateral })),
+          vista,
+          altoPared,
+        )
+      : null;
+  const verVentanas = ventanas && (
+    <View style={estilos.fondo}>
+      <Ventanas x={x} m={ventanas} vista={vista} altoPared={altoPared} altoSala={altoSala} arriba={techo} paradas={estancias.length} />
+    </View>
+  );
 
   const alCambiar = (i: number) => {
     setActual(i);
@@ -174,6 +193,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
             <Tarima x={x} ancho={vista} alto={altoSuelo} largoSala={ultimo * vista} />
           </View>
 
+          {ventanas && !ventanas.pared && verVentanas}
           <Recorrido
             lista={lista}
             x={x}
@@ -188,16 +208,20 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
               if (!cerca && !montadas.includes(i)) return null;
               return (
                 <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none', display: cerca ? 'flex' : 'none' }]}>
-                  <Pagina estancia={estancias[i]} indice={i} x={x} vista={vista} alto={altoSala} altoPared={altoPared} />
+                  <Pagina estancia={estancias[i]} indice={i} x={x} vista={vista} alto={altoSala} altoPared={altoPared} lateral={lateral} />
                 </View>
               );
             }}
           </Recorrido>
 
+          {/* Las paredes laterales están más cerca que los cuadros: al deslizar, pasan por delante. */}
+          {ventanas?.pared && verVentanas}
           <Polvo ancho={vista} alto={alto} />
-          <View style={estilos.fondo}>
-            <Columnas x={x} vista={vista} arriba={techo - 10} alto={alto - techo + 10 - altoSuelo * 0.34} paradas={estancias.length} />
-          </View>
+          {!ventanas?.pared && (
+            <View style={estilos.fondo}>
+              <Columnas x={x} vista={vista} arriba={techo - 10} alto={alto - techo + 10 - altoSuelo * 0.34} paradas={estancias.length} />
+            </View>
+          )}
 
           <Text
             // En Inicio, el medallón del menú ocupa el centro de abajo.
@@ -209,7 +233,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
           <View style={[estilos.ojo, { top: margen.top + 7 }]}>
             <BotonContemplar obra={estancias[actual]?.obra?.id ?? estancias.find((e) => e.obra)?.obra?.id ?? ''} sala={sala} />
           </View>
-          {sala === 'todas' && actual === 0 && <BotonInstalar arriba={margen.top} />}
+          {sala === 'todas' && actual === 0 && !estancias[0].obra && <BotonInstalar arriba={margen.top} />}
           <Altavoz alto={alto} altoSuelo={altoSuelo} abajo={margen.bottom} ancha={vista >= 900} />
           <AccionesObra obra={estancias[actual]?.obra} juntas={vista >= 900} abajo={margen.bottom + 21} />
           {vista >= 900 && (

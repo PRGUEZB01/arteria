@@ -4,6 +4,8 @@ export interface Tramo {
   ancho: number;
   alto: number;
   altoPared: number;
+  /** Hueco que hay que dejar libre a cada lado, para las ventanas. */
+  lateral?: number;
 }
 
 export interface Colocacion {
@@ -17,10 +19,15 @@ export interface Colocacion {
   pedestal: { ancho: number; alto: number } | null;
   /** Con el móvil en horizontal la cartela va al lado de la obra. */
   alLado: boolean;
+  anchoCartela: number;
+  /** Desde el centro hasta el borde de lo expuesto, con su cartela. */
+  ocupa: number;
 }
 
 export const GROSOR_MARCO = 20;
 const HUECO_CARTELA = 122;
+/** Entre la obra y la cartela, cuando va al lado. */
+export const SEPARACION = 26;
 
 const encajar = (proporcion: number, maxAncho: number, maxAlto: number) => {
   const ancho = Math.min(maxAncho, maxAlto * proporcion);
@@ -28,9 +35,14 @@ const encajar = (proporcion: number, maxAncho: number, maxAlto: number) => {
 };
 
 /** Decide el tamaño y la altura a la que se expone cada obra. */
-export function colocar(obra: ObraCompleta, { ancho, alto, altoPared }: Tramo): Colocacion {
+export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 0 }: Tramo): Colocacion {
   const proporcion = obra.derechos.ancho / obra.derechos.alto;
   const alLado = altoPared < 330;
+  /** Con la cartela al lado, se estrecha si hace falta sitio para la ventana. */
+  const contar = (luz: number) => {
+    const anchoCartela = alLado ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - lateral)) : Math.min(230, luz);
+    return { anchoCartela, ocupa: luz / 2 + (alLado ? SEPARACION + anchoCartela + 6 : 0) };
+  };
 
   if (obra.categoria === 'esculturas') {
     const altoPedestal = alLado ? 46 : Math.round(Math.min(150, Math.max(112, alto * 0.21)));
@@ -49,6 +61,7 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared }: Tramo): 
       luz: { centroY: arriba + foto.alto / 2, ancho: foto.ancho, alto: foto.alto },
       pedestal: { ancho: Math.min(ancho - 8, Math.max(foto.ancho + 28, alLado ? 0 : 216)), alto: altoPedestal },
       alLado,
+      ...contar(foto.ancho),
     };
   }
 
@@ -56,7 +69,7 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared }: Tramo): 
   const escala = proporcion < 1 ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
   const foto = encajar(
     proporcion,
-    Math.min(ancho * 0.8, 680) - GROSOR_MARCO * 2,
+    Math.min(ancho * 0.8, 680, ancho - lateral * 2) - GROSOR_MARCO * 2,
     (alLado ? altoPared - 66 - GROSOR_MARCO * 2 : Math.min(altoPared * 0.58, altoPared - 70 - HUECO_CARTELA - GROSOR_MARCO * 2)) * escala,
   );
   // La cartela nunca debe tapar el rodapié.
@@ -69,5 +82,6 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared }: Tramo): 
     luz: { centroY, ancho: foto.ancho + GROSOR_MARCO * 2, alto: foto.alto + GROSOR_MARCO * 2 },
     pedestal: null,
     alLado,
+    ...contar(foto.ancho + GROSOR_MARCO * 2),
   };
 }
