@@ -1,0 +1,176 @@
+export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica';
+
+/** Pintura ovalada: `true` si llena la foto o [centro x, centro y, radio x, radio y] en tanto por uno. */
+export type Ovalo = true | number[];
+
+interface Momento {
+  anio: number;
+  lugar: string;
+  /** Fecha completa, solo cuando la da un museo. */
+  fecha?: string;
+}
+
+export interface Artista {
+  id: string;
+  nombre: string;
+  nacimiento: Momento;
+  fallecimiento: Momento;
+  wikidata: string;
+  estado: string;
+  // Lectura rápida. La tienen todos los artistas con alguna obra en la app.
+  nombre_completo?: string;
+  nacionalidad?: string;
+  profesion?: string;
+  movimiento?: string;
+  periodo?: string;
+  resumen?: string;
+  importancia?: string;
+  /** Aviso cuando las fuentes no coinciden o falta comprobar algo. */
+  nota?: string;
+  retrato?: Retrato;
+  /** Obra que lo representa si no hay retrato. */
+  portada?: string;
+}
+
+export interface Retrato {
+  imagen: string;
+  titulo: string;
+  autor: string;
+  fecha: string;
+  museo: string;
+  inventario?: string;
+  ficha_museo?: string;
+  nota?: string;
+  /** La pintura es ovalada y la foto trae las esquinas en blanco. */
+  ovalo?: Ovalo;
+}
+
+export interface Hito {
+  anio: number;
+  aprox?: boolean;
+  texto: string;
+  destacado?: boolean;
+  obra?: string;
+}
+
+export type TipoRelacion = 'maestro' | 'influencia' | 'contemporaneo' | 'discipulo' | 'influyo';
+export interface Relacion {
+  tipo: TipoRelacion;
+  nombre: string;
+  texto: string;
+  /** Solo si ese artista tiene ficha en la app. */
+  artista?: string;
+  /** Obra de la app en la que aparece retratado. */
+  obra?: string;
+}
+
+/** Varios textos del catálogo reunidos bajo un mismo nombre, para filtrar y buscar. */
+interface Grupo {
+  id: string;
+  nombre: string;
+  en_catalogo: string[];
+}
+export type Movimiento = Grupo;
+/** Museo o iglesia donde está la obra, aunque sea propiedad de otro. */
+export interface Museo extends Grupo {
+  ciudad: string;
+  pais: string;
+  otros_nombres: string[];
+}
+
+export interface Biografia {
+  artista: string;
+  vida: string[];
+  formacion: string;
+  evolucion: string;
+  epoca: string;
+  creencias: { consta: string; evidencias: string[]; obra: string | null };
+  legado: string;
+  donde: string;
+  reconocimientos: string;
+  hitos: Hito[];
+  relaciones: Relacion[];
+}
+
+/** Lo mínimo para enseñar una imagen con su marco: sirve para obras y para retratos de artistas. */
+export interface Pieza {
+  id: string;
+  titulo: string;
+  fuente: number;
+  /** La misma foto en pequeño, para listas y para mostrar algo mientras llega la grande. */
+  miniatura: number;
+  /** Tamaño de salas y fichas. */
+  mediana: number;
+  proporcion: number;
+  escultura?: boolean;
+  ovalo?: Ovalo;
+}
+
+export interface Obra {
+  id: string;
+  titulo: string;
+  artista: string;
+  categoria: Categoria;
+  /** Tal como la da el museo: «1876», «hacia 1823». */
+  fecha: string | null;
+  tecnica: string | null;
+  dimensiones: string | null;
+  alto_cm: number | null;
+  museo: string;
+  inventario: string | null;
+  estado: string;
+  ficha_museo: string | null;
+  wikidata: string | null;
+  imagen: string;
+  /** Primer año documentado, para ordenar y filtrar. */
+  anio: number | null;
+  /** La pintura es ovalada y la foto trae las esquinas en blanco. */
+  ovalo?: Ovalo;
+  /** Autoría tal como la da el museo cuando no es segura o es compartida. */
+  atribucion?: string;
+  /** Datos que aún no se han podido comprobar en el museo. */
+  sin_contrastar?: ('fecha' | 'tecnica' | 'dimensiones' | 'inventario')[];
+}
+
+export interface Ficha {
+  obra: string;
+  movimiento: string;
+  descripcion: string;
+  contexto: string;
+  interpretacion: string;
+  curiosidad: string;
+}
+
+export interface Fuente {
+  id: string;
+  nombre: string;
+  url: string;
+  /** Una fuente respalda una obra o a un artista. */
+  obra?: string;
+  artista?: string;
+  respalda?: string[];
+}
+
+/** Registro independiente de derechos de cada fotografía. */
+export interface RegistroImagen {
+  id: string;
+  origen: string;
+  archivo: string;
+  ancho: number;
+  alto: number;
+  titulo_original: string;
+  web_origen: string;
+  institucion_origen: string;
+  licencia: string;
+  url_licencia: string;
+  autor_fotografia: string | null;
+  modificaciones: string;
+  fecha_verificacion: string;
+}
+
+/** Obra lista para mostrarse: con su artista, su imagen y sus derechos. */
+export interface ObraCompleta extends Omit<Obra, 'artista' | 'imagen'> {
+  artista: Artista;
+  derechos: RegistroImagen;
+  fuente: number;
+}

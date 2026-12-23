@@ -1,0 +1,1291 @@
+[
+  {
+    "id": "prado-haes",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-mancorbo-pass-in-picos-de-europa/f1ffd402-ad09-40f5-82e6-5fe0929bddb1",
+    "obra": "obra-005",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion"]
+  },
+  {
+    "id": "hispanopedia-haes",
+    "nombre": "Hispanopedia, que cita a Barón y Díez (2007)",
+    "url": "https://es.hispanopedia.com/wiki/La_canal_de_Mancorbo_en_los_Picos_de_Europa",
+    "obra": "obra-005",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "mnac-ruinas",
+    "nombre": "Museu Nacional d'Art de Catalunya",
+    "url": "https://www.museunacional.cat/en/node/38806",
+    "obra": "obra-003",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "gec-rigalt",
+    "nombre": "Gran Enciclopèdia Catalana",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-rigalt-i-farriols",
+    "obra": "obra-003",
+    "respalda": ["verificado", "curiosidad"]
+  },
+  {
+    "id": "santander-rigalt",
+    "nombre": "Fundación Banco Santander",
+    "url": "https://www.fundacionbancosantander.com/en/culture/art/banco-santander-collection/landscape-with-ruins",
+    "obra": "obra-003",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "prado-cristo",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/recumbent-christ/d44dce28-7d9b-402a-bd43-b713a3c5742b",
+    "obra": "obra-037",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion"]
+  },
+  {
+    "id": "ace-cristo",
+    "nombre": "Acción Cultural Española",
+    "url": "https://www.accioncultural.es/media/DefaultFiles/flipbook/NadaTemas/files/basic-html/page150.html",
+    "obra": "obra-037",
+    "respalda": ["interpretacion", "curiosidad"]
+  },
+  {
+    "id": "ng-turner",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/paintings/NG538",
+    "obra": "obra-015",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "met-perseo",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/204758",
+    "obra": "obra-032",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "met-bacanal",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/206399",
+    "obra": "obra-042",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "met-mano",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/191046",
+    "obra": "obra-045",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "cma-pensador",
+    "nombre": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1917.42",
+    "obra": "obra-044",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "museo-obra-016",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/437869",
+    "obra": "obra-016",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-018",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-countess-of-chinchon/bce64b6f-4648-42c0-9883-b08b20c6bf9a",
+    "obra": "obra-018",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-020",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/amalia-de-llano-y-dotres-condesa-de-vilches/5aa9dcdd-3e53-40bd-84f4-d5afad8cbfdd",
+    "obra": "obra-020",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-024",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-Work/the-nobleman-with-his-hand-on-his-chest/9cb73bdf-66e8-4826-a79c-5de2b15a1da6",
+    "obra": "obra-024",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-046",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/436575",
+    "obra": "obra-046",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-054",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/three-graces/145eadd9-0b54-4b2d-affe-09af370b6932",
+    "obra": "obra-054",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-012",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/438417",
+    "obra": "obra-012",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-027",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/437397",
+    "obra": "obra-027",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-059",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/4c01eae6-feed-4135-88d9-6736140212fb",
+    "obra": "obra-059",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-057",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/whats-on/multimedia/las-meninas-diego-velazquez/c43f1c8d-e6c9-a8c2-44dc-0c9be2e10177",
+    "obra": "obra-057",
+    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-058",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/whats-on/multimedia/the-lances-or-the-surrender-of-breda-velazquez/927265db-4827-b737-08c0-6c2bf722764b",
+    "obra": "obra-058",
+    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "museo-obra-052",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/whats-on/multimedia/jacobs-dream-jusepe-de-ribera/05b9379d-0e43-99fa-02d6-b27d562974cc",
+    "obra": "obra-052",
+    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad"]
+  },
+  {
+    "id": "cma-rodin",
+    "nombre": "Cleveland Museum of Art, «Rodin: 100 Years»",
+    "url": "https://clevelandart.org/articles/rodin-100-years",
+    "obra": "obra-044",
+    "respalda": ["fecha", "contexto", "interpretacion"]
+  },
+  {
+    "id": "clevelandhistorical",
+    "nombre": "Cleveland Historical",
+    "url": "https://mail.clevelandhistorical.org/items/show/575",
+    "obra": "obra-044",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f5-001-1",
+    "nombre": "Agencia Estatal de Meteorología, «La meteorología en el Museo del Prado»",
+    "url": "https://aemetblog.es/2019/04/16/la-meteorologia-en-el-museo-del-prado-precipitacion-primera-parte/",
+    "obra": "obra-001"
+  },
+  {
+    "id": "f5-001-2",
+    "nombre": "Museo del Prado, exposición de 2025",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/the-painter-antonio-muoz-degrain-1840---1924/f55650bd-c397-4266-f8b2-22e4bd9c3a93",
+    "obra": "obra-001"
+  },
+  {
+    "id": "f5-001-3",
+    "nombre": "El Independiente",
+    "url": "https://www.elindependiente.com/tendencias/arte/2025/06/30/el-prado-recupera-la-sinceridad-del-arte-de-munoz-degrain/",
+    "obra": "obra-001"
+  },
+  {
+    "id": "f5-002-1",
+    "nombre": "Museo del Prado, presentación de la exposición",
+    "url": "https://www.museodelprado.es/en/whats-on/new/the-museo-del-prado-presents-a-show-dedicated-to/896f55f2-062c-83f8-056f-4fdb65d392f4",
+    "obra": "obra-002"
+  },
+  {
+    "id": "f5-002-2",
+    "nombre": "Cualia",
+    "url": "https://cualia.es/antonio-munoz-degrain-prado-exposicion/",
+    "obra": "obra-002"
+  },
+  {
+    "id": "f5-002-3",
+    "nombre": "El Independiente",
+    "url": "https://www.elindependiente.com/tendencias/arte/2025/06/30/el-prado-recupera-la-sinceridad-del-arte-de-munoz-degrain/",
+    "obra": "obra-002"
+  },
+  {
+    "id": "f5-004-1",
+    "nombre": "Museu Nacional d'Art de Catalunya",
+    "url": "https://www.museunacional.cat/es/colleccio/paisaje-con-bosque/lluis-rigalt/010555-000",
+    "obra": "obra-004"
+  },
+  {
+    "id": "f5-004-2",
+    "nombre": "Gran Enciclopèdia Catalana",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-rigalt-i-farriols",
+    "obra": "obra-004"
+  },
+  {
+    "id": "f5-006-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/un-barco-naufragado/c566d208-06e4-4ff5-a587-7388bf507c7d",
+    "obra": "obra-006"
+  },
+  {
+    "id": "f5-007-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/desembocadura-del-bidasoa/777a2a51-f293-4b1d-abab-3d121718fd8f",
+    "obra": "obra-007"
+  },
+  {
+    "id": "f5-008-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/la-torre-de-las-damas-en-la-alhambra-de-granada/e21ff526-9877-4726-a7d6-ee28eae8ff27",
+    "obra": "obra-008"
+  },
+  {
+    "id": "f5-009-1",
+    "nombre": "Afundación, Castillo de Gaucín de 1848",
+    "url": "https://bus.afundacion.org/es/coleccion/obra/22880828_castillo_de_gaucin",
+    "obra": "obra-009"
+  },
+  {
+    "id": "f5-009-2",
+    "nombre": "ARTEHISTORIA, Castillo de Gaucín",
+    "url": "https://www.artehistoria.com/obras/castillo-de-gaucin",
+    "obra": "obra-009"
+  },
+  {
+    "id": "f5-009-3",
+    "nombre": "Salvador Martín, sobre los cuadros del castillo",
+    "url": "http://www.salvadormartin.nom.es/index.php/mi-gaucin/77-apuntes-pictoricos-sobre-el-castillo-de-gaucin",
+    "obra": "obra-009"
+  },
+  {
+    "id": "f5-010-1",
+    "nombre": "Museo del Romanticismo, Madrid",
+    "url": "https://www.cultura.gob.es/mromanticismo/colecciones/seleccion-piezas/pintura.html",
+    "obra": "obra-010"
+  },
+  {
+    "id": "f5-010-2",
+    "nombre": "Miguel Moliné, en Bitácora Almendrón",
+    "url": "https://www.almendron.com/blog/genaro-perez-villaamil-vista-de-la-ciudad-de-fraga-y-su-puente-colgante/",
+    "obra": "obra-010"
+  },
+  {
+    "id": "f5-011-1",
+    "nombre": "Stiftung Hamburger Kunstsammlungen",
+    "url": "https://shk-museum.de/kunstwerk/wanderer-ueber-dem-nebelmeer/",
+    "obra": "obra-011"
+  },
+  {
+    "id": "f5-011-2",
+    "nombre": "Caspar David Friedrich, cronología",
+    "url": "https://cdfriedrich.de/chronik/wanderer-ueber-dem-nebelmeer/",
+    "obra": "obra-011"
+  },
+  {
+    "id": "f5-013-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/the-hay-wain",
+    "obra": "obra-013"
+  },
+  {
+    "id": "f5-014-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire",
+    "obra": "obra-014"
+  },
+  {
+    "id": "f5-017-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/el-bufon-calabacillas/f5b4b198-ea59-480e-b30b-8e599cda31db",
+    "obra": "obra-017"
+  },
+  {
+    "id": "f5-019-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-family-of-carlos-iv/f47898fc-aa1c-48f6-a779-71759e417e74",
+    "obra": "obra-019"
+  },
+  {
+    "id": "f5-021-1",
+    "nombre": "Biblioteca Nacional de España, «Carolina Coronado»",
+    "url": "https://bne.es/sites/default/files/repositorio-archivos/Carolina_Coronado_web.pdf",
+    "obra": "obra-021"
+  },
+  {
+    "id": "f5-021-2",
+    "nombre": "Wikipedia, ficha del cuadro",
+    "url": "https://es.wikipedia.org/wiki/Carolina_Coronado_(pintura)",
+    "obra": "obra-021"
+  },
+  {
+    "id": "f5-022-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/maria-figueroa-dressed-as-a-menina/84098414-73df-4eeb-816f-e785e14b263c",
+    "obra": "obra-022"
+  },
+  {
+    "id": "f5-023-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-painter-aureliano-de-beruete/0bc4ec93-9594-4fa8-9059-23ea971e457b",
+    "obra": "obra-023"
+  },
+  {
+    "id": "f5-025-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/carlos-v-en-la-batalla-de-muhlberg/e7c91aaa-b849-478c-a857-0bb58a6b6729",
+    "obra": "obra-025"
+  },
+  {
+    "id": "f5-026-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/autorretrato/abc62514-eb24-4c67-9843-8a8505fe1b61",
+    "obra": "obra-026"
+  },
+  {
+    "id": "f5-028-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/rembrandt-self-portrait-at-the-age-of-63",
+    "obra": "obra-028"
+  },
+  {
+    "id": "f5-029-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/endymion-porter-and-anthony-van-dyck/4f405157-fc39-45bd-a82f-6e70e978968b",
+    "obra": "obra-029"
+  },
+  {
+    "id": "f5-030-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/el-pintor-martin-ryckaert/0fd24dd4-e199-4611-99f7-2e792a17714f",
+    "obra": "obra-030"
+  },
+  {
+    "id": "f5-031-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://www.louvre.fr/en/explore/the-palace/three-centuries-of-italian-sculpture",
+    "obra": "obra-031"
+  },
+  {
+    "id": "f5-031-2",
+    "nombre": "The Metropolitan Museum of Art, modelo de yeso",
+    "url": "https://www.metmuseum.org/art/collection/search/188954",
+    "obra": "obra-031"
+  },
+  {
+    "id": "f5-031-3",
+    "nombre": "Tienda del Louvre, medidas",
+    "url": "https://boutique.louvre.fr/fr/product/52037-psyche-ranimee-par-le-baiser-de-amour-affiches-art-encadrees.html",
+    "obra": "obra-031"
+  },
+  {
+    "id": "f5-031-4",
+    "nombre": "Wikipedia, historia de la obra",
+    "url": "https://en.wikipedia.org/wiki/Psyche_Revived_by_Cupid%27s_Kiss",
+    "obra": "obra-031"
+  },
+  {
+    "id": "f5-033-1",
+    "nombre": "Thorvaldsens Museum, catálogo",
+    "url": "https://kataloget.thorvaldsensmuseum.dk/en/A822",
+    "obra": "obra-033"
+  },
+  {
+    "id": "f5-033-2",
+    "nombre": "Archivo del Thorvaldsens Museum, «Jason and the Hope commission»",
+    "url": "https://arkivet.thorvaldsensmuseum.dk/articles/jason-and-the-hope-commission",
+    "obra": "obra-033"
+  },
+  {
+    "id": "f5-034-1",
+    "nombre": "Archivo del Thorvaldsens Museum, cronología de 1817",
+    "url": "https://arkivet.thorvaldsensmuseum.dk/chronology/1817",
+    "obra": "obra-034"
+  },
+  {
+    "id": "f5-034-2",
+    "nombre": "Registro tridimensional de la obra, Zenodo",
+    "url": "https://zenodo.org/records/10326373",
+    "obra": "obra-034"
+  },
+  {
+    "id": "f5-035-1",
+    "nombre": "Museo Nacional de Escultura, sala 8",
+    "url": "https://www.cultura.gob.es/mnescultura/visitanos/prepara-tu-visita/recorrido-sonoro/sala8.html",
+    "obra": "obra-035"
+  },
+  {
+    "id": "f5-035-2",
+    "nombre": "Miguel Moliné, en Bitácora Almendrón",
+    "url": "https://www.almendron.com/blog/juan-de-juni-entierro-de-cristo/",
+    "obra": "obra-035"
+  },
+  {
+    "id": "f5-035-3",
+    "nombre": "Ceán Bermúdez, Entierro de Cristo",
+    "url": "https://ceanbermudez.es/wiki/Entierro_de_Cristo_-_Juni,_Juan_de",
+    "obra": "obra-035"
+  },
+  {
+    "id": "f5-036-1",
+    "nombre": "Valladolid Cofrade, Cofradía de las Angustias",
+    "url": "https://www.valladolidcofrade.com/cofradias-vallisoletanas-2/cofradia-de-ntra-sra-de-las-angustias",
+    "obra": "obra-036"
+  },
+  {
+    "id": "f5-036-2",
+    "nombre": "El Justiciero del Duero, sobre la cofradía y la imagen",
+    "url": "https://eljusticierodelduero.com/la-cofradia-y-la-imagen-de-nuestra-senora-de-las-angustias-79/",
+    "obra": "obra-036"
+  },
+  {
+    "id": "f5-036-3",
+    "nombre": "Wikipedia, ficha de la imagen",
+    "url": "https://es.wikipedia.org/wiki/Nuestra_Se%C3%B1ora_de_las_Angustias_(Valladolid)",
+    "obra": "obra-036"
+  },
+  {
+    "id": "f5-038-1",
+    "nombre": "Museo Nacional de Escultura, sala 3",
+    "url": "https://www.cultura.gob.es/mnescultura/visitanos/prepara-tu-visita/recorrido-sonoro/sala3.html",
+    "obra": "obra-038"
+  },
+  {
+    "id": "f5-038-2",
+    "nombre": "J. M. Travieso, en Domvs Pvcelae",
+    "url": "https://domuspucelae.blogspot.com/2011/01/visita-virtual-san-sebastian-la.html",
+    "obra": "obra-038"
+  },
+  {
+    "id": "f5-038-3",
+    "nombre": "Wikipedia, retablo de San Benito el Real",
+    "url": "https://es.wikipedia.org/wiki/Retablo_de_San_Benito_el_Real_(Valladolid)",
+    "obra": "obra-038"
+  },
+  {
+    "id": "f5-038-4",
+    "nombre": "Centro de Estudios Europa Hispánica",
+    "url": "https://www.ceeh.es/wp-content/uploads/2019/09/berruguete_washington_pags.pdf",
+    "obra": "obra-038"
+  },
+  {
+    "id": "f5-038-5",
+    "nombre": "Smarthistory, sobre el retablo",
+    "url": "https://smarthistory.org/?p=50127",
+    "obra": "obra-038"
+  },
+  {
+    "id": "f5-039-1",
+    "nombre": "Museo Nacional de Escultura, sala 5",
+    "url": "https://www.cultura.gob.es/mnescultura/visitanos/prepara-tu-visita/recorrido-sonoro/sala5.html",
+    "obra": "obra-039"
+  },
+  {
+    "id": "f5-039-2",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://nga.gov/features/slideshows/berruguete-renaissance-spain.html",
+    "obra": "obra-039"
+  },
+  {
+    "id": "f5-039-3",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=50127",
+    "obra": "obra-039"
+  },
+  {
+    "id": "f5-039-4",
+    "nombre": "Fundación Universitaria Española, fichero iconográfico",
+    "url": "https://ficonofue.fuesp.com/ficha/6055",
+    "obra": "obra-039"
+  },
+  {
+    "id": "f5-040-1",
+    "nombre": "Musée du Louvre, dosier sobre Miguel Ángel y Rodin",
+    "url": "https://api-www.louvre.fr/sites/default/files/2026-04/EXE_DOSSIER_PEDAGOGIQUE_MICHELANGE_RODIN.pdf",
+    "obra": "obra-040"
+  },
+  {
+    "id": "f5-040-2",
+    "nombre": "Musée du Louvre, recorrido por las esculturas",
+    "url": "https://api-www.louvre.fr/sites/default/files/2026-02/EXE_DOSSIER_PARCOURS_SCULPTURES.pdf",
+    "obra": "obra-040"
+  },
+  {
+    "id": "f5-040-3",
+    "nombre": "Histoire de l’art",
+    "url": "https://histoire-de-l-art.fr/oeuvres/esclave-mourant-michel-ange",
+    "obra": "obra-040"
+  },
+  {
+    "id": "f5-041-1",
+    "nombre": "Musea Brugge",
+    "url": "https://collectie.museabrugge.be/en/collection/work/id/OLV_0001_VI",
+    "obra": "obra-041"
+  },
+  {
+    "id": "f5-041-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=87641",
+    "obra": "obra-041"
+  },
+  {
+    "id": "f5-041-3",
+    "nombre": "Wikipedia, ficha de la obra",
+    "url": "https://en.wikipedia.org/wiki/Madonna_of_Bruges",
+    "obra": "obra-041"
+  },
+  {
+    "id": "f5-043-1",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/artworks/46201-monsignor-francesco-barberini",
+    "obra": "obra-043"
+  },
+  {
+    "id": "f5-047-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-shepherds/4fb170c0-d4cf-4c3e-8293-a8d7152aff78",
+    "obra": "obra-047"
+  },
+  {
+    "id": "f5-048-1",
+    "nombre": "Enciclopedia del Museo del Prado, por Enrique Valdivieso",
+    "url": "https://www.museodelprado.es/aprende/enciclopedia/voz/inmaculada-concepcion-de-los-venerables-la-murillo/6bb0aadc-4b8d-48d7-a14f-ca4d45a11e6d",
+    "obra": "obra-048"
+  },
+  {
+    "id": "f5-049-1",
+    "nombre": "Real Academia de Bellas Artes de San Fernando, «Poder y cultura»",
+    "url": "https://www.poderycultura.es/obra/12",
+    "obra": "obra-049"
+  },
+  {
+    "id": "f5-049-2",
+    "nombre": "Wikipedia, ficha del cuadro",
+    "url": "https://es.wikipedia.org/wiki/El_Buen_Pastor_(Murillo)",
+    "obra": "obra-049"
+  },
+  {
+    "id": "f5-050-1",
+    "nombre": "Smartify, con datos del Museo del Prado",
+    "url": "https://app.smartify.org/es-ES/objects/francisco-de-zurbaran-agnus-dei",
+    "obra": "obra-050"
+  },
+  {
+    "id": "f5-050-2",
+    "nombre": "Wikipedia, versiones del Agnus Dei",
+    "url": "https://en.wikipedia.org/wiki/Agnus_Dei_(Zurbar%C3%A1n)",
+    "obra": "obra-050"
+  },
+  {
+    "id": "f5-051-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/bodegon-con-cacharros/bdd71dfb-cde5-440e-87a2-48d8c64060dd",
+    "obra": "obra-051"
+  },
+  {
+    "id": "f5-052",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/el-sueo-de-jacob/c84dbc72-af49-4a7c-88df-a66046bc88cd",
+    "obra": "obra-052",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "f5-053-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/martirio-de-san-felipe/a221ea0e-d38c-4018-be83-af9119458701",
+    "obra": "obra-053"
+  },
+  {
+    "id": "f5-055-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-garden-of-love/8c9e39be-c70c-403a-a386-e7609e7af236",
+    "obra": "obra-055"
+  },
+  {
+    "id": "f5-056-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/la-bacanal-de-los-andrios/c5309744-5826-48ac-890e-038336907c52",
+    "obra": "obra-056"
+  },
+  {
+    "id": "f5-057",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/las-meninas/9fdc7800-9ade-48b0-ab8b-edee94ea877f",
+    "obra": "obra-057",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "f5-058",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/las-lanzas-o-la-rendicion-de-breda/0cc7577a-51d9-44fd-b4d5-4dba8d9cb13a",
+    "obra": "obra-058",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "f5-060-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/828f13e3-5a4e-4107-b0a4-5607d17dfd66",
+    "obra": "obra-060"
+  },
+  {
+    "id": "artista-haes-1",
+    "nombre": "Museo del Prado, Carlos de Haes",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/haes-carlos-de/1e7197fc-e941-418b-a0c9-4ce34ce633e9",
+    "artista": "haes"
+  },
+  {
+    "id": "artista-haes-2",
+    "nombre": "Museo del Prado, Recuerdos de Andalucía",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/a-landscape-recollections-of-andalusia-the/83a24bc8-24dd-4d1f-aa09-d9fa2320503c",
+    "artista": "haes"
+  },
+  {
+    "id": "artista-haes-3",
+    "nombre": "Museo Carmen Thyssen Málaga",
+    "url": "https://carmenthyssenmalaga.org/en/artista/carlos-de-haes",
+    "artista": "haes"
+  },
+  {
+    "id": "artista-haes-4",
+    "nombre": "Gran Enciclopèdia Catalana",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/carlos-de-haes",
+    "artista": "haes"
+  },
+  {
+    "id": "artista-goya-1",
+    "nombre": "Museo del Prado, Francisco de Goya",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/francisco-de-goya-y-lucientes/39568a17-81b5-4d6f-84fa-12db60780812",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-goya-2",
+    "nombre": "Enciclopedia del Museo del Prado, por Nigel Glendinning",
+    "url": "https://www.museodelprado.es/aprende/enciclopedia/voz/goya-y-lucientes-francisco-de/4997b179-627f-4680-9612-13a5162b30e0",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-goya-3",
+    "nombre": "The Metropolitan Museum of Art, por James Voorhies",
+    "url": "https://www.metmuseum.org/toah/hd/goya/hd_goya.htm",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-goya-4",
+    "nombre": "Arturo Ansón Navarro, «Religión y religiosidad en la pintura de Goya»",
+    "url": "https://goya.unizar.es/Repositorio/Partes/Anson1997_ReligionReligiosidad.pdf",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-goya-5",
+    "nombre": "Ayuntamiento de Madrid, «La tumba de Goya», por María José Rivas Capelo",
+    "url": "https://www.madrid.es/UnidadesDescentralizadas/MuseosMunicipales/ErmitaDeSanAntonioDeLaFlorida/CentenarioentierroGoya/La%20tumba%20de%20Goya%20en%20SA%20Florida.pdf",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-goya-6",
+    "nombre": "Museo Thyssen-Bornemisza, Asensio Julià",
+    "url": "https://www.museothyssen.org/en/node/16832",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-goya-7",
+    "nombre": "MoMA, Manet y El 3 de mayo",
+    "url": "https://www.moma.org/interactives/exhibitions/2006/Manet/detail_the_third_of_may.htm",
+    "artista": "goya"
+  },
+  {
+    "id": "artista-canova-1",
+    "nombre": "The Metropolitan Museum of Art, por Christina Ferando",
+    "url": "https://www.metmuseum.org/essays/antonio-canova-1757-1822",
+    "artista": "canova"
+  },
+  {
+    "id": "artista-canova-2",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/stories/articles/who-antonio-canova-10-things-know",
+    "artista": "canova"
+  },
+  {
+    "id": "artista-canova-3",
+    "nombre": "Accademia Nazionale di San Luca, guía de la exposición",
+    "url": "https://accademiasanluca.it/uploads/guida_CANOVA_26e4c643f9.pdf",
+    "artista": "canova"
+  },
+  {
+    "id": "artista-canova-4",
+    "nombre": "Museo Gypsotheca Antonio Canova, autorretratos",
+    "url": "https://www.museocanova.it/en/collection/sculptures/autoritratto/",
+    "artista": "canova"
+  },
+  {
+    "id": "artista-canova-5",
+    "nombre": "Finestre sull’Arte",
+    "url": "https://www.finestresullarte.info/arte-base/antonio-canova-neoclassicismo-vita-opere",
+    "artista": "canova"
+  },
+  {
+    "id": "artista-canova-6",
+    "nombre": "Catholic Encyclopedia",
+    "url": "https://www.newadvent.org/cathen/03298b.htm",
+    "artista": "canova"
+  },
+  {
+    "id": "artista-el-greco-1",
+    "nombre": "Museo del Prado, El Greco",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/el-greco-domenikos-theotokopoulos/b031da57-6a7e-43f2-a855-293275efc340",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-el-greco-2",
+    "nombre": "The Metropolitan Museum of Art, por Keith Christiansen",
+    "url": "https://www.metmuseum.org/es/essays/el-greco-1541-1614",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-el-greco-3",
+    "nombre": "Museos Vaticanos, biografía",
+    "url": "https://www.museivaticani.va/content/dam/museivaticani/pdf/eventi_novita/iniziative/mostre/2026/43_el_greco_biografia_en.pdf",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-el-greco-4",
+    "nombre": "Real Academia de Toledo, por Ventura Leblic",
+    "url": "https://www.realacademiatoledo.es/downloads/toletum_cont1/1022/aproximacion-a-una-genealogia-de-el-greco.pdf",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-el-greco-5",
+    "nombre": "Rafael Sancho, sobre los documentos de San Román",
+    "url": "https://www.toledo.es/wp-content/uploads/2018/06/48_sancho-rafael-las-investigaciones-de-san-roman-sobre-el-greco-1962-08-_-173_pp-46-50.pdf",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-el-greco-6",
+    "nombre": "Museo del Prado, «El Greco y la pintura moderna»",
+    "url": "https://www.museodelprado.es/en/whats-on/new/the-museo-nacional-del-prado-accion-cultural/e91dedde-714d-402c-b540-a1c5191978b0",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-el-greco-7",
+    "nombre": "Museo del Prado, Luis Tristán",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/9c1f1854-4ca8-46e0-98f7-0053b01112cd",
+    "artista": "el-greco"
+  },
+  {
+    "id": "artista-rigalt-1",
+    "nombre": "Gran Enciclopèdia Catalana",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-rigalt-i-farriols",
+    "artista": "rigalt"
+  },
+  {
+    "id": "artista-rigalt-2",
+    "nombre": "Fundación Banco Santander",
+    "url": "https://www.fundacionbancosantander.com/en/culture/art/banco-santander-collection/landscape-with-ruins",
+    "artista": "rigalt"
+  },
+  {
+    "id": "artista-friedrich-1",
+    "nombre": "The Metropolitan Museum of Art, exposición de 2025",
+    "url": "https://www.metmuseum.org/press-releases/caspar-david-friedrich-2025-exhibitions",
+    "artista": "friedrich"
+  },
+  {
+    "id": "artista-friedrich-2",
+    "nombre": "Museo Thyssen-Bornemisza",
+    "url": "https://www.museothyssen.org/en/node/14547",
+    "artista": "friedrich"
+  },
+  {
+    "id": "artista-friedrich-3",
+    "nombre": "Staatliche Museen zu Berlin, textos de sala",
+    "url": "https://www.smb.museum/fileadmin/website/Presse/Pressematerial/2024/04/03_ANG_CDF_Saaltexte_eng.pdf",
+    "artista": "friedrich"
+  },
+  {
+    "id": "artista-friedrich-4",
+    "nombre": "Church Times, por Caroline Levisse",
+    "url": "https://www.churchtimes.co.uk/articles/2024/31-may/features/features/caspar-david-friedrich-faith-on-canvas",
+    "artista": "friedrich"
+  },
+  {
+    "id": "artista-friedrich-5",
+    "nombre": "The Metropolitan Museum of Art, ficha del cuadro",
+    "url": "https://www.metmuseum.org/art/collection/search/438417",
+    "artista": "friedrich"
+  },
+  {
+    "id": "artista-turner-1",
+    "nombre": "Tate, por David Blayney Brown",
+    "url": "https://www.tate.org.uk/art/research-publications/jmw-turner/joseph-mallord-william-turner-1775-1851-r1141041",
+    "artista": "turner"
+  },
+  {
+    "id": "artista-turner-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/joseph-mallord-william-turner",
+    "artista": "turner"
+  },
+  {
+    "id": "artista-turner-3",
+    "nombre": "British Library, por Alice Rylance-Watson",
+    "url": "https://www.bl.uk/stories/blogs/posts/so-i-am-to-become-a-nonentity-the-death-of-jmw-turner",
+    "artista": "turner"
+  },
+  {
+    "id": "artista-velazquez-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/434337e9-77e4-4597-a962-ef47304d930d",
+    "artista": "velazquez"
+  },
+  {
+    "id": "artista-velazquez-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/diego-velazquez",
+    "artista": "velazquez"
+  },
+  {
+    "id": "artista-madrazo-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/9bdb1678-fdd4-47bb-92e3-6833fadc8a50",
+    "artista": "madrazo"
+  },
+  {
+    "id": "artista-madrazo-2",
+    "nombre": "Fundación María Cristina Masaveu Peterson",
+    "url": "https://www.fundacioncristinamasaveu.com/en/portfolio/federico-de-madrazo/",
+    "artista": "madrazo"
+  },
+  {
+    "id": "artista-rembrandt-1",
+    "nombre": "The Metropolitan Museum of Art, por Walter Liedtke",
+    "url": "https://www.metmuseum.org/essays/rembrandt-van-rijn-1606-1669-paintings",
+    "artista": "rembrandt"
+  },
+  {
+    "id": "artista-rembrandt-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/rembrandt",
+    "artista": "rembrandt"
+  },
+  {
+    "id": "artista-rembrandt-3",
+    "nombre": "Christianity Today, sobre su religión",
+    "url": "https://www.christianitytoday.com/2008/08/rembrandt-harmensz-van-rijn/",
+    "artista": "rembrandt"
+  },
+  {
+    "id": "artista-rembrandt-4",
+    "nombre": "The Metropolitan Museum of Art, ficha del autorretrato",
+    "url": "https://www.metmuseum.org/art/collection/search/437397",
+    "artista": "rembrandt"
+  },
+  {
+    "id": "artista-ribera-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/jose-de-ribera/37bb9553-eccf-459b-8d69-33a6f3cfd004",
+    "artista": "ribera"
+  },
+  {
+    "id": "artista-ribera-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/jusepe-de-ribera",
+    "artista": "ribera"
+  },
+  {
+    "id": "artista-ribera-3",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://nga.gov/press/exh/2871/artist-bios.html",
+    "artista": "ribera"
+  },
+  {
+    "id": "artista-rubens-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/peter-paul-rubens/099c7adf-d261-4e54-8a3b-7807500ca539",
+    "artista": "rubens"
+  },
+  {
+    "id": "artista-rubens-2",
+    "nombre": "Rubenshuis, Amberes",
+    "url": "https://rubenshuis.be/en/stories/biography-rubens",
+    "artista": "rubens"
+  },
+  {
+    "id": "artista-rubens-3",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/artists/peter-paul-rubens",
+    "artista": "rubens"
+  },
+  {
+    "id": "artista-rubens-4",
+    "nombre": "Catholic Encyclopedia",
+    "url": "https://www.newadvent.org/cathen/13214c.htm",
+    "artista": "rubens"
+  },
+  {
+    "id": "artista-rubens-5",
+    "nombre": "The Metropolitan Museum of Art, Rubens y Van Dyck",
+    "url": "https://www.metmuseum.org/essays/peter-paul-rubens-1577-1640-and-anthony-van-dyck-1599-1641-paintings",
+    "artista": "rubens"
+  },
+  {
+    "id": "artista-rafael-1",
+    "nombre": "Enciclopedia del Museo del Prado, por Tom Henry",
+    "url": "https://www.museodelprado.es/aprende/enciclopedia/voz/rafael-sanzio/cfde10c0-f78c-4280-9ce3-3e7596cabecb",
+    "artista": "rafael"
+  },
+  {
+    "id": "artista-rafael-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/exhibitions/past/the-credit-suisse-exhibition-raphael/a-brief-introduction-to-raphael-s-life-and-times",
+    "artista": "rafael"
+  },
+  {
+    "id": "artista-gregorio-fernandez-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/gregorio-fernandez/aaf9ac35-d7f1-477f-b761-ea551c3097a6",
+    "artista": "gregorio-fernandez"
+  },
+  {
+    "id": "artista-gregorio-fernandez-2",
+    "nombre": "Valladolid Cofrade, «El escultor Gregorio Fernández»",
+    "url": "https://www.valladolidcofrade.com/EL%20ESCULTOR%20GREGORIO%20FERNANDEZ.pdf",
+    "artista": "gregorio-fernandez"
+  },
+  {
+    "id": "artista-gregorio-fernandez-3",
+    "nombre": "Gran Enciclopèdia Catalana",
+    "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/gregorio-fernandez",
+    "artista": "gregorio-fernandez"
+  },
+  {
+    "id": "artista-gregorio-fernandez-4",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://nga.gov/press/exh/2871/artist-bios.html",
+    "artista": "gregorio-fernandez"
+  },
+  {
+    "id": "artista-bernini-1",
+    "nombre": "The Metropolitan Museum of Art, por Veronica White",
+    "url": "https://www.metmuseum.org/essays/gian-lorenzo-bernini-1598-1680",
+    "artista": "bernini"
+  },
+  {
+    "id": "artista-bernini-2",
+    "nombre": "History Today, por Judith Hook",
+    "url": "https://www.historytoday.com/archive/bernini-and-rome",
+    "artista": "bernini"
+  },
+  {
+    "id": "artista-bernini-3",
+    "nombre": "Ignatian Spirituality",
+    "url": "https://www.ignatianspirituality.com/ignatian-voices/16th-and-17th-century-ignatian-voices/gianlorenzo-bernini/",
+    "artista": "bernini"
+  },
+  {
+    "id": "artista-bernini-4",
+    "nombre": "The Metropolitan Museum of Art, ficha de la escultura",
+    "url": "https://www.metmuseum.org/art/collection/search/206399",
+    "artista": "bernini"
+  },
+  {
+    "id": "artista-rodin-1",
+    "nombre": "Musée Rodin, cronología",
+    "url": "https://www.musee-rodin.fr/en/resources/rodin-life/1840-2015",
+    "artista": "rodin"
+  },
+  {
+    "id": "artista-rodin-2",
+    "nombre": "The Metropolitan Museum of Art, por Clare Vincent",
+    "url": "https://www.metmuseum.org/essays/auguste-rodin-1840-1917",
+    "artista": "rodin"
+  },
+  {
+    "id": "artista-rodin-3",
+    "nombre": "Congregación del Santísimo Sacramento, por Manuel Barbiero",
+    "url": "https://ssscongregatio.org/en/news/archives/item/272-auguste-rodin-and-peter-julian-eymard-the-sculptor-and-the-saint.html",
+    "artista": "rodin"
+  },
+  {
+    "id": "artista-rodin-4",
+    "nombre": "Musée du Louvre, dosier sobre Miguel Ángel y Rodin",
+    "url": "https://api-www.louvre.fr/sites/default/files/2026-04/EXE_DOSSIER_PEDAGOGIQUE_MICHELANGE_RODIN.pdf",
+    "artista": "rodin"
+  },
+  {
+    "id": "artista-munoz-degrain-1",
+    "nombre": "Museo Carmen Thyssen Málaga",
+    "url": "https://www.carmenthyssenmalaga.org/en/artista/54",
+    "artista": "munoz-degrain"
+  },
+  {
+    "id": "artista-munoz-degrain-2",
+    "nombre": "Museo del Prado, exposición de 2025",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/the-painter-antonio-muoz-degrain-1840---1924/f55650bd-c397-4266-f8b2-22e4bd9c3a93",
+    "artista": "munoz-degrain"
+  },
+  {
+    "id": "artista-rico-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/3c1e0479-1d45-44ee-b640-dbc4e3d69a14",
+    "artista": "rico"
+  },
+  {
+    "id": "artista-rico-2",
+    "nombre": "Museo Carmen Thyssen Málaga",
+    "url": "https://www.carmenthyssenmalaga.org/en/artista/martin-rico-ortega",
+    "artista": "rico"
+  },
+  {
+    "id": "artista-perez-villaamil-1",
+    "nombre": "Museo Carmen Thyssen Málaga",
+    "url": "https://carmenthyssenmalaga.org/en/artista/genaro-perez-villaamil",
+    "artista": "perez-villaamil"
+  },
+  {
+    "id": "artista-perez-villaamil-2",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/0b486b98-1a16-415d-80b6-610f134e6950",
+    "artista": "perez-villaamil"
+  },
+  {
+    "id": "artista-constable-1",
+    "nombre": "The Metropolitan Museum of Art, por Elizabeth E. Barker",
+    "url": "https://www.metmuseum.org/essays/john-constable-1776-1837",
+    "artista": "constable"
+  },
+  {
+    "id": "artista-constable-2",
+    "nombre": "Victoria and Albert Museum",
+    "url": "https://www.vam.ac.uk/articles/john-constable-an-introduction",
+    "artista": "constable"
+  },
+  {
+    "id": "artista-constable-3",
+    "nombre": "Tate, «Religion and Politics», por Brian Young",
+    "url": "https://tate.org.uk/research/in-focus/salisbury-cathedral-constable/religion-politics",
+    "artista": "constable"
+  },
+  {
+    "id": "artista-sorolla-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/06fcd1dd-8983-45be-9e60-6adc32f513e4",
+    "artista": "sorolla"
+  },
+  {
+    "id": "artista-sorolla-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/exhibitions/past/sorolla/what-you-need-to-know-about-sorolla",
+    "artista": "sorolla"
+  },
+  {
+    "id": "artista-sorolla-3",
+    "nombre": "Fundación Iberdrola España, sobre su pintura religiosa",
+    "url": "https://fundacioniberdrolaespana.org/?p=6805",
+    "artista": "sorolla"
+  },
+  {
+    "id": "artista-tiziano-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/titian",
+    "artista": "tiziano"
+  },
+  {
+    "id": "artista-tiziano-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/essays/titian-ca-148590-1576",
+    "artista": "tiziano"
+  },
+  {
+    "id": "artista-tiziano-3",
+    "nombre": "Museo del Prado, exposición «Pasiones mitológicas»",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/mythological-passions/0fe29f8e-c205-af98-9306-51b5b1f26675",
+    "artista": "tiziano"
+  },
+  {
+    "id": "artista-van-dyck-1",
+    "nombre": "Museo Thyssen-Bornemisza",
+    "url": "https://www.museothyssen.org/en/node/14519",
+    "artista": "van-dyck"
+  },
+  {
+    "id": "artista-van-dyck-2",
+    "nombre": "The Frick Collection",
+    "url": "https://collections.frick.org/people/83/anthony-van-dyck",
+    "artista": "van-dyck"
+  },
+  {
+    "id": "artista-van-dyck-3",
+    "nombre": "Catholic Encyclopedia",
+    "url": "https://www.newadvent.org/cathen/05220b.htm",
+    "artista": "van-dyck"
+  },
+  {
+    "id": "artista-van-dyck-4",
+    "nombre": "The Metropolitan Museum of Art, Rubens y Van Dyck",
+    "url": "https://www.metmuseum.org/essays/peter-paul-rubens-1577-1640-and-anthony-van-dyck-1599-1641-paintings",
+    "artista": "van-dyck"
+  },
+  {
+    "id": "artista-van-dyck-5",
+    "nombre": "Kunsthistorisches Museum, Viena",
+    "url": "https://www.khm.at/en/artworks/mary-with-child-and-saint-rosalie-peter-and-paul-646",
+    "artista": "van-dyck"
+  },
+  {
+    "id": "artista-murillo-1",
+    "nombre": "Museo Thyssen-Bornemisza",
+    "url": "https://www.museothyssen.org/en/node/14778",
+    "artista": "murillo"
+  },
+  {
+    "id": "artista-murillo-2",
+    "nombre": "Junta de Andalucía, catálogo de la exposición",
+    "url": "https://www.juntadeandalucia.es/sites/default/files/2020-03/murillo_excelentisimo.pdf",
+    "artista": "murillo"
+  },
+  {
+    "id": "artista-murillo-3",
+    "nombre": "Catholic Encyclopedia",
+    "url": "https://www.catholic.com/encyclopedia/bartolome-esteban-murillo",
+    "artista": "murillo"
+  },
+  {
+    "id": "artista-murillo-4",
+    "nombre": "Enciclopedia del Museo del Prado, por Enrique Valdivieso",
+    "url": "https://www.museodelprado.es/aprende/enciclopedia/voz/inmaculada-concepcion-de-los-venerables-la-murillo/6bb0aadc-4b8d-48d7-a14f-ca4d45a11e6d",
+    "artista": "murillo"
+  },
+  {
+    "id": "artista-zurbaran-1",
+    "nombre": "Museo Thyssen-Bornemisza",
+    "url": "https://www.museothyssen.org/en/node/15003",
+    "artista": "zurbaran"
+  },
+  {
+    "id": "artista-zurbaran-2",
+    "nombre": "Musei Capitolini, Roma",
+    "url": "https://www.museicapitolini.org/sites/default/files/f_file/Biografia%20Francisco%20de%20Zurbar%C3%A1n.pdf",
+    "artista": "zurbaran"
+  },
+  {
+    "id": "artista-zurbaran-3",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://nga.gov/press/exh/2871/artist-bios.html",
+    "artista": "zurbaran"
+  },
+  {
+    "id": "artista-zurbaran-4",
+    "nombre": "The Art Story, legado",
+    "url": "https://www.theartstory.org/artist/zurbaran-francisco-de/life-and-legacy/",
+    "artista": "zurbaran"
+  },
+  {
+    "id": "artista-miguel-angel-1",
+    "nombre": "The Metropolitan Museum of Art, exposición de 2017",
+    "url": "https://www.metmuseum.org/exhibitions/listings/2017/michelangelo/exhibition-galleries",
+    "artista": "miguel-angel"
+  },
+  {
+    "id": "artista-miguel-angel-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/artists/Michelangelo",
+    "artista": "miguel-angel"
+  },
+  {
+    "id": "artista-miguel-angel-3",
+    "nombre": "Musée du Louvre, dosier sobre Miguel Ángel y Rodin",
+    "url": "https://api-www.louvre.fr/sites/default/files/2026-04/EXE_DOSSIER_PEDAGOGIQUE_MICHELANGE_RODIN.pdf",
+    "artista": "miguel-angel"
+  },
+  {
+    "id": "artista-juan-de-juni-1",
+    "nombre": "Miguel Moliné, en Bitácora Almendrón",
+    "url": "https://www.almendron.com/blog/juan-de-juni-entierro-de-cristo/",
+    "artista": "juan-de-juni"
+  },
+  {
+    "id": "artista-juan-de-juni-2",
+    "nombre": "Biografías y Vidas",
+    "url": "https://www.biografiasyvidas.com/biografia/j/juni.htm",
+    "artista": "juan-de-juni"
+  },
+  {
+    "id": "artista-juan-de-juni-3",
+    "nombre": "Wikipedia, que cita a Martín González y a Agapito y Revilla",
+    "url": "https://es.wikipedia.org/wiki/Juan_de_Juni",
+    "artista": "juan-de-juni"
+  },
+  {
+    "id": "artista-juan-de-juni-4",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://nga.gov/press/exh/2871/artist-bios.html",
+    "artista": "juan-de-juni"
+  },
+  {
+    "id": "artista-berruguete-1",
+    "nombre": "Centro de Estudios Europa Hispánica",
+    "url": "https://www.ceeh.es/wp-content/uploads/2019/09/berruguete_washington_pags.pdf",
+    "artista": "berruguete"
+  },
+  {
+    "id": "artista-berruguete-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=50127",
+    "artista": "berruguete"
+  },
+  {
+    "id": "artista-berruguete-3",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://nga.gov/features/slideshows/berruguete-renaissance-spain.html",
+    "artista": "berruguete"
+  },
+  {
+    "id": "artista-berruguete-4",
+    "nombre": "Catholic Encyclopedia",
+    "url": "https://www.newadvent.org/cathen/02516b.htm",
+    "artista": "berruguete"
+  },
+  {
+    "id": "artista-thorvaldsen-1",
+    "nombre": "Thorvaldsens Museum, biografía",
+    "url": "https://www.thorvaldsensmuseum.dk/en/formidling/bertel-thorvaldsen-en-billedhuggers-form-pa-verden/moed-thorvaldsen",
+    "artista": "thorvaldsen"
+  },
+  {
+    "id": "artista-thorvaldsen-2",
+    "nombre": "Archivo del Thorvaldsens Museum, el encargo del Jasón",
+    "url": "https://arkivet.thorvaldsensmuseum.dk/articles/jason-and-the-hope-commission",
+    "artista": "thorvaldsen"
+  },
+  {
+    "id": "artista-thorvaldsen-3",
+    "nombre": "Archivo del Thorvaldsens Museum, ayudantes",
+    "url": "https://arkivet.thorvaldsensmuseum.dk/articles/thorvaldsens-assistants",
+    "artista": "thorvaldsen"
+  },
+  {
+    "id": "artista-thorvaldsen-4",
+    "nombre": "The History of Art, la tumba de Pío VII",
+    "url": "https://www.thehistoryofart.org/bertel-thorvaldsen/tomb-of-pope-pius-vii/",
+    "artista": "thorvaldsen"
+  },
+  {
+    "id": "artista-thorvaldsen-5",
+    "nombre": "Encyclopedia.com",
+    "url": "https://www.encyclopedia.com/literature-and-arts/art-and-architecture/european-art-1599/aegina-art",
+    "artista": "thorvaldsen"
+  },
+  {
+    "id": "artista-thorvaldsen-6",
+    "nombre": "Wikipedia, formación y academias",
+    "url": "https://en.wikipedia.org/wiki/Bertel_Thorvaldsen",
+    "artista": "thorvaldsen"
+  }
+]

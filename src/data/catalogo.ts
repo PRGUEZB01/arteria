@@ -1,0 +1,346 @@
+import artistasJson from '../../content/artistas.json';
+import biografiasJson from '../../content/biografias.json';
+import obrasJson from '../../content/catalogo_60_obras.json';
+import fichasJson from '../../content/fichas.json';
+import fuentesJson from '../../content/fuentes.json';
+import imagenesJson from '../../content/imagenes.json';
+import movimientosJson from '../../content/movimientos.json';
+import museosJson from '../../content/museos.json';
+
+import { buscar, type Entrada, type Hallazgo, preparar } from './busqueda';
+import { IMAGENES, MEDIANAS, MINIATURAS } from './imagenes';
+import type {
+  Artista,
+  Biografia,
+  Categoria,
+  Ficha,
+  Fuente,
+  Movimiento,
+  Museo,
+  Obra,
+  ObraCompleta,
+  Pieza,
+  RegistroImagen,
+  Relacion,
+} from './tipos';
+
+// Único punto de acceso a los datos. Las pantallas nunca leen los JSON directamente.
+const artistas = new Map((artistasJson as Artista[]).map((a) => [a.id, a]));
+const imagenes = new Map((imagenesJson as RegistroImagen[]).map((i) => [i.id, i]));
+
+const obras: ObraCompleta[] = (obrasJson as Obra[]).flatMap((obra) => {
+  const artista = artistas.get(obra.artista);
+  const derechos = imagenes.get(obra.imagen);
+  const fuente = IMAGENES[obra.imagen];
+  return artista && derechos && fuente ? [{ ...obra, artista, derechos, fuente }] : [];
+});
+
+const porId = new Map(obras.map((o) => [o.id, o]));
+
+export const obraPorId = (id: string) => porId.get(id);
+
+const fichas = new Map((fichasJson as Ficha[]).map((f) => [f.obra, f]));
+export const fichaDe = (id: string) => fichas.get(id);
+export const fuentesDe = (id: string) => (fuentesJson as Fuente[]).filter((f) => f.obra === id);
+
+const ROMANOS = ['XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
+/** Siglo según la fecha documentada: 1800 es todavía siglo XVIII. */
+export const sigloDe = (obra: ObraCompleta) => (obra.anio ? (ROMANOS[Math.ceil(obra.anio / 100) - 15] ?? null) : null);
+
+export const MUSEOS = museosJson as Museo[];
+export const MOVIMIENTOS = movimientosJson as Movimiento[];
+export const museoDe = (obra: ObraCompleta) => MUSEOS.find((m) => m.en_catalogo.includes(obra.museo));
+export const movimientoDe = (obra: ObraCompleta) => MOVIMIENTOS.find((m) => m.en_catalogo.includes(fichaDe(obra.id)?.movimiento ?? ''));
+/** Movimiento al que pertenece un texto como «Alto Renacimiento». */
+export const movimientoDeTexto = (texto?: string) => MOVIMIENTOS.find((m) => m.en_catalogo.includes(texto ?? ''));
+
+/** Las cuatro salas de la colección, con la obra que les sirve de portada. */
+export const CATEGORIAS: { id: Categoria; nombre: string; texto: string; portada: string }[] = [
+  { id: 'retratos', nombre: 'Retratos', texto: 'Rostros que aún nos miran', portada: 'obra-024' },
+  { id: 'paisajismo', nombre: 'Paisajismo', texto: 'Montañas, ruinas y luz', portada: 'obra-005' },
+  { id: 'esculturas', nombre: 'Esculturas', texto: 'Mármol, bronce y madera', portada: 'obra-044' },
+  { id: 'pintura-clasica', nombre: 'Pintura clásica', texto: 'Los grandes maestros', portada: 'obra-046' },
+];
+
+export const obrasDe = (categoria: string) => obras.filter((o) => o.categoria === categoria);
+
+export const obrasDeArtista = (artista: string) => obras.filter((o) => o.artista.id === artista);
+
+export const piezaDeObra = (o: ObraCompleta): Pieza => ({
+  id: o.id,
+  titulo: o.titulo,
+  fuente: o.fuente,
+  miniatura: MINIATURAS[o.derechos.id],
+  mediana: MEDIANAS[o.derechos.id],
+  proporcion: o.derechos.ancho / o.derechos.alto,
+  escultura: o.categoria === 'esculturas',
+  ovalo: o.ovalo,
+});
+
+/** Artistas con alguna obra en la app, por orden de nacimiento. */
+const visibles = [...new Map(obras.map((o) => [o.artista.id, o.artista])).values()].sort((a, b) => a.nacimiento.anio - b.nacimiento.anio);
+export const listaArtistas = () => visibles;
+export const artistaPorId = (id: string) => visibles.find((a) => a.id === id);
+
+const biografias = new Map((biografiasJson as Biografia[]).map((b) => [b.artista, b]));
+export const biografiaDe = (id: string) => biografias.get(id);
+export const relacionesDe = (id: string): Relacion[] => biografias.get(id)?.relaciones ?? [];
+/** Otros artistas de la app relacionados con alguien que no tiene ficha, como Caravaggio. */
+export const tambienDe = (nombre: string, salvo: string) =>
+  visibles.filter((a) => a.id !== salvo && relacionesDe(a.id).some((r) => !r.artista && r.nombre === nombre));
+export const fuentesDeArtista = (id: string) => (fuentesJson as Fuente[]).filter((f) => f.artista === id);
+
+/** Retrato del artista con sus derechos, si hay uno con licencia libre. */
+export function retratoDe(artista: Artista) {
+  const { retrato } = artista;
+  const derechos = retrato && imagenes.get(retrato.imagen);
+  const fuente = retrato && IMAGENES[retrato.imagen];
+  if (!retrato || !derechos || !fuente) return null;
+  const pieza: Pieza = {
+    id: retrato.imagen,
+    titulo: retrato.titulo,
+    fuente,
+    miniatura: MINIATURAS[retrato.imagen],
+    mediana: MEDIANAS[retrato.imagen],
+    proporcion: derechos.ancho / derechos.alto,
+    ovalo: retrato.ovalo,
+  };
+  return { ...retrato, derechos, pieza };
+}
+
+/** Años de vida. Si el nacimiento es aproximado, se dice. */
+export const aniosDe = ({ nacimiento: n, fallecimiento: m }: Artista) =>
+  `${n.fecha?.startsWith('hacia') ? 'Hacia ' : ''}${n.anio}-${m.anio}`;
+
+/** Lo que representa a un artista: su retrato o, si no hay, la primera de sus obras. */
+export const caraDe = (artista: Artista) =>
+  retratoDe(artista)?.pieza ?? piezaDeObra(porId.get(artista.portada ?? '') ?? obrasDeArtista(artista.id)[0]);
+
+/** Datos que enseña el visor, tanto de una obra como del retrato de un artista. */
+export function paraVisor(id: string) {
+  const obra = porId.get(id);
+  if (obra)
+    return {
+      pieza: piezaDeObra(obra),
+      autor: `${obra.artista.nombre}${obra.fecha ? `, ${obra.fecha}` : ''}`,
+      lineas: [[obra.tecnica, obra.dimensiones].filter(Boolean).join(' · '), obra.museo],
+      derechos: obra.derechos,
+      fichaMuseo: obra.ficha_museo,
+      ficha: { pathname: '/obra/[id]', params: { id } } as const,
+    };
+  const artista = visibles.find((a) => a.retrato?.imagen === id);
+  const retrato = artista && retratoDe(artista);
+  if (!retrato) return null;
+  return {
+    pieza: retrato.pieza,
+    autor: `${retrato.autor}, ${retrato.fecha}`,
+    lineas: [retrato.museo, retrato.nota ?? ''],
+    derechos: retrato.derechos,
+    fichaMuseo: retrato.ficha_museo ?? null,
+    ficha: { pathname: '/artista/[id]', params: { id: artista.id } } as const,
+  };
+}
+
+/** Selección de la portada: alterna salas para que ningún paso se repita. */
+const SELECCION = ['obra-005', 'obra-032', 'obra-020', 'obra-054', 'obra-044', 'obra-015', 'obra-019', 'obra-041', 'obra-057', 'obra-011'];
+export const obrasSeleccionadas = () => SELECCION.flatMap((id) => porId.get(id) ?? []);
+
+/** Toda la colección, empezando por la selección de la portada. */
+export const recorridoCompleto = () => {
+  const primero = obrasSeleccionadas();
+  return [...primero, ...obras.filter((o) => !primero.includes(o))];
+};
+
+const DESTACADOS = ['el-greco', 'velazquez', 'haes', 'rodin', 'goya', 'canova'];
+/** Artistas destacados de la portada. */
+export const artistasDestacados = () => DESTACADOS.flatMap((id) => artistaPorId(id) ?? []);
+
+// ---------------------------------------------------------------- Filtros y buscador
+
+export type Campo = 'sala' | 'siglo' | 'museo' | 'movimiento';
+export type Filtros = Partial<Record<Campo, string>>;
+
+interface Opcion {
+  id: string;
+  nombre: string;
+  detalle?: string;
+}
+interface DatosCampo {
+  nombre: string;
+  /** Cómo se dice que no se filtra por este campo. */
+  todos: string;
+  de: (obra: ObraCompleta) => string | null | undefined;
+  opciones: Opcion[];
+}
+
+const NUMERO: Record<string, number> = { XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20 };
+export const CAMPOS: Record<Campo, DatosCampo> = {
+  museo: {
+    nombre: 'Museo',
+    todos: 'Todos los museos',
+    de: (o) => museoDe(o)?.id,
+    opciones: MUSEOS.map((m) => ({ id: m.id, nombre: m.nombre, detalle: `${m.ciudad}, ${m.pais}` })),
+  },
+  siglo: {
+    nombre: 'Época',
+    todos: 'Todas las épocas',
+    de: sigloDe,
+    opciones: ROMANOS.map((s) => ({ id: s, nombre: `Siglo ${s}`, detalle: `Del año ${(NUMERO[s] - 1) * 100 + 1} al ${NUMERO[s] * 100}` })),
+  },
+  movimiento: {
+    nombre: 'Movimiento',
+    todos: 'Todos los movimientos',
+    de: (o) => movimientoDe(o)?.id,
+    opciones: MOVIMIENTOS.map((m) => ({ id: m.id, nombre: m.nombre })),
+  },
+  sala: {
+    nombre: 'Sala',
+    todos: 'Todas las salas',
+    de: (o) => o.categoria,
+    opciones: CATEGORIAS.map((c) => ({ id: c.id, nombre: c.nombre })),
+  },
+};
+export const ORDEN_CAMPOS = Object.keys(CAMPOS) as Campo[];
+
+const pasa = (o: ObraCompleta, f: Filtros) => ORDEN_CAMPOS.every((c) => !f[c] || CAMPOS[c].de(o) === f[c]);
+
+/** Opciones de un campo que darían alguna obra con los demás filtros puestos, y cuántas. */
+export function opcionesDe(campo: Campo, f: Filtros) {
+  const quedan = obras.filter((o) => pasa(o, { ...f, [campo]: undefined }));
+  return CAMPOS[campo].opciones
+    .map((op) => ({ ...op, cuantas: quedan.filter((o) => CAMPOS[campo].de(o) === op.id).length }))
+    .filter((op) => op.cuantas || op.id === f[campo]);
+}
+
+const porFecha = [...obras].sort((a, b) => (a.anio ?? 0) - (b.anio ?? 0));
+/** Palabras con las que también se busca cada sala. */
+const SINONIMOS: Record<Categoria, string> = {
+  retratos: 'retrato pintura cuadro',
+  paisajismo: 'paisaje pintura cuadro',
+  esculturas: 'escultura estatua talla',
+  'pintura-clasica': 'pintura cuadro',
+};
+const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
+
+const indiceObras = preparar(
+  porFecha.map((o): Entrada => {
+    const f = fichaDe(o.id);
+    return {
+      id: o.id,
+      campos: [
+        o.titulo,
+        `${o.artista.nombre} ${o.artista.nombre_completo ?? ''} ${o.atribucion ?? ''}`,
+        `${o.museo} ${nombresDeMuseo(museoDe(o))}`,
+        `${f?.movimiento ?? ''} ${movimientoDe(o)?.nombre ?? ''}`,
+        `siglo ${sigloDe(o) ?? ''} ${o.fecha ?? ''}`,
+        `${CATEGORIAS.find((c) => c.id === o.categoria)?.nombre} ${SINONIMOS[o.categoria]} ${o.tecnica ?? ''} ${o.artista.nacionalidad ?? ''}`,
+      ],
+      texto: f && `${f.descripcion} ${f.contexto} ${f.curiosidad} ${f.interpretacion}`,
+    };
+  }),
+);
+
+export interface Resultado extends Omit<Hallazgo, 'ids' | 'mencionan'> {
+  obras: ObraCompleta[];
+  mencionan: ObraCompleta[];
+}
+/** Obras que cumplen los filtros y el texto. Sin texto van por fecha; con texto, primero las que mejor coinciden. */
+export function encontrarObras(texto: string, filtros: Filtros): Resultado {
+  const h = buscar(indiceObras, texto);
+  const listar = (ids: string[]) => ids.flatMap((id) => porId.get(id) ?? []).filter((o) => pasa(o, filtros));
+  return { obras: listar(h.ids), mencionan: listar(h.mencionan), parecidos: h.parecidos };
+}
+
+/** Lo que no es una obra pero también se busca. Los museos, movimientos y siglos llevan a sus obras. */
+export interface Sugerencia {
+  clase: 'artista' | Campo;
+  id: string;
+  nombre: string;
+  detalle: string;
+}
+const SUGERENCIAS: Sugerencia[] = [
+  ...visibles.map((a): Sugerencia => ({ clase: 'artista', id: a.id, nombre: a.nombre, detalle: aniosDe(a) })),
+  ...(['museo', 'movimiento', 'siglo', 'sala'] as const).flatMap((clase) =>
+    opcionesDe(clase, {}).map((op) => ({
+      clase,
+      id: op.id,
+      nombre: op.nombre,
+      detalle: op.cuantas === 1 ? '1 obra' : `${op.cuantas} obras`,
+    })),
+  ),
+];
+const indiceSugerencias = preparar(
+  SUGERENCIAS.map((s, i): Entrada => {
+    const museo = s.clase === 'museo' ? MUSEOS.find((m) => m.id === s.id) : undefined;
+    const movimiento = s.clase === 'movimiento' ? MOVIMIENTOS.find((m) => m.id === s.id) : undefined;
+    const artista = s.clase === 'artista' ? artistas.get(s.id) : undefined;
+    return {
+      id: String(i),
+      campos: [s.nombre, nombresDeMuseo(museo), movimiento?.en_catalogo.join(' ') ?? '', artista?.nombre_completo ?? ''],
+    };
+  }),
+);
+/** Artistas, museos, movimientos, épocas y salas cuyo nombre coincide con lo escrito. Las erratas solo se perdonan si se pide. */
+export function sugerir(texto: string, conErratas: boolean): Sugerencia[] {
+  if (!texto.trim()) return [];
+  const { ids, parecidos } = buscar(indiceSugerencias, texto);
+  return parecidos && !conErratas ? [] : ids.map((i) => SUGERENCIAS[Number(i)]);
+}
+
+// ---------------------------------------------------------------- Conexiones
+
+const LAZO: Record<Relacion['tipo'], string> = {
+  maestro: ', maestro de',
+  influencia: ' influyó en',
+  contemporaneo: ', contemporáneo de',
+  discipulo: ', discípulo de',
+  influyo: ' recibió la influencia de',
+};
+
+/** Obras de otros autores para seguir mirando, cada una con lo que la une a esta. */
+export function relacionadasCon(obra: ObraCompleta) {
+  const vistas = new Set<string>();
+  const cercania = (o: ObraCompleta) => Math.abs((o.anio ?? 0) - (obra.anio ?? 0)) + (o.categoria === obra.categoria ? 0 : 60);
+  const tomar = (lista: ObraCompleta[], n: number, motivo: string) =>
+    lista
+      .filter((o) => o.artista.id !== obra.artista.id && !vistas.has(o.id))
+      .sort((a, b) => cercania(a) - cercania(b))
+      .slice(0, n)
+      .map((o) => {
+        vistas.add(o.id);
+        return { obra: o, motivo };
+      });
+  const deArtistas = relacionesDe(obra.artista.id).flatMap((r) =>
+    r.artista ? tomar(obrasDeArtista(r.artista), 1, `${r.nombre}${LAZO[r.tipo]} ${obra.artista.nombre}`) : [],
+  );
+  const movimiento = movimientoDe(obra);
+  const museo = museoDe(obra);
+  return [
+    ...deArtistas.slice(0, 5),
+    ...(movimiento
+      ? tomar(
+          obras.filter((o) => movimientoDe(o) === movimiento),
+          3,
+          `Mismo movimiento: ${movimiento.nombre}`,
+        )
+      : []),
+    ...(museo
+      ? tomar(
+          obras.filter((o) => museoDe(o) === museo),
+          2,
+          'En el mismo museo',
+        )
+      : []),
+  ];
+}
+
+/** Artistas que coincidieron en vida con otro y no tienen con él una relación documentada, del más cercano en edad al más lejano. */
+export function deSuTiempo(id: string) {
+  const yo = artistas.get(id);
+  if (!yo) return [];
+  const conocidos = new Set(relacionesDe(id).map((r) => r.artista));
+  const juntos = (a: Artista) => Math.min(a.fallecimiento.anio, yo.fallecimiento.anio) - Math.max(a.nacimiento.anio, yo.nacimiento.anio);
+  return visibles
+    .filter((a) => a.id !== id && !conocidos.has(a.id) && juntos(a) >= 15)
+    .sort((a, b) => Math.abs(a.nacimiento.anio - yo.nacimiento.anio) - Math.abs(b.nacimiento.anio - yo.nacimiento.anio));
+}

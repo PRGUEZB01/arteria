@@ -1,0 +1,132 @@
+// Revisa el catálogo y prepara la lista de imágenes que se incluyen en la app.
+// Uso: npm run validar
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { revisar, revisarArtista, revisarGrupos, revisarImagen, revisarPieza, revisarRelaciones } from './reglas.mjs';
+
+const raiz = fileURLToPath(new URL('..', import.meta.url));
+const leer = (n) => JSON.parse(readFileSync(`${raiz}content/${n}.json`, 'utf8'));
+const obras = leer('catalogo_60_obras');
+const imagenes = new Map(leer('imagenes').map((i) => [i.id, i]));
+const fichas = new Map(leer('fichas').map((f) => [f.obra, f]));
+const fuentes = leer('fuentes');
+const listaArtistas = leer('artistas');
+const biografias = new Map(leer('biografias').map((b) => [b.artista, b]));
+const artistas = new Set(listaArtistas.map((a) => a.id));
+
+const miniatura = (id) => `assets/miniaturas/${id}.jpg`;
+const mediana = (id) => `assets/medianas/${id}.jpg`;
+/** Archivos de una imagen que no están en la carpeta. */
+const faltan = (i) => [i.archivo, miniatura(i.id), mediana(i.id)].filter((a) => !existsSync(raiz + a)).map((a) => `no existe ${a}`);
+
+let fallos = 0;
+const vistos = new Set();
+for (const obra of obras) {
+  const imagen = imagenes.get(obra.imagen);
+  const errores = revisar(obra, imagen, artistas, fichas.get(obra.id), fuentes.filter((f) => f.obra === obra.id).length);
+  if (vistos.has(obra.id)) errores.push('identificador repetido');
+  vistos.add(obra.id);
+  if (imagen) errores.push(...faltan(imagen));
+  if (errores.length) {
+    fallos++;
+    console.error(`✗ ${obra.id} · ${obra.titulo ?? 'sin título'}\n    ${errores.join('\n    ')}`);
+  }
+}
+
+// Los artistas con alguna obra en la app necesitan su ficha.
+const listas = obras.filter((o) => o.estado === 'contrastada');
+const visibles = { obras: new Set(listas.map((o) => o.id)), artistas: new Set(listas.map((o) => o.artista)) };
+const conFicha = listaArtistas.filter((a) => visibles.artistas.has(a.id));
+for (const a of conFicha) {
+  const errores = revisarArtista(a, biografias.get(a.id), fuentes.filter((f) => f.artista === a.id).length, visibles);
+  if (a.retrato) {
+    const imagen = imagenes.get(a.retrato.imagen);
+    if (!imagen) errores.push('el retrato no tiene imagen registrada');
+    else errores.push(...revisarImagen(imagen));
+    if (imagen) errores.push(...faltan(imagen));
+  }
+  if (errores.length) {
+    fallos++;
+    console.error(`✗ ${a.id}\n    ${errores.join('\n    ')}`);
+  }
+}
+const deConjunto = [
+  ...revisarRelaciones(new Map([...biografias].filter(([id]) => visibles.artistas.has(id))), new Map(conFicha.map((a) => [a.id, a]))),
+  ...revisarGrupos(
+    leer('museos'),
+    listas.map((o) => o.museo),
+  ),
+  ...revisarGrupos(
+    leer('movimientos'),
+    listas.map((o) => fichas.get(o.id).movimiento),
+  ),
+];
+const musica = leer('musica');
+const grabacion = (id) => `assets/musica/${id}.mp3`;
+const compositores = new Set(musica.compositores.map((c) => c.id));
+for (const p of musica.piezas) {
+  const errores = revisarPieza(p, compositores);
+  if (!existsSync(raiz + grabacion(p.id))) errores.push(`no existe ${grabacion(p.id)}`);
+  if (musica.piezas.filter((q) => q.id === p.id).length > 1) errores.push('identificador repetido');
+  deConjunto.push(...errores.map((e) => `${p.id}: ${e}`));
+}
+fallos += deConjunto.length;
+for (const e of deConjunto) console.error(`✗ ${e}`);
+if (fallos) {
+  console.error(`\n${fallos} fichas con errores. No se genera nada.`);
+  process.exit(1);
+}
+
+// Solo llegan a la app las obras cuyos datos están contrastados con el museo.
+const fotos = [...listas.map((o) => o.imagen), ...conFicha.flatMap((a) => a.retrato?.imagen ?? [])];
+const lista = (ruta) => fotos.map((id) => `  '${id}': require('@/${ruta(id)}'),`).join('\n');
+writeFileSync(
+  `${raiz}src/data/imagenes.ts`,
+  `// Archivo generado por «npm run validar». No lo edites a mano.\nexport const IMAGENES: Record<string, number> = {\n${lista((id) => imagenes.get(id).archivo)}\n};\n\n// Versiones pequeñas para la galería y las listas.\nexport const MINIATURAS: Record<string, number> = {\n${lista(miniatura)}\n};\n\n// Tamaño intermedio, para salas y fichas.\nexport const MEDIANAS: Record<string, number> = {\n${lista(mediana)}\n};\n`,
+);
+writeFileSync(
+  `${raiz}src/data/musica-archivos.ts`,
+  `// Archivo generado por «npm run validar». No lo edites a mano.\nexport const MUSICA: Record<string, number> = {\n${musica.piezas.map((p) => `  '${p.id}': require('@/${grabacion(p.id)}'),`).join('\n')}\n};\n`,
+);
+// La misma lista que enseña la app, para quien mire el proyecto en GitHub.
+const enlace = (t, u) => (u ? `[${t}](${u})` : t);
+const tituloDe = (id) => {
+  const o = listas.find((x) => x.imagen === id);
+  if (o) return `${o.titulo}, de ${listaArtistas.find((a) => a.id === o.artista).nombre}`;
+  return conFicha.find((a) => a.retrato?.imagen === id).retrato.titulo;
+};
+writeFileSync(
+  `${raiz}CREDITOS.md`,
+  `# Créditos y licencias
+
+Archivo generado por \`npm run validar\`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
+
+## Fotos (${fotos.length})
+
+Solo se ha reducido su tamaño.
+
+${fotos
+  .map((id) => imagenes.get(id))
+  .map(
+    (i) =>
+      `- ${tituloDe(i.id)}. ${i.autor_fotografia ? `Foto: ${i.autor_fotografia}. ` : ''}${enlace('Original', i.web_origen)}. ${enlace(i.licencia, i.url_licencia)}.`,
+  )
+  .join('\n')}
+
+## Música (${musica.piezas.length})
+
+${musica.piezas
+  .map((p) => {
+    const autor = musica.compositores.find((c) => c.id === p.compositor).nombre;
+    return `- ${autor}. ${p.obra}. ${p.parte}. ${p.interprete}${p.anio ? `, ${p.anio}` : ''}. ${enlace(p.fuente, p.fuente_url)}. ${enlace(p.licencia, p.licencia_url)}. ${p.cambios}`;
+  })
+  .join('\n')}
+
+## Letras
+
+Cormorant Garamond y Source Sans 3, con licencia SIL Open Font 1.1.
+`,
+);
+console.log(
+  `✓ ${obras.length} obras correctas. ${listas.length} contrastadas con el museo pasan a la app; ${obras.length - listas.length} esperan.\n✓ ${conFicha.length} artistas con ficha; ${conFicha.filter((a) => biografias.has(a.id)).length} con biografía completa y ${[...biografias.values()].flatMap((b) => b.relaciones).length} relaciones.\n✓ ${musica.piezas.length} grabaciones de ${musica.compositores.length} compositores, todas con licencia libre y créditos.`,
+);

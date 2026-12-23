@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #0b1526;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      #espera {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        display: grid;
+        place-items: center;
+        color: #f3dfa8;
+        font: 600 32px Georgia, serif;
+        letter-spacing: 6px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>ARTÉRIA necesita JavaScript para funcionar.</noscript>
+    <div id="espera" aria-hidden="true">ARTÉRIA</div>
+    <div id="root"></div>
+  </body>
+</html>

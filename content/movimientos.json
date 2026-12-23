@@ -1,0 +1,63 @@
+[
+  {
+    "id": "renacimiento",
+    "nombre": "Renacimiento",
+    "en_catalogo": [
+      "Renacimiento",
+      "Alto Renacimiento",
+      "Renacimiento veneciano"
+    ]
+  },
+  {
+    "id": "manierismo",
+    "nombre": "Manierismo",
+    "en_catalogo": [
+      "Manierismo"
+    ]
+  },
+  {
+    "id": "barroco",
+    "nombre": "Barroco",
+    "en_catalogo": [
+      "Barroco"
+    ]
+  },
+  {
+    "id": "neoclasicismo",
+    "nombre": "Neoclasicismo",
+    "en_catalogo": [
+      "Neoclasicismo"
+    ]
+  },
+  {
+    "id": "romanticismo",
+    "nombre": "Romanticismo",
+    "en_catalogo": [
+      "Romanticismo",
+      "Transición al Romanticismo"
+    ]
+  },
+  {
+    "id": "realismo",
+    "nombre": "Realismo",
+    "en_catalogo": [
+      "Realismo",
+      "Realismo y círculo de Fortuny",
+      "Realismo y pintura al aire libre"
+    ]
+  },
+  {
+    "id": "espana-xix",
+    "nombre": "Pintura española del siglo XIX",
+    "en_catalogo": [
+      "Pintura española del siglo XIX"
+    ]
+  },
+  {
+    "id": "escultura-moderna",
+    "nombre": "Escultura moderna",
+    "en_catalogo": [
+      "Escultura moderna"
+    ]
+  }
+]

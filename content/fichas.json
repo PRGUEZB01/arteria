@@ -1,0 +1,482 @@
+[
+  {
+    "obra": "obra-001",
+    "movimiento": "Pintura española del siglo XIX",
+    "descripcion": "Un rincón del Albaicín de Granada junto al río Darro, que baja crecido bajo un puente de piedra. La lluvia empieza a ceder y el agua cae todavía de los canalones.",
+    "contexto": "Muñoz Degrain lo pintó en 1881, el año en que ganó una primera medalla y una beca para Italia. El Prado lo expone en la sala 63A.",
+    "interpretacion": "Más que una vista exacta, es la evocación de un lugar. El Prado destaca que el pintor entendía el paisaje como recuerdo y como estado de ánimo.",
+    "curiosidad": "También se conoce como Chubasco en Granada. La Agencia Estatal de Meteorología lo comentó en su blog por la manera en que pinta la lluvia."
+  },
+  {
+    "obra": "obra-002",
+    "movimiento": "Pintura española del siglo XIX",
+    "descripcion": "La niebla se levanta sobre los montes de El Pardo, cerca de Madrid, y deja ver los árboles, un estanque y unas montañas. Junto al agua hay un hombre con un caballo blanco.",
+    "contexto": "Ganó una medalla en la Exposición Nacional de 1866, y al año siguiente se compró para el Estado. El Prado la restauró para la exposición que dedicó al pintor en 2025.",
+    "interpretacion": "La crítica la considera uno de sus mejores paisajes. La pincelada suelta recuerda a la de Velázquez.",
+    "curiosidad": "Francisco Domingo Marqués pintó en 1867 el estudio de Muñoz Degrain en Valencia. Este paisaje aparece en ese cuadro."
+  },
+  {
+    "obra": "obra-003",
+    "movimiento": "Romanticismo",
+    "descripcion": "Unas ruinas se alzan a la derecha de un paisaje abierto, bajo un cielo de nubes iluminadas y con montañas al fondo.",
+    "contexto": "El museo la compró en 1923 y ahora no está expuesta. Rigalt se formó con su padre, Pau Rigalt, y en Madrid con Jenaro Pérez Villaamil. Fue profesor de perspectiva y paisaje en la Escuela de la Llotja y la dirigió entre 1877 y 1887.",
+    "interpretacion": "El museo no publica un comentario de esta obra. Sobre otro cuadro suyo de ruinas, de 1848, la Fundación Banco Santander señala un estilo sereno, heredero de los pintores de ruinas italianizantes.",
+    "curiosidad": "Rigalt pintó otro paisaje de tamaño casi igual un año después. También puede verse en ARTÉRIA: Paisaje con bosque."
+  },
+  {
+    "obra": "obra-004",
+    "movimiento": "Romanticismo",
+    "descripcion": "Un paisaje abierto con un bosque, pintado un año después de Ruinas y casi del mismo tamaño.",
+    "contexto": "Fue depósito de la Academia de Bellas Artes de Sant Jordi en 1902 y pasó al museo en 1906. Cuando se consultó la ficha, no estaba expuesto.",
+    "interpretacion": "El museo no publica ningún comentario sobre este cuadro. La Gran Enciclopèdia Catalana describe los paisajes de Rigalt como obras muy elaboradas, de gusto romántico.",
+    "curiosidad": "La Academia de Sant Jordi, de donde llegó el cuadro, conserva más de setecientos dibujos de Rigalt."
+  },
+  {
+    "obra": "obra-005",
+    "movimiento": "Realismo",
+    "descripcion": "La zona alta sobre Argüébanes, en Liébana (Cantabria), con los Picos de Europa cerrando el horizonte.",
+    "contexto": "Haes la pintó en el taller a partir de bocetos al óleo tomados al aire libre, entre ellos uno de 1874. La presentó en la Exposición Nacional de 1876 y el Estado la adquirió ese mismo año.",
+    "interpretacion": "El Prado la considera uno de los mejores ejemplos del paisaje realista español del XIX. La composición en diagonal conduce hacia el pico central. El museo reconoce también ecos de la pintura flamenca y del romanticismo en que se formó Haes.",
+    "curiosidad": "El boceto de 1874 surgió de un viaje con Aureliano de Beruete, pintor al que Sorolla retrató años después."
+  },
+  {
+    "obra": "obra-006",
+    "movimiento": "Realismo",
+    "descripcion": "Una barcaza ha quedado varada en la playa con la marea baja. Alrededor vuelan charranes, y a lo lejos se ven dos pescadores y un faro.",
+    "contexto": "Haes tomó bocetos en San Juan de Luz, en el País Vasco francés, y compuso el cuadro en su taller. El Estado lo compró en 1885 por 1.750 pesetas.",
+    "interpretacion": "El barco roto y la playa casi vacía dan a la escena un tono de soledad. En esos años, tras perder a su mujer y a su hija, su pintura se volvió más melancólica.",
+    "curiosidad": "Hacia 1885 el pintor Francisco Gimeno lo copió, pero con un cielo de tormenta."
+  },
+  {
+    "obra": "obra-007",
+    "movimiento": "Realismo y círculo de Fortuny",
+    "descripcion": "El estuario del río Bidasoa, visto desde Fuenterrabía. Enfrente está la costa de Hendaya, y al fondo se distingue Biarritz.",
+    "contexto": "Rico la pintó en el otoño de 1872. La llevó a la Exposición Universal de París de 1878. Llegó al museo en 1904 con el legado de Ramón de Errazu.",
+    "interpretacion": "Las barcas, colocadas unas detrás de otras, dan sensación de lejanía. El Prado destaca los colores del primer plano, nuevos en su pintura.",
+    "curiosidad": "Fue uno de los primeros pintores que se fijaron en este lugar."
+  },
+  {
+    "obra": "obra-008",
+    "movimiento": "Realismo y círculo de Fortuny",
+    "descripcion": "La Torre de las Damas, del siglo XIV, junto al palacio del Partal de la Alhambra. Hay álamos, unos niños y un gato, y detrás asoma el Generalife.",
+    "contexto": "Rico vivió en Granada entre 1870 y 1872, con Mariano Fortuny y Ricardo de Madrazo. El cuadro se expuso en París en 1878 y llegó al museo en 1904 con el legado de Ramón de Errazu.",
+    "interpretacion": "El aire limpio y la luz serena muestran la influencia de Fortuny. Rico cambió el punto de vista real para mejorar la composición.",
+    "curiosidad": "En el siglo XIX la torre se vendió por poco dinero y sirvió de vivienda."
+  },
+  {
+    "obra": "obra-009",
+    "movimiento": "Romanticismo",
+    "descripcion": "El castillo de Gaucín, en la serranía de Ronda, en lo alto de una gran roca. A sus pies hay una multitud con caballos, y a la izquierda asoma la vela de un barco.",
+    "contexto": "Villaamil pintó este castillo varias veces. Hay otra versión de 1848 en la colección de Afundación, en Galicia, y otra más grande en el Prado, con bandoleros y viajeros.",
+    "interpretacion": "Sobre la versión de Afundación, su colección señala que el pintor parte del castillo real y le da un tono poético, misterioso y fantástico.",
+    "curiosidad": "Para la versión del Prado se inspiró en un grabado del pintor escocés David Roberts, al que había conocido en Andalucía."
+  },
+  {
+    "obra": "obra-010",
+    "movimiento": "Romanticismo",
+    "descripcion": "La ciudad de Fraga, en Huesca, junto al río Cinca, con su puente colgante. En la orilla y en varias barcas hay una multitud.",
+    "contexto": "El puente era una novedad: se inauguró el 12 de abril de 1847. Una crecida del río lo dañó en 1852, dos años después de que Villaamil lo pintara.",
+    "interpretacion": "Miguel Moliné ve en el puente un símbolo de la modernización de España durante el reinado de Isabel II, junto a una ciudad que conserva su aire antiguo.",
+    "curiosidad": "El permiso para construir el puente se dio en 1844, y las obras empezaron al año siguiente."
+  },
+  {
+    "obra": "obra-011",
+    "movimiento": "Romanticismo",
+    "descripcion": "Un hombre visto de espaldas, de pie sobre una roca, mira un mar de niebla del que salen picos y montañas.",
+    "contexto": "Pertenece a la Fundación de las Colecciones de Arte de Hamburgo, que lo adquirió en 1970, y se expone en la Kunsthalle de la ciudad.",
+    "interpretacion": "Para el historiador Johannes Grave es un cuadro sobre el propio acto de mirar. La figura ocupa el centro y nos impide ver todo lo que ella contempla.",
+    "curiosidad": "Es uno de los pocos cuadros verticales de Friedrich. Lo normal en un paisaje era el formato horizontal."
+  },
+  {
+    "obra": "obra-012",
+    "movimiento": "Romanticismo",
+    "descripcion": "Dos hombres, vistos de espaldas, se detienen en un sendero para mirar la luna. Junto a ellos se inclina un árbol de ramas retorcidas.",
+    "contexto": "Es la tercera versión de esta composición. La primera, de 1819, está en Dresde, y la segunda, de hacia 1824, en Berlín. El médico Otto Friedrich Rosenberg, de Dresde, la recibió del propio pintor a cambio de atención médica.",
+    "interpretacion": "Las figuras de espaldas invitan a compartir su contemplación de la naturaleza. A menudo se identifica a una de ellas con el propio Friedrich y a la otra con su discípulo August Heinrich.",
+    "curiosidad": "La familia del médico conservó el cuadro durante generaciones. El Metropolitan lo adquirió en el año 2000."
+  },
+  {
+    "obra": "obra-013",
+    "movimiento": "Romanticismo",
+    "descripcion": "Una carreta de heno vacía cruza el río Stour por un vado, en Flatford. A la izquierda está la casa del granjero Willy Lott.",
+    "contexto": "Constable la pintó en Londres con bocetos hechos en el lugar. La mostró en la Royal Academy en 1821 y en el Salón de París de 1824, donde Carlos X le concedió una medalla de oro. Henry Vaughan la donó a la National Gallery en 1886.",
+    "interpretacion": "Suele verse como un recuerdo nostálgico del campo en el que creció, justo cuando la vida rural inglesa estaba cambiando.",
+    "curiosidad": "Se expuso con el título «Paisaje: mediodía». El nombre de La carreta de heno viene de un apodo que le puso su amigo John Fisher."
+  },
+  {
+    "obra": "obra-014",
+    "movimiento": "Romanticismo",
+    "descripcion": "Un remolcador de vapor lleva por el Támesis, al atardecer, a un viejo barco de guerra. Es el Temerario, que combatió en la batalla de Trafalgar.",
+    "contexto": "La Marina lo vendió en 1838 al desguazador John Beatson por 5.530 libras. Llegó a su último muelle el 6 de septiembre de ese año. Turner legó el cuadro a su país.",
+    "interpretacion": "Es una despedida de la época de los barcos de vela. Turner cambió la realidad para emocionar: el barco conserva los mástiles, lleva un solo remolcador y el sol se pone donde no debía.",
+    "curiosidad": "Turner le tenía mucho cariño: lo llamaba «my darling», «mi querido»."
+  },
+  {
+    "obra": "obra-015",
+    "movimiento": "Romanticismo",
+    "descripcion": "Una locomotora cruza bajo la lluvia el viaducto de Maidenhead, sobre el Támesis. La vista mira al este, hacia Londres, mientras el tren avanza al oeste.",
+    "contexto": "El viaducto, obra del ingeniero Isambard Kingdom Brunel, se terminó en 1838 y entró en uso en 1839. Los años cuarenta fueron los de la fiebre del ferrocarril en Gran Bretaña.",
+    "interpretacion": "El historiador John Gage vio en el título una alegoría de las fuerzas de la naturaleza, más que una vista del tren. El museo añade que el interés de Turner por los nuevos transportes hace poco probable que rechazara la modernidad.",
+    "curiosidad": "Turner pintó una liebre corriendo por la vía. El óleo se ha vuelto transparente y ya no se ve, pero aparece en un grabado de 1859."
+  },
+  {
+    "obra": "obra-016",
+    "movimiento": "Barroco",
+    "descripcion": "Juan de Pareja, pintor nacido en el sur de España y de ascendencia africana, mira de frente al espectador.",
+    "contexto": "Velázquez lo pintó en Roma en 1650, durante su segundo viaje a Italia, y lo expuso allí. Pareja llevaba al menos dos décadas esclavizado en su taller y su casa. Meses después, Velázquez firmó el documento que le daría la libertad en 1654.",
+    "interpretacion": "El Metropolitan destaca que es el retrato de una persona concreta y no un estereotipo, y subraya la intensidad de su mirada. Recuerda también que lo pintó quien lo tenía esclavizado.",
+    "curiosidad": "Según una biografía antigua, Pareja llevó el retrato a varios amigos, que no sabían si dirigirse a él o al cuadro. Después fue un pintor reconocido."
+  },
+  {
+    "obra": "obra-017",
+    "movimiento": "Barroco",
+    "descripcion": "Juan Calabazas, llamado Calabacillas, bufón de la corte. Está sentado, con las piernas cruzadas, las manos juntas y una sonrisa borrosa.",
+    "contexto": "Sirvió al cardenal infante don Fernando y, desde 1632, al rey Felipe IV. En 1703 el cuadro estaba en la Torre de la Parada, un pabellón de caza real.",
+    "interpretacion": "La postura forzada y el lugar sin definir aumentan la sensación de extrañeza. Velázquez dejó la cabeza difuminada a propósito.",
+    "curiosidad": "Durante mucho tiempo se le confundió con otro personaje, el «Bobo de Coria»."
+  },
+  {
+    "obra": "obra-018",
+    "movimiento": "Transición al Romanticismo",
+    "descripcion": "María Teresa de Borbón y Vallabriga, con un vestido blanco de gasa y un tocado de espigas de trigo. En un anillo lleva la miniatura de su marido, Manuel Godoy.",
+    "contexto": "En 1797 dejó el convento de San Clemente de Toledo para casarse con Godoy por decisión de Carlos IV. Goya la retrató en abril de 1800, cuando terminaba La familia de Carlos IV. El Prado adquirió el cuadro en 2000.",
+    "interpretacion": "Las espigas seguían la moda, pero el museo las lee también como emblema de Ceres y símbolo de fertilidad, porque la condesa estaba embarazada.",
+    "curiosidad": "Las radiografías muestran que Goya reutilizó el lienzo: debajo hay un retrato de Godoy de pie y otro de un joven caballero de la Orden de Malta."
+  },
+  {
+    "obra": "obra-019",
+    "movimiento": "Transición al Romanticismo",
+    "descripcion": "Carlos IV y la reina María Luisa posan de pie con sus hijos y otros parientes, vestidos de gala.",
+    "contexto": "Goya pintó en Aranjuez y en Madrid durante la primavera y el verano de 1800. El cuadro está en el Prado desde 1824.",
+    "interpretacion": "Sigue la tradición de los grandes retratos de familia real, como el que Louis-Michel van Loo hizo a la de Felipe V. También recuerda a Las meninas, porque el pintor aparece al fondo, ante su lienzo.",
+    "curiosidad": "Las joyas están pintadas con todo detalle. Quizá las hizo Leonardo Chopinot, joyero de la corte."
+  },
+  {
+    "obra": "obra-020",
+    "movimiento": "Romanticismo",
+    "descripcion": "Amalia de Llano, de 32 años, sentada con un vestido azul turquesa, un chal rojo y un abanico en la mano.",
+    "contexto": "Fue escritora aficionada y publicó las novelas Berta y Ledia. Era amiga cercana de Madrazo y cantaba en las veladas musicales de la familia. El cuadro llegó al Prado en 1944 por legado de Gonzalo de Vilches y Llano, segundo conde de Vilches.",
+    "interpretacion": "El Prado lo considera una obra maestra del retrato romántico español. Ve en él la elegancia francesa que Madrazo aprendió de Ingres en París y una sensualidad poco habitual en la tradición española.",
+    "curiosidad": "Está firmado y fechado por el pintor: «F. DE MADRAZO. 1853»."
+  },
+  {
+    "obra": "obra-021",
+    "movimiento": "Romanticismo",
+    "descripcion": "La escritora extremeña Carolina Coronado, vestida de luto y con mantilla de encaje negro. La pintura es ovalada, y alrededor se ve el lienzo sin pintar.",
+    "contexto": "Había nacido en Almendralejo en 1820. Publicó sus Poesías en 1843 y la novela Jarilla en 1850. Se casó con el diplomático estadounidense Horacio Perry. Cuando la retrataron acababa de perder a un hijo.",
+    "interpretacion": "Madrazo usa muy pocos colores y un dibujo limpio, en la línea de Ingres. Todo lleva la mirada al rostro.",
+    "curiosidad": "Vivió hasta 1911, más de cincuenta años después de este retrato."
+  },
+  {
+    "obra": "obra-022",
+    "movimiento": "Realismo y pintura al aire libre",
+    "descripcion": "María de Figueroa y Bermejillo, una niña de la aristocracia, con un traje como el de la infanta Margarita que pintó Velázquez.",
+    "contexto": "Sorolla lo pintó en 1901, cuando ya era un retratista muy buscado. El Prado tiene el cuadro desde 2001.",
+    "interpretacion": "Es un homenaje a Velázquez y a su yerno Mazo. La cara está muy acabada, y el resto, resuelto con pinceladas rápidas.",
+    "curiosidad": "El año anterior hubo en Madrid un baile de disfraces en el que otra niña, Piedita Yturbe, fue vestida de infanta."
+  },
+  {
+    "obra": "obra-023",
+    "movimiento": "Realismo y pintura al aire libre",
+    "descripcion": "El paisajista Aureliano de Beruete, sentado, con guantes y chistera. Detrás hay un caballete con una vista de Toledo.",
+    "contexto": "Sorolla se lo dedicó «a mi amigo». Lo legó la viuda de Beruete, María Teresa Moret, en 1922. Está en el Prado desde 1971.",
+    "interpretacion": "El museo lo considera el más destacado de sus retratos. Juan Ramón Jiménez comparó su elegancia con la de Whistler.",
+    "curiosidad": "En 1908 el millonario estadounidense Archer Huntington quiso comprarlo, y Beruete se negó."
+  },
+  {
+    "obra": "obra-024",
+    "movimiento": "Manierismo",
+    "descripcion": "Un hombre de unos treinta años, con jubón negro y gola blanca, se lleva la mano derecha al pecho. Se distingue la empuñadura dorada de la espada.",
+    "contexto": "Entró en las colecciones reales como regalo de la viuda del duque de Arco, caballerizo mayor de Felipe V. Llegó al Prado en 1834.",
+    "interpretacion": "El museo lo ve como la imagen del aristócrata español. Se ha propuesto que fuera el propio El Greco, Cervantes o Antonio Pérez. La hipótesis que considera más convincente es Juan de Silva y de Ribera, marqués de Montemayor, y relaciona el gesto con un juramento.",
+    "curiosidad": "Expuesto pronto en el Prado, se convirtió en una de las obras más célebres de El Greco."
+  },
+  {
+    "obra": "obra-025",
+    "movimiento": "Renacimiento veneciano",
+    "descripcion": "El emperador Carlos V a caballo, con armadura y lanza.",
+    "contexto": "Celebra su victoria del 24 de abril de 1547 sobre los príncipes protestantes de la Liga de Esmalcalda. El cuadro perteneció a su hermana, María de Hungría.",
+    "interpretacion": "El historiador Erwin Panofsky vio en él al heredero de Roma y al caballero cristiano. El Prado prefiere una lectura política: el cuadro evita mostrar la batalla.",
+    "curiosidad": "La armadura la hizo Desiderius Helmschmid, armero de Augsburgo, y todavía existe."
+  },
+  {
+    "obra": "obra-026",
+    "movimiento": "Renacimiento veneciano",
+    "descripcion": "Tiziano se pinta de perfil, ya anciano, con un pincel en la mano y la cadena de caballero de la Espuela de Oro.",
+    "contexto": "Es de hacia 1562, cuando tenía unos setenta años. Perteneció a la Colección Real y está en el museo desde 1821.",
+    "interpretacion": "El perfil recuerda a las medallas de los emperadores romanos. Parece pensado para la posteridad: quería ser recordado como pintor.",
+    "curiosidad": "El biógrafo Giorgio Vasari lo visitó en 1566 y lo encontró todavía pintando."
+  },
+  {
+    "obra": "obra-027",
+    "movimiento": "Barroco",
+    "descripcion": "Rembrandt se retrata con 54 años, con el ceño fruncido, bolsas bajo los ojos y rizos que asoman bajo la gorra.",
+    "contexto": "En 1660 había perdido ya a su esposa y a un hijo, y se había visto obligado a declararse en bancarrota. El cuadro llegó al Metropolitan en 1913 con el legado de Benjamin Altman.",
+    "interpretacion": "Para el especialista Walter Liedtke, la pintura se concentra en el rostro y transmite la textura de la piel. Un ligero desajuste entre los ojos le da un aire inquieto o distraído.",
+    "curiosidad": "Al retirar un barniz moderno se vio que marcó los rizos con el extremo del mango del pincel. Se conservan unos cuarenta autorretratos suyos."
+  },
+  {
+    "obra": "obra-028",
+    "movimiento": "Barroco",
+    "descripcion": "Rembrandt se mira con 63 años, las manos juntas y la cara iluminada.",
+    "contexto": "Es uno de los tres autorretratos que hizo en sus últimos meses de vida. La National Gallery lo compró en 1851.",
+    "interpretacion": "Muchos lo ven como un examen de sí mismo. La National Gallery recuerda que también era un ejercicio práctico, porque su propia piel era un modelo siempre a mano.",
+    "curiosidad": "Los rayos X muestran que primero se pintó con un pincel en la mano y luego lo borró."
+  },
+  {
+    "obra": "obra-029",
+    "movimiento": "Barroco",
+    "descripcion": "El diplomático inglés Endymion Porter, de satén blanco, y a su lado el propio Van Dyck, de negro.",
+    "contexto": "Porter fue su amigo y protector, y lo ayudó a llegar a pintor de Carlos I. El cuadro perteneció a Isabel de Farnesio y en 1746 estaba en el palacio de La Granja.",
+    "interpretacion": "La roca en la que se apoyan simboliza una amistad firme. Van Dyck se pinta más pequeño y de negro, por respeto al rango de su amigo.",
+    "curiosidad": "Es el único autorretrato en el que se pintó junto a otra persona."
+  },
+  {
+    "obra": "obra-030",
+    "movimiento": "Barroco",
+    "descripcion": "Martin Ryckaert, pintor de paisajes de Amberes, sentado, con ropa roja y un abrigo forrado de piel.",
+    "contexto": "Se pintó hacia 1631, el año en que murió Ryckaert. El conde de Fuensaldaña lo compró en Londres en 1651, y en 1666 estaba en el Alcázar de Madrid.",
+    "interpretacion": "Se considera uno de los mejores retratos de Van Dyck, por su aire monumental y por la personalidad que transmite, sin halagar al modelo.",
+    "curiosidad": "Un grabado antiguo de este retrato dice que Ryckaert tenía un solo brazo. El Prado advierte de que no es seguro."
+  },
+  {
+    "obra": "obra-031",
+    "movimiento": "Neoclasicismo",
+    "descripcion": "Cupido, dios del amor, despierta con un beso a Psique, que ha caído en un sueño mortal por abrir un frasco prohibido.",
+    "contexto": "La encargó el coronel escocés John Campbell en 1787, y Canova la terminó en 1793. La compró Joachim Murat, cuñado de Napoleón. Está en el Louvre desde 1824.",
+    "interpretacion": "La historia viene de El asno de oro, de Apuleyo. Los brazos rodean los dos rostros, en el centro del grupo. El crítico Fernow le reprochó que obliga a dar la vuelta alrededor para verla entera.",
+    "curiosidad": "La base tenía un asa para poder girar la escultura. Canova hizo una segunda versión, que está en el Hermitage de San Petersburgo."
+  },
+  {
+    "obra": "obra-032",
+    "movimiento": "Neoclasicismo",
+    "descripcion": "Perseo sostiene la cabeza cortada de Medusa. Su postura, de frente y majestuosa, recuerda al Apolo de Belvedere.",
+    "contexto": "Lo encargaron los condes Jan y Valeria Tarnowski, y Canova firmó el contrato el 14 de abril de 1804. Es réplica, con pequeñas variaciones, del Perseo que el papa Pío VII colocó en el Vaticano, en el lugar que había ocupado el Apolo.",
+    "interpretacion": "La espada no está en acción: Perseo muestra la cabeza, quizá como ofrenda a Atenea. El museo lo lee también como un desafío a los maestros antiguos y a los ocupantes franceses de Italia.",
+    "curiosidad": "En 1807 Canova envió a la condesa una cabeza de Medusa de yeso, más ligera. Le sugirió poner una vela dentro de la de mármol y usarla como adorno fantasmal."
+  },
+  {
+    "obra": "obra-033",
+    "movimiento": "Neoclasicismo",
+    "descripcion": "Jasón, héroe griego, vuelve con el vellocino de oro al brazo después de conseguirlo.",
+    "contexto": "Thorvaldsen destruyó un primer modelo en 1801 porque no podía pagar el yeso. El segundo se vació gracias a la escritora Friederike Brun. En marzo de 1803 Thomas Hope lo encargó en mármol, y lo recibió veinticinco años después.",
+    "interpretacion": "Fue la obra que lo dio a conocer. La figura, tranquila y desnuda como una estatua antigua, muestra al héroe después de la acción y no en plena lucha.",
+    "curiosidad": "La familia de Hope vendió la estatua en 1917. Llegó a Copenhague en 1920."
+  },
+  {
+    "obra": "obra-034",
+    "movimiento": "Neoclasicismo",
+    "descripcion": "El joven Ganimedes, copero de los dioses, da de beber a un águila. El águila es el dios Júpiter transformado.",
+    "contexto": "Es de 1817, cuando Thorvaldsen dirigía en Roma un taller con muchos ayudantes.",
+    "interpretacion": "Su atractivo está en el contraste entre la piel lisa del muchacho y las plumas del ave.",
+    "curiosidad": "Viajó por mar de Livorno a Copenhague en 1833, en la caja 18 de la corbeta Galathea. Del mismo grupo se hicieron otras copias en mármol."
+  },
+  {
+    "obra": "obra-035",
+    "movimiento": "Renacimiento",
+    "descripcion": "Seis figuras rodean el cuerpo de Cristo antes de enterrarlo: la Virgen, san Juan, María Magdalena, María Salomé, Nicodemo y José de Arimatea.",
+    "contexto": "Lo encargó fray Antonio de Guevara, obispo, escritor y cronista de Carlos V, para su capilla funeraria en el convento de San Francisco de Valladolid. Formaba parte de un decorado de yeso que se ha perdido, con dos soldados.",
+    "interpretacion": "Está pensado para verse de frente, como una escena de teatro detenida. José de Arimatea es el único que nos mira, y enseña una espina de la corona. Para el museo, la obra supuso la consagración de Juni.",
+    "curiosidad": "Juni repitió la escena en 1571 para la catedral de Segovia."
+  },
+  {
+    "obra": "obra-036",
+    "movimiento": "Renacimiento",
+    "descripcion": "La Virgen, sola y sentada en una roca, se lleva la mano al pecho y mira al cielo.",
+    "contexto": "Está en la iglesia de las Angustias de Valladolid. Es de los últimos años de Juni, después de 1561, y no se sabe quién la encargó. Es de pino ahuecado, quizá para sacarla en procesión.",
+    "interpretacion": "Es una Piedad distinta: falta el cuerpo de Cristo. El gesto mezcla dolor, abatimiento y esperanza, y la mirada hacia arriba le da un sentido espiritual.",
+    "curiosidad": "Se la llamó «la Virgen de los Cuchillos» porque llevaba siete espadas en el pecho. Se le quitaron en 1971."
+  },
+  {
+    "obra": "obra-037",
+    "movimiento": "Barroco",
+    "descripcion": "Cristo muerto, tendido sobre un sudario y con la cabeza apoyada en almohadas.",
+    "contexto": "Se vincula a un encargo para la Casa Profesa de los jesuitas en Madrid. La policromía es de Jerónimo de Calabria y Diego de la Peña. Pasó por la iglesia de San Felipe Neri y el Museo de la Trinidad, e ingresó en el Prado en 1872. Está depositado en el Museo Nacional de Escultura.",
+    "interpretacion": "El Prado destaca una muerte serena y digna. Acción Cultural Española lo presenta como un ejemplo extremo del naturalismo barroco: Cristo aparece solo, y el espectador queda dentro del duelo.",
+    "curiosidad": "Las fuentes no coinciden en las medidas: el Prado da 51 × 192 × 75,5 cm y Acción Cultural Española, 43 × 190 × 73 cm. Se usa la del Prado, que es el propietario."
+  },
+  {
+    "obra": "obra-038",
+    "movimiento": "Renacimiento",
+    "descripcion": "San Sebastián, casi un adolescente, atado a un tronco dorado en el momento de su martirio.",
+    "contexto": "Formaba parte del retablo mayor del monasterio de San Benito el Real, en Valladolid. Berruguete lo contrató en noviembre de 1526 y lo terminó en 1533. Se desmontó en el siglo XIX, cuando el Estado cerró los monasterios.",
+    "interpretacion": "El cuerpo se retuerce y parece a punto de caer, una postura muy elegante y muy inestable. J. M. Travieso ve en ella el recuerdo del Laocoonte y de los Esclavos de Miguel Ángel.",
+    "curiosidad": "Era una de las 32 esculturas del retablo, que costó 4.400 ducados."
+  },
+  {
+    "obra": "obra-039",
+    "movimiento": "Renacimiento",
+    "descripcion": "Abraham y su hijo Isaac gritan de angustia antes del sacrificio que Dios le ha pedido al padre, y que evitará en el último momento.",
+    "contexto": "Pertenecía al retablo mayor de San Benito el Real de Valladolid, encargado a Berruguete en 1526 y terminado en 1533. Se desmontó en el siglo XIX.",
+    "interpretacion": "Los rostros deformados por el dolor vienen del Laocoonte, la escultura antigua que Berruguete estudió en Roma. La postura de Isaac recuerda a un desnudo de la Capilla Sixtina.",
+    "curiosidad": "El oro no está encima: va debajo del color. Se pintaba sobre pan de oro y luego se rascaba para que asomara el dibujo."
+  },
+  {
+    "obra": "obra-040",
+    "movimiento": "Alto Renacimiento",
+    "descripcion": "Un joven desnudo, con el torso atado por una banda, parece rendirse al sueño o a la muerte.",
+    "contexto": "Miguel Ángel lo talló para la tumba del papa Julio II, pero se quedó fuera del proyecto definitivo. Lo regaló a su amigo Roberto Strozzi, que se lo dio a Francisco I de Francia. Está en el Louvre desde 1794.",
+    "interpretacion": "Se ha leído como el alma que intenta liberarse del cuerpo. El contraste entre la piel pulida y las partes sin terminar hace que la figura parezca salir del bloque.",
+    "curiosidad": "Detrás de las piernas asoma un mono a medio tallar. El nombre de «moribundo» se lo puso Herman Grimm en 1863."
+  },
+  {
+    "obra": "obra-041",
+    "movimiento": "Alto Renacimiento",
+    "descripcion": "La Virgen, sentada, sostiene la mano del Niño Jesús, que está casi de pie y parece a punto de dar un paso.",
+    "contexto": "La compraron los Mouscron, comerciantes de telas de Brujas, por cien ducados. En 1514 la regalaron a la iglesia, con la condición de que no saliera de allí. Los franceses se la llevaron en 1794 y volvió en 1816.",
+    "interpretacion": "La Virgen no mira a su hijo: tiene la vista baja y seria, como si supiera lo que le espera. El Niño se separa de ella y avanza hacia su futuro.",
+    "curiosidad": "Soldados alemanes se la llevaron en septiembre de 1944. Apareció en mayo de 1945 en una mina de sal de Altaussee, en Austria."
+  },
+  {
+    "obra": "obra-042",
+    "movimiento": "Barroco",
+    "descripcion": "Un fauno trepa a una higuera para coger fruta mientras dos niños se burlan de él. Abajo, una leona busca las uvas y un tercer niño cae de su lomo.",
+    "contexto": "El Metropolitan la atribuye a Gian Lorenzo Bernini y a su padre, Pietro. Figura en el inventario de 1706 de la casa romana de Gian Lorenzo. El museo la adquirió en 1976.",
+    "interpretacion": "La historiadora Olga Raggio defendió la autoría de Gian Lorenzo sobre una composición ideada por Pietro. Lo atrevido del grupo y el virtuosismo de la talla se ven como rasgos del estilo joven de Gian Lorenzo.",
+    "curiosidad": "En 1973 se subastó en Londres como obra de Giambologna, por su parecido con la escultura manierista."
+  },
+  {
+    "obra": "obra-043",
+    "movimiento": "Barroco",
+    "descripcion": "Busto de monseñor Francesco Barberini, tío del papa Urbano VIII.",
+    "contexto": "Barberini había muerto décadas antes. Bernini lo retrató a partir de una pintura, cuando su sobrino acababa de ser elegido papa. Lo compró la Fundación Kress en 1950 y está en Washington desde 1961.",
+    "interpretacion": "Bernini nunca lo vio en persona. Le dio vida con las sombras de las sienes y de las cejas, los huecos profundos de la barba y un leve giro de los hombros.",
+    "curiosidad": "El busto siguió en el palacio de los Barberini, en Roma, hasta mediados del siglo XX."
+  },
+  {
+    "obra": "obra-044",
+    "movimiento": "Escultura moderna",
+    "descripcion": "Un hombre desnudo y sentado, con la barbilla apoyada en la mano, concentrado en sus pensamientos.",
+    "contexto": "Rodin ideó la figura para el dintel de La puerta del Infierno, inspirada en Dante. Los señores King compraron este bronce al propio artista en 1916 y lo donaron al museo en 1917.",
+    "interpretacion": "Nació como el poeta que contempla a los condenados y se convirtió en imagen del esfuerzo de crear. Rodin escribió que ya no es un soñador, sino un creador.",
+    "curiosidad": "El 24 de marzo de 1970 una bomba lo derribó y dañó sus piernas. El museo decidió exponerlo sin reparar los daños."
+  },
+  {
+    "obra": "obra-045",
+    "movimiento": "Escultura moderna",
+    "descripcion": "Una gran mano surge del mármol sin pulir y sostiene a Adán y Eva, apenas esbozados.",
+    "contexto": "El modelo original es anterior a 1895 y este mármol se talló hacia 1907. Edward D. Adams lo donó al Metropolitan en 1908.",
+    "interpretacion": "Rodin equipara la mano creadora de Dios con la del escultor y rinde homenaje a las figuras inacabadas de Miguel Ángel.",
+    "curiosidad": "Al verla en 1945 en el museo, B. Gerald Cantor empezó una de las grandes colecciones de obras de Rodin."
+  },
+  {
+    "obra": "obra-046",
+    "movimiento": "Manierismo",
+    "descripcion": "Toledo bajo un cielo de tormenta. El Greco cambió de sitio la catedral y reorganizó los edificios y el paisaje.",
+    "contexto": "Se sabe poco de su origen. Pudo estar en el taller del pintor a su muerte: el inventario de 1614 cita tres paisajes, uno de ellos de Toledo. Llegó al museo en 1929 con el legado Havemeyer.",
+    "interpretacion": "El Metropolitan lo entiende como una visión emotiva, no como un documento: un retrato espiritual de la ciudad.",
+    "curiosidad": "El poeta Rainer Maria Rilke lo vio en París en 1908 y escribió sobre él a Rodin."
+  },
+  {
+    "obra": "obra-047",
+    "movimiento": "Manierismo",
+    "descripcion": "Es de noche. La Virgen sostiene al Niño, y san José y tres pastores lo adoran. Toda la luz sale del Niño.",
+    "contexto": "Es una de sus últimas obras. La pintó para el lugar donde quería ser enterrado, en la iglesia de Santo Domingo el Antiguo de Toledo. El Estado la compró en 1954.",
+    "interpretacion": "Las figuras se alargan como llamas. Para el Prado es la culminación de una composición que El Greco había ensayado en varios cuadros desde 1597.",
+    "curiosidad": "El convento le cedió una sepultura en 1612. El acuerdo se anuló en 1618, y las monjas pidieron que se sacaran los restos."
+  },
+  {
+    "obra": "obra-048",
+    "movimiento": "Barroco",
+    "descripcion": "La Virgen sube al cielo rodeada de ángeles niños, vestida de blanco y azul.",
+    "contexto": "La encargó el canónigo Justino de Neve y estuvo en el Hospital de los Venerables de Sevilla. El mariscal francés Soult se la llevó a París en 1813. Volvió a España en 1941, en un intercambio con el Louvre.",
+    "interpretacion": "Murillo dio a este tema su forma más popular: una Virgen muy joven, que flota envuelta en luz.",
+    "curiosidad": "En 1852 el Louvre pagó por ella 615.300 francos, un precio récord."
+  },
+  {
+    "obra": "obra-049",
+    "movimiento": "Barroco",
+    "descripcion": "El Niño Jesús, sentado entre ruinas antiguas, apoya la mano en una oveja. Lleva un cayado de pastor.",
+    "contexto": "Lo compró la reina Isabel de Farnesio en 1744. Dos años después se agrandó el lienzo. Está en el Prado desde 1819.",
+    "interpretacion": "Representa a Jesús como el buen pastor que cuida de su rebaño. La oveja recuerda la parábola de la oveja perdida. Es una imagen dulce, pensada para la devoción.",
+    "curiosidad": "La flor de lis que se ve en el cuadro es una marca de la colección de Isabel de Farnesio."
+  },
+  {
+    "obra": "obra-050",
+    "movimiento": "Barroco",
+    "descripcion": "Un carnero joven, con las patas atadas, sobre una mesa gris y un fondo oscuro.",
+    "contexto": "Zurbarán pintó al menos siete versiones de este tema. Esta llegó al Prado en 1986. Lleva un sello de la colección de Fernando VII.",
+    "interpretacion": "El animal atado recuerda a Cristo, el cordero sacrificado. Sin embargo, no hay ningún otro símbolo que lo diga, y también puede verse como un bodegón.",
+    "curiosidad": "Es un cuadro pequeño: mide 37 por 62 centímetros."
+  },
+  {
+    "obra": "obra-051",
+    "movimiento": "Barroco",
+    "descripcion": "Cuatro vasijas en fila sobre una repisa: una copa de metal, dos alcarrazas de barro blanco y un búcaro rojo de Indias.",
+    "contexto": "Francesc Cambó lo donó al Prado en 1940. Hay otra versión casi igual en el Museu Nacional d’Art de Catalunya.",
+    "interpretacion": "La luz, el orden y el silencio son el verdadero tema. No hay calaveras, relojes ni otros símbolos del paso del tiempo.",
+    "curiosidad": "Las alcarrazas de barro servían para mantener el agua fresca. Se hacían en Triana, el barrio de los alfareros de Sevilla."
+  },
+  {
+    "obra": "obra-052",
+    "movimiento": "Barroco",
+    "descripcion": "Jacob duerme en el campo, apoyado en el brazo izquierdo, junto a un tronco inclinado. Sobre él se abre una columna de luz.",
+    "contexto": "Ilustra un pasaje de la Biblia: Jacob huye después de haber obtenido con engaño la bendición de su padre, y Dios le promete en sueños tierra y descendencia. Ribera se formó en Italia, donde le influyó Caravaggio.",
+    "interpretacion": "El Prado señala que aquí se acerca a los pintores venecianos y a su color, más que a su habitual pintura oscura. La luz y el tronco forman una composición en aspa con Jacob en el centro.",
+    "curiosidad": "En la luz hay ángeles que suben y bajan, casi transparentes. Amplía la imagen para buscarlos."
+  },
+  {
+    "obra": "obra-053",
+    "movimiento": "Barroco",
+    "descripcion": "Unos hombres levantan con cuerdas el madero al que han atado al apóstol san Felipe para martirizarlo.",
+    "contexto": "Es probable que lo regalara a Felipe IV el duque de Medina de las Torres, virrey de Nápoles. En 1666 estaba en el Alcázar de Madrid.",
+    "interpretacion": "Ribera muestra el esfuerzo y el sufrimiento de personas corrientes. No hay ángeles ni gloria, algo raro en un cuadro de martirio.",
+    "curiosidad": "Hasta 1953 se creyó que era san Bartolomé. La historiadora Delphine Fitz Darby se dio cuenta de que era san Felipe."
+  },
+  {
+    "obra": "obra-054",
+    "movimiento": "Barroco",
+    "descripcion": "Tres diosas desnudas, las Gracias, se abrazan en círculo junto a una fuente y una guirnalda de rosas.",
+    "contexto": "Rubens la conservó hasta su muerte. En 1666 ya estaba en el Alcázar de Madrid, y más tarde, en la Academia de San Fernando. Ingresó en el Prado en 1827 y pasó años en la Sala Reservada.",
+    "interpretacion": "El Prado la considera una pintura personal, hecha para sí mismo y ligada a su boda de 1630. La figura de la izquierda recuerda a su segunda esposa, Helena Fourment.",
+    "curiosidad": "No se conoce ningún boceto. Rubens los hacía para clientes y ayudantes, pero no para los cuadros que pintaba para él."
+  },
+  {
+    "obra": "obra-055",
+    "movimiento": "Barroco",
+    "descripcion": "Varias parejas se cortejan en la terraza de un palacio, rodeadas de niños con alas. Hay una fuente de Venus y un grupo de las tres Gracias.",
+    "contexto": "Rubens lo pintó en los años en que se casó con Helena Fourment. En 1666 estaba en el Alcázar de Madrid.",
+    "interpretacion": "Celebra el amor y el matrimonio. El pavo real alude a Juno, diosa de las esposas. Una de las mujeres, vestida de azul, se parece a Helena.",
+    "curiosidad": "Christoffel Jegher hizo un grabado a partir de este cuadro. Hay otra versión en Dresde."
+  },
+  {
+    "obra": "obra-056",
+    "movimiento": "Renacimiento veneciano",
+    "descripcion": "En la isla de Andros corre un arroyo de vino. Sus habitantes beben, bailan y cantan en honor de Baco.",
+    "contexto": "Tiziano lo pintó para el gabinete del duque de Ferrara, Alfonso d’Este. Se basa en la descripción de un cuadro antiguo que escribió Filóstrato.",
+    "interpretacion": "Es una celebración de los sentidos. Una de las figuras está tomada de un dibujo de Miguel Ángel. La mujer dormida no es Ariadna, según el Prado.",
+    "curiosidad": "La partitura que hay en el suelo es una canción real, atribuida al músico Adrian Willaert. Dice que quien bebe y no vuelve a beber no sabe lo que es beber."
+  },
+  {
+    "obra": "obra-057",
+    "movimiento": "Barroco",
+    "descripcion": "La infanta Margarita, rodeada de sus damas, en una sala del Alcázar de Madrid. Velázquez pinta a la izquierda, y el espejo del fondo refleja a Felipe IV y Mariana de Austria.",
+    "contexto": "Estuvo mucho tiempo en el despacho del rey y era poco conocida. Entró en el Prado cuando se abrió el museo, hace más de doscientos años.",
+    "interpretacion": "El Prado ve en ella un mensaje político sobre la monarquía y una defensa de la pintura como trabajo de la inteligencia: Velázquez se muestra pensando, no pintando.",
+    "curiosidad": "Se conoce el nombre de casi todos los personajes. José Nieto, aposentador de la reina, es quien aparece en la puerta del fondo."
+  },
+  {
+    "obra": "obra-058",
+    "movimiento": "Barroco",
+    "descripcion": "Justino de Nassau entrega las llaves de Breda al general Ambrosio Spínola. A la izquierda están los holandeses y a la derecha, los españoles.",
+    "contexto": "La ciudad se rindió tras meses de asedio. El cuadro se pintó para el Salón de Reinos del palacio del Buen Retiro.",
+    "interpretacion": "Spínola impide que el vencido se arrodille. El Prado ve en ese gesto respeto, y en el cuadro, propaganda de unos reyes que querían parecer justos.",
+    "curiosidad": "Velázquez no la firmó, pero dejó un papel en blanco en la esquina inferior derecha. El nombre de Las lanzas viene de las que se alzan en el lado español."
+  },
+  {
+    "obra": "obra-059",
+    "movimiento": "Alto Renacimiento",
+    "descripcion": "Un cardenal de medio cuerpo, vestido de rojo, sobre fondo negro. La figura forma un triángulo que lleva la vista al rostro.",
+    "contexto": "En 1818 estaba en el palacio de Aranjuez, atribuido a Antonio Moro. En 1857 se inventarió ya como obra de Rafael.",
+    "interpretacion": "No se sabe con seguridad quién es. El Prado considera candidatos a Bendinello Suardi y, con más probabilidad, a Giovanni Alidosi, muerto en torno a la fecha del cuadro.",
+    "curiosidad": "Rafael movió el ojo izquierdo mientras pintaba. La posición anterior se distingue hoy a simple vista."
+  },
+  {
+    "obra": "obra-060",
+    "movimiento": "Alto Renacimiento",
+    "descripcion": "La Virgen ayuda al Niño Jesús a montar en un cordero, mientras san José los mira. Al fondo aparece la huida a Egipto.",
+    "contexto": "Está firmada y es de 1507, cuando Rafael vivía en Florencia. En 1703 pertenecía a la familia Falconieri, y está en el Prado desde 1837.",
+    "interpretacion": "El cordero anuncia el sacrificio de Cristo. La composición parte de un dibujo de Leonardo que se ha perdido.",
+    "curiosidad": "Los rayos X muestran que Rafael cambió de sitio el cordero y una mano."
+  }
+]

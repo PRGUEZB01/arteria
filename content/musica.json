@@ -1,0 +1,398 @@
+{
+  "compositores": [
+    {
+      "id": "bach",
+      "nombre": "Johann Sebastian Bach",
+      "corto": "Bach",
+      "nacimiento": 1685,
+      "fallecimiento": 1750
+    },
+    {
+      "id": "haydn",
+      "nombre": "Joseph Haydn",
+      "corto": "Haydn",
+      "nacimiento": 1732,
+      "fallecimiento": 1809
+    },
+    {
+      "id": "mozart",
+      "nombre": "Wolfgang Amadeus Mozart",
+      "corto": "Mozart",
+      "nacimiento": 1756,
+      "fallecimiento": 1791
+    },
+    {
+      "id": "beethoven",
+      "nombre": "Ludwig van Beethoven",
+      "corto": "Beethoven",
+      "nacimiento": 1770,
+      "fallecimiento": 1827,
+      "enlace": {
+        "texto": "Escucharlo por Rubinstein, Heifetz y Feuermann",
+        "detalle": "Su grabación de 1941 conserva derechos en Estados Unidos y no puede ir dentro de la app. Se abre en Apple Music.",
+        "url": "https://music.apple.com/es/album/piano-trio-in-b-flat-major-op-97-allegro-moderato/501263456?i=501265785"
+      }
+    },
+    {
+      "id": "schumann",
+      "nombre": "Robert Schumann",
+      "corto": "Schumann",
+      "nacimiento": 1810,
+      "fallecimiento": 1856
+    },
+    {
+      "id": "chopin",
+      "nombre": "Frédéric Chopin",
+      "corto": "Chopin",
+      "nacimiento": 1810,
+      "fallecimiento": 1849
+    },
+    {
+      "id": "chaikovski",
+      "nombre": "Piotr Ilich Chaikovski",
+      "corto": "Chaikovski",
+      "nacimiento": 1840,
+      "fallecimiento": 1893
+    }
+  ],
+  "piezas": [
+    {
+      "id": "bach-preludio-do",
+      "compositor": "bach",
+      "obra": "El clave bien temperado, libro I",
+      "parte": "Preludio n.º 1 en do mayor, BWV 846",
+      "interprete": "Kimiko Ishizaka, piano",
+      "anio": 2015,
+      "segundos": 163,
+      "licencia": "CC0 1.0",
+      "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_01_Prelude_No._1_in_C_major,_BWV_846.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "bach-goldberg-aria",
+      "compositor": "bach",
+      "obra": "Variaciones Goldberg, BWV 988",
+      "parte": "Aria",
+      "interprete": "Kimiko Ishizaka, piano",
+      "anio": 2012,
+      "segundos": 300,
+      "licencia": "CC0 1.0",
+      "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_01_Aria.mp3",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "bach-suite-chelo",
+      "compositor": "bach",
+      "obra": "Suite para violonchelo n.º 1, BWV 1007",
+      "parte": "Preludio",
+      "interprete": "John Michel, violonchelo",
+      "segundos": 130,
+      "licencia": "CC BY-SA 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-J_S_BACH_CELLO_SUITE_1_in_G_Prelude.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "bach-jesus-alegria",
+      "compositor": "bach",
+      "obra": "Cantata BWV 147",
+      "parte": "«Jesús, alegría de los hombres»",
+      "interprete": "Orchestra Gli Armonici",
+      "segundos": 202,
+      "licencia": "CC0 1.0",
+      "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Bach,_BWV_147,_10._Jesus_bleibet_meine_Freude.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "haydn-alondra-1",
+      "compositor": "haydn",
+      "obra": "Cuarteto «La alondra», op. 64 n.º 5",
+      "parte": "I. Allegro moderato",
+      "interprete": "Musopen String Quartet",
+      "anio": 2012,
+      "segundos": 372,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Haydn_-_String_Quartet,_Op._64_No._5_in_D_major_%27The_Lark%27_-_I._Allegro_moderato_(Musopen_String_Quartet).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "haydn-alondra-2",
+      "compositor": "haydn",
+      "obra": "Cuarteto «La alondra», op. 64 n.º 5",
+      "parte": "II. Adagio. Cantabile",
+      "interprete": "Musopen String Quartet",
+      "anio": 2012,
+      "segundos": 292,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Haydn_-_String_Quartet,_Op._64_No._5_in_D_major_%27The_Lark%27_-_II._Adagio._Cantabile_(Musopen_String_Quartet).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "haydn-trompeta-3",
+      "compositor": "haydn",
+      "obra": "Concierto para trompeta, Hob. VIIe:1",
+      "parte": "III. Finale. Allegro",
+      "interprete": "Real Filharmonía de Galicia",
+      "segundos": 265,
+      "licencia": "CC BY 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by/3.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Real_Filharmon%C3%ADa_de_Galicia_-_Haydn%27s_Trumpet_Concerto_in_E-flat_major,_Hob.VIIe-1_-_III._Finale_allegro.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "mozart-figaro",
+      "compositor": "mozart",
+      "obra": "Las bodas de Fígaro, K. 492",
+      "parte": "Obertura",
+      "interprete": "Musopen Symphony",
+      "anio": 2012,
+      "segundos": 241,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Le_nozze_di_Figaro,_K492_-_Overture_(Musopen_Symphony).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "mozart-sinfonia-40",
+      "compositor": "mozart",
+      "obra": "Sinfonía n.º 40, K. 550",
+      "parte": "I. Molto allegro",
+      "interprete": "Musopen Symphony",
+      "anio": 2012,
+      "segundos": 359,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Symphony_No._40_in_G_minor,_K550_-_I._Molto_allegro_(Musopen_Symphony).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "mozart-quinteto-clarinete-2",
+      "compositor": "mozart",
+      "obra": "Quinteto con clarinete, K. 581",
+      "parte": "II. Larghetto",
+      "interprete": "William McColl, clarinete, y Philadelphia String Quartet",
+      "segundos": 489,
+      "licencia": "CC BY-SA 2.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Clarinet_Quintet_-_2._Larghetto.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "mozart-flauta-arpa-2",
+      "compositor": "mozart",
+      "obra": "Concierto para flauta y arpa, K. 299",
+      "parte": "II. Andantino",
+      "interprete": "Alexander Murray, flauta; Ann Yeung, arpa; Sinfonia da Camera, dir. Ian Hobson",
+      "segundos": 579,
+      "licencia": "CC BY-SA 2.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Mozart_-_Concerto_for_Flute_and_Harp_-_2._Andantino.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "beethoven-archiduque",
+      "compositor": "beethoven",
+      "obra": "Trío «El Archiduque», op. 97",
+      "parte": "Completo",
+      "interprete": "Claremont Trio, en directo en el Isabella Stewart Gardner Museum de Boston",
+      "segundos": 2611,
+      "partes": [
+        {
+          "nombre": "I. Allegro moderato",
+          "segundo": 101
+        },
+        {
+          "nombre": "II. Scherzo. Allegro",
+          "segundo": 917
+        },
+        {
+          "nombre": "III. Andante cantabile",
+          "segundo": 1326
+        },
+        {
+          "nombre": "IV. Allegro moderato",
+          "segundo": 2141
+        }
+      ],
+      "termina": 2586,
+      "licencia": "CC BY-NC-ND 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-nc-nd/3.0/deed.es",
+      "fuente": "Museo Gardner, en Internet Archive",
+      "fuente_url": "https://archive.org/details/ISGM_Podcast-The_Concert-17",
+      "cambios": "Solo se ha reducido el tamaño del archivo. La grabación está entera, con su presentación hablada.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "schumann-escenas-1",
+      "compositor": "schumann",
+      "obra": "Escenas de niños, op. 15",
+      "parte": "1. De tierras y gentes extrañas",
+      "interprete": "Grabación de Musopen; la fuente no dice quién la interpreta",
+      "segundos": 112,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_i._of_foreign_lands_and_peoples.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "schumann-escenas-7",
+      "compositor": "schumann",
+      "obra": "Escenas de niños, op. 15",
+      "parte": "7. Träumerei (Ensueño)",
+      "interprete": "Grabación de Musopen; la fuente no dice quién la interpreta",
+      "segundos": 203,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "schumann-escenas-13",
+      "compositor": "schumann",
+      "obra": "Escenas de niños, op. 15",
+      "parte": "13. El poeta habla",
+      "interprete": "Grabación de Musopen; la fuente no dice quién la interpreta",
+      "segundos": 165,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_xiii._the_poet_speaks.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "schumann-arabesco",
+      "compositor": "schumann",
+      "obra": "Arabesco, op. 18",
+      "parte": "Completo",
+      "interprete": "Mario Andrea Valori, piano",
+      "anio": 2011,
+      "segundos": 380,
+      "licencia": "CC BY-SA 4.0",
+      "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Schumann-arabeske-andrea-valori.ogg",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chopin-nocturno-2",
+      "compositor": "chopin",
+      "obra": "Nocturno n.º 2, op. 9 n.º 2",
+      "parte": "En mi bemol mayor",
+      "interprete": "Frank Lévy, piano",
+      "segundos": 272,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chopin-nocturno-20",
+      "compositor": "chopin",
+      "obra": "Nocturno n.º 20, póstumo",
+      "parte": "En do sostenido menor",
+      "interprete": "Frank Lévy, piano",
+      "segundos": 225,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._20_in_C-sharp_minor,_B._49_(Frank_Levy).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chopin-vals-7",
+      "compositor": "chopin",
+      "obra": "Vals n.º 7, op. 64 n.º 2",
+      "parte": "En do sostenido menor",
+      "interprete": "Olga Gurevich, piano",
+      "segundos": 230,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._7_in_C-sharp_minor,_Op._64_No._2_(Olga_Gurevich).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chopin-balada-1",
+      "compositor": "chopin",
+      "obra": "Balada n.º 1, op. 23",
+      "parte": "En sol menor",
+      "interprete": "Frank Lévy, piano",
+      "segundos": 614,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Ballade_No._1_in_G_minor,_Op._23_(Frank_Levy).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chaikovski-andante-cantabile",
+      "compositor": "chaikovski",
+      "obra": "Andante cantabile, del Cuarteto n.º 1",
+      "parte": "Para violonchelo y cuerdas",
+      "interprete": "Madeline Fayette, violonchelo; New York Classical Players, dir. Dongmin Kim",
+      "anio": 2022,
+      "segundos": 473,
+      "licencia": "CC BY 3.0",
+      "licencia_url": "https://creativecommons.org/licenses/by/3.0/deed.es",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:NYCP_Tchaikovsky_Andante_cantabile.webm",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chaikovski-vals-flores",
+      "compositor": "chaikovski",
+      "obra": "El cascanueces, op. 71a",
+      "parte": "Vals de las flores",
+      "interprete": "Banda de la Fuerza Aérea de Estados Unidos; arreglo de Lawrence Odom",
+      "anio": 1996,
+      "segundos": 450,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    },
+    {
+      "id": "chaikovski-patetica-2",
+      "compositor": "chaikovski",
+      "obra": "Sinfonía n.º 6, «Patética», op. 74",
+      "parte": "II. Allegro con grazia",
+      "interprete": "Musopen Symphony",
+      "anio": 2012,
+      "segundos": 496,
+      "licencia": "Dominio público",
+      "fuente": "Wikimedia Commons",
+      "fuente_url": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_-_Symphony_No._6_in_B_minor,_Op._74_%27Path%C3%A9tique%27_-_II._Allegro_con_grazia_(Musopen_Symphony).flac",
+      "cambios": "Se ha reducido el tamaño del archivo e igualado el volumen general.",
+      "fecha_verificacion": "2026-12-23"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "ARTÉRIA",
+    "slug": "arteria",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/marca/icono.png",
+    "scheme": "arteria",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0b1526",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "app.arteria.galeria" },
+    "android": {
+      "package": "app.arteria.galeria",
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#14263f",
+        "foregroundImage": "./assets/marca/icono-android.png",
+        "monochromeImage": "./assets/marca/icono-android.png"
+      }
+    },
+    "web": { "output": "single", "favicon": "./assets/marca/favicon.png", "lang": "es" },
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      ["expo-splash-screen", { "backgroundColor": "#14263f", "image": "./assets/marca/arranque.png", "imageWidth": 180 }]
+    ],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}

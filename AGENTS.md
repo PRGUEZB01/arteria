@@ -1,0 +1,29 @@
+# Reglas del proyecto
+
+- Contenido: solo obras reales. No se inventan datos; si falta uno, se dice. Nada generado con IA, tampoco fondos ni marcos.
+- Una obra entra en la app cuando su `estado` es `contrastada`, es decir, comprobada en la ficha del museo. `npm run validar` lo exige.
+- Cada obra que se muestra necesita ficha en `content/fichas.json` y al menos una fuente en `content/fuentes.json`. La interpretación va siempre aparte de los datos. Lo que no se haya podido comprobar en el museo se anota en `sin_contrastar` y la ficha lo avisa.
+- Cada artista con obra en la app necesita lectura rápida y al menos una fuente que no sea Wikipedia. La biografía completa va en `content/biografias.json` y pide dos.
+- Creencias: nunca se deducen de la nacionalidad, la época o los temas de sus cuadros. Se citan pruebas o se usa la frase «No consta información suficiente sobre sus creencias personales.».
+- Si dos fuentes se contradicen, se sigue la del museo propietario y se avisa en `nota`.
+- Imágenes: solo dominio público, CC0, CC BY o CC BY-SA. En escultura se comprueba la licencia de la foto, no solo la de la obra. Nunca se recortan ni se retocan.
+- Cada imagen tiene una versión pequeña en `assets/miniaturas` y una mediana en `assets/medianas`. Al añadir o cambiar una foto, ejecuta `python3 scripts/miniaturas.py`. Las listas usan `Foto` sin `grande`. Con `grande`, la sala, la ficha y el modo «solo la obra» cargan la mediana, y la original solo en pantallas muy grandes y en el visor.
+- Música: solo grabaciones reales de dominio público, CC0, CC BY o CC BY-SA, registradas en `content/musica.json` con intérprete, licencia y origen. Como la app no es comercial, se admite además CC BY-NC-ND, y entonces la grabación va entera y sin retocar: solo se comprime. Una grabación con derechos no se incluye: se enlaza.
+- La música nunca empieza sola. Suena con el altavoz de la sala y sigue al cambiar de pantalla. El estado está en `src/features/musica/reproductor.ts`; `motor.web.ts` la hace sonar en el navegador y `motor.ts` en la app instalada.
+- Las salas y la galería solo montan lo que está cerca de la pantalla. Con 60 obras, montarlo todo va lento.
+- Fluidez en el móvil: lo que se mueve al deslizar va en `Capa` y `Recorrido` (`src/ui/recorrido.tsx`) y los movimientos continuos en `src/ui/ambiental.ts`. En la web los ejecuta el navegador. No se animan capas con JavaScript en cada fotograma. Un gesto pasa una sola obra.
+- Los degradados de los dibujos llevan nombre único con `useIdentificador`. Si se repite, desaparecen al ocultarse otra pantalla.
+- Favoritos, salas propias y visitas viven solo en el dispositivo, bajo la clave `arteria.personal` (`src/data/guardado.ts`). La clave no se cambia nunca. Si cambia la forma de los datos, `leer` en `src/data/personal.ts` tiene que entender también la anterior, con su prueba.
+- Al compartir una obra se envía su texto y el enlace de la ficha oficial del museo.
+- La app es gratuita, de solo consulta y sin cuentas de usuario.
+- Si una página del Prado pide comprobar que no eres un robot, no se intenta pasar: se busca el dato en otra fuente fiable.
+- Fuente prioritaria: Museo del Prado. Después Wikimedia Commons, Europeana, The Met, Art Institute of Chicago y otros.
+- Aspecto: pared azul oscuro, un foco por obra, marco dorado para pintura y pedestal para escultura. Los colores y letras salen de `src/ui/tema.ts`.
+- Las pantallas leen los datos solo a través de `src/data/catalogo.ts` y, para la música, `src/data/musica.ts`.
+- Árbol de relaciones: si un grupo no cabe en una fila, sale de un tronco central con ramas a los lados. Ninguna línea se sale de la pantalla ni cruza a otra persona: lo comprueba `scripts/relaciones.test.mjs`.
+- Accesibilidad: una ventana flotante usa `useDialogo`. Lo que se pulsa se llama como el texto que se ve. Las fotos que ya van con su título no se describen dos veces. Los textos dentro de piezas de tamaño fijo llevan `maxFontSizeMultiplier={TOPE_LETRA}`.
+- Los enlaces a páginas de fuera van con `EnlaceWeb` o `Link`, nunca con `Linking.openURL`: dentro de otra página el navegador lo bloquea.
+- El número de inventario no se enseña en ninguna pantalla. Se guarda en el catálogo para comprobar los datos.
+- Cada museo de `catalogo_60_obras.json` tiene que figurar en `content/museos.json`, y cada movimiento de `fichas.json` en `content/movimientos.json`. De ahí salen los filtros y el buscador. El filtro por museo va por el sitio donde está la obra, no por su propietario.
+- Una relación entre dos artistas de la app consta en las dos fichas (`relaciones` en `biografias.json`), y las fechas tienen que cuadrar. `npm run validar` lo exige. Que dos artistas coincidieran en el tiempo se calcula y se dice aparte: no es una relación documentada.
+- Expo cambia en cada versión: consulta la documentación de la versión que indica `package.json` antes de usar una API.

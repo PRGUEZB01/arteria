@@ -1,0 +1,41 @@
+# Publica la web en GitHub Pages cada vez que cambia el proyecto.
+name: Web
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: web
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - id: paginas
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm test
+      - run: npx expo customize tsconfig.json # Genera los tipos de las rutas
+      - run: npm run tipos
+      - run: npm run web:compilar
+        env:
+          ARTERIA_BASE: ${{ steps.paginas.outputs.base_path }}
+          ARTERIA_URL: ${{ steps.paginas.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: publicar
+        uses: actions/deploy-pages@v5

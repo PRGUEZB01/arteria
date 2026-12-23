@@ -1,0 +1,73 @@
+import type { ObraCompleta } from '@/data/tipos';
+
+export interface Tramo {
+  ancho: number;
+  alto: number;
+  altoPared: number;
+}
+
+export interface Colocacion {
+  escultura: boolean;
+  /** Medidas de la foto, siempre con su proporción original. */
+  foto: { ancho: number; alto: number };
+  /** Distancia desde el techo hasta el borde superior de lo expuesto. */
+  arriba: number;
+  /** Zona que debe iluminar el foco. */
+  luz: { centroY: number; ancho: number; alto: number };
+  pedestal: { ancho: number; alto: number } | null;
+  /** Con el móvil en horizontal la cartela va al lado de la obra. */
+  alLado: boolean;
+}
+
+export const GROSOR_MARCO = 20;
+const HUECO_CARTELA = 122;
+
+const encajar = (proporcion: number, maxAncho: number, maxAlto: number) => {
+  const ancho = Math.min(maxAncho, maxAlto * proporcion);
+  return { ancho: Math.round(ancho), alto: Math.round(ancho / proporcion) };
+};
+
+/** Decide el tamaño y la altura a la que se expone cada obra. */
+export function colocar(obra: ObraCompleta, { ancho, alto, altoPared }: Tramo): Colocacion {
+  const proporcion = obra.derechos.ancho / obra.derechos.alto;
+  const alLado = altoPared < 330;
+
+  if (obra.categoria === 'esculturas') {
+    const altoPedestal = alLado ? 46 : Math.round(Math.min(150, Math.max(112, alto * 0.21)));
+    const pie = altoPared + (alto - altoPared) * 0.42;
+    const foto = encajar(
+      proporcion,
+      // En horizontal se deja sitio a la derecha para la cartela.
+      alLado ? ancho - 392 : Math.min(ancho * 0.76, 560),
+      Math.min(pie - altoPedestal - (alLado ? 42 : 62), altoPared * (alLado ? 1 : 0.62)),
+    );
+    const arriba = pie - altoPedestal - foto.alto;
+    return {
+      escultura: true,
+      foto,
+      arriba,
+      luz: { centroY: arriba + foto.alto / 2, ancho: foto.ancho, alto: foto.alto },
+      pedestal: { ancho: Math.min(ancho - 8, Math.max(foto.ancho + 28, alLado ? 0 : 216)), alto: altoPedestal },
+      alLado,
+    };
+  }
+
+  // Los cuadros grandes se ven más grandes, sin llegar a la escala real.
+  const escala = proporcion < 1 ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
+  const foto = encajar(
+    proporcion,
+    Math.min(ancho * 0.8, 680) - GROSOR_MARCO * 2,
+    (alLado ? altoPared - 66 - GROSOR_MARCO * 2 : Math.min(altoPared * 0.58, altoPared - 70 - HUECO_CARTELA - GROSOR_MARCO * 2)) * escala,
+  );
+  // La cartela nunca debe tapar el rodapié.
+  const masBajo = altoPared - HUECO_CARTELA - GROSOR_MARCO - foto.alto / 2;
+  const centroY = alLado ? altoPared * 0.57 : Math.min(altoPared * 0.48, masBajo);
+  return {
+    escultura: false,
+    foto,
+    arriba: centroY - foto.alto / 2 - GROSOR_MARCO,
+    luz: { centroY, ancho: foto.ancho + GROSOR_MARCO * 2, alto: foto.alto + GROSOR_MARCO * 2 },
+    pedestal: null,
+    alLado,
+  };
+}

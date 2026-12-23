@@ -1,0 +1,704 @@
+[
+  {
+    "id": "munoz-degrain",
+    "nombre": "Antonio Muñoz Degrain",
+    "nacimiento": {
+      "anio": 1840,
+      "lugar": "Valencia",
+      "fecha": "18 de noviembre de 1840"
+    },
+    "fallecimiento": {
+      "anio": 1924,
+      "lugar": "Málaga",
+      "fecha": "12 de octubre de 1924"
+    },
+    "wikidata": "Q3296153",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Antonio Muñoz Degrain",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y profesor",
+    "movimiento": "Pintura española del siglo XIX",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Pintor valenciano, hijo de un relojero. Vivió en Málaga, viajó por Italia con una beca y enseñó paisaje en la Academia de San Fernando, que dirigió hasta 1912.",
+    "importancia": "El Prado lo presenta como uno de los pintores españoles más originales del siglo XIX. Para él, un paisaje era una evocación y un recuerdo, no la copia exacta de un lugar."
+  },
+  {
+    "id": "rigalt",
+    "nombre": "Luis Rigalt",
+    "nacimiento": {
+      "anio": 1814,
+      "lugar": "Barcelona"
+    },
+    "fallecimiento": {
+      "anio": 1894,
+      "lugar": "Barcelona"
+    },
+    "wikidata": "Q2913566",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Lluís Rigalt i Farriols",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Pintor barcelonés, hijo del pintor Pau Rigalt. Fue profesor de perspectiva y paisaje en la Escuela de la Llotja y la dirigió entre 1877 y 1887.",
+    "importancia": "Sus dibujos son lo más valorado de su obra. Muchos recogen monumentos y rincones de Barcelona que desaparecieron con las reformas de la ciudad."
+  },
+  {
+    "id": "haes",
+    "nombre": "Carlos de Haes",
+    "nacimiento": {
+      "anio": 1826,
+      "lugar": "Bruselas",
+      "fecha": "27 de enero de 1826"
+    },
+    "fallecimiento": {
+      "anio": 1898,
+      "lugar": "Madrid",
+      "fecha": "17 de junio de 1898"
+    },
+    "wikidata": "Q1043318",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Carlos de Haes",
+    "nacionalidad": "Belga de nacimiento, nacionalizado español",
+    "profesion": "Pintor, grabador y profesor",
+    "movimiento": "Realismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Pintor nacido en Bélgica y formado entre Málaga y Bruselas. Enseñó a varias generaciones de artistas españoles a pintar el paisaje del natural.",
+    "importancia": "El Prado lo considera el principal paisajista español de la segunda mitad del siglo XIX y el maestro de la mayoría de los paisajistas de ese periodo.",
+    "retrato": {
+      "imagen": "retrato-haes",
+      "titulo": "El pintor Carlos de Haes",
+      "autor": "Federico de Madrazo",
+      "fecha": "1867",
+      "museo": "Museo del Prado",
+      "inventario": "P004464",
+      "ficha_museo": "https://www.museodelprado.es/en/the-collection/art-work/the-painter-carlos-de-haes/4eb83a11-0f1d-4391-bc55-02718db4497e",
+      "ovalo": true
+    },
+    "nota": "Las fuentes no coinciden en las fechas. El Museo Carmen Thyssen Málaga sitúa su muerte el 17 de julio, y la Gran Enciclopèdia Catalana, su nacimiento en 1829. Aquí se siguen las del Prado."
+  },
+  {
+    "id": "rico",
+    "nombre": "Martín Rico",
+    "nacimiento": {
+      "anio": 1833,
+      "lugar": "Madrid",
+      "fecha": "12 de noviembre de 1833"
+    },
+    "fallecimiento": {
+      "anio": 1908,
+      "lugar": "Venecia",
+      "fecha": "13 de abril de 1908"
+    },
+    "wikidata": "Q427999",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Martín Rico y Ortega",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Realismo y círculo de Fortuny",
+    "periodo": "Siglo XIX",
+    "resumen": "Paisajista que vivió en París y pintó Granada y Venecia. Trabajó junto a Mariano Fortuny, que cambió su manera de pintar.",
+    "importancia": "El Prado lo considera el paisajista más importante del círculo de Fortuny. Sus vistas de Venecia se vendieron muy bien en Europa y en Estados Unidos.",
+    "nota": "El Museo Carmen Thyssen Málaga sitúa su nacimiento en El Escorial. Aquí se sigue al Prado, que lo sitúa en Madrid."
+  },
+  {
+    "id": "perez-villaamil",
+    "nombre": "Jenaro Pérez Villaamil",
+    "nacimiento": {
+      "anio": 1807,
+      "lugar": "Ferrol",
+      "fecha": "3 de febrero de 1807"
+    },
+    "fallecimiento": {
+      "anio": 1854,
+      "lugar": "Madrid",
+      "fecha": "5 de junio de 1854"
+    },
+    "wikidata": "Q71992",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Jenaro Pérez Villaamil",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Pintor gallego que dejó la carrera militar. Viajó por Puerto Rico, España, Bélgica, Holanda y Francia, y enseñó paisaje en la Academia de San Fernando.",
+    "importancia": "Su visión grandiosa de castillos, ciudades y ruinas marcó el paisaje romántico español. Con España artística y monumental dio a conocer los monumentos del país en estampas.",
+    "portada": "obra-010"
+  },
+  {
+    "id": "friedrich",
+    "nombre": "Caspar David Friedrich",
+    "nacimiento": {
+      "anio": 1774,
+      "lugar": "Greifswald"
+    },
+    "fallecimiento": {
+      "anio": 1840,
+      "lugar": "Dresde",
+      "fecha": "7 de mayo de 1840"
+    },
+    "wikidata": "Q104884",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Caspar David Friedrich",
+    "nacionalidad": "Alemana",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Pintor alemán que trabajó en Dresde, donde fue miembro y profesor de la Academia. Empezó como dibujante y hacia 1807 se volcó en el óleo.",
+    "importancia": "Creó un lenguaje romántico que une la naturaleza con el mundo interior. Según el Metropolitan, todavía influye en nuestra forma de mirar el paisaje."
+  },
+  {
+    "id": "constable",
+    "nombre": "John Constable",
+    "nacimiento": {
+      "anio": 1776,
+      "lugar": "East Bergholt"
+    },
+    "fallecimiento": {
+      "anio": 1837,
+      "lugar": "Londres"
+    },
+    "wikidata": "Q159297",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "John Constable",
+    "nacionalidad": "Británica",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Pintor inglés, hijo de un molinero y comerciante de grano. Pintó una y otra vez los campos de Suffolk en los que creció.",
+    "importancia": "Suele considerarse, junto a Turner, uno de los mayores paisajistas ingleses. Defendió que el campo trabajado merecía cuadros tan grandes como los temas de historia."
+  },
+  {
+    "id": "turner",
+    "nombre": "J. M. W. Turner",
+    "nacimiento": {
+      "anio": 1775,
+      "lugar": "Londres",
+      "fecha": "23 de abril de 1775 (fecha probable)"
+    },
+    "fallecimiento": {
+      "anio": 1851,
+      "lugar": "Londres",
+      "fecha": "19 de diciembre de 1851"
+    },
+    "wikidata": "Q159758",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Joseph Mallord William Turner",
+    "nacionalidad": "Británica",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Pintor londinense que entró en la escuela de la Royal Academy en 1789. Fue académico desde 1802 y profesor de perspectiva durante casi treinta años.",
+    "importancia": "Se le conoce como «el pintor de la luz». Legó gran parte de su obra a su país, y la mayoría de sus cuadros está hoy en la Tate Britain."
+  },
+  {
+    "id": "velazquez",
+    "nombre": "Diego Velázquez",
+    "nacimiento": {
+      "anio": 1599,
+      "lugar": "Sevilla"
+    },
+    "fallecimiento": {
+      "anio": 1660,
+      "lugar": "Madrid",
+      "fecha": "6 de agosto de 1660"
+    },
+    "wikidata": "Q297",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Diego Rodríguez de Silva y Velázquez",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Pintor sevillano, discípulo y yerno de Francisco Pacheco. Fue pintor de cámara de Felipe IV desde 1623 y viajó dos veces a Italia.",
+    "importancia": "Unió naturalismo, retrato de corte y una pincelada muy libre. El Prado señala que esa pincelada anuncia a Manet y a otros pintores del siglo XIX.",
+    "portada": "obra-057"
+  },
+  {
+    "id": "goya",
+    "nombre": "Francisco de Goya",
+    "nacimiento": {
+      "anio": 1746,
+      "lugar": "Fuendetodos",
+      "fecha": "30 de marzo de 1746"
+    },
+    "fallecimiento": {
+      "anio": 1828,
+      "lugar": "Burdeos",
+      "fecha": "16 de abril de 1828"
+    },
+    "wikidata": "Q5432",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Francisco José de Goya y Lucientes",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Transición al Romanticismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Pintor y grabador aragonés. Trabajó para la corte española, retrató a la sociedad de su tiempo y dejó un testimonio crudo de la guerra contra Napoleón.",
+    "importancia": "El Metropolitan lo considera el artista español más importante de finales del siglo XVIII y comienzos del XIX. El Prado ve en sus últimas obras un anticipo del expresionismo.",
+    "retrato": {
+      "imagen": "retrato-goya",
+      "titulo": "Autorretrato",
+      "autor": "Francisco de Goya",
+      "fecha": "1815",
+      "museo": "Museo del Prado",
+      "inventario": "P000723",
+      "ficha_museo": "https://www.museodelprado.es/coleccion/obra-de-arte/autorretrato/a3bf3226-62ba-44f2-9b94-aa7155c3c488"
+    }
+  },
+  {
+    "id": "madrazo",
+    "nombre": "Federico de Madrazo",
+    "nacimiento": {
+      "anio": 1815,
+      "lugar": "Roma",
+      "fecha": "9 de febrero de 1815"
+    },
+    "fallecimiento": {
+      "anio": 1894,
+      "lugar": "Madrid",
+      "fecha": "10 de junio de 1894"
+    },
+    "wikidata": "Q1345186",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Federico de Madrazo y Kuntz",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Hijo del pintor José de Madrazo. Se formó en Madrid, París y Roma, y fue el retratista oficial de Isabel II. Dirigió el Museo del Prado y la Academia de San Fernando.",
+    "importancia": "Es uno de los grandes retratistas españoles del siglo XIX. Destacó al pintar telas y ambientes, y su forma de retratar fue muy imitada."
+  },
+  {
+    "id": "sorolla",
+    "nombre": "Joaquín Sorolla",
+    "nacimiento": {
+      "anio": 1863,
+      "lugar": "Valencia",
+      "fecha": "27 de febrero de 1863"
+    },
+    "fallecimiento": {
+      "anio": 1923,
+      "lugar": "Cercedilla",
+      "fecha": "10 de agosto de 1923"
+    },
+    "wikidata": "Q351746",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Joaquín Sorolla y Bastida",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Realismo y pintura al aire libre",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Pintor valenciano, huérfano desde los dos años. Vivió en Madrid y volvió cada año a las playas de Valencia para pintar la luz del Mediterráneo.",
+    "importancia": "Hacia 1900 se le consideraba el pintor español vivo más famoso, según la National Gallery. Triunfó en París y en Nueva York."
+  },
+  {
+    "id": "el-greco",
+    "nombre": "El Greco",
+    "nacimiento": {
+      "anio": 1541,
+      "lugar": "Candía, Creta"
+    },
+    "fallecimiento": {
+      "anio": 1614,
+      "lugar": "Toledo",
+      "fecha": "7 de abril de 1614"
+    },
+    "wikidata": "Q301",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Doménikos Theotokópoulos",
+    "nacionalidad": "Griega, de la Creta veneciana",
+    "profesion": "Pintor",
+    "movimiento": "Manierismo",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Pintor cretense formado en la tradición de los iconos bizantinos. Pasó por Venecia y Roma antes de instalarse en Toledo, donde trabajó el resto de su vida.",
+    "importancia": "El Prado lo considera el único precursor verdaderamente original de Velázquez en la pintura española. Los pintores del siglo XX lo vieron como un antecesor del arte moderno.",
+    "retrato": {
+      "imagen": "retrato-el-greco",
+      "titulo": "Retrato de un anciano",
+      "autor": "El Greco",
+      "fecha": "hacia 1595-1600",
+      "museo": "The Metropolitan Museum of Art",
+      "inventario": "24.197.1",
+      "ficha_museo": "https://www.metmuseum.org/art/collection/search/436574",
+      "nota": "Podría ser un autorretrato. El museo lo considera muy posible, pero imposible de confirmar."
+    }
+  },
+  {
+    "id": "tiziano",
+    "nombre": "Tiziano",
+    "nacimiento": {
+      "anio": 1490,
+      "lugar": "Pieve di Cadore",
+      "fecha": "hacia 1490"
+    },
+    "fallecimiento": {
+      "anio": 1576,
+      "lugar": "Venecia",
+      "fecha": "27 de agosto de 1576"
+    },
+    "wikidata": "Q47551",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Tiziano Vecellio",
+    "nacionalidad": "Veneciana, hoy italiana",
+    "profesion": "Pintor",
+    "movimiento": "Renacimiento veneciano",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Pintor nacido al pie de los Dolomitas y formado en Venecia con los Bellini y con Giorgione. Trabajó para duques italianos, para el papa Pablo III, para Carlos V y para Felipe II.",
+    "importancia": "La National Gallery lo considera el mayor pintor de la Venecia del siglo XVI. Su manera de usar el color influyó en Rubens, Velázquez y Van Dyck.",
+    "portada": "obra-026",
+    "nota": "No se conserva ningún documento de su nacimiento. La National Gallery lo sitúa hacia 1490, y el Metropolitan, entre 1485 y 1490."
+  },
+  {
+    "id": "rembrandt",
+    "nombre": "Rembrandt",
+    "nacimiento": {
+      "anio": 1606,
+      "lugar": "Leiden"
+    },
+    "fallecimiento": {
+      "anio": 1669,
+      "lugar": "Ámsterdam"
+    },
+    "wikidata": "Q5598",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Rembrandt Harmenszoon van Rijn",
+    "nacionalidad": "Neerlandesa",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Pintor nacido en Leiden y alumno de Pieter Lastman. Se instaló en Ámsterdam en 1632, donde fue un retratista muy solicitado. En 1656 se declaró insolvente.",
+    "importancia": "El Metropolitan lo llama el mayor artista del Siglo de Oro holandés y el grabador más innovador del XVII, con unos 350 aguafuertes.",
+    "portada": "obra-028"
+  },
+  {
+    "id": "van-dyck",
+    "nombre": "Anton van Dyck",
+    "nacimiento": {
+      "anio": 1599,
+      "lugar": "Amberes",
+      "fecha": "22 de marzo de 1599"
+    },
+    "fallecimiento": {
+      "anio": 1641,
+      "lugar": "Londres",
+      "fecha": "9 de diciembre de 1641"
+    },
+    "wikidata": "Q150679",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Anton van Dyck",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Pintor de Amberes que colaboró con Rubens desde muy joven. Pasó unos seis años en Italia y terminó su carrera en Londres, como pintor de Carlos I.",
+    "importancia": "Dio al retrato una elegancia que marcó la pintura inglesa durante unos ciento cincuenta años, según el Metropolitan.",
+    "portada": "obra-029"
+  },
+  {
+    "id": "murillo",
+    "nombre": "Bartolomé Esteban Murillo",
+    "nacimiento": {
+      "anio": 1617,
+      "lugar": "Sevilla",
+      "fecha": "finales de diciembre de 1617"
+    },
+    "fallecimiento": {
+      "anio": 1682,
+      "lugar": "Sevilla"
+    },
+    "wikidata": "Q192062",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Bartolomé Esteban Murillo",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Pintor sevillano, el menor de catorce hermanos y huérfano desde los nueve años. Vivió casi siempre en Sevilla, donde fue el pintor más prestigioso de su época.",
+    "importancia": "Fue uno de los artistas españoles más celebrados fuera de su país ya en vida. Sus Inmaculadas y sus Niños se copiaron durante siglos.",
+    "nota": "Fue bautizado el 1 de enero de 1618. Por eso algunas fuentes dan ese año como el de su nacimiento."
+  },
+  {
+    "id": "zurbaran",
+    "nombre": "Francisco de Zurbarán",
+    "nacimiento": {
+      "anio": 1598,
+      "lugar": "Fuente de Cantos"
+    },
+    "fallecimiento": {
+      "anio": 1664,
+      "lugar": "Madrid",
+      "fecha": "27 de agosto de 1664"
+    },
+    "wikidata": "Q209615",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Francisco de Zurbarán",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Pintor extremeño que trabajó para los conventos de Sevilla, Jerez y Guadalupe. También pintó para Felipe IV y vendió cuadros a América.",
+    "importancia": "Unió una gran sencillez con un dominio extraordinario de las telas y de los blancos. El historiador Jonathan Brown señala que fue un modelo para Millet y Courbet."
+  },
+  {
+    "id": "ribera",
+    "nombre": "José de Ribera",
+    "nacimiento": {
+      "anio": 1591,
+      "lugar": "Játiva"
+    },
+    "fallecimiento": {
+      "anio": 1652,
+      "lugar": "Nápoles"
+    },
+    "wikidata": "Q297838",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "José de Ribera",
+    "nacionalidad": "Española",
+    "profesion": "Pintor, dibujante y grabador",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Pintor nacido en Játiva que pasó casi toda su vida en Nápoles, entonces bajo dominio español. Los virreyes enviaron sus cuadros a la corte.",
+    "importancia": "Llevó al extremo el naturalismo de Caravaggio. Felipe IV tuvo cerca de cien pinturas suyas, más que de ningún otro artista español."
+  },
+  {
+    "id": "rubens",
+    "nombre": "Pedro Pablo Rubens",
+    "nacimiento": {
+      "anio": 1577,
+      "lugar": "Siegen",
+      "fecha": "28 de junio de 1577"
+    },
+    "fallecimiento": {
+      "anio": 1640,
+      "lugar": "Amberes",
+      "fecha": "30 de mayo de 1640"
+    },
+    "wikidata": "Q5599",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Pedro Pablo Rubens",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor y diplomático",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Pintor flamenco que pasó unos ocho años en Italia y dirigió en Amberes un gran taller, en el que trabajó Van Dyck. También fue diplomático entre España, Flandes e Inglaterra.",
+    "importancia": "Marcó la pintura de las cortes europeas. Felipe IV de España y Carlos I de Inglaterra lo nombraron caballero. El Prado tiene la mayor colección de sus cuadros."
+  },
+  {
+    "id": "rafael",
+    "nombre": "Rafael",
+    "nacimiento": {
+      "anio": 1483,
+      "lugar": "Urbino",
+      "fecha": "6 de abril de 1483"
+    },
+    "fallecimiento": {
+      "anio": 1520,
+      "lugar": "Roma",
+      "fecha": "6 de abril de 1520"
+    },
+    "wikidata": "Q5597",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Raffaello Sanzio",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor y arquitecto",
+    "movimiento": "Alto Renacimiento",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Hijo del pintor Giovanni Santi. Trabajó en Urbino y Florencia hasta que Julio II lo llamó a Roma en 1508 para decorar sus estancias. Murió a los 37 años.",
+    "importancia": "Destacó como pintor, dibujante y arquitecto, y dirigió las obras de San Pedro. Está enterrado en el Panteón de Roma."
+  },
+  {
+    "id": "canova",
+    "nombre": "Antonio Canova",
+    "nacimiento": {
+      "anio": 1757,
+      "lugar": "Possagno",
+      "fecha": "1 de noviembre de 1757"
+    },
+    "fallecimiento": {
+      "anio": 1822,
+      "lugar": "Venecia",
+      "fecha": "13 de octubre de 1822"
+    },
+    "wikidata": "Q5547",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Antonio Canova",
+    "nacionalidad": "Veneciana, hoy italiana",
+    "profesion": "Escultor",
+    "movimiento": "Neoclasicismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Escultor nacido en la República de Venecia, hijo y nieto de canteros. Trabajó para papas, reyes y para la familia de Napoleón.",
+    "importancia": "El Metropolitan lo sitúa, junto al pintor Jacques-Louis David, en el origen del neoclasicismo. La National Gallery of Art de Washington lo cuenta entre los grandes escultores de la época de Napoleón.",
+    "retrato": {
+      "imagen": "retrato-canova",
+      "titulo": "Autorretrato como pintor",
+      "autor": "Antonio Canova",
+      "fecha": "1792",
+      "museo": "Galería de los Uffizi, Florencia"
+    }
+  },
+  {
+    "id": "thorvaldsen",
+    "nombre": "Bertel Thorvaldsen",
+    "nacimiento": {
+      "anio": 1770,
+      "lugar": "Copenhague",
+      "fecha": "19 de noviembre de 1770"
+    },
+    "fallecimiento": {
+      "anio": 1844,
+      "lugar": "Copenhague",
+      "fecha": "24 de marzo de 1844"
+    },
+    "wikidata": "Q47812",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Bertel Thorvaldsen",
+    "nacionalidad": "Danesa",
+    "profesion": "Escultor",
+    "movimiento": "Neoclasicismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Escultor danés, hijo de un tallista islandés. Llegó a Roma en 1797 y trabajó allí unos cuarenta años.",
+    "importancia": "Fue, junto a Canova, uno de los escultores más solicitados de Roma. Copenhague le dedicó un museo entero, abierto en 1848.",
+    "nota": "Algunas fuentes dan otras fechas de nacimiento. Aquí se sigue la de su museo."
+  },
+  {
+    "id": "juan-de-juni",
+    "nombre": "Juan de Juni",
+    "nacimiento": {
+      "anio": 1507,
+      "lugar": "Joigny",
+      "fecha": "hacia 1507"
+    },
+    "fallecimiento": {
+      "anio": 1577,
+      "lugar": "Valladolid",
+      "fecha": "10 de abril de 1577"
+    },
+    "wikidata": "Q917532",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Juan de Juni",
+    "nacionalidad": "Francesa",
+    "profesion": "Escultor",
+    "movimiento": "Renacimiento",
+    "periodo": "Siglo XVI",
+    "resumen": "Escultor nacido en Joigny, en Borgoña. Trabajó en León y en Salamanca, y desde 1540 vivió en Valladolid.",
+    "importancia": "Se le considera, con Alonso Berruguete, el gran escultor del siglo XVI en España. Sus figuras destacan por los gestos intensos y los ropajes agitados.",
+    "nota": "La fecha de su nacimiento es aproximada, y el día de su muerte no es seguro: hay documentos que la sitúan entre el 9 y el 17 de abril."
+  },
+  {
+    "id": "gregorio-fernandez",
+    "nombre": "Gregorio Fernández",
+    "nacimiento": {
+      "anio": 1576,
+      "lugar": "Sarria",
+      "fecha": "abril de 1576 (fecha probable)"
+    },
+    "fallecimiento": {
+      "anio": 1636,
+      "lugar": "Valladolid",
+      "fecha": "22 de enero de 1636"
+    },
+    "wikidata": "Q195921",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Gregorio Fernández",
+    "nacionalidad": "Española",
+    "profesion": "Escultor",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Escultor gallego que llegó a Valladolid en 1605 y se formó con Francisco del Rincón. Trabajó para el duque de Lerma, Felipe III y Felipe IV.",
+    "importancia": "Su escuela se extendió por Castilla, el norte de España, Galicia y Extremadura."
+  },
+  {
+    "id": "berruguete",
+    "nombre": "Alonso Berruguete",
+    "nacimiento": {
+      "anio": 1488,
+      "lugar": "Paredes de Nava",
+      "fecha": "hacia 1488"
+    },
+    "fallecimiento": {
+      "anio": 1561,
+      "lugar": "Toledo"
+    },
+    "wikidata": "Q114357",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Alonso Berruguete",
+    "nacionalidad": "Española",
+    "profesion": "Escultor y pintor",
+    "movimiento": "Renacimiento",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Hijo del pintor Pedro Berruguete. Pasó unos doce años en Italia, donde trató a Miguel Ángel, y dirigió después un gran taller en Valladolid.",
+    "importancia": "Llevó a Castilla lo aprendido en la Italia del Renacimiento y lo convirtió en una escultura muy expresiva. El Greco lo elogió en las notas de su ejemplar de Vasari.",
+    "nota": "Su nacimiento no está documentado. Las fuentes consultadas lo sitúan entre 1480 y 1488."
+  },
+  {
+    "id": "miguel-angel",
+    "nombre": "Miguel Ángel",
+    "nacimiento": {
+      "anio": 1475,
+      "lugar": "Caprese",
+      "fecha": "6 de marzo de 1475"
+    },
+    "fallecimiento": {
+      "anio": 1564,
+      "lugar": "Roma",
+      "fecha": "18 de febrero de 1564"
+    },
+    "wikidata": "Q5592",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Michelangelo Buonarroti",
+    "nacionalidad": "Florentina, hoy italiana",
+    "profesion": "Escultor, pintor, arquitecto y poeta",
+    "movimiento": "Alto Renacimiento",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Artista florentino que trabajó para los Médici y para varios papas. Esculpió la Piedad y el David, pintó la Capilla Sixtina y dirigió las obras de San Pedro.",
+    "importancia": "Vasari lo presentó en 1550 como la cumbre del arte florentino. Su manera de representar el cuerpo humano ha guiado a escultores y pintores hasta Rodin.",
+    "portada": "obra-041"
+  },
+  {
+    "id": "bernini",
+    "nombre": "Gian Lorenzo Bernini",
+    "nacimiento": {
+      "anio": 1598,
+      "lugar": "Nápoles",
+      "fecha": "7 de diciembre de 1598"
+    },
+    "fallecimiento": {
+      "anio": 1680,
+      "lugar": "Roma",
+      "fecha": "28 de noviembre de 1680"
+    },
+    "wikidata": "Q160538",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Gian Lorenzo Bernini",
+    "nacionalidad": "Italiana",
+    "profesion": "Escultor y arquitecto",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Se formó en Roma en el taller de su padre, Pietro. Trabajó para el cardenal Scipione Borghese, para los papas y, durante un viaje a Francia, para Luis XIV.",
+    "importancia": "Ayudó a definir el lenguaje dramático del Barroco y unió escultura, arquitectura y pintura. Suya es la plaza de San Pedro del Vaticano."
+  },
+  {
+    "id": "rodin",
+    "nombre": "Auguste Rodin",
+    "nacimiento": {
+      "anio": 1840,
+      "lugar": "París",
+      "fecha": "12 de noviembre de 1840"
+    },
+    "fallecimiento": {
+      "anio": 1917,
+      "lugar": "Meudon",
+      "fecha": "17 de noviembre de 1917"
+    },
+    "wikidata": "Q30755",
+    "estado": "contrastado con el museo",
+    "nombre_completo": "Auguste Rodin",
+    "nacionalidad": "Francesa",
+    "profesion": "Escultor",
+    "movimiento": "Escultura moderna",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Escultor parisino al que rechazó la Escuela de Bellas Artes. Un viaje a Italia en 1876 le descubrió a Miguel Ángel. En 1880 recibió el encargo de La puerta del Infierno.",
+    "importancia": "Apartó el monumento público de las alegorías y le dio posturas y gestos personales. En 1916 donó su colección a Francia, origen del Museo Rodin."
+  }
+]

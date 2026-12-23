@@ -1,0 +1,72 @@
+import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond/600SemiBold';
+import { SourceSans3_400Regular } from '@expo-google-fonts/source-sans-3/400Regular';
+import { SourceSans3_600SemiBold } from '@expo-google-fonts/source-sans-3/600SemiBold';
+import { useFonts } from 'expo-font';
+import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { Platform, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import { cargado } from '@/data/guardado';
+import { Avisos } from '@/ui/aviso';
+import { color } from '@/ui/tema';
+
+SplashScreen.preventAutoHideAsync();
+
+// En el navegador, el recuadro que marca dónde está el teclado se ve bien sobre el azul y sobre la madera.
+if (Platform.OS === 'web') {
+  const hoja = document.createElement('style');
+  hoja.textContent = ':focus-visible{outline:2px solid #f3dfa8;outline-offset:3px}[role=dialog]:focus{outline:none}';
+  document.head.appendChild(hoja);
+}
+
+const tema = {
+  ...DarkTheme,
+  colors: { ...DarkTheme.colors, background: color.noche, card: color.nogalOscuro, primary: color.oro, text: color.marfil },
+};
+
+export default function Raiz() {
+  const [listas, error] = useFonts({ CormorantGaramond_600SemiBold, SourceSans3_400Regular, SourceSans3_600SemiBold });
+
+  const [personal, setPersonal] = useState(false);
+  const lista = (listas || error) && personal;
+
+  useEffect(() => {
+    cargado.then(() => setPersonal(true));
+  }, []);
+  useEffect(() => {
+    if (lista) SplashScreen.hideAsync();
+  }, [lista]);
+
+  if (!lista) return null;
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={tema}>
+        <StatusBar style="light" />
+        <View role="main" style={{ flex: 1 }}>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="sala/[categoria]" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="galeria/[categoria]" options={{ animation: 'fade' }} />
+            <Stack.Screen name="grupo/[id]" options={{ animation: 'fade' }} />
+            <Stack.Screen name="relaciones/[id]" options={{ animation: 'fade' }} />
+            <Stack.Screen name="artistas" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="artista/[id]" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="obra/[id]" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="creditos" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="visitadas" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="mi-sala/[id]" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="elegir/[sala]" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="contemplar/[obra]" options={{ animation: 'fade', contentStyle: { backgroundColor: '#000' } }} />
+            {['visor/[id]', 'guardar/[obra]', 'compartir/[obra]', 'filtrar/[campo]', 'musica'].map((nombre) => (
+              <Stack.Screen key={nombre} name={nombre} options={{ presentation: 'transparentModal', animation: 'fade' }} />
+            ))}
+          </Stack>
+        </View>
+        <Avisos />
+      </ThemeProvider>
+    </GestureHandlerRootView>
+  );
+}

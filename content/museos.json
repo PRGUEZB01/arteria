@@ -1,0 +1,171 @@
+[
+  {
+    "id": "prado",
+    "nombre": "Museo del Prado",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "en_catalogo": [
+      "Museo del Prado"
+    ],
+    "otros_nombres": [
+      "Museo Nacional del Prado"
+    ]
+  },
+  {
+    "id": "metropolitan",
+    "nombre": "The Metropolitan Museum of Art",
+    "ciudad": "Nueva York",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "The Metropolitan Museum of Art"
+    ],
+    "otros_nombres": [
+      "Met",
+      "Museo Metropolitano de Arte",
+      "New York"
+    ]
+  },
+  {
+    "id": "national-gallery",
+    "nombre": "National Gallery",
+    "ciudad": "Londres",
+    "pais": "Reino Unido",
+    "en_catalogo": [
+      "National Gallery, Londres"
+    ],
+    "otros_nombres": [
+      "Galería Nacional",
+      "London",
+      "Inglaterra"
+    ]
+  },
+  {
+    "id": "escultura",
+    "nombre": "Museo Nacional de Escultura",
+    "ciudad": "Valladolid",
+    "pais": "España",
+    "en_catalogo": [
+      "Museo Nacional de Escultura, Valladolid",
+      "Museo del Prado (depósito en el Museo Nacional de Escultura)"
+    ],
+    "otros_nombres": [
+      "Colegio de San Gregorio"
+    ]
+  },
+  {
+    "id": "mnac",
+    "nombre": "Museu Nacional d'Art de Catalunya",
+    "ciudad": "Barcelona",
+    "pais": "España",
+    "en_catalogo": [
+      "Museu Nacional d'Art de Catalunya"
+    ],
+    "otros_nombres": [
+      "MNAC",
+      "Museo Nacional de Arte de Cataluña"
+    ]
+  },
+  {
+    "id": "louvre",
+    "nombre": "Musée du Louvre",
+    "ciudad": "París",
+    "pais": "Francia",
+    "en_catalogo": [
+      "Musée du Louvre"
+    ],
+    "otros_nombres": [
+      "Museo del Louvre"
+    ]
+  },
+  {
+    "id": "thorvaldsens",
+    "nombre": "Thorvaldsens Museum",
+    "ciudad": "Copenhague",
+    "pais": "Dinamarca",
+    "en_catalogo": [
+      "Thorvaldsens Museum, Copenhague"
+    ],
+    "otros_nombres": [
+      "Museo Thorvaldsen"
+    ]
+  },
+  {
+    "id": "romanticismo",
+    "nombre": "Museo del Romanticismo",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "en_catalogo": [
+      "Museo del Romanticismo, Madrid"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "bellas-artes",
+    "nombre": "Museo Nacional de Bellas Artes",
+    "ciudad": "Buenos Aires",
+    "pais": "Argentina",
+    "en_catalogo": [
+      "Museo Nacional de Bellas Artes, Buenos Aires"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "hamburgo",
+    "nombre": "Hamburger Kunsthalle",
+    "ciudad": "Hamburgo",
+    "pais": "Alemania",
+    "en_catalogo": [
+      "Hamburger Kunsthalle"
+    ],
+    "otros_nombres": [
+      "Kunsthalle de Hamburgo"
+    ]
+  },
+  {
+    "id": "washington",
+    "nombre": "National Gallery of Art",
+    "ciudad": "Washington",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "National Gallery of Art, Washington"
+    ],
+    "otros_nombres": [
+      "Galería Nacional de Arte"
+    ]
+  },
+  {
+    "id": "cleveland",
+    "nombre": "Cleveland Museum of Art",
+    "ciudad": "Cleveland",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "Cleveland Museum of Art"
+    ],
+    "otros_nombres": [
+      "Museo de Arte de Cleveland"
+    ]
+  },
+  {
+    "id": "angustias",
+    "nombre": "Iglesia de las Angustias",
+    "ciudad": "Valladolid",
+    "pais": "España",
+    "en_catalogo": [
+      "Iglesia de las Angustias, Valladolid"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "brujas",
+    "nombre": "Iglesia de Nuestra Señora",
+    "ciudad": "Brujas",
+    "pais": "Bélgica",
+    "en_catalogo": [
+      "Iglesia de Nuestra Señora, Brujas"
+    ],
+    "otros_nombres": [
+      "Brugge",
+      "Onze-Lieve-Vrouwekerk"
+    ]
+  }
+]

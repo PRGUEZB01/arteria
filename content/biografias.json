@@ -1,0 +1,3256 @@
+[
+  {
+    "artista": "haes",
+    "vida": [
+      "Nació en una familia de banqueros. A los nueve años se trasladó con ella a Málaga, donde empezó a pintar.",
+      "En 1850 volvió a Bélgica y descubrió el paisaje pintado al aire libre. De regreso en España participó en la primera Exposición Nacional, y en 1857 ganó por oposición la cátedra de paisaje de la Academia de San Fernando.",
+      "Durante las décadas de 1860 y 1870 recorrió España tomando apuntes, que después convertía en grandes cuadros en su taller de Madrid. En 1877 murieron su esposa y su hija. Desde entonces viajó por Europa con su discípulo Jaime Morera, hasta que una enfermedad lo apartó de la pintura hacia 1887."
+    ],
+    "formacion": "En Málaga fue alumno de Luis de la Cruz, retratista y miniaturista canario. En Bruselas estudió con el paisajista Joseph Quinaux y conoció las escuelas de paisaje de Namur, Tervueren y Termonde.",
+    "evolucion": "Partió de las convenciones del paisaje romántico y avanzó hacia una pintura directa de la naturaleza. Tras la muerte de su esposa y su hija, su obra se volvió más oscura y melancólica. En sus últimos años pintó con más soltura.",
+    "epoca": "Las Exposiciones Nacionales de Bellas Artes empezaron en 1856 y daban a conocer a los pintores. El paisaje español seguía marcado por el romanticismo de Jenaro Pérez Villaamil, a quien Haes sucedió como profesor de la Academia.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Llevó a sus alumnos a pintar fuera del taller y les transmitió el estudio directo de la naturaleza. A su muerte, sus bocetos, dibujos y grabados pasaron al Museo Nacional de Arte Moderno.",
+    "donde": "El Prado conserva la mayor colección de sus estudios al aire libre. Jaime Morera donó en 1924 unas ochenta obras suyas al Museu de Lleida.",
+    "reconocimientos": "Obtuvo la primera medalla en la Exposición Nacional de 1860. Recibió la gran cruz de Isabel la Católica y la de la Orden de Leopoldo de Bélgica, y fue comendador de la Orden de Carlos III.",
+    "hitos": [
+      {
+        "anio": 1826,
+        "texto": "Nace en Bruselas."
+      },
+      {
+        "anio": 1835,
+        "texto": "Se traslada con su familia a Málaga."
+      },
+      {
+        "anio": 1850,
+        "texto": "Viaja a Bélgica y estudia con Joseph Quinaux."
+      },
+      {
+        "anio": 1856,
+        "texto": "Participa en la primera Exposición Nacional de Bellas Artes.",
+        "destacado": true
+      },
+      {
+        "anio": 1857,
+        "texto": "Gana la cátedra de paisaje de la Academia de San Fernando.",
+        "destacado": true
+      },
+      {
+        "anio": 1860,
+        "texto": "Primera medalla en la Exposición Nacional por un paisaje de la costa de Torremolinos.",
+        "destacado": true
+      },
+      {
+        "anio": 1876,
+        "texto": "Presenta La canal de Mancorbo en los Picos de Europa. El Estado la compra ese año.",
+        "destacado": true,
+        "obra": "obra-005"
+      },
+      {
+        "anio": 1877,
+        "texto": "Mueren su esposa y su hija. Empieza a viajar por Europa con Jaime Morera."
+      },
+      {
+        "anio": 1883,
+        "texto": "Pinta Un barco naufragado.",
+        "destacado": true,
+        "obra": "obra-006"
+      },
+      {
+        "anio": 1887,
+        "texto": "Una enfermedad lo aparta de la pintura.",
+        "aprox": true
+      },
+      {
+        "anio": 1898,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Luis de la Cruz",
+        "texto": "Le dio sus primeras clases en Málaga."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Joseph Quinaux",
+        "texto": "Le enseñó pintura de paisaje en Bélgica."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Jaime Morera",
+        "texto": "Su alumno más cercano. Viajó con él y lo cuidó durante su enfermedad."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Aureliano de Beruete",
+        "texto": "Pintor de paisajes al que conoció en 1873.",
+        "obra": "obra-023"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Darío de Regoyos y Agustín Riancho",
+        "texto": "La Gran Enciclopèdia Catalana los cita entre sus alumnos."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Federico de Madrazo",
+        "texto": "Pintó el retrato que abre esta ficha y se lo dedicó.",
+        "artista": "madrazo"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Jenaro Pérez Villaamil",
+        "texto": "Haes lo sucedió como profesor de paisaje de la Academia.",
+        "artista": "perez-villaamil"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Antonio Muñoz Degrain",
+        "texto": "Ocupó su puesto de profesor cuando murió.",
+        "artista": "munoz-degrain"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Martín Rico",
+        "artista": "rico",
+        "texto": "Según el Prado, el éxito de Haes dejó en segundo plano sus primeros paisajes."
+      }
+    ]
+  },
+  {
+    "artista": "goya",
+    "vida": [
+      "Su padre era dorador y la familia vivía en Zaragoza. Empezó a pintar hacia los trece o catorce años. Se presentó dos veces a los concursos de la Academia de San Fernando, sin éxito.",
+      "Tras un viaje a Italia se casó en 1773 con Josefa Bayeu, hermana de pintores. En 1775 empezó a pintar cartones para la Real Fábrica de Tapices y fue ascendiendo hasta ser primer pintor de cámara en 1799. De sus hijos, solo Javier llegó a adulto.",
+      "Una enfermedad lo dejó sordo en 1793. Vivió después la guerra contra Napoleón y el regreso del absolutismo con Fernando VII. En 1824 se marchó a Burdeos, donde murió cuatro años más tarde."
+    ],
+    "formacion": "En Zaragoza fue alumno de José Luzán. En Madrid trabajó en el taller de los hermanos Bayeu. Copió en grabados los retratos de Velázquez de la colección real. El Metropolitan señala también la influencia de Rembrandt y Tiepolo.",
+    "evolucion": "Empezó con escenas alegres y ligeras para los tapices reales. Con los años su pintura se hizo más oscura y suelta, hasta llegar a las Pinturas negras, que hizo entre 1820 y 1823 en su casa de campo, la Quinta del Sordo.",
+    "epoca": "Napoleón invadió España en 1808 y dio el trono a su hermano José. Goya juró lealtad al nuevo rey, aunque le repugnaban las atrocidades francesas. En 1814 Fernando VII abolió la Constitución y restableció la Inquisición.",
+    "creencias": {
+      "consta": "Era católico creyente, según el historiador Arturo Ansón Navarro, que ha estudiado su religiosidad.",
+      "evidencias": [
+        "En sus cartas a su amigo Martín Zapater, entre 1779 y 1790, habla de Dios y de la Virgen del Carmen con expresiones de fe.",
+        "En 1819 devolvió 6.800 reales de lo cobrado por La última comunión de san José de Calasanz, como obsequio al santo.",
+        "Fue enterrado con el hábito de San Francisco de Paula y un rosario en las manos, como pedía en su testamento. El funeral se celebró en la iglesia de Notre-Dame de Burdeos."
+      ],
+      "obra": "Pintó encargos religiosos como los frescos del Pilar de Zaragoza y los de San Antonio de la Florida. Un encargo, por sí solo, no demuestra la fe de un pintor."
+    },
+    "legado": "Manet tomó de los fusilamientos del 3 de mayo la composición de sus cuadros sobre la ejecución del emperador Maximiliano, según el MoMA de Nueva York.",
+    "donde": "El Prado conserva sus cartones para tapices, los retratos reales, los cuadros del 2 y el 3 de mayo y las Pinturas negras. Goya está enterrado en Madrid, en la ermita de San Antonio de la Florida, bajo los frescos que él mismo pintó.",
+    "reconocimientos": "Académico de San Fernando en 1780 y director de pintura en 1795. Pintor del rey en 1786, pintor de cámara en 1789 y primer pintor de cámara en 1799.",
+    "hitos": [
+      {
+        "anio": 1746,
+        "texto": "Nace en Fuendetodos, el pueblo de su madre."
+      },
+      {
+        "anio": 1763,
+        "texto": "Se presenta sin éxito a la Academia de San Fernando."
+      },
+      {
+        "anio": 1770,
+        "texto": "Viaja a Italia.",
+        "aprox": true
+      },
+      {
+        "anio": 1773,
+        "texto": "Se casa con Josefa Bayeu."
+      },
+      {
+        "anio": 1775,
+        "texto": "Empieza a pintar cartones para la Real Fábrica de Tapices.",
+        "destacado": true
+      },
+      {
+        "anio": 1780,
+        "texto": "Es elegido académico de San Fernando."
+      },
+      {
+        "anio": 1789,
+        "texto": "Carlos IV lo nombra pintor de cámara."
+      },
+      {
+        "anio": 1793,
+        "texto": "Una grave enfermedad lo deja sordo para siempre.",
+        "destacado": true
+      },
+      {
+        "anio": 1799,
+        "texto": "Publica Los caprichos y asciende a primer pintor de cámara.",
+        "destacado": true
+      },
+      {
+        "anio": 1800,
+        "texto": "Pinta La familia de Carlos IV.",
+        "destacado": true,
+        "obra": "obra-019"
+      },
+      {
+        "anio": 1800,
+        "texto": "Retrata a la condesa de Chinchón.",
+        "destacado": true,
+        "obra": "obra-018"
+      },
+      {
+        "anio": 1814,
+        "texto": "Pinta el 2 y el 3 de mayo de 1808.",
+        "destacado": true
+      },
+      {
+        "anio": 1820,
+        "texto": "Empieza las Pinturas negras en la Quinta del Sordo.",
+        "destacado": true,
+        "aprox": true
+      },
+      {
+        "anio": 1824,
+        "texto": "Se marcha a Burdeos."
+      },
+      {
+        "anio": 1828,
+        "texto": "Muere en Burdeos."
+      },
+      {
+        "anio": 1919,
+        "texto": "Sus restos se trasladan a la ermita de San Antonio de la Florida."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "José Luzán",
+        "texto": "Su primer maestro, en Zaragoza."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Francisco Bayeu",
+        "texto": "Trabajó en su taller de Madrid. Era hermano de su esposa."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Diego Velázquez",
+        "texto": "Grabó sus retratos de la colección real en 1778.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Rembrandt",
+        "texto": "El Metropolitan lo cita entre sus referencias.",
+        "artista": "rembrandt"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Asensio Julià",
+        "texto": "Pintor valenciano que colaboró con él en San Antonio de la Florida, según el Museo Thyssen."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Édouard Manet",
+        "texto": "Partió de El 3 de mayo para La ejecución de Maximiliano."
+      }
+    ]
+  },
+  {
+    "artista": "canova",
+    "vida": [
+      "Perdió a su padre a los cuatro años y lo crio su abuelo Pasino, cantero. De niño entró como aprendiz del escultor Giuseppe Bernardi, con quien se trasladó a Venecia.",
+      "Llegó a Roma a finales de 1779 y dos años después abrió allí su taller. Las tumbas de los papas Clemente XIV y Clemente XIII lo consagraron. En 1801 Pío VII compró su Perseo para el Vaticano, y al año siguiente lo nombró inspector general de Bellas Artes.",
+      "En 1815 el papa lo envió a París para recuperar las obras que Napoleón se había llevado de Italia, y consiguió que volviera una gran parte. Dedicó sus últimos años a levantar una iglesia en su pueblo, el Templo de Possagno, que no llegó a ver terminada."
+    ],
+    "formacion": "Aprendió con Giuseppe Bernardi y después con Giovanni Ferrari, sobrino de este. En Venecia estudió las copias en yeso de esculturas antiguas que había reunido Filippo Farsetti. Entre 1779 y 1780 recorrió Bolonia, Florencia, Roma y Nápoles.",
+    "evolucion": "Sus primeras obras conservan el dramatismo barroco. En Roma, anticuarios y arqueólogos lo animaron a buscar un estilo más contenido, que aparece en Teseo y el Minotauro. Modelaba en barro, pasaba la figura a yeso y sus ayudantes la trasladaban al mármol. Él daba el acabado final.",
+    "epoca": "Los ejércitos de Napoleón se llevaron a París numerosas obras de arte italianas. Canova trabajó para la familia Bonaparte, pero en 1810 rechazó el puesto de escultor de la corte en París, y cinco años después negoció la devolución de las obras.",
+    "creencias": {
+      "consta": "Las fuentes consultadas lo describen como un hombre religioso, en un entorno católico. No detallan su práctica personal.",
+      "evidencias": [
+        "La Catholic Encyclopedia y la revista Finestre sull’Arte destacan su carácter religioso.",
+        "Diseñó y empezó a construir una iglesia para su pueblo natal, el Templo de Possagno, donde está enterrado.",
+        "Modeló una estatua colosal de la Religión católica como regalo para el papa Pío VII. Nunca llegó a tallarse en mármol."
+      ],
+      "obra": "Alternó los encargos de la Iglesia, como las tumbas de dos papas, con temas de la mitología clásica."
+    },
+    "legado": "Su fama cayó a finales del siglo XIX y se recuperó en los años cincuenta del XX, gracias a los estudios italianos. Muchos escultores siguen usando el método de puntos que él empleaba para pasar las medidas del modelo al mármol.",
+    "donde": "La Gipsoteca de Possagno guarda sus modelos de yeso. Hay obras suyas en los Museos Vaticanos, la Galería Borghese, el Louvre, el Victoria and Albert Museum y el Hermitage.",
+    "reconocimientos": "Inspector general de Bellas Artes de los Estados Pontificios en 1802. Dirigió la Academia de San Lucas desde 1810, y en 1814 fue nombrado su presidente perpetuo. Recibió el título de marqués de Ischia en 1815.",
+    "hitos": [
+      {
+        "anio": 1757,
+        "texto": "Nace en Possagno, en la República de Venecia."
+      },
+      {
+        "anio": 1768,
+        "texto": "Se traslada a Venecia con su maestro."
+      },
+      {
+        "anio": 1779,
+        "texto": "Llega a Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1781,
+        "texto": "Abre su propio taller en Roma."
+      },
+      {
+        "anio": 1787,
+        "texto": "Termina la tumba del papa Clemente XIV.",
+        "destacado": true
+      },
+      {
+        "anio": 1793,
+        "texto": "Termina Psique reanimada por el beso del Amor.",
+        "destacado": true,
+        "obra": "obra-031"
+      },
+      {
+        "anio": 1801,
+        "texto": "Pío VII compra su Perseo para el Vaticano.",
+        "destacado": true
+      },
+      {
+        "anio": 1804,
+        "texto": "Firma el contrato de un segundo Perseo para los condes Tarnowski.",
+        "destacado": true,
+        "obra": "obra-032"
+      },
+      {
+        "anio": 1810,
+        "texto": "Es elegido para dirigir la Academia de San Lucas."
+      },
+      {
+        "anio": 1815,
+        "texto": "Recupera en París las obras de arte tomadas por Napoleón.",
+        "destacado": true
+      },
+      {
+        "anio": 1818,
+        "texto": "Pone en marcha el Templo de Possagno."
+      },
+      {
+        "anio": 1822,
+        "texto": "Muere en Venecia."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Giuseppe Bernardi",
+        "texto": "Lo tomó de aprendiz cuando era un niño."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Giovanni Ferrari",
+        "texto": "Entró en su taller de Venecia al morir Bernardi."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Bertel Thorvaldsen",
+        "texto": "El otro gran escultor de la Roma de su tiempo. Canova propuso su ingreso en la Academia de San Lucas en 1808.",
+        "artista": "thorvaldsen"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Jacques-Louis David",
+        "texto": "Pintor francés que inició con él el neoclasicismo, según el Metropolitan."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "J. M. W. Turner",
+        "artista": "turner",
+        "texto": "En 1815 Canova dijo de él que era un gran genio."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Rinaldo Rinaldi",
+        "texto": "Escultor veneciano, alumno suyo."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Francesco Hayez",
+        "texto": "Pintor premiado en 1813 en el concurso que financiaba Canova."
+      }
+    ]
+  },
+  {
+    "artista": "el-greco",
+    "vida": [
+      "En 1563 ya era maestro pintor en su isla. En 1567 se trasladó a Venecia y en 1570 a Roma, donde se alojó en el palacio del cardenal Alejandro Farnesio. En 1572 ingresó en la Academia de San Lucas y pudo abrir taller propio.",
+      "Llegó a España hacia 1577, quizá con la idea de trabajar para Felipe II. No logró el favor del rey y se estableció en Toledo. En 1578 nació su hijo Jorge Manuel, de su relación con la toledana Jerónima de las Cuevas.",
+      "Defendió el valor de su trabajo ante los tribunales: se conocen nueve pleitos. Una semana antes de morir dio poder a su hijo para que hiciera testamento en su nombre."
+    ],
+    "formacion": "Se formó como pintor de iconos y conoció el Renacimiento a través de estampas italianas. En Venecia estudió la pintura de Tiziano sin ser formalmente su aprendiz, y también la de Tintoretto, Veronés y Bassano.",
+    "evolucion": "En Venecia incorporó el color, la perspectiva y el óleo. En España su estilo se hizo cada vez más personal, con figuras alargadas y colores irreales. También diseñó retablos completos, con su arquitectura y sus esculturas.",
+    "epoca": "Trabajó en la España de Felipe II y Felipe III, en plena Contrarreforma. Fray José de Sigüenza y otros autores le reprocharon que diera más importancia a la forma que a la devoción.",
+    "creencias": {
+      "consta": "Murió dentro de la Iglesia católica. El Prado cree probable que su familia también fuera católica, y no ortodoxa.",
+      "evidencias": [
+        "Su partida de defunción, en la parroquia toledana de Santo Tomé, dice que recibió los sacramentos y que fue enterrado en Santo Domingo el Antiguo.",
+        "La familia procedía de una zona de Creta vinculada a la comunidad católica de la isla, según el estudio de Ventura Leblic."
+      ],
+      "obra": "Gran parte de su obra es religiosa y de encargo. La imagen de un Greco místico está hoy en discusión: los estudios recientes lo ven como un pintor intelectual y con intereses filosóficos."
+    },
+    "legado": "La Ilustración lo rechazó, y lo recuperaron los románticos y los pintores franceses del siglo XIX. En 2014 el Prado mostró su huella en Manet, Cézanne, Picasso, Modigliani, Pollock y Francis Bacon, entre otros.",
+    "donde": "Toledo conserva El expolio, en la catedral, y El entierro del conde de Orgaz. El Prado reúne retratos y cuadros de altar, y el Metropolitan tiene la Vista de Toledo.",
+    "reconocimientos": "En vida lo elogiaron los poetas Luis de Góngora y fray Hortensio Félix Paravicino.",
+    "hitos": [
+      {
+        "anio": 1541,
+        "texto": "Nace en Candía, hoy Heraclión, en Creta."
+      },
+      {
+        "anio": 1563,
+        "texto": "Ya trabaja como maestro pintor."
+      },
+      {
+        "anio": 1567,
+        "texto": "Se traslada a Venecia.",
+        "destacado": true
+      },
+      {
+        "anio": 1570,
+        "texto": "Llega a Roma y se aloja en el palacio Farnesio."
+      },
+      {
+        "anio": 1572,
+        "texto": "Ingresa en la Academia de San Lucas de Roma."
+      },
+      {
+        "anio": 1577,
+        "texto": "Está ya en España y se establece en Toledo.",
+        "destacado": true
+      },
+      {
+        "anio": 1578,
+        "texto": "Nace su hijo Jorge Manuel."
+      },
+      {
+        "anio": 1580,
+        "texto": "Pinta El caballero de la mano en el pecho.",
+        "destacado": true,
+        "obra": "obra-024",
+        "aprox": true
+      },
+      {
+        "anio": 1586,
+        "texto": "Empieza El entierro del conde de Orgaz.",
+        "destacado": true
+      },
+      {
+        "anio": 1596,
+        "texto": "Trabaja en el retablo del colegio de doña María de Aragón, en Madrid.",
+        "destacado": true
+      },
+      {
+        "anio": 1599,
+        "texto": "Pinta la Vista de Toledo.",
+        "destacado": true,
+        "obra": "obra-046",
+        "aprox": true
+      },
+      {
+        "anio": 1608,
+        "texto": "Recibe su último gran encargo, para el hospital Tavera de Toledo."
+      },
+      {
+        "anio": 1612,
+        "texto": "Empieza La adoración de los pastores para su propia sepultura.",
+        "destacado": true,
+        "obra": "obra-047"
+      },
+      {
+        "anio": 1614,
+        "texto": "Muere en Toledo."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Estudió su pintura en Venecia, sin pertenecer a su taller.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tintoretto",
+        "texto": "El Metropolitan lo cita entre los pintores que estudió en Venecia."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Giulio Clovio",
+        "texto": "Lo recomendó al cardenal Farnesio en Roma."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Luis Tristán",
+        "texto": "Aprendiz en su taller toledano, documentado en 1603 y 1606."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Jorge Manuel Theotocópuli",
+        "texto": "Su hijo. Colaboró con él y heredó el taller."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Diego Velázquez",
+        "texto": "Apreciaba sus retratos, según el Metropolitan.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pablo Picasso",
+        "texto": "Lo vio como un precursor del arte moderno."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Alonso Berruguete",
+        "texto": "Elogió su obra en las notas de su ejemplar de Vasari.",
+        "artista": "berruguete"
+      }
+    ]
+  },
+  {
+    "artista": "munoz-degrain",
+    "vida": [
+      "Su padre quería que estudiara arquitectura, pero él prefirió la pintura. En 1856, todavía adolescente y casi sin dinero, viajó a pie a Italia.",
+      "Su Paisaje del Pardo ganó una medalla en la Exposición Nacional de 1866. En 1870 recibió el encargo de decorar el Teatro Cervantes de Málaga y se quedó a vivir en la ciudad, donde dio clases desde 1879.",
+      "Otelo y Desdémona le dio la primera medalla de 1881 y una beca para viajar a Roma, la Toscana y Venecia. En Italia pintó Los amantes de Teruel, premiado en 1884. A la muerte de Carlos de Haes ocupó su puesto de profesor de paisaje en Madrid."
+    ],
+    "formacion": "Entró a los doce años en la Academia de San Carlos de Valencia, donde fue alumno de Rafael Montesinos. Él se consideraba, en lo esencial, autodidacta.",
+    "evolucion": "Destacó pronto con paisajes de pincelada suelta. Pintó también historia, escenas orientales y temas religiosos y literarios. Con los años usó colores cada vez más intensos.",
+    "epoca": "Las Exposiciones Nacionales de Bellas Artes marcaban la carrera de un pintor. Daban medallas, y el Estado compraba cuadros premiados para los museos. El gran maestro del paisaje era entonces Carlos de Haes.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó temas religiosos, como Jesús en Tiberíades, de 1909. Un tema no demuestra lo que creía su autor."
+    },
+    "legado": "Enseñó a una generación de artistas, entre ellos un Pablo Picasso muy joven. En 2025 el Prado le dedicó una exposición.",
+    "donde": "El Prado guarda Recuerdos de Granada y Paisaje del Pardo al disiparse la niebla. En su vejez donó obras a los museos de Valencia y Málaga, y diecinueve escenas del Quijote a la Biblioteca Nacional.",
+    "reconocimientos": "Primeros premios en 1881 y 1884, y medalla de honor en 1910. Dirigió la Academia de San Fernando entre 1901 y 1912, presidió el Círculo de Bellas Artes de Madrid y fue caballero de las órdenes de Isabel la Católica, Carlos III y Alfonso XII.",
+    "hitos": [
+      {
+        "anio": 1840,
+        "texto": "Nace en Valencia."
+      },
+      {
+        "anio": 1856,
+        "texto": "Viaja a pie a Italia."
+      },
+      {
+        "anio": 1866,
+        "texto": "Pinta Paisaje del Pardo al disiparse la niebla, medalla en la Exposición Nacional.",
+        "destacado": true,
+        "obra": "obra-002"
+      },
+      {
+        "anio": 1870,
+        "texto": "Se instala en Málaga para decorar el Teatro Cervantes."
+      },
+      {
+        "anio": 1879,
+        "texto": "Empieza a dar clases en la Academia de San Telmo de Málaga."
+      },
+      {
+        "anio": 1881,
+        "texto": "Pinta Recuerdos de Granada. Gana la primera medalla con Otelo y Desdémona.",
+        "destacado": true,
+        "obra": "obra-001"
+      },
+      {
+        "anio": 1884,
+        "texto": "Los amantes de Teruel, primer premio en la Exposición Nacional.",
+        "destacado": true
+      },
+      {
+        "anio": 1899,
+        "texto": "Ingresa en la Academia de San Fernando con un discurso sobre la sinceridad en el arte."
+      },
+      {
+        "anio": 1901,
+        "texto": "Es nombrado director de la Academia."
+      },
+      {
+        "anio": 1910,
+        "texto": "Medalla de honor en la Exposición Nacional.",
+        "destacado": true
+      },
+      {
+        "anio": 1924,
+        "texto": "Muere en Málaga."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Rafael Montesinos",
+        "texto": "Su profesor en la Academia de San Carlos de Valencia."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Diego Velázquez",
+        "texto": "El Prado ve un posible eco suyo en la pincelada de sus primeros paisajes.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Carlos de Haes",
+        "texto": "A su muerte, Muñoz Degrain ocupó su puesto de profesor de paisaje.",
+        "artista": "haes"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francisco Domingo Marqués",
+        "texto": "Pintor que retrató el interior de su estudio de Valencia."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Pablo Picasso",
+        "texto": "Fue alumno suyo cuando era muy joven."
+      }
+    ]
+  },
+  {
+    "artista": "rigalt",
+    "vida": [
+      "Era hijo del pintor Pau Rigalt i Fargas. En 1841 lo sustituyó en sus clases de la Llotja, la escuela de arte de Barcelona. Desde 1845 enseñó allí perspectiva y paisaje.",
+      "Participó desde 1847 en las exposiciones de Bellas Artes de Barcelona. Dibujó monumentos y rincones de la ciudad, y también paisajes de Banyoles, el Maresme, Blanes, Lloret y Tossa.",
+      "Dirigió la Llotja entre 1877 y 1887. En 1885 viajó a París con la comisión que instaló las obras españolas en la Exposición Internacional."
+    ],
+    "formacion": "Estudió en la Llotja de Barcelona y después en Madrid, con Jenaro Pérez Villaamil.",
+    "evolucion": "Sus cuadros son paisajes muy elaborados, a menudo con ruinas románticas. En París, ya con más de setenta años, le impresionaron los pintores de la escuela de Barbizon.",
+    "epoca": "La Barcelona de su tiempo cambiaba deprisa. Las reformas y el Ensanche hicieron desaparecer edificios y rincones antiguos que él dejó dibujados.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Más de setecientos dibujos suyos se conservan en la Academia de Bellas Artes de Sant Jordi. También publicó libros para enseñar dibujo y artes aplicadas, el primero en 1857.",
+    "donde": "El Museu Nacional d’Art de Catalunya guarda Ruinas y Paisaje con bosque. También hay obra suya en la Academia de Sant Jordi y en el Museo de Historia de Barcelona.",
+    "reconocimientos": "Fue profesor y director de la escuela de la Llotja. Las fuentes consultadas no mencionan premios.",
+    "hitos": [
+      {
+        "anio": 1814,
+        "texto": "Nace en Barcelona."
+      },
+      {
+        "anio": 1841,
+        "texto": "Sustituye a su padre en las clases de la Llotja."
+      },
+      {
+        "anio": 1845,
+        "texto": "Empieza a enseñar perspectiva y paisaje.",
+        "destacado": true
+      },
+      {
+        "anio": 1847,
+        "texto": "Participa en las exposiciones de Bellas Artes de Barcelona."
+      },
+      {
+        "anio": 1857,
+        "texto": "Publica un álbum de modelos para las artes industriales."
+      },
+      {
+        "anio": 1865,
+        "texto": "Pinta Ruinas.",
+        "destacado": true,
+        "obra": "obra-003"
+      },
+      {
+        "anio": 1866,
+        "texto": "Pinta Paisaje con bosque.",
+        "destacado": true,
+        "obra": "obra-004"
+      },
+      {
+        "anio": 1877,
+        "texto": "Es nombrado director de la Llotja.",
+        "destacado": true
+      },
+      {
+        "anio": 1885,
+        "texto": "Viaja a París y descubre la pintura de Barbizon."
+      },
+      {
+        "anio": 1894,
+        "texto": "Muere en Barcelona."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pau Rigalt",
+        "texto": "Su padre, pintor y profesor en la Llotja."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Jenaro Pérez Villaamil",
+        "texto": "Le enseñó paisaje en Madrid.",
+        "artista": "perez-villaamil"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Claudi Lorenzale",
+        "texto": "Pintor que dirigió la Llotja antes que él."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Escuela de Barbizon",
+        "texto": "Paisajistas franceses que conoció en París en 1885."
+      }
+    ]
+  },
+  {
+    "artista": "rico",
+    "vida": [
+      "Empezó a estudiar arte a los doce años. De joven recorrió España con otros dos pintores, Pablo Gonzalvo y Plácido Francés.",
+      "En 1859 una beca del Gobierno lo llevó a París. La guerra entre Francia y Prusia lo hizo volver a España hacia 1870, y se instaló en Granada, donde trabajó con su amigo Mariano Fortuny.",
+      "En 1872 viajó con Fortuny por Italia y quedó fascinado por la luz de Venecia, adonde volvió cada verano. Desde 1874 vivió en París. Escribió sus memorias en Venecia, en 1906, y murió allí dos años después."
+    ],
+    "formacion": "Vicente Camarón lo acercó al paisaje, y completó sus estudios en la Academia de San Fernando. En su primera etapa fuera de España aprendió de Alexandre Calame y se interesó por la escuela de Barbizon y por Daubigny, que pintaban al aire libre.",
+    "evolucion": "Sus primeras obras son realistas. Junto a Fortuny aprendió acuarela y adoptó un dibujo minucioso y colores luminosos. El éxito de sus vistas de Venecia lo llevó a repetir las mismas composiciones.",
+    "epoca": "Los marchantes de París vendían pintura a coleccionistas de Europa y América. Las exposiciones universales, como la de 1878, daban a los artistas fama internacional.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "La Ilustración Española y Americana, revista en la que trabajaba su hermano, el grabador Bernardo Rico, dio a conocer muchas de sus imágenes. Lo apodaron «el Daubigny soleado».",
+    "donde": "El Prado conserva Desembocadura del Bidasoa y La Torre de las Damas, que llegaron con el legado de Ramón de Errazu en 1904. También hay obra suya en el Museo Carmen Thyssen Málaga.",
+    "reconocimientos": "Medalla en la Exposición Universal de París de 1878 y Legión de Honor francesa. En 1884 lo hicieron comendador de la Orden de Isabel la Católica.",
+    "hitos": [
+      {
+        "anio": 1833,
+        "texto": "Nace en Madrid."
+      },
+      {
+        "anio": 1845,
+        "texto": "Empieza a estudiar en el Liceo Artístico y Literario.",
+        "aprox": true
+      },
+      {
+        "anio": 1859,
+        "texto": "Viaja a París con una beca del Gobierno.",
+        "destacado": true
+      },
+      {
+        "anio": 1870,
+        "texto": "Vuelve a España y se instala en Granada con Fortuny.",
+        "aprox": true
+      },
+      {
+        "anio": 1871,
+        "texto": "Pinta La Torre de las Damas en la Alhambra de Granada.",
+        "destacado": true,
+        "obra": "obra-008"
+      },
+      {
+        "anio": 1872,
+        "texto": "Descubre Venecia. En otoño pinta Desembocadura del Bidasoa.",
+        "destacado": true,
+        "obra": "obra-007"
+      },
+      {
+        "anio": 1874,
+        "texto": "Se instala en París."
+      },
+      {
+        "anio": 1878,
+        "texto": "Medalla en la Exposición Universal. Prepara la sala dedicada a Fortuny.",
+        "destacado": true
+      },
+      {
+        "anio": 1906,
+        "texto": "Escribe Recuerdos de mi vida."
+      },
+      {
+        "anio": 1908,
+        "texto": "Muere en Venecia."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Vicente Camarón",
+        "texto": "Le enseñó los principios del paisaje."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Alexandre Calame",
+        "texto": "Paisajista con el que estudió en su primera etapa fuera de España."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Charles-François Daubigny",
+        "texto": "Le mostró el valor de pintar al aire libre."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Mariano Fortuny",
+        "texto": "Amigo y compañero en Granada y Venecia. Fue quien más influyó en su estilo."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Raimundo de Madrazo",
+        "texto": "Organizó con él la sala de Fortuny en 1878."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Carlos de Haes",
+        "texto": "Según el Prado, su éxito dejó en segundo plano los primeros paisajes de Rico.",
+        "artista": "haes"
+      }
+    ]
+  },
+  {
+    "artista": "perez-villaamil",
+    "vida": [
+      "Estudió en la academia militar de Santiago de Compostela y después letras en Madrid. Luchó contra las tropas absolutistas de Fernando VII, cayó herido y fue llevado preso a Cádiz. Allí empezó a formarse como artista.",
+      "En 1830 viajó a Puerto Rico con su hermano Juan, también pintor, y decoraron el teatro de San Juan. De vuelta en España recorrió Andalucía, donde conoció al pintor escocés David Roberts, probablemente en Sevilla.",
+      "Se instaló en Madrid en 1834. Entre 1840 y 1844 viajó por Bélgica, Holanda y París, donde empezó a publicar España artística y monumental. Murió en Madrid a los 47 años."
+    ],
+    "formacion": "Se inició en Cádiz durante su cautiverio. El encuentro con David Roberts, hacia 1833, cambió su idea del paisaje y le dio el modelo del artista viajero.",
+    "evolucion": "Transformaba lo que veía para hacerlo más grandioso. Pintaba con pinceladas sueltas, mucha materia y colores vivos. Dejó óleos, acuarelas y dibujos rápidos.",
+    "epoca": "Vivió el final del absolutismo de Fernando VII y buena parte del reinado de Isabel II. Los viajeros románticos, muchos de ellos británicos, buscaban en España castillos, ruinas y ciudades antiguas.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Lluís Rigalt fue alumno suyo. Carlos de Haes lo sucedió como profesor de paisaje en la Academia de San Fernando.",
+    "donde": "Hay obras suyas en el Prado, el Museo del Romanticismo de Madrid, el Museo Nacional de Bellas Artes de Buenos Aires y la colección de Afundación, en Galicia.",
+    "reconocimientos": "Académico de San Fernando en 1835 y subdirector en 1845. Pintor honorario de cámara de Isabel II. Recibió la Orden de Carlos III, la de Leopoldo de Bélgica y la Legión de Honor francesa.",
+    "hitos": [
+      {
+        "anio": 1807,
+        "texto": "Nace en Ferrol."
+      },
+      {
+        "anio": 1830,
+        "texto": "Viaja a Puerto Rico con su hermano Juan."
+      },
+      {
+        "anio": 1833,
+        "texto": "Conoce a David Roberts en Andalucía.",
+        "destacado": true,
+        "aprox": true
+      },
+      {
+        "anio": 1834,
+        "texto": "Se instala en Madrid."
+      },
+      {
+        "anio": 1835,
+        "texto": "Ingresa en la Academia de San Fernando.",
+        "destacado": true
+      },
+      {
+        "anio": 1838,
+        "texto": "Pinta El castillo de Gaucín.",
+        "destacado": true,
+        "obra": "obra-009"
+      },
+      {
+        "anio": 1840,
+        "texto": "Empieza un viaje de cuatro años por Bélgica, Holanda y París."
+      },
+      {
+        "anio": 1845,
+        "texto": "Es nombrado subdirector de la Academia."
+      },
+      {
+        "anio": 1850,
+        "texto": "Pinta la Vista de la ciudad de Fraga y su puente colgante.",
+        "destacado": true,
+        "obra": "obra-010"
+      },
+      {
+        "anio": 1854,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "David Roberts",
+        "texto": "Pintor escocés que orientó su manera de ver el paisaje."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Juan Pérez Villaamil",
+        "texto": "Su hermano, también pintor. Viajaron juntos a Puerto Rico."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Carlos de Haes",
+        "texto": "Lo sucedió como profesor de paisaje en la Academia.",
+        "artista": "haes"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Luis Rigalt",
+        "texto": "Pintor barcelonés que estudió con él en Madrid.",
+        "artista": "rigalt"
+      }
+    ]
+  },
+  {
+    "artista": "friedrich",
+    "vida": [
+      "Creció en Greifswald, a orillas del Báltico. Su padre fabricaba velas y jabón. Estudió en Copenhague desde 1794, y en 1798 se instaló en Dresde.",
+      "En 1808 enseñó en su estudio La cruz en la montaña, un paisaje pensado como cuadro de altar, y abrió una fuerte polémica. Dos años más tarde, el rey de Prusia compró dos de sus cuadros.",
+      "En 1818 hizo su viaje de bodas a la isla de Rügen. Una apoplejía lo apartó de la pintura al óleo en 1835. Siguió haciendo sepias y acuarelas. Murió cinco años después."
+    ],
+    "formacion": "Recibió sus primeras clases de un maestro de dibujo de Greifswald. En la Academia de Copenhague tuvo como profesores a Jens Juel y Nicolai Abildgaard.",
+    "evolucion": "Durante años fue sobre todo dibujante. Hacia 1807 empezó a dedicarse al óleo. Después de 1818 dio más importancia a las figuras, a menudo en parejas. Tras la apoplejía volvió a la tinta, con cementerios, tumbas antiguas y costas vacías.",
+    "epoca": "Dresde era un centro del primer Romanticismo alemán. A finales de la década de 1820 el gusto cambió y su fama se fue apagando.",
+    "creencias": {
+      "consta": "Creció en una familia luterana y explicó por escrito el sentido cristiano de uno de sus cuadros.",
+      "evidencias": [
+        "La autora Caroline Levisse recuerda en el Church Times que nació en una familia luterana.",
+        "En 1809 publicó un texto sobre La cruz en la montaña. En él habla de Jesucristo, clavado en el árbol y vuelto hacia el sol poniente."
+      ],
+      "obra": "Levisse ve signos de fe en sus cruces, sus abetos y su luz. Es una lectura de especialista."
+    },
+    "legado": "Tras su muerte cayó casi en el olvido. Una exposición de Berlín en 1906, con 36 pinturas y 57 dibujos suyos, lo recuperó. Según el Metropolitan, su lenguaje sigue presente en nuestra manera de representar la naturaleza.",
+    "donde": "La Kunsthalle de Hamburgo expone El caminante sobre el mar de nubes. El Metropolitan tiene una versión de Dos hombres contemplando la luna, y la Alte Nationalgalerie de Berlín, Monje a la orilla del mar.",
+    "reconocimientos": "Miembro de la Academia de Berlín desde 1810 y de la de Dresde desde 1816. En esta última fue después profesor.",
+    "hitos": [
+      {
+        "anio": 1774,
+        "texto": "Nace en Greifswald."
+      },
+      {
+        "anio": 1794,
+        "texto": "Empieza sus estudios en la Academia de Copenhague."
+      },
+      {
+        "anio": 1798,
+        "texto": "Se instala en Dresde.",
+        "destacado": true
+      },
+      {
+        "anio": 1807,
+        "texto": "Empieza a dedicarse a la pintura al óleo.",
+        "aprox": true
+      },
+      {
+        "anio": 1808,
+        "texto": "Muestra La cruz en la montaña en su estudio.",
+        "destacado": true
+      },
+      {
+        "anio": 1810,
+        "texto": "El rey de Prusia compra dos cuadros suyos. Ingresa en la Academia de Berlín.",
+        "destacado": true
+      },
+      {
+        "anio": 1817,
+        "texto": "Pinta El caminante sobre el mar de nubes.",
+        "destacado": true,
+        "obra": "obra-011",
+        "aprox": true
+      },
+      {
+        "anio": 1818,
+        "texto": "Viaje de bodas a la isla de Rügen."
+      },
+      {
+        "anio": 1825,
+        "texto": "Pinta la tercera versión de Dos hombres contemplando la luna.",
+        "destacado": true,
+        "obra": "obra-012",
+        "aprox": true
+      },
+      {
+        "anio": 1835,
+        "texto": "Sufre una apoplejía."
+      },
+      {
+        "anio": 1840,
+        "texto": "Muere en Dresde."
+      },
+      {
+        "anio": 1906,
+        "texto": "Una exposición en Berlín lo saca del olvido."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Jens Juel",
+        "texto": "Profesor suyo en Copenhague."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Nicolai Abildgaard",
+        "texto": "Profesor suyo en Copenhague."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Johan Christian Dahl",
+        "texto": "Pintor noruego. Desde 1823 vivió en la misma casa que él."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Carl Gustav Carus",
+        "texto": "Médico, pintor y amigo."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Georg Friedrich Kersting",
+        "texto": "Pintor, amigo y compañero de excursiones."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "August Heinrich",
+        "texto": "Podría ser una de las dos figuras de Dos hombres contemplando la luna."
+      }
+    ]
+  },
+  {
+    "artista": "constable",
+    "vida": [
+      "Creció en East Bergholt, junto al río Stour. Desde 1792 trabajó en el negocio familiar de grano y carbón, mientras aprendía a pintar con John Dunthorne, un aficionado.",
+      "En 1799 entró en la escuela de la Royal Academy de Londres, y en 1802 expuso allí su primer cuadro. En 1816 se casó con Maria Bicknell, con la que tuvo siete hijos.",
+      "Entre 1819 y 1825 presentó sus grandes vistas del río Stour. La carreta de heno ganó una medalla de oro en París en 1824. Maria murió en 1828. Al año siguiente, con 52 años, lo eligieron académico."
+    ],
+    "formacion": "Sir George Beaumont, al que conoció en 1795, le enseñó su colección de maestros antiguos. Después pasó casi diez años en la escuela de la Royal Academy.",
+    "evolucion": "Empezó con estudios pequeños y precisos de su tierra. Desde 1819 pintó lienzos de casi dos metros, que preparaba con bocetos al óleo del mismo tamaño. Entre 1821 y 1822 hizo muchos estudios de nubes, con la hora y el viento anotados. Sus últimas obras tienen cielos oscuros y agitados.",
+    "epoca": "Los cuadros de historia y de mitología se consideraban superiores al paisaje. Constable no aceptó esa jerarquía. En política era conservador y se opuso a la reforma electoral de 1832.",
+    "creencias": {
+      "consta": "Era anglicano y defendía a la Iglesia de Inglaterra, según el historiador Brian Young.",
+      "evidencias": [
+        "Se escribía con el archidiácono John Fisher sobre arte, política y religión.",
+        "Apoyó a Fisher cuando este rechazó incorporar a los predicadores metodistas a la Iglesia anglicana.",
+        "Su padre había pensado que se hiciera clérigo."
+      ],
+      "obra": "Pintó varias veces la catedral de Salisbury, ciudad a la que lo invitaban sus amigos de la familia Fisher."
+    },
+    "legado": "Eugène Delacroix admiró sus cuadros en París y lo buscó en Londres en 1825. Su hija Isabel donó cerca de trescientos dibujos y acuarelas y 92 bocetos al óleo al actual Victoria and Albert Museum.",
+    "donde": "La National Gallery de Londres expone La carreta de heno. El Victoria and Albert Museum guarda el boceto del mismo tamaño y muchos estudios de nubes y campos.",
+    "reconocimientos": "Medalla de oro en el Salón de París de 1824. Miembro de la Royal Academy desde 1829.",
+    "hitos": [
+      {
+        "anio": 1776,
+        "texto": "Nace en East Bergholt, Suffolk."
+      },
+      {
+        "anio": 1792,
+        "texto": "Empieza a trabajar en el negocio de su padre."
+      },
+      {
+        "anio": 1799,
+        "texto": "Entra en la escuela de la Royal Academy.",
+        "destacado": true
+      },
+      {
+        "anio": 1802,
+        "texto": "Expone por primera vez en la Royal Academy."
+      },
+      {
+        "anio": 1816,
+        "texto": "Se casa con Maria Bicknell."
+      },
+      {
+        "anio": 1821,
+        "texto": "Presenta La carreta de heno.",
+        "destacado": true,
+        "obra": "obra-013"
+      },
+      {
+        "anio": 1824,
+        "texto": "Medalla de oro en el Salón de París.",
+        "destacado": true
+      },
+      {
+        "anio": 1828,
+        "texto": "Muere su esposa."
+      },
+      {
+        "anio": 1829,
+        "texto": "Es elegido miembro de la Royal Academy.",
+        "destacado": true
+      },
+      {
+        "anio": 1837,
+        "texto": "Muere en Londres."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "John Dunthorne",
+        "texto": "Pintor aficionado de su pueblo que lo inició de joven."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Sir George Beaumont",
+        "texto": "Le abrió su colección de maestros antiguos."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "J. M. W. Turner",
+        "texto": "El otro gran paisajista inglés de su tiempo. Entró en la Royal Academy veintisiete años antes que él.",
+        "artista": "turner"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "David Lucas",
+        "texto": "Grabó sus paisajes bajo su dirección entre 1830 y 1833."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Eugène Delacroix",
+        "texto": "Le impresionó su forma de tratar la superficie del cuadro."
+      }
+    ]
+  },
+  {
+    "artista": "turner",
+    "vida": [
+      "Era hijo de un barbero y fabricante de pelucas de Covent Garden, en Londres. Su hermana murió de niña. Su madre, enferma, ingresó en el hospital de Bethlem y murió en 1804.",
+      "Expuso en la Royal Academy desde 1790 y fue elegido académico a los 26 años. En 1804 abrió su propia galería. Viajó por Gran Bretaña, Francia, Suiza, Holanda, Alemania e Italia, siempre tomando apuntes.",
+      "No se casó. Vivió sus últimos años en una casa de Chelsea con la señora Booth, y allí se hacía llamar «almirante Booth». Murió en esa casa."
+    ],
+    "formacion": "Entró en la escuela de la Royal Academy a los catorce años. Trabajó con arquitectos y acudió a las sesiones del doctor Monro junto a Thomas Girtin. A Thomas Malton lo llamaba «mi verdadero maestro».",
+    "evolucion": "Empezó con vistas de lugares en acuarela, y en 1796 expuso su primer óleo. Aprendió de los pintores holandeses de barcos y de Claudio de Lorena. Con el tiempo, el color y la luz ocuparon el lugar de los detalles. Esa libertad se criticó mucho en su época.",
+    "epoca": "Vivió las guerras contra Napoleón y la Revolución Industrial, que llevó a sus cuadros el barco de vapor y el tren. En 1805 invirtió cien libras en una explotación de Jamaica con trabajo esclavo. En 1840 expuso El barco de esclavos.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "El crítico John Ruskin lo defendió desde joven y publicó en 1843 el primer tomo de Pintores modernos. Turner legó a su país cien cuadros terminados, 182 sin terminar y más de diecinueve mil dibujos y bocetos.",
+    "donde": "La Tate Britain guarda la mayor parte de su legado. La National Gallery conserva El Temerario y Lluvia, vapor y velocidad.",
+    "reconocimientos": "Académico en 1802 y profesor de perspectiva entre 1808 y 1837. Fue presidente en funciones de la Royal Academy en 1846. Está enterrado en la catedral de San Pablo.",
+    "hitos": [
+      {
+        "anio": 1775,
+        "texto": "Nace en Londres."
+      },
+      {
+        "anio": 1789,
+        "texto": "Entra en la escuela de la Royal Academy.",
+        "destacado": true
+      },
+      {
+        "anio": 1796,
+        "texto": "Expone su primer óleo, Pescadores en el mar."
+      },
+      {
+        "anio": 1802,
+        "texto": "Es elegido académico. Visita Francia y Suiza.",
+        "destacado": true
+      },
+      {
+        "anio": 1804,
+        "texto": "Abre su propia galería."
+      },
+      {
+        "anio": 1819,
+        "texto": "Primer viaje a Italia."
+      },
+      {
+        "anio": 1839,
+        "texto": "Expone El Temerario.",
+        "destacado": true,
+        "obra": "obra-014"
+      },
+      {
+        "anio": 1840,
+        "texto": "Conoce a John Ruskin."
+      },
+      {
+        "anio": 1844,
+        "texto": "Expone Lluvia, vapor y velocidad.",
+        "destacado": true,
+        "obra": "obra-015"
+      },
+      {
+        "anio": 1846,
+        "texto": "Se traslada a Chelsea."
+      },
+      {
+        "anio": 1851,
+        "texto": "Muere en Londres."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Thomas Malton",
+        "texto": "Dibujante de arquitectura al que llamaba su verdadero maestro."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Claudio de Lorena",
+        "texto": "Sus paisajes italianos le sirvieron de modelo."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Willem van de Velde",
+        "texto": "Pintor holandés de barcos y mares."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Thomas Girtin",
+        "texto": "Acuarelista y compañero de sus primeros años."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "John Constable",
+        "texto": "El otro gran paisajista inglés de su tiempo.",
+        "artista": "constable"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Antonio Canova",
+        "texto": "En 1815 Canova dijo de Turner que era un gran genio.",
+        "artista": "canova"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "John Ruskin",
+        "texto": "Crítico que lo defendió y difundió su obra."
+      }
+    ]
+  },
+  {
+    "artista": "madrazo",
+    "vida": [
+      "Nació en Roma, donde su padre, el pintor José de Madrazo, trabajaba para el rey Carlos IV en el exilio. La familia se trasladó a Madrid en 1819.",
+      "A los dieciséis años era ya académico honorario de San Fernando. Viajó a París en 1833 y vivió allí entre 1837 y 1839, donde expuso en los Salones y trató a Ingres. Después se instaló en Roma.",
+      "Volvió a Madrid en 1842 con el puesto de pintor de cámara. Su retrato de Isabel II de 1844 lo convirtió en el retratista oficial de la Corona."
+    ],
+    "formacion": "Estudió en la Academia de San Fernando. En París aprendió de Ingres, y en Roma conoció la estética de los nazarenos, un grupo de pintores alemanes.",
+    "evolucion": "Empezó con cuadros de historia y pinturas de propaganda para la reina María Cristina. A mediados de siglo unió la elegancia francesa con la tradición del retrato español del Siglo de Oro.",
+    "epoca": "Durante el reinado de Isabel II posaron para él aristócratas, políticos y escritores. Las Exposiciones Nacionales, de las que fue jurado, eran el gran escaparate del arte en España.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Influyó en varias generaciones de pintores españoles con su enseñanza y su posición social.",
+    "donde": "El Prado conserva La condesa de Vilches, Carolina Coronado y el retrato de su colega Carlos de Haes, entre otros muchos.",
+    "reconocimientos": "Pintor de cámara, director del Museo del Prado y de la Academia de San Fernando, académico correspondiente de San Lucas en Roma y senador en 1877.",
+    "hitos": [
+      {
+        "anio": 1815,
+        "texto": "Nace en Roma."
+      },
+      {
+        "anio": 1819,
+        "texto": "La familia se traslada a Madrid."
+      },
+      {
+        "anio": 1831,
+        "texto": "La Academia de San Fernando lo nombra académico honorario."
+      },
+      {
+        "anio": 1837,
+        "texto": "Se instala en París y trata a Ingres.",
+        "destacado": true
+      },
+      {
+        "anio": 1842,
+        "texto": "Vuelve a Madrid como pintor de cámara.",
+        "destacado": true
+      },
+      {
+        "anio": 1844,
+        "texto": "Retrata a Isabel II.",
+        "destacado": true
+      },
+      {
+        "anio": 1853,
+        "texto": "Pinta a la condesa de Vilches.",
+        "destacado": true,
+        "obra": "obra-020"
+      },
+      {
+        "anio": 1855,
+        "texto": "Retrata a la escritora Carolina Coronado.",
+        "destacado": true,
+        "obra": "obra-021",
+        "aprox": true
+      },
+      {
+        "anio": 1867,
+        "texto": "Pinta el retrato de Carlos de Haes."
+      },
+      {
+        "anio": 1877,
+        "texto": "Es senador."
+      },
+      {
+        "anio": 1894,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "José de Madrazo",
+        "texto": "Su padre, pintor neoclásico de Carlos IV y de Fernando VII."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Jean-Auguste-Dominique Ingres",
+        "texto": "Lo conoció en París. Su influencia fue decisiva."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Carlos de Haes",
+        "texto": "Le hizo un retrato en 1867 y se lo dedicó.",
+        "artista": "haes"
+      }
+    ]
+  },
+  {
+    "artista": "sorolla",
+    "vida": [
+      "Sus padres murieron de cólera cuando tenía dos años. A él y a su hermana los criaron unos tíos.",
+      "En 1884 el Estado compró su primer gran cuadro de historia. Una beca lo llevó a Roma, y de allí viajó a París. En 1888 se casó con Clotilde García del Castillo, con la que tuvo tres hijos, y en 1890 se instaló en Madrid.",
+      "En 1909 expuso en Nueva York gracias a Archer M. Huntington, que le encargó catorce grandes lienzos sobre las regiones de España. En junio de 1920 sufrió un derrame cerebral mientras pintaba en su jardín. Murió tres años después y fue enterrado en Valencia."
+    ],
+    "formacion": "Empezó con el escultor Cayetano Capuz. En la Academia de San Carlos de Valencia, Gonzalo Salvá e Ignacio Pinazo le enseñaron a pintar al aire libre. En Madrid estudió a Velázquez y a Ribera en el Prado.",
+    "evolucion": "Comenzó con cuadros de historia y escenas realistas de la vida en Valencia. Poco a poco, la luz natural fue el centro de su pintura. Trabajaba en la propia playa: en algunas telas hay granos de arena. En sus últimos años pintó el jardín de su casa.",
+    "epoca": "Las exposiciones internacionales podían dar fama mundial a un pintor. Entre 1892 y 1900 Sorolla ganó premios en Madrid, Chicago y París.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Hizo pintura religiosa sobre todo al principio de su carrera, en parte por encargo. Eso no aclara lo que creía."
+    },
+    "legado": "Su casa de Madrid es hoy el Museo Sorolla. La National Gallery de Londres lo recuerda como «el impresionista español».",
+    "donde": "El Museo Sorolla de Madrid, y la Hispanic Society de Nueva York, con su Visión de España. El Prado tiene los retratos de María Figueroa y Aureliano de Beruete, y el Museo de Orsay, La vuelta de la pesca.",
+    "reconocimientos": "Primer premio en la Exposición Nacional de 1892, premio en la Exposición de Chicago de 1893 y Gran Premio en la de París de 1900. Tuvo un funeral de Estado.",
+    "hitos": [
+      {
+        "anio": 1863,
+        "texto": "Nace en Valencia."
+      },
+      {
+        "anio": 1865,
+        "texto": "Queda huérfano por una epidemia de cólera."
+      },
+      {
+        "anio": 1884,
+        "texto": "El Estado compra su cuadro sobre el 2 de mayo.",
+        "destacado": true
+      },
+      {
+        "anio": 1888,
+        "texto": "Se casa con Clotilde García del Castillo."
+      },
+      {
+        "anio": 1890,
+        "texto": "Se instala en Madrid."
+      },
+      {
+        "anio": 1895,
+        "texto": "El Estado francés compra La vuelta de la pesca.",
+        "destacado": true
+      },
+      {
+        "anio": 1900,
+        "texto": "Gran Premio en la Exposición Universal de París.",
+        "destacado": true
+      },
+      {
+        "anio": 1901,
+        "texto": "Pinta a María Figueroa vestida de menina.",
+        "destacado": true,
+        "obra": "obra-022"
+      },
+      {
+        "anio": 1902,
+        "texto": "Retrata a su amigo Aureliano de Beruete.",
+        "destacado": true,
+        "obra": "obra-023"
+      },
+      {
+        "anio": 1909,
+        "texto": "Expone en Nueva York.",
+        "destacado": true
+      },
+      {
+        "anio": 1911,
+        "texto": "Empieza el encargo de la Hispanic Society."
+      },
+      {
+        "anio": 1920,
+        "texto": "Un derrame cerebral lo aparta de la pintura."
+      },
+      {
+        "anio": 1923,
+        "texto": "Muere en Cercedilla, Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Gonzalo Salvá",
+        "texto": "Lo inició en la pintura al aire libre."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Ignacio Pinazo",
+        "texto": "Pintor valenciano que también le enseñó a trabajar del natural."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Diego Velázquez",
+        "texto": "Lo estudió en el Prado y lo homenajeó en María Figueroa vestida de menina.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "José de Ribera",
+        "texto": "Estudió sus cuadros en el Prado.",
+        "artista": "ribera"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Jules Bastien-Lepage",
+        "texto": "Pintor francés que el Prado cita entre sus referencias."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Aureliano de Beruete",
+        "texto": "Paisajista y amigo íntimo. Había sido alumno de Carlos de Haes.",
+        "obra": "obra-023"
+      }
+    ]
+  },
+  {
+    "artista": "velazquez",
+    "vida": [
+      "Entró a los once años en el taller sevillano de Francisco Pacheco, y en 1618 se casó con su hija Juana. Tuvieron dos hijas.",
+      "En 1623 el conde-duque de Olivares lo llamó a Madrid. Retrató a Felipe IV y ya no volvió a vivir en Sevilla. Viajó a Italia en 1629, para estudiar, y en 1649, para comprar arte para el rey. En Roma retrató al papa Inocencio X y a Juan de Pareja, esclavo suyo, al que concedió la libertad.",
+      "Desde 1652 fue aposentador mayor de palacio. En junio de 1660 decoró el pabellón para la boda de la infanta María Teresa con Luis XIV. Murió dos meses después, y su mujer, una semana más tarde."
+    ],
+    "formacion": "Según su biógrafo Palomino, empezó con Francisco de Herrera. Con Pacheco pasó seis años, hasta obtener el título de maestro. En Italia copió a Tintoretto, Miguel Ángel y Rafael.",
+    "evolucion": "En Sevilla pintó bodegones y escenas de taberna, con un naturalismo cercano al de Caravaggio. El primer viaje a Italia lo acercó a Tiziano y a una pincelada más suelta. En sus últimas obras las figuras parecen vistas un instante.",
+    "epoca": "Trabajó para Felipe IV, gran coleccionista de pintura. Participó en la decoración del palacio del Buen Retiro y de la Torre de la Parada. Rubens visitó Madrid en 1628 y los dos se trataron.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó algunos cuadros religiosos e ingresó en la Orden de Santiago. Ninguna fuente consultada explica cuál era su fe personal."
+    },
+    "legado": "Su pincelada libre interesó a los pintores del siglo XIX, sobre todo a Manet.",
+    "donde": "El Prado guarda la mayor colección de su obra. La National Gallery de Londres tiene la Venus del espejo, y el Metropolitan, el retrato de Juan de Pareja.",
+    "reconocimientos": "Pintor de cámara en 1623, aposentador mayor de palacio en 1652 y caballero de la Orden de Santiago en 1659. En Roma fue admitido en la Academia de San Lucas.",
+    "hitos": [
+      {
+        "anio": 1599,
+        "texto": "Nace en Sevilla."
+      },
+      {
+        "anio": 1610,
+        "texto": "Entra en el taller de Francisco Pacheco.",
+        "aprox": true
+      },
+      {
+        "anio": 1618,
+        "texto": "Se casa con Juana Pacheco."
+      },
+      {
+        "anio": 1623,
+        "texto": "Es nombrado pintor de Felipe IV.",
+        "destacado": true
+      },
+      {
+        "anio": 1629,
+        "texto": "Primer viaje a Italia.",
+        "destacado": true
+      },
+      {
+        "anio": 1635,
+        "texto": "Pinta La rendición de Breda.",
+        "destacado": true,
+        "obra": "obra-058",
+        "aprox": true
+      },
+      {
+        "anio": 1637,
+        "texto": "Retrata al bufón Calabacillas en estos años.",
+        "obra": "obra-017",
+        "aprox": true
+      },
+      {
+        "anio": 1649,
+        "texto": "Segundo viaje a Italia."
+      },
+      {
+        "anio": 1650,
+        "texto": "Pinta a Juan de Pareja y a Inocencio X en Roma.",
+        "destacado": true,
+        "obra": "obra-016"
+      },
+      {
+        "anio": 1652,
+        "texto": "Es nombrado aposentador mayor de palacio."
+      },
+      {
+        "anio": 1656,
+        "texto": "Pinta Las meninas.",
+        "destacado": true,
+        "obra": "obra-057"
+      },
+      {
+        "anio": 1659,
+        "texto": "Ingresa en la Orden de Santiago.",
+        "destacado": true
+      },
+      {
+        "anio": 1660,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Francisco Pacheco",
+        "texto": "Su maestro en Sevilla y, después, su suegro."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Lo estudió en la colección real y en Italia.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Caravaggio",
+        "texto": "Su naturalismo está detrás de las obras sevillanas."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "El Greco",
+        "artista": "el-greco",
+        "texto": "Apreciaba sus retratos, según el Metropolitan."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Se trataron en Madrid en 1628.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francisco de Zurbarán",
+        "texto": "Trabajaron los dos para el palacio del Buen Retiro.",
+        "artista": "zurbaran"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Juan Bautista Martínez del Mazo",
+        "texto": "Su yerno. Hizo copias oficiales de sus cuadros."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Juan de Pareja",
+        "texto": "Su ayudante, esclavo suyo hasta que lo liberó.",
+        "obra": "obra-016"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Francisco de Goya",
+        "texto": "Copió sus retratos en grabados.",
+        "artista": "goya"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Joaquín Sorolla",
+        "texto": "Lo estudió en el Prado.",
+        "artista": "sorolla"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Édouard Manet",
+        "texto": "Admiró la libertad de su pincelada."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Antonio Muñoz Degrain",
+        "artista": "munoz-degrain",
+        "texto": "El Prado ve un posible eco de Velázquez en la pincelada de sus primeros paisajes."
+      }
+    ]
+  },
+  {
+    "artista": "tiziano",
+    "vida": [
+      "Llegó a Venecia con unos diez años. En 1508 y 1509 pintó con Giorgione la fachada de un almacén de comerciantes alemanes, el Fondaco dei Tedeschi. Tras la muerte de Giorgione empezó su carrera en solitario.",
+      "La Asunción de la iglesia de los Frari, de casi siete metros, lo consagró en 1518. Trabajó para los duques de Ferrara, Mantua y Urbino. En 1525 se casó con Cecilia, que murió cinco años después. Tuvieron tres hijos.",
+      "En 1530 conoció a Carlos V en Bolonia y pasó a ser el pintor principal de la corte imperial. Para Felipe II pintó sus «poesías», escenas de mitología. Murió de peste en Venecia."
+    ],
+    "formacion": "Aprendió con el mosaiquista Sebastiano Zuccato, y después con Gentile y Giovanni Bellini. Giorgione, con quien colaboró, marcó sus primeros años.",
+    "evolucion": "De Giorgione tomó los paisajes tranquilos y los retratos soñadores. Viajó una sola vez a Roma, en 1545 y 1546, y allí conoció a Miguel Ángel. Desde finales de la década de 1550 pintó de forma cada vez más libre, hasta casi deshacer las figuras.",
+    "epoca": "Los príncipes de Europa competían por tener los mejores pintores. Tiziano fue el primer artista veneciano con una clientela sobre todo internacional.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó grandes cuadros de altar. Pensó una Piedad para su propia tumba, en la iglesia de los Frari. Las fuentes no explican cuál era su fe personal."
+    },
+    "legado": "Rubens estudió sus cuadros en Madrid en 1628 y 1629. El Prado cita también su influencia en Velázquez, Poussin y Van Dyck.",
+    "donde": "El Prado reúne Carlos V en Mühlberg, La bacanal de los andrios y su Autorretrato. La National Gallery tiene Baco y Ariadna, y la iglesia de los Frari de Venecia, la Asunción.",
+    "reconocimientos": "Carlos V le concedió privilegios y títulos. En el Autorretrato del Prado lleva la cadena de caballero de la Espuela de Oro.",
+    "hitos": [
+      {
+        "anio": 1490,
+        "texto": "Nace en Pieve di Cadore.",
+        "aprox": true
+      },
+      {
+        "anio": 1508,
+        "texto": "Trabaja con Giorgione en el Fondaco dei Tedeschi."
+      },
+      {
+        "anio": 1511,
+        "texto": "Pinta frescos en Padua."
+      },
+      {
+        "anio": 1518,
+        "texto": "Se descubre la Asunción de los Frari.",
+        "destacado": true
+      },
+      {
+        "anio": 1523,
+        "texto": "Empieza La bacanal de los andrios.",
+        "destacado": true,
+        "obra": "obra-056",
+        "aprox": true
+      },
+      {
+        "anio": 1530,
+        "texto": "Conoce a Carlos V. Muere su esposa.",
+        "destacado": true
+      },
+      {
+        "anio": 1545,
+        "texto": "Viaja a Roma y conoce a Miguel Ángel."
+      },
+      {
+        "anio": 1548,
+        "texto": "Pinta a Carlos V a caballo en Mühlberg.",
+        "destacado": true,
+        "obra": "obra-025"
+      },
+      {
+        "anio": 1551,
+        "texto": "Empieza las «poesías» para Felipe II.",
+        "destacado": true,
+        "aprox": true
+      },
+      {
+        "anio": 1562,
+        "texto": "Se retrata de perfil, ya anciano.",
+        "destacado": true,
+        "obra": "obra-026",
+        "aprox": true
+      },
+      {
+        "anio": 1576,
+        "texto": "Muere de peste en Venecia."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Giovanni Bellini",
+        "texto": "Trabajó en su taller de Venecia."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Sebastiano Zuccato",
+        "texto": "Mosaiquista con el que empezó a aprender."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Giorgione",
+        "texto": "Marcó sus primeras obras."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Miguel Ángel",
+        "texto": "Se conocieron en Roma.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Rafael",
+        "texto": "El duque de Ferrara los llamó a los dos para decorar su gabinete.",
+        "artista": "rafael"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Fue su gran modelo en la madurez.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Diego Velázquez",
+        "texto": "Aprendió de él el color y la pincelada suelta.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Anton van Dyck",
+        "texto": "Siguió sus retratos.",
+        "artista": "van-dyck"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "El Greco",
+        "texto": "Estudió su pintura en Venecia.",
+        "artista": "el-greco"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Rembrandt",
+        "artista": "rembrandt",
+        "texto": "Los retratos de Tiziano y de Rafael están detrás de un autorretrato suyo de 1640."
+      }
+    ]
+  },
+  {
+    "artista": "rembrandt",
+    "vida": [
+      "Era hijo de un molinero de Leiden. Se matriculó en la universidad a los catorce años y la dejó a los pocos meses para aprender a pintar.",
+      "Se instaló en Ámsterdam en casa del marchante Hendrick van Uylenburgh, y en 1634 se casó con su pariente Saskia. Tres hijos murieron al poco de nacer. Solo Titus llegó a adulto. Saskia murió en 1642.",
+      "En 1656 se declaró insolvente y se vendieron sus bienes y su colección. Vivió con Hendrickje Stoffels. No se casó con ella por una condición del testamento de Saskia. Hendrickje murió en 1663 y Titus en 1668, un año antes que él."
+    ],
+    "formacion": "Pasó unos tres años con un pintor de Leiden y una temporada, en 1624, con Pieter Lastman en Ámsterdam. Nunca viajó a Italia. Conoció el arte de Caravaggio a través de otros pintores y de estampas.",
+    "evolucion": "En la década de 1630 pintó escenas teatrales, llenas de acción. Desde 1640 su pintura fue más serena y pensativa. Al final usó pinceladas anchas, a veces con espátula, para ver el cuadro de lejos.",
+    "epoca": "Tras la Reforma protestante, las iglesias holandesas dejaron de encargar cuadros. Los pintores vivían de los retratos y de los compradores particulares.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [
+        "El consejo de la Iglesia reformada llamó a Hendrickje Stoffels por vivir con él y la excluyó de la comunión. A Rembrandt no lo sancionó.",
+        "Trató de cerca a menonitas, como el marchante Uylenburgh. El Metropolitan cree que su lectura personal de la Biblia influyó en sus cuadros.",
+        "Está enterrado en la Westerkerk de Ámsterdam."
+      ],
+      "obra": "Pintó y grabó muchas escenas de la Biblia. Eso no permite saber a qué iglesia se sentía unido."
+    },
+    "legado": "Influyó en los pintores holandeses y alemanes de su siglo, en Fragonard y Tiepolo, y en los realistas del XIX. Dejó unos 350 aguafuertes.",
+    "donde": "La National Gallery de Londres y el Metropolitan guardan autorretratos suyos. La ronda de noche está en el Rijksmuseum de Ámsterdam, ciudad en la que también se visita su casa.",
+    "reconocimientos": "Fue uno de los retratistas más solicitados de Ámsterdam. Las fuentes consultadas no mencionan títulos ni honores.",
+    "hitos": [
+      {
+        "anio": 1606,
+        "texto": "Nace en Leiden."
+      },
+      {
+        "anio": 1624,
+        "texto": "Estudia con Pieter Lastman."
+      },
+      {
+        "anio": 1632,
+        "texto": "Se instala en Ámsterdam. Pinta La lección de anatomía del doctor Tulp.",
+        "destacado": true
+      },
+      {
+        "anio": 1634,
+        "texto": "Se casa con Saskia van Uylenburgh."
+      },
+      {
+        "anio": 1642,
+        "texto": "Termina La ronda de noche. Muere Saskia.",
+        "destacado": true
+      },
+      {
+        "anio": 1656,
+        "texto": "Se declara insolvente.",
+        "destacado": true
+      },
+      {
+        "anio": 1660,
+        "texto": "Pinta el autorretrato del Metropolitan.",
+        "destacado": true,
+        "obra": "obra-027"
+      },
+      {
+        "anio": 1662,
+        "texto": "Pinta Los síndicos de los pañeros."
+      },
+      {
+        "anio": 1669,
+        "texto": "Se retrata a los 63 años. Muere en Ámsterdam.",
+        "destacado": true,
+        "obra": "obra-028"
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pieter Lastman",
+        "texto": "Le enseñó a pintar escenas de historia."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Jan Lievens",
+        "texto": "Compartieron taller en Leiden."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Conoció su obra sobre todo por estampas.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Sus retratos y los de Rafael están detrás de un autorretrato de 1640.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Gerrit Dou",
+        "texto": "Uno de sus alumnos."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Carel Fabritius",
+        "texto": "Uno de sus alumnos."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Govert Flinck, Ferdinand Bol y Nicolaes Maes",
+        "texto": "El Metropolitan los cita también entre sus alumnos."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Francisco de Goya",
+        "texto": "Lo tuvo entre sus referencias.",
+        "artista": "goya"
+      }
+    ]
+  },
+  {
+    "artista": "van-dyck",
+    "vida": [
+      "Fue el séptimo de los doce hijos de un comerciante de telas de Amberes. A los diez años ya era aprendiz, y en 1618, maestro pintor.",
+      "Trabajó con Rubens y estuvo un tiempo en Inglaterra, al servicio de Jacobo I. En 1621 se fue a Italia, donde retrató a la nobleza de Génova. Volvió a Amberes en 1627.",
+      "En 1632 se instaló en Londres como pintor de Carlos I. Se casó con Mary Ruthven en 1640. Murió al año siguiente, a los 42 años, el mismo año en que nació su hija Justiniana."
+    ],
+    "formacion": "Aprendió con Hendrick van Balen. En el taller de Rubens fue su colaborador más dotado. En Italia estudió a Tiziano y llenó de apuntes un cuaderno que aún se conserva.",
+    "evolucion": "Junto a Rubens pintó sobre todo temas religiosos. En Italia se inclinó por el color veneciano. En Inglaterra se dedicó casi por completo al retrato.",
+    "epoca": "Amberes pertenecía a la Corona española y era una ciudad católica. En Londres pintó una corte que estaba a punto de desaparecer: la guerra civil inglesa empezó en 1642, un año después de su muerte.",
+    "creencias": {
+      "consta": "Fue miembro de una hermandad católica de Amberes.",
+      "evidencias": [
+        "El Kunsthistorisches Museum de Viena explica que pertenecía a la hermandad de solteros dirigida por los jesuitas de la ciudad. Para la capilla de esa hermandad pintó en 1629 una Virgen con santa Rosalía."
+      ],
+      "obra": "Trabajó mucho para iglesias católicas. El Metropolitan lo describe como un pintor religioso muy expresivo."
+    },
+    "legado": "Fue decisivo para el retrato inglés posterior. El Metropolitan considera a Thomas Gainsborough su admirador más dotado.",
+    "donde": "El Prado conserva el doble retrato con Endymion Porter y El pintor Martin Ryckaert. Sus retratos de Carlos I están en la National Gallery de Londres y en el Louvre.",
+    "reconocimientos": "Pintor principal de Carlos I, que lo nombró caballero. En 1634 el gremio de Amberes lo hizo decano de honor, distinción que solo había recibido Rubens. Fue enterrado en la catedral de San Pablo de Londres.",
+    "hitos": [
+      {
+        "anio": 1599,
+        "texto": "Nace en Amberes."
+      },
+      {
+        "anio": 1609,
+        "texto": "Empieza como aprendiz de Hendrick van Balen."
+      },
+      {
+        "anio": 1618,
+        "texto": "Es maestro del gremio de Amberes.",
+        "destacado": true
+      },
+      {
+        "anio": 1620,
+        "texto": "Primer viaje a Inglaterra."
+      },
+      {
+        "anio": 1621,
+        "texto": "Se marcha a Italia.",
+        "destacado": true
+      },
+      {
+        "anio": 1627,
+        "texto": "Regresa a Amberes."
+      },
+      {
+        "anio": 1631,
+        "texto": "Retrata al pintor Martin Ryckaert.",
+        "destacado": true,
+        "obra": "obra-030",
+        "aprox": true
+      },
+      {
+        "anio": 1632,
+        "texto": "Se instala en Londres como pintor de Carlos I.",
+        "destacado": true
+      },
+      {
+        "anio": 1633,
+        "texto": "Se retrata con su amigo Endymion Porter.",
+        "destacado": true,
+        "obra": "obra-029",
+        "aprox": true
+      },
+      {
+        "anio": 1634,
+        "texto": "El gremio de Amberes lo nombra decano de honor."
+      },
+      {
+        "anio": 1640,
+        "texto": "Se casa con Mary Ruthven."
+      },
+      {
+        "anio": 1641,
+        "texto": "Muere en Londres."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Hendrick van Balen",
+        "texto": "Su primer maestro, en Amberes."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Trabajó en su taller y marcó toda su obra.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Lo estudió en Italia. Se nota sobre todo en los retratos.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Martin Ryckaert",
+        "texto": "Paisajista de Amberes al que retrató.",
+        "obra": "obra-030"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Thomas Gainsborough",
+        "texto": "Retratista inglés del siglo XVIII que lo admiraba."
+      }
+    ]
+  },
+  {
+    "artista": "murillo",
+    "vida": [
+      "Era hijo de un cirujano y barbero. Al quedar huérfano lo criaron su hermana y su cuñado.",
+      "En 1645 se casó con Beatriz de Cabrera. Ese mismo año empezó su primer gran encargo, los cuadros del claustro de San Francisco de Sevilla. De sus diez hijos, tres le sobrevivieron. Enviudó en 1663.",
+      "En 1658 viajó a Madrid y vio las colecciones reales. En 1681 trabajaba en un altar para los capuchinos de Cádiz, que no terminó. Según la Catholic Encyclopedia, una caída del andamio o una enfermedad lo obligó a volver a Sevilla, donde murió en 1682."
+    ],
+    "formacion": "Según el biógrafo Palomino, aprendió con Juan del Castillo, pariente suyo. En Madrid pudo estudiar la pintura de la colección real.",
+    "evolucion": "Pintó escenas de la vida diaria, Vírgenes y visiones de santos. Desde 1670, más o menos, sus cuadros fueron más íntimos: pocas figuras, mucho espacio y un ambiente sereno.",
+    "epoca": "Sevilla pasó una grave crisis a mediados del siglo XVII. Las iglesias, los conventos y las hermandades siguieron encargando pintura religiosa.",
+    "creencias": {
+      "consta": "Las fuentes lo describen como un católico con fuertes creencias religiosas.",
+      "evidencias": [
+        "El catálogo de la Junta de Andalucía habla de unas «acusadas creencias religiosas», documentadas desde que era joven.",
+        "En 1665 ingresó en la Hermandad de la Caridad de Sevilla, dedicada a los pobres, y pintó once cuadros para ella."
+      ],
+      "obra": "La mayor parte de su obra es religiosa y de encargo."
+    },
+    "legado": "Tuvo muchos seguidores e imitadores. En 1666 ya lo llamaban «pintor del cielo». La Inmaculada de los Venerables alcanzó en 1852 un precio récord en París.",
+    "donde": "El Prado tiene La Inmaculada de los Venerables y El Buen Pastor. En Sevilla hay obras suyas en la catedral y en el Hospital de la Caridad.",
+    "reconocimientos": "Fundó con otros pintores la academia de Sevilla en 1660. Fue el pintor más prestigioso de la ciudad.",
+    "hitos": [
+      {
+        "anio": 1617,
+        "texto": "Nace en Sevilla."
+      },
+      {
+        "anio": 1627,
+        "texto": "Queda huérfano.",
+        "aprox": true
+      },
+      {
+        "anio": 1645,
+        "texto": "Se casa y empieza los cuadros del convento de San Francisco.",
+        "destacado": true
+      },
+      {
+        "anio": 1658,
+        "texto": "Viaja a Madrid."
+      },
+      {
+        "anio": 1660,
+        "texto": "Funda la academia de pintura de Sevilla.",
+        "destacado": true
+      },
+      {
+        "anio": 1660,
+        "texto": "Pinta El Buen Pastor.",
+        "destacado": true,
+        "obra": "obra-049",
+        "aprox": true
+      },
+      {
+        "anio": 1660,
+        "texto": "Empieza La Inmaculada de los Venerables.",
+        "destacado": true,
+        "obra": "obra-048",
+        "aprox": true
+      },
+      {
+        "anio": 1663,
+        "texto": "Enviuda."
+      },
+      {
+        "anio": 1665,
+        "texto": "Ingresa en la Hermandad de la Caridad.",
+        "destacado": true
+      },
+      {
+        "anio": 1681,
+        "texto": "Trabaja en Cádiz para los capuchinos."
+      },
+      {
+        "anio": 1682,
+        "texto": "Muere en Sevilla."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Juan del Castillo",
+        "texto": "Pintor y pariente suyo, en cuyo taller se formó."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francisco de Herrera el Mozo",
+        "texto": "Fundó con él la academia de Sevilla."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Juan de Valdés Leal",
+        "texto": "Dirigió la academia junto a él."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francisco de Zurbarán",
+        "texto": "La fama de Zurbarán en Sevilla bajó al crecer la de Murillo.",
+        "artista": "zurbaran"
+      }
+    ]
+  },
+  {
+    "artista": "zurbaran",
+    "vida": [
+      "Aprendió en Sevilla y en 1617 se instaló en Llerena, en Badajoz. Allí se casó y trabajó más de diez años para iglesias y conventos.",
+      "En 1626 los dominicos de Sevilla le encargaron una serie de cuadros. Tres años después se mudó a la ciudad, invitado por sus autoridades. En 1634 pintó en Madrid diez Trabajos de Hércules para el palacio del Buen Retiro.",
+      "Entre 1637 y 1639 trabajó para la cartuja de Jerez y el monasterio de Guadalupe. En 1649 murió de peste su hijo Juan, también pintor. Con menos encargos en Sevilla, vendió cuadros a América. En 1658 se fue a Madrid, donde murió."
+    ],
+    "formacion": "Fue aprendiz de Pedro Díaz de Villanueva en Sevilla, donde conoció a Francisco Pacheco y al joven Velázquez. Al principio trabajó también dando color a esculturas.",
+    "evolucion": "Desde el principio destacó en la representación de los materiales y en una gran variedad de blancos. En sus últimos años hizo cuadros pequeños para la devoción privada, más luminosos y suaves.",
+    "epoca": "Los conventos andaluces encargaban series enteras sobre la vida de sus santos. Desde Sevilla se vendía pintura a México, a Lima y a otras ciudades de América.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Casi toda su obra es religiosa y de encargo. Los historiadores no saben con seguridad si era una persona devota."
+    },
+    "legado": "Muchos cuadros suyos salieron de los conventos en el siglo XIX, con la guerra contra Napoleón y la desamortización. Así lo conoció el resto de Europa.",
+    "donde": "El Prado tiene el Agnus Dei y Bodegón con cacharros. El monasterio de Guadalupe conserva su serie en el lugar para el que se pintó, y el Art Institute of Chicago, su Crucifixión de 1627.",
+    "reconocimientos": "Después de su trabajo en el Buen Retiro usó el título de pintor del rey.",
+    "hitos": [
+      {
+        "anio": 1598,
+        "texto": "Nace en Fuente de Cantos, Badajoz."
+      },
+      {
+        "anio": 1617,
+        "texto": "Se instala en Llerena."
+      },
+      {
+        "anio": 1626,
+        "texto": "Recibe el encargo de los dominicos de Sevilla.",
+        "destacado": true
+      },
+      {
+        "anio": 1627,
+        "texto": "Pinta la Crucifixión que hoy está en Chicago.",
+        "destacado": true
+      },
+      {
+        "anio": 1629,
+        "texto": "Se traslada a Sevilla."
+      },
+      {
+        "anio": 1634,
+        "texto": "Pinta en Madrid los Trabajos de Hércules.",
+        "destacado": true
+      },
+      {
+        "anio": 1635,
+        "texto": "Pinta el Agnus Dei entre este año y 1640.",
+        "destacado": true,
+        "obra": "obra-050",
+        "aprox": true
+      },
+      {
+        "anio": 1638,
+        "texto": "Trabaja para el monasterio de Guadalupe."
+      },
+      {
+        "anio": 1649,
+        "texto": "Muere su hijo Juan."
+      },
+      {
+        "anio": 1650,
+        "texto": "Pinta Bodegón con cacharros.",
+        "destacado": true,
+        "obra": "obra-051",
+        "aprox": true
+      },
+      {
+        "anio": 1658,
+        "texto": "Se traslada a Madrid."
+      },
+      {
+        "anio": 1664,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pedro Díaz de Villanueva",
+        "texto": "Su maestro en Sevilla."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Diego Velázquez",
+        "texto": "Se conocieron de jóvenes en Sevilla. Impulsó su llamada a Madrid en 1634.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Bartolomé Esteban Murillo",
+        "texto": "Fue el pintor de moda en Sevilla en los años cincuenta.",
+        "artista": "murillo"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Juan de Zurbarán",
+        "texto": "Su hijo y colaborador, excelente pintor de bodegones."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Jean-François Millet y Gustave Courbet",
+        "texto": "Jonathan Brown señala que les sirvió de modelo."
+      }
+    ]
+  },
+  {
+    "artista": "ribera",
+    "vida": [
+      "Nació en Játiva y se fue muy joven a Italia. En 1611 está documentado en Parma, y hacia 1615 vivía en Roma con otros pintores extranjeros. Se cuenta que dejó la ciudad para escapar de sus acreedores.",
+      "En 1616 estaba ya en Nápoles, donde vivió hasta su muerte. Se casó con la hija del pintor Bernardino Azzolino.",
+      "El virrey, duque de Osuna, lo protegió enseguida. Los siguientes virreyes mandaron sus cuadros a España, adonde él no volvió. Los italianos lo llamaban «lo Spagnoletto», el españolito."
+    ],
+    "formacion": "Se cree que aprendió en Valencia con Francisco Ribalta, aunque no está demostrado. En Roma conoció la pintura de Caravaggio y de sus seguidores.",
+    "evolucion": "Llevó al extremo el realismo y los contrastes de luz de Caravaggio, con capas gruesas de pintura para imitar la piel y las telas. También aprendió del clasicismo de Bolonia y del color de Roma.",
+    "epoca": "Nápoles pertenecía a la Corona española. Por eso sus obras llegaron pronto a El Escorial y al palacio real de Madrid.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó santos y martirios, pero también filósofos, mendigos y mitos. Los temas no aclaran sus creencias."
+    },
+    "legado": "Influyó en los pintores españoles, que conocieron su obra gracias a la colección real. También fue un gran dibujante y grabador.",
+    "donde": "El Prado guarda El sueño de Jacob y El martirio de san Felipe, entre muchas otras. El Museo de San Martino de Nápoles y el Palacio Pitti de Florencia tienen obras importantes.",
+    "reconocimientos": "Felipe IV reunió cerca de cien pinturas suyas, más que de ningún otro artista español. Las fuentes consultadas no mencionan títulos.",
+    "hitos": [
+      {
+        "anio": 1591,
+        "texto": "Nace en Játiva, Valencia."
+      },
+      {
+        "anio": 1611,
+        "texto": "Está documentado en Parma."
+      },
+      {
+        "anio": 1615,
+        "texto": "Vive en Roma.",
+        "aprox": true
+      },
+      {
+        "anio": 1616,
+        "texto": "Se establece en Nápoles.",
+        "destacado": true
+      },
+      {
+        "anio": 1639,
+        "texto": "Pinta El sueño de Jacob.",
+        "destacado": true,
+        "obra": "obra-052"
+      },
+      {
+        "anio": 1639,
+        "texto": "Pinta El martirio de san Felipe.",
+        "destacado": true,
+        "obra": "obra-053"
+      },
+      {
+        "anio": 1652,
+        "texto": "Muere en Nápoles."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Francisco Ribalta",
+        "texto": "Pintor valenciano. Se cree que fue su maestro."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Caravaggio",
+        "texto": "Tomó de él el realismo y los contrastes de luz."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Bernardino Azzolino",
+        "texto": "Pintor napolitano y suegro suyo."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Joaquín Sorolla",
+        "texto": "Estudió sus cuadros en el Prado.",
+        "artista": "sorolla"
+      }
+    ]
+  },
+  {
+    "artista": "rubens",
+    "vida": [
+      "Nació en Alemania porque sus padres habían huido de Amberes por motivos religiosos. Su padre murió cuando él tenía unos diez años, y la familia volvió a la ciudad en 1589.",
+      "En 1600 se fue a Italia y entró al servicio del duque de Mantua, que tres años después lo envió a la corte española de Valladolid. De nuevo en Amberes, los archiduques lo nombraron su pintor y se casó con Isabella Brant.",
+      "Montó un gran taller en su casa, hoy convertida en museo. Viudo desde 1626, trabajó como diplomático entre España e Inglaterra. En 1630 se casó con Helena Fourment, que tenía dieciséis años y fue su modelo."
+    ],
+    "formacion": "Aprendió con Tobias Verhaecht y, sobre todo, con Otto van Veen. En Italia estudió la escultura antigua, a Rafael y a Miguel Ángel.",
+    "evolucion": "Volvió de Italia con un estilo grandioso, que usó en retablos, retratos y escenas mitológicas. Tras estudiar a Tiziano en Madrid pintó con más libertad. En sus últimos diez años hizo muchos paisajes y cuadros personales.",
+    "epoca": "En 1609 se firmó una tregua de doce años en la guerra de Flandes. En esos años pintó grandes retablos para las iglesias de Amberes.",
+    "creencias": {
+      "consta": "Fue católico. Sus padres se habían refugiado en Alemania como protestantes, y la familia volvió al catolicismo cuando él era niño.",
+      "evidencias": [
+        "Su madre regresó formalmente a la Iglesia católica al morir su marido y quiso para él una educación católica.",
+        "Perteneció a una hermandad religiosa vinculada a las iglesias de Amberes.",
+        "Está enterrado en la iglesia de Santiago de esa ciudad."
+      ],
+      "obra": "Pintó grandes retablos para iglesias católicas, y también mitología."
+    },
+    "legado": "Durante más de dos siglos influyó en artistas como Watteau, Boucher, Fragonard, Reynolds, Géricault y Delacroix.",
+    "donde": "El Prado tiene la mayor colección de sus cuadros, con Las tres Gracias y El jardín del Amor. En Amberes se visitan su casa y los retablos de la catedral.",
+    "reconocimientos": "Pintor de los archiduques en 1609 y noble desde 1624. Felipe IV y Carlos I de Inglaterra lo nombraron caballero.",
+    "hitos": [
+      {
+        "anio": 1577,
+        "texto": "Nace en Siegen, Alemania."
+      },
+      {
+        "anio": 1589,
+        "texto": "La familia regresa a Amberes."
+      },
+      {
+        "anio": 1598,
+        "texto": "Es maestro del gremio de San Lucas."
+      },
+      {
+        "anio": 1600,
+        "texto": "Se marcha a Italia.",
+        "destacado": true
+      },
+      {
+        "anio": 1603,
+        "texto": "Viaja a Valladolid, a la corte de Felipe III."
+      },
+      {
+        "anio": 1609,
+        "texto": "Pintor de los archiduques. Se casa con Isabella Brant.",
+        "destacado": true
+      },
+      {
+        "anio": 1616,
+        "texto": "Van Dyck entra en su taller."
+      },
+      {
+        "anio": 1628,
+        "texto": "Visita Madrid y trata a Velázquez.",
+        "destacado": true
+      },
+      {
+        "anio": 1630,
+        "texto": "Se casa con Helena Fourment."
+      },
+      {
+        "anio": 1630,
+        "texto": "Empieza El jardín del Amor.",
+        "destacado": true,
+        "obra": "obra-055",
+        "aprox": true
+      },
+      {
+        "anio": 1630,
+        "texto": "Pinta Las tres Gracias entre este año y 1635.",
+        "destacado": true,
+        "obra": "obra-054",
+        "aprox": true
+      },
+      {
+        "anio": 1636,
+        "texto": "Trabaja para la Torre de la Parada de Felipe IV."
+      },
+      {
+        "anio": 1640,
+        "texto": "Muere en Amberes."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Otto van Veen",
+        "texto": "Su maestro más importante."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Tobias Verhaecht",
+        "texto": "Paisajista con el que empezó."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Lo copió en Madrid y transformó su pintura.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Miguel Ángel",
+        "texto": "Lo estudió en Roma.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Rafael",
+        "texto": "Lo estudió en Roma.",
+        "artista": "rafael"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Diego Velázquez",
+        "texto": "Coincidieron en Madrid en 1628. Quizá compartieron estudio.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Frans Snyders y Jan Brueghel",
+        "texto": "Pintores de Amberes que colaboraron con él."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Anton van Dyck",
+        "texto": "El ayudante más brillante de su taller.",
+        "artista": "van-dyck"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Eugène Delacroix",
+        "texto": "Uno de los muchos pintores franceses que lo siguieron."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Rembrandt",
+        "artista": "rembrandt",
+        "texto": "Conoció su obra sobre todo por estampas."
+      }
+    ]
+  },
+  {
+    "artista": "rafael",
+    "vida": [
+      "Perdió a su madre a los ocho años y a su padre a los once. Lo tuteló un tío. De adolescente se hizo cargo del taller familiar.",
+      "Hacia 1504 se instaló en Florencia, donde estudió a Leonardo y a Miguel Ángel y pintó Vírgenes y Sagradas Familias.",
+      "En 1508 Julio II lo llamó a Roma para decorar sus estancias del Vaticano. Con León X dirigió las obras de San Pedro y estudió los edificios antiguos de la ciudad. Murió de unas fiebres un Viernes Santo, el día en que cumplía 37 años."
+    ],
+    "formacion": "Su padre, Giovanni Santi, le enseñó probablemente los primeros pasos. Sus primeras pinturas muestran la huella de Perugino.",
+    "evolucion": "En Florencia aprendió de Leonardo y de Miguel Ángel, y en Roma, también de los venecianos. Sus figuras se hicieron más monumentales. En sus últimos años buscó un acabado perfecto y sombras más intensas.",
+    "epoca": "Los papas Julio II y León X hicieron de Roma el gran centro del arte. Allí coincidieron Bramante, Miguel Ángel y Rafael.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Trabajó para dos papas y dispuso en su testamento que lo enterraran en el Panteón. Esos datos no bastan para conocer su fe personal."
+    },
+    "legado": "Sus cuadros de altar guiaron a los Carracci y a Guido Reni. En el siglo XIX lo admiraron Ingres y los nazarenos.",
+    "donde": "El Prado conserva El cardenal y la Sagrada Familia del cordero. Los Museos Vaticanos guardan sus estancias y La Transfiguración, y la National Gallery de Londres, varias Vírgenes.",
+    "reconocimientos": "Arquitecto principal de San Pedro desde 1514. Su cuerpo fue velado junto a La Transfiguración y enterrado en el Panteón.",
+    "hitos": [
+      {
+        "anio": 1483,
+        "texto": "Nace en Urbino."
+      },
+      {
+        "anio": 1494,
+        "texto": "Muere su padre."
+      },
+      {
+        "anio": 1500,
+        "texto": "Primer encargo documentado, un retablo para Città di Castello.",
+        "destacado": true,
+        "aprox": true
+      },
+      {
+        "anio": 1504,
+        "texto": "Se instala en Florencia."
+      },
+      {
+        "anio": 1507,
+        "texto": "Pinta la Sagrada Familia del cordero.",
+        "destacado": true,
+        "obra": "obra-060"
+      },
+      {
+        "anio": 1508,
+        "texto": "Julio II lo llama a Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1510,
+        "texto": "Pinta El cardenal.",
+        "destacado": true,
+        "obra": "obra-059",
+        "aprox": true
+      },
+      {
+        "anio": 1514,
+        "texto": "Es nombrado arquitecto de San Pedro.",
+        "destacado": true
+      },
+      {
+        "anio": 1520,
+        "texto": "Muere en Roma, el día de su cumpleaños."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Giovanni Santi",
+        "texto": "Su padre, pintor de la corte de Urbino."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Perugino",
+        "texto": "Marcó sus primeras obras."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Leonardo da Vinci",
+        "texto": "Lo estudió en Florencia."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Miguel Ángel",
+        "texto": "Lo estudió en Florencia y coincidió con él en Roma.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Donato Bramante",
+        "texto": "Arquitecto de San Pedro antes que él."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Tiziano",
+        "artista": "tiziano",
+        "texto": "El duque de Ferrara los llamó a los dos para decorar su gabinete."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Giulio Romano",
+        "texto": "Su ayudante principal y heredero artístico."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Giovan Francesco Penni",
+        "texto": "Otro de los ayudantes de su taller."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Estudió su obra en Roma.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Jean-Auguste-Dominique Ingres",
+        "texto": "Uno de sus grandes admiradores del siglo XIX."
+      }
+    ]
+  },
+  {
+    "artista": "miguel-angel",
+    "vida": [
+      "Se formó en el taller del pintor Ghirlandaio y después en el jardín de esculturas de Lorenzo de Médici, en Florencia. En 1496 se fue a Roma, donde talló la Piedad de San Pedro.",
+      "En 1505 el papa Julio II le encargó su tumba, un proyecto enorme que lo persiguió durante cuarenta años. Mientras tanto pintó la bóveda de la Capilla Sixtina, entre 1508 y 1512, y trabajó en Florencia para los Médici.",
+      "En 1534 se instaló para siempre en Roma. Allí pintó El Juicio Final y dirigió las obras de San Pedro durante diecisiete años. Murió pocos días antes de cumplir 89."
+    ],
+    "formacion": "De joven dibujó copiando a Giotto y a Masaccio, estudió la escultura antigua y practicó disecciones para conocer el cuerpo.",
+    "evolucion": "Sus primeras esculturas están muy pulidas. En las posteriores dejó partes sin terminar, como si la figura saliera del bloque de mármol. En la madurez se volcó más en la arquitectura, el dibujo y la poesía.",
+    "epoca": "Los papas y los Médici competían por los mejores artistas. Los desnudos de El Juicio Final, descubierto en 1541, provocaron un escándalo en una Iglesia que ya discutía su reforma.",
+    "creencias": {
+      "consta": "En su madurez vivió una fe cristiana muy personal, según el Metropolitan.",
+      "evidencias": [
+        "Compartió con la poeta Vittoria Colonna la idea de una relación directa con Dios.",
+        "Hacia 1540 ella le regaló un manuscrito con sus poemas espirituales. De esos años es la mayor parte de los poemas de él."
+      ],
+      "obra": "El Louvre recuerda que sus Esclavos se han leído como almas que quieren liberarse del cuerpo. Es una interpretación."
+    },
+    "legado": "Su influencia dio origen al Manierismo. En los siglos XVII y XVIII se prefirió a Rafael. Los románticos lo recuperaron, y Rodin lo tuvo como modelo.",
+    "donde": "El Louvre guarda dos Esclavos hechos para la tumba de Julio II. La Madonna está en la iglesia de Nuestra Señora de Brujas, el David en Florencia, y la Piedad y la Capilla Sixtina en el Vaticano.",
+    "reconocimientos": "Arquitecto jefe de San Pedro. Giorgio Vasari publicó su biografía en 1550, cuando aún vivía.",
+    "hitos": [
+      {
+        "anio": 1475,
+        "texto": "Nace en Caprese, cerca de Florencia."
+      },
+      {
+        "anio": 1487,
+        "texto": "Entra en el taller de Ghirlandaio."
+      },
+      {
+        "anio": 1496,
+        "texto": "Llega a Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1503,
+        "texto": "Empieza la Madonna de Brujas.",
+        "destacado": true,
+        "obra": "obra-041",
+        "aprox": true
+      },
+      {
+        "anio": 1505,
+        "texto": "Julio II le encarga su tumba.",
+        "destacado": true
+      },
+      {
+        "anio": 1508,
+        "texto": "Empieza a pintar la bóveda de la Capilla Sixtina.",
+        "destacado": true
+      },
+      {
+        "anio": 1513,
+        "texto": "Empieza el Esclavo moribundo.",
+        "destacado": true,
+        "obra": "obra-040",
+        "aprox": true
+      },
+      {
+        "anio": 1534,
+        "texto": "Se instala definitivamente en Roma."
+      },
+      {
+        "anio": 1541,
+        "texto": "Se descubre El Juicio Final.",
+        "destacado": true
+      },
+      {
+        "anio": 1545,
+        "texto": "Se termina la tumba de Julio II, más pequeña de lo previsto."
+      },
+      {
+        "anio": 1564,
+        "texto": "Muere en Roma."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Domenico Ghirlandaio",
+        "texto": "Pintor florentino en cuyo taller se formó."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Giotto y Masaccio",
+        "texto": "Copió sus pinturas cuando aprendía."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Rafael",
+        "texto": "Coincidieron en Florencia y en Roma.",
+        "artista": "rafael"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Tiziano",
+        "texto": "Se conocieron en Roma en 1545.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Sebastiano del Piombo",
+        "texto": "Pintor que usó dibujos suyos."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Marcello Venusti",
+        "texto": "Pintor muy cercano a él desde 1546."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Daniele da Volterra",
+        "texto": "Estuvo a su lado cuando murió."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Alonso Berruguete",
+        "texto": "Lo trató en Italia y siguió sus figuras.",
+        "artista": "berruguete"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Juan de Juni",
+        "texto": "Sus figuras recuerdan a las de Miguel Ángel.",
+        "artista": "juan-de-juni"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gian Lorenzo Bernini",
+        "texto": "Partió de su interés por el cuerpo humano.",
+        "artista": "bernini"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Auguste Rodin",
+        "texto": "Lo descubrió en Italia en 1876.",
+        "artista": "rodin"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pedro Pablo Rubens",
+        "artista": "rubens",
+        "texto": "Lo estudió en Roma."
+      }
+    ]
+  },
+  {
+    "artista": "juan-de-juni",
+    "vida": [
+      "Se sabe muy poco de sus primeros años. En 1533 ya trabajaba en León, donde participó en la decoración de San Marcos.",
+      "En 1540 enfermó en Salamanca y dictó un primer testamento. Ese mismo año se estableció en Valladolid. Allí peleó en los tribunales con Francisco Giralte por el retablo de la iglesia de La Antigua, y acabó haciéndolo él.",
+      "Se casó tres veces y tuvo varios hijos. Hizo su último testamento el 8 de abril de 1577, pocos días antes de morir."
+    ],
+    "formacion": "No hay documentos sobre su aprendizaje. Por su estilo se cree que se formó en Borgoña y que completó sus estudios en Italia.",
+    "evolucion": "Trabajó la madera, la piedra, el barro cocido y el alabastro. Mezcló el dramatismo de Borgoña con las anatomías de Miguel Ángel y del Laocoonte. Sus figuras giran sobre sí mismas y se envuelven en telas pesadas.",
+    "epoca": "Obispos y familias ricas de Castilla levantaban capillas para ser enterrados en ellas. De esos encargos salieron el Santo Entierro y la capilla de los Benavente, en Medina de Rioseco.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Casi todo lo que se conserva son encargos religiosos. Fue enterrado en el convento de Santa Catalina de Valladolid. Eso no basta para conocer su fe."
+    },
+    "legado": "Influyó en Gregorio Fernández, que en 1615 compró su casa y su taller. Con Berruguete se le considera fundador de la escuela de escultura de Valladolid.",
+    "donde": "En Valladolid, el Santo Entierro está en el Museo Nacional de Escultura; la Virgen de las Angustias, en su iglesia; y el retablo de La Antigua, en la catedral. La catedral de Segovia tiene otro Entierro.",
+    "reconocimientos": "Fue uno de los escultores más solicitados de Castilla. Las fuentes consultadas no mencionan títulos.",
+    "hitos": [
+      {
+        "anio": 1507,
+        "texto": "Nace en Joigny, en Borgoña.",
+        "aprox": true
+      },
+      {
+        "anio": 1533,
+        "texto": "Trabaja en León."
+      },
+      {
+        "anio": 1540,
+        "texto": "Dicta un testamento en Salamanca y se instala en Valladolid.",
+        "destacado": true
+      },
+      {
+        "anio": 1541,
+        "texto": "Empieza el Santo Entierro.",
+        "destacado": true,
+        "obra": "obra-035"
+      },
+      {
+        "anio": 1545,
+        "texto": "Contrata el retablo de La Antigua.",
+        "destacado": true
+      },
+      {
+        "anio": 1557,
+        "texto": "Contrata la capilla de los Benavente, en Medina de Rioseco."
+      },
+      {
+        "anio": 1561,
+        "texto": "Talla la Virgen de las Angustias después de este año.",
+        "destacado": true,
+        "obra": "obra-036",
+        "aprox": true
+      },
+      {
+        "anio": 1571,
+        "texto": "Hace otro Entierro de Cristo para la catedral de Segovia."
+      },
+      {
+        "anio": 1577,
+        "texto": "Muere en Valladolid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Miguel Ángel",
+        "texto": "Sus anatomías recuerdan a las del maestro florentino.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Claus Sluter",
+        "texto": "Escultor de la corte de Borgoña. De esa tradición viene su dramatismo."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Alonso Berruguete",
+        "texto": "El otro gran escultor de Valladolid.",
+        "artista": "berruguete"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francisco Giralte",
+        "texto": "Escultor con el que pleiteó por el retablo de La Antigua."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gregorio Fernández",
+        "texto": "Compró su casa y su taller en 1615.",
+        "artista": "gregorio-fernandez"
+      }
+    ]
+  },
+  {
+    "artista": "berruguete",
+    "vida": [
+      "Su padre, el pintor Pedro Berruguete, murió en 1504. Poco después Alonso viajó a Italia. Vivió allí hasta 1518, sobre todo en Florencia, y trató a Miguel Ángel.",
+      "Volvió a España como pintor del rey, el futuro Carlos V. Hacia 1522 se instaló en Valladolid, donde también trabajó como escribano del tribunal de la ciudad. El retablo de San Benito el Real le ocupó de 1526 a 1533.",
+      "Más tarde talló sillas para el coro de la catedral de Toledo. Compró un señorío, Ventosa de la Cuesta, y en 1560 aseguró la herencia de su hijo mayor. Murió en Toledo cuando acababa la tumba del cardenal Tavera."
+    ],
+    "formacion": "Empezó con su padre. En Italia estudió la Capilla Sixtina y participó en un concurso para copiar el Laocoonte, la escultura antigua descubierta en Roma en 1506.",
+    "evolucion": "En Italia pintó sobre todo. En España se dedicó más a la escultura en madera, con figuras alargadas, posturas inestables y rostros que gritan. Un taller grande daba el oro y el color. Terminó su carrera con un sepulcro de mármol.",
+    "epoca": "Los monasterios y las catedrales de Castilla encargaban retablos enormes. Unían escultura, pintura y arquitectura, y en cada uno trabajaban tallistas, doradores y pintores.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Sus grandes obras son encargos de la Iglesia. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "El Greco, que llegó a Toledo menos de veinte años después de su muerte, elogió su pintura, su escultura y su arquitectura.",
+    "donde": "Lo que queda del retablo de San Benito está en el Museo Nacional de Escultura de Valladolid. En Toledo se conservan la sillería de la catedral y la tumba del cardenal Tavera.",
+    "reconocimientos": "Pintor del rey en 1518. El portugués Francisco de Holanda lo llamó una de las «águilas» del arte moderno.",
+    "hitos": [
+      {
+        "anio": 1488,
+        "texto": "Nace en Paredes de Nava, Palencia.",
+        "aprox": true
+      },
+      {
+        "anio": 1506,
+        "texto": "Viaja a Italia.",
+        "destacado": true,
+        "aprox": true
+      },
+      {
+        "anio": 1518,
+        "texto": "Vuelve a España y es nombrado pintor del rey.",
+        "destacado": true
+      },
+      {
+        "anio": 1522,
+        "texto": "Se instala en Valladolid.",
+        "aprox": true
+      },
+      {
+        "anio": 1526,
+        "texto": "Empieza el retablo de San Benito, con el Sacrificio de Isaac.",
+        "destacado": true,
+        "obra": "obra-039"
+      },
+      {
+        "anio": 1526,
+        "texto": "Para el mismo retablo talla San Sebastián.",
+        "destacado": true,
+        "obra": "obra-038",
+        "aprox": true
+      },
+      {
+        "anio": 1533,
+        "texto": "Termina el retablo."
+      },
+      {
+        "anio": 1539,
+        "texto": "Trabaja en la sillería de la catedral de Toledo.",
+        "destacado": true
+      },
+      {
+        "anio": 1554,
+        "texto": "Empieza la tumba del cardenal Tavera."
+      },
+      {
+        "anio": 1561,
+        "texto": "Muere en Toledo."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pedro Berruguete",
+        "texto": "Su padre, pintor."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Miguel Ángel",
+        "texto": "Lo trató en Italia y copió posturas de la Capilla Sixtina.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Donatello",
+        "texto": "Su Abraham e Isaac de Florencia se parece al de Berruguete."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Juan de Juni",
+        "texto": "El otro gran escultor de Valladolid.",
+        "artista": "juan-de-juni"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Francisco Giralte",
+        "texto": "Escultor de su círculo."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Manuel Álvarez",
+        "texto": "Escultor de su círculo."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "El Greco",
+        "texto": "Admiró su obra en Toledo.",
+        "artista": "el-greco"
+      }
+    ]
+  },
+  {
+    "artista": "gregorio-fernandez",
+    "vida": [
+      "Nació en Sarria, Lugo. El Prado sitúa su llegada a Valladolid en 1605, y otros estudios, hacia 1600. Trabajó con el escultor Francisco del Rincón y, al morir este en 1608, fue tutor de su hijo Manuel.",
+      "En 1605 se casó con María Pérez. Tuvieron un hijo, que murió con cuatro años, y una hija, Damiana. En 1615 compró la casa y el taller que habían sido de Juan de Juni.",
+      "Desde 1624 sufrió enfermedades cada vez más graves. Murió el 22 de enero de 1636."
+    ],
+    "formacion": "Aprendió con Francisco del Rincón. La Gran Enciclopèdia Catalana cita también a Pompeo Leoni como maestro.",
+    "evolucion": "Empezó con figuras elegantes y equilibradas. Después buscó un gran realismo: ojos de vidrio, uñas de asta, heridas y lágrimas. Diseñaba y modelaba, los ayudantes tallaban, y él solía reservarse la cabeza y las manos.",
+    "epoca": "Entre 1601 y 1606 Valladolid fue la capital de la monarquía española. Las cofradías encargaban pasos para sacarlos a la calle en Semana Santa.",
+    "creencias": {
+      "consta": "Las fuentes lo describen como un hombre muy devoto y caritativo.",
+      "evidencias": [
+        "Se cuenta que rezaba, ayunaba y hacía penitencia antes de empezar una imagen. Su biógrafo Antonio Palomino lo llamó «venerable».",
+        "Perteneció a varias cofradías de Valladolid.",
+        "En 1622 compró una sepultura en el convento del Carmen Calzado, donde fue enterrado."
+      ],
+      "obra": "Trabajó casi siempre para la Iglesia, las cofradías y las órdenes religiosas."
+    },
+    "legado": "Sus modelos de Cristo yacente, de Cristo atado a la columna y de Inmaculada se imitaron por toda Castilla, el norte de España y Galicia. Sus pasos siguen saliendo en la Semana Santa de Valladolid.",
+    "donde": "El Museo Nacional de Escultura de Valladolid reúne muchas obras suyas, entre ellas el Cristo yacente que deposita el Prado. Hay otras en iglesias de Valladolid, Nava del Rey, Plasencia y El Pardo.",
+    "reconocimientos": "Trabajó para el duque de Lerma, Felipe III y Felipe IV. Las fuentes consultadas no mencionan títulos.",
+    "hitos": [
+      {
+        "anio": 1576,
+        "texto": "Nace en Sarria, Lugo."
+      },
+      {
+        "anio": 1605,
+        "texto": "Está documentado en Valladolid. Se casa con María Pérez.",
+        "destacado": true
+      },
+      {
+        "anio": 1606,
+        "texto": "Talla un Cristo yacente para Lerma."
+      },
+      {
+        "anio": 1614,
+        "texto": "Talla el Cristo yacente de El Pardo.",
+        "destacado": true
+      },
+      {
+        "anio": 1615,
+        "texto": "Compra la casa y el taller de Juan de Juni."
+      },
+      {
+        "anio": 1616,
+        "texto": "Hace la Piedad que hoy está en Valladolid."
+      },
+      {
+        "anio": 1619,
+        "texto": "Talla el Cristo atado a la columna.",
+        "destacado": true,
+        "aprox": true
+      },
+      {
+        "anio": 1625,
+        "texto": "Empieza el Cristo yacente que conserva el Museo Nacional de Escultura.",
+        "destacado": true,
+        "obra": "obra-037",
+        "aprox": true
+      },
+      {
+        "anio": 1636,
+        "texto": "Muere en Valladolid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Francisco del Rincón",
+        "texto": "Escultor de Valladolid con el que se formó."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Juan de Juni",
+        "texto": "Estudió sus esculturas y compró su taller.",
+        "artista": "juan-de-juni"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Pompeo Leoni",
+        "texto": "Escultor de la corte."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Diego Valentín Díaz",
+        "texto": "Pintor que dio color a algunas de sus tallas."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Luis Fernández de la Vega",
+        "texto": "Trabajó en su taller en la década de 1620."
+      }
+    ]
+  },
+  {
+    "artista": "bernini",
+    "vida": [
+      "Nació en Nápoles y se formó en Roma con su padre, el escultor Pietro Bernini. El cardenal Scipione Borghese le encargó varias esculturas para su villa, y con ellas se convirtió en el escultor más famoso de Italia.",
+      "Desde 1623 trabajó para el papa Urbano VIII. Hizo el baldaquino de San Pedro y otras obras para la basílica. Después diseñó la plaza y sus columnatas para Alejandro VII.",
+      "En 1665 viajó a Francia, llamado por Luis XIV. Sus planos para el Louvre fueron rechazados, pero dejó un busto del rey. Se casó con Caterina Tezio y tuvo once hijos. Murió en Roma con 81 años."
+    ],
+    "formacion": "Aprendió en el taller de su padre, con el que hizo sus primeras obras. Estudió también a Miguel Ángel.",
+    "evolucion": "Sus primeras figuras se entrelazan a la manera del Manierismo. En la década de 1620 eligió el instante más intenso de cada historia, como en Apolo y Dafne o David. Más tarde unió escultura, arquitectura y pintura en un solo espectáculo, y se apoyó cada vez más en sus ayudantes.",
+    "epoca": "Los papas querían que Roma mostrara el poder de la Iglesia católica. Iglesias, plazas y fuentes se llenaron de escultura. Bernini diseñó también decorados para el teatro.",
+    "creencias": {
+      "consta": "Era un católico muy devoto.",
+      "evidencias": [
+        "Iba a misa todos los días durante sus últimos cuarenta años y comulgaba dos veces por semana, según la historiadora Judith Hook.",
+        "Practicaba los Ejercicios espirituales de san Ignacio y era amigo del jesuita Giovanni Paolo Oliva."
+      ],
+      "obra": "El éxtasis de santa Teresa es una de sus obras religiosas más conocidas."
+    },
+    "legado": "Ayudó a dar forma al Barroco, y su manera de unir las artes abrió camino a los artistas posteriores.",
+    "donde": "La Galería Borghese y la basílica de San Pedro, en Roma. El Metropolitan tiene la Bacanal, y la National Gallery de Washington, el busto de Francesco Barberini.",
+    "reconocimientos": "Escultor y arquitecto de los papas durante más de medio siglo.",
+    "hitos": [
+      {
+        "anio": 1598,
+        "texto": "Nace en Nápoles."
+      },
+      {
+        "anio": 1616,
+        "texto": "Trabaja con su padre en la Bacanal.",
+        "destacado": true,
+        "obra": "obra-042",
+        "aprox": true
+      },
+      {
+        "anio": 1622,
+        "texto": "Empieza Apolo y Dafne.",
+        "destacado": true
+      },
+      {
+        "anio": 1623,
+        "texto": "Hace el busto de Francesco Barberini.",
+        "destacado": true,
+        "obra": "obra-043",
+        "aprox": true
+      },
+      {
+        "anio": 1623,
+        "texto": "Empieza el baldaquino de San Pedro.",
+        "destacado": true
+      },
+      {
+        "anio": 1647,
+        "texto": "Empieza El éxtasis de santa Teresa.",
+        "destacado": true
+      },
+      {
+        "anio": 1648,
+        "texto": "Empieza la Fuente de los Cuatro Ríos."
+      },
+      {
+        "anio": 1656,
+        "texto": "Diseña la plaza de San Pedro.",
+        "destacado": true
+      },
+      {
+        "anio": 1665,
+        "texto": "Viaja a Francia y retrata a Luis XIV."
+      },
+      {
+        "anio": 1680,
+        "texto": "Muere en Roma."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pietro Bernini",
+        "texto": "Su padre, escultor."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Miguel Ángel",
+        "texto": "Amplió su interés por el cuerpo humano.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francesco Borromini",
+        "texto": "Arquitecto y rival suyo en Roma."
+      }
+    ]
+  },
+  {
+    "artista": "thorvaldsen",
+    "vida": [
+      "Su padre, islandés, tallaba adornos para barcos. Entró en la Academia de Copenhague con once años y ganó una beca para ir a Italia.",
+      "Llegó a Roma el 8 de marzo de 1797, día que celebraba como su «cumpleaños romano». Estaba a punto de volver sin dinero cuando el coleccionista Thomas Hope le encargó, en 1803, el Jasón en mármol. Tardó veinticinco años en entregarlo.",
+      "Trabajó para el papa, para Napoleón y para varias casas reales. En 1838 regresó a Dinamarca. Murió de un fallo del corazón en el Teatro Real de Copenhague, mientras sonaba la obertura."
+    ],
+    "formacion": "Se formó en la Real Academia de Bellas Artes de Copenhague. En Roma lo aconsejó el arqueólogo danés Georg Zoëga.",
+    "evolucion": "Con el Jasón encontró su estilo: figuras serenas, que miran a la escultura antigua. Modelaba en barro, pasaba la figura a yeso, y sus ayudantes hacían buena parte de la talla en mármol.",
+    "epoca": "Roma atraía a artistas y coleccionistas de toda Europa. Las guerras de Napoleón complicaron los envíos a Inglaterra y retrasaron encargos como el Jasón.",
+    "creencias": {
+      "consta": "Era luterano.",
+      "evidencias": [
+        "Cuando el cardenal Consalvi le encargó en 1823 la tumba del papa Pío VII, se discutió si un luterano debía hacer una obra para la basílica de San Pedro.",
+        "El monumento se inauguró en 1831."
+      ],
+      "obra": "Esculpió también el Cristo y los doce apóstoles de la iglesia de Nuestra Señora de Copenhague."
+    },
+    "legado": "Por su taller pasaron escultores de muchos países, como el danés Bissen y el británico John Gibson.",
+    "donde": "El Thorvaldsens Museum de Copenhague guarda el conjunto de su obra, con Jasón y Ganimedes. Él está enterrado en el patio. También hay obras suyas en el Louvre, el Metropolitan y el Hermitage.",
+    "reconocimientos": "Miembro de la Academia de San Lucas de Roma desde 1808 y presidente en 1827. Dirigió la Academia de Copenhague desde 1833. Es la única persona nombrada ciudadano de honor de Copenhague.",
+    "hitos": [
+      {
+        "anio": 1770,
+        "texto": "Nace en Copenhague."
+      },
+      {
+        "anio": 1781,
+        "texto": "Entra en la Academia de Copenhague."
+      },
+      {
+        "anio": 1797,
+        "texto": "Llega a Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1801,
+        "texto": "Destruye su primer Jasón porque no puede pagar el yeso."
+      },
+      {
+        "anio": 1803,
+        "texto": "Thomas Hope le encarga Jasón con el vellocino de oro.",
+        "destacado": true,
+        "obra": "obra-033"
+      },
+      {
+        "anio": 1808,
+        "texto": "Ingresa en la Academia de San Lucas."
+      },
+      {
+        "anio": 1817,
+        "texto": "Talla Ganimedes con el águila de Júpiter.",
+        "destacado": true,
+        "obra": "obra-034"
+      },
+      {
+        "anio": 1831,
+        "texto": "Se inaugura la tumba de Pío VII en San Pedro.",
+        "destacado": true
+      },
+      {
+        "anio": 1838,
+        "texto": "Regresa a Dinamarca."
+      },
+      {
+        "anio": 1844,
+        "texto": "Muere en Copenhague."
+      },
+      {
+        "anio": 1848,
+        "texto": "Abre su museo."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Antonio Canova",
+        "texto": "El otro gran escultor de la Roma de su tiempo. Lo propuso para la Academia de San Lucas en 1808.",
+        "artista": "canova"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Georg Zoëga",
+        "texto": "Arqueólogo danés que lo aconsejó en Roma."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Herman Wilhelm Bissen",
+        "texto": "Escultor danés. Trabajó con él entre 1824 y 1834."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "John Gibson",
+        "texto": "Escultor británico, aprendiz suyo desde 1822."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Pietro Galli",
+        "texto": "Escultor de su taller durante unos veinte años."
+      }
+    ]
+  },
+  {
+    "artista": "rodin",
+    "vida": [
+      "Nació en París en una familia modesta. Lo rechazaron tres veces en la Escuela de Bellas Artes. Durante años se ganó la vida modelando adornos para otros, sobre todo para Carrier-Belleuse, en París y en Bruselas.",
+      "En 1876 viajó a Italia y descubrió a Miguel Ángel. La edad del bronce pareció tan real que lo acusaron de haber sacado el molde de una persona. En 1880 el Estado compró esa obra y le encargó La puerta del Infierno.",
+      "Camille Claudel fue su ayudante, su modelo y su pareja hasta comienzos de la década de 1890. En 1916 donó su obra a Francia. En 1917 se casó con Rose Beuret, su compañera desde 1864. Ella murió dos semanas después, y él, en noviembre."
+    ],
+    "formacion": "Estudió en la Petite École de París entre 1854 y 1857. Aprendió anatomía con el escultor Antoine-Louis Barye.",
+    "evolucion": "Empezó con figuras decorativas. Tras el viaje a Italia modeló desnudos llenos de tensión. Sacó figuras de La puerta del Infierno para convertirlas en obras independientes, como El pensador. Más tarde trabajó con fragmentos, manos y torsos.",
+    "epoca": "Francia levantaba monumentos a sus grandes hombres. Se esperaban héroes solemnes, y Rodin les dio dudas y gestos reales. Por eso algunos encargos, como el Balzac, fueron rechazados.",
+    "creencias": {
+      "consta": "De joven pasó unos cinco meses en una congregación católica. No consta en qué creía después.",
+      "evidencias": [
+        "Su hermana Maria, novicia, murió en diciembre de 1862. Él entró entonces en la congregación del padre Pedro Julián Eymard, con el nombre de hermano Agustín.",
+        "En 1863 modeló un busto de Eymard. Después dejó la congregación y volvió a la escultura."
+      ],
+      "obra": "La mano de Dios compara la creación divina con el trabajo del escultor."
+    },
+    "legado": "Antoine Bourdelle, François Pompon y Jules Desbois trabajaron con él antes de hacerse conocidos. Su donación dio origen al Museo Rodin, abierto en 1919.",
+    "donde": "El Museo Rodin de París y su casa de Meudon. El Cleveland Museum of Art tiene un Pensador, y el Metropolitan, La mano de Dios.",
+    "reconocimientos": "En 1900 expuso unas ciento cincuenta obras en un pabellón propio, junto a la Exposición Universal. En 1912 el Metropolitan abrió una sala dedicada a él.",
+    "hitos": [
+      {
+        "anio": 1840,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1854,
+        "texto": "Entra en la Petite École."
+      },
+      {
+        "anio": 1862,
+        "texto": "Muere su hermana Maria y entra en una congregación religiosa."
+      },
+      {
+        "anio": 1864,
+        "texto": "Empieza a trabajar para Carrier-Belleuse. Conoce a Rose Beuret."
+      },
+      {
+        "anio": 1876,
+        "texto": "Viaja a Italia y descubre a Miguel Ángel.",
+        "destacado": true
+      },
+      {
+        "anio": 1877,
+        "texto": "La edad del bronce causa un escándalo."
+      },
+      {
+        "anio": 1880,
+        "texto": "Recibe el encargo de La puerta del Infierno. Modela El pensador.",
+        "destacado": true,
+        "obra": "obra-044"
+      },
+      {
+        "anio": 1885,
+        "texto": "Calais le encarga Los burgueses de Calais.",
+        "destacado": true
+      },
+      {
+        "anio": 1895,
+        "texto": "Modela La mano de Dios.",
+        "destacado": true,
+        "obra": "obra-045",
+        "aprox": true
+      },
+      {
+        "anio": 1900,
+        "texto": "Expone en su propio pabellón en París.",
+        "destacado": true
+      },
+      {
+        "anio": 1916,
+        "texto": "Dona su obra a Francia.",
+        "destacado": true
+      },
+      {
+        "anio": 1917,
+        "texto": "Muere en Meudon."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Antoine-Louis Barye",
+        "texto": "Le enseñó anatomía."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Albert-Ernest Carrier-Belleuse",
+        "texto": "Escultor para el que trabajó muchos años."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Miguel Ángel",
+        "texto": "Su gran modelo desde el viaje a Italia.",
+        "artista": "miguel-angel"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Claude Monet",
+        "texto": "Expusieron juntos en 1889."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Camille Claudel",
+        "texto": "Escultora. Trabajó en su taller desde 1884."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Antoine Bourdelle",
+        "texto": "Ayudante suyo antes de ser un escultor famoso."
+      }
+    ]
+  }
+]

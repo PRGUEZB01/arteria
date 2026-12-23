@@ -1,0 +1,33 @@
+# Fabrica el archivo instalable de Android y lo deja en la página «Releases» del proyecto.
+# Se lanza a mano: Actions > Android > Run workflow.
+name: Android
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm run validar
+      - run: npx expo prebuild --platform android --no-install
+      # Solo procesadores de móviles y tabletas reales: el archivo pesa mucho menos.
+      - run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+        working-directory: android
+      - run: |
+          version=$(node -p "require('./app.json').expo.version")
+          mv android/app/build/outputs/apk/release/app-release.apk ARTERIA.apk
+          gh release delete "v$version" --cleanup-tag --yes || true
+          gh release create "v$version" ARTERIA.apk --title "ARTÉRIA $version" --notes "Archivo instalable para Android 7 o posterior."
+        env:
+          GH_TOKEN: ${{ github.token }}

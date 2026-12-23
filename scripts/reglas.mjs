@@ -1,0 +1,144 @@
+// Reglas que debe cumplir una obra para poder aparecer en ARTÉRIA.
+export const LICENCIAS = ['Dominio público', 'CC0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'];
+export const CATEGORIAS = ['retratos', 'paisajismo', 'esculturas', 'pintura-clasica'];
+const LADO_MINIMO = 700;
+
+const esWeb = (u) => typeof u === 'string' && u.startsWith('https://');
+
+/** Devuelve la lista de errores de una obra. Vacía significa que es correcta. */
+export function revisar(obra, imagen, artistas, ficha, fuentes = 0) {
+  const e = [];
+  if (!obra.titulo) e.push('falta el título');
+  if (!artistas.has(obra.artista)) e.push(`el artista «${obra.artista}» no existe`);
+  if (!CATEGORIAS.includes(obra.categoria)) e.push(`categoría desconocida: ${obra.categoria}`);
+  if (!obra.museo) e.push('falta el museo');
+  if (obra.estado === 'contrastada' && !esWeb(obra.ficha_museo)) e.push('está contrastada pero no enlaza la ficha del museo');
+
+  if (obra.estado === 'contrastada') {
+    if (!ficha) e.push('se muestra en la app pero no tiene ficha');
+    else
+      for (const parte of ['descripcion', 'contexto', 'interpretacion', 'curiosidad'])
+        if (!ficha[parte]) e.push(`a la ficha le falta: ${parte}`);
+    if (!fuentes) e.push('no tiene ninguna fuente');
+  }
+
+  if (!imagen) return [...e, 'no tiene imagen registrada'];
+  return [...e, ...revisarImagen(imagen, obra.categoria === 'esculturas')];
+}
+
+/** Derechos y calidad de una fotografía, sea de una obra o del retrato de un artista. */
+export function revisarImagen(imagen, pideFotografo = false) {
+  const e = [];
+  if (imagen.origen !== 'obra autentica') e.push('la imagen no es una reproducción de la obra auténtica');
+  if (!LICENCIAS.includes(imagen.licencia)) e.push(`licencia no admitida: ${imagen.licencia ?? 'sin licencia'}`);
+  if (!esWeb(imagen.url_licencia)) e.push('falta el enlace a la licencia');
+  if (!esWeb(imagen.web_origen)) e.push('falta la web de origen de la foto');
+  if (!imagen.fecha_verificacion) e.push('falta la fecha de verificación');
+  if ((imagen.licencia?.startsWith('CC BY') || pideFotografo) && !imagen.autor_fotografia) e.push('falta el autor de la fotografía');
+  if (Math.min(imagen.ancho ?? 0, imagen.alto ?? 0) < LADO_MINIMO) e.push('la imagen es demasiado pequeña');
+  return e;
+}
+
+/** Frase obligatoria cuando ninguna fuente fiable habla de las creencias de un artista. */
+export const SIN_DATOS = 'No consta información suficiente sobre sus creencias personales.';
+export const RELACIONES = ['maestro', 'influencia', 'contemporaneo', 'discipulo', 'influyo'];
+/** Cada relación, vista desde el otro lado. */
+export const INVERSA = {
+  maestro: 'discipulo',
+  discipulo: 'maestro',
+  influencia: 'influyo',
+  influyo: 'influencia',
+  contemporaneo: 'contemporaneo',
+};
+const LECTURA = ['nombre', 'nacionalidad', 'profesion', 'movimiento', 'periodo', 'resumen', 'importancia'];
+const BLOQUES = ['formacion', 'evolucion', 'epoca', 'legado', 'donde'];
+
+/** Revisa a un artista que se muestra en la app. La biografía completa es opcional. */
+export function revisarArtista(artista, bio, fuentes, { artistas, obras }) {
+  const e = LECTURA.filter((c) => !artista[c]).map((c) => `falta: ${c}`);
+  if (!fuentes) e.push('no tiene ninguna fuente');
+  if (!bio) return e;
+
+  if (fuentes < 2) e.push('una biografía completa necesita al menos dos fuentes');
+  if (!bio.vida?.length) e.push('falta la vida');
+  e.push(...BLOQUES.filter((c) => !bio[c]).map((c) => `a la biografía le falta: ${c}`));
+
+  const { consta, evidencias = [] } = bio.creencias ?? {};
+  if (!consta) e.push('faltan las creencias');
+  else if (consta !== SIN_DATOS && !evidencias.length) e.push('habla de creencias sin aportar pruebas');
+
+  const hitos = bio.hitos ?? [];
+  if (hitos.length < 2) e.push('la cronología está vacía');
+  if (hitos.some((h, i) => i && h.anio < hitos[i - 1].anio)) e.push('la cronología está desordenada');
+  if (hitos[0]?.anio !== artista.nacimiento.anio) e.push('el primer hito no coincide con el nacimiento');
+  if (!hitos.some((h) => h.anio === artista.fallecimiento.anio)) e.push('la cronología no coincide con la muerte');
+  for (const h of hitos) if (h.obra && !obras.has(h.obra)) e.push(`un hito enlaza una obra que no se muestra: ${h.obra}`);
+  for (const r of bio.relaciones ?? []) {
+    if (!RELACIONES.includes(r.tipo)) e.push(`relación desconocida: ${r.tipo}`);
+    if (r.artista && !artistas.has(r.artista)) e.push(`una relación enlaza a un artista que no se muestra: ${r.artista}`);
+    if (r.obra && !obras.has(r.obra)) e.push(`una relación enlaza una obra que no se muestra: ${r.obra}`);
+    if (!r.nombre || !r.texto) e.push('una relación no explica qué los une');
+  }
+  return e;
+}
+
+/** Relaciones entre artistas de la app: tienen que constar en las dos fichas y cuadrar con sus fechas. */
+export function revisarRelaciones(biografias, artistas) {
+  const e = [];
+  for (const [id, bio] of biografias)
+    for (const r of bio.relaciones ?? []) {
+      const otro = r.artista && artistas.get(r.artista);
+      if (!otro) {
+        const suyo = [...artistas.values()].find((a) => a.nombre === r.nombre);
+        if (suyo) e.push(`${id}: ${r.nombre} tiene ficha y no está enlazado`);
+        continue;
+      }
+      if (r.nombre !== otro.nombre) e.push(`${id}: el nombre «${r.nombre}» no es el de la ficha enlazada`);
+      const vuelta =
+        biografias
+          .get(r.artista)
+          ?.relaciones.filter((x) => x.artista === id)
+          .map((x) => x.tipo) ?? [];
+      if (!vuelta.length) e.push(`${id}: su relación con ${r.artista} no consta en la otra ficha`);
+      // Pueden ser a la vez contemporáneos e influirse, pero nunca maestro en las dos fichas.
+      else if (r.tipo !== 'contemporaneo' && !vuelta.some((t) => t === INVERSA[r.tipo] || t === 'contemporaneo'))
+        e.push(`${id}: su relación con ${r.artista} se contradice con la otra ficha`);
+      const yo = artistas.get(id);
+      const [antes, despues] = ['maestro', 'influencia'].includes(r.tipo) ? [otro, yo] : [yo, otro];
+      if (r.tipo === 'contemporaneo') {
+        if (yo.nacimiento.anio > otro.fallecimiento.anio || otro.nacimiento.anio > yo.fallecimiento.anio)
+          e.push(`${id}: no coincidió en vida con ${r.artista}`);
+      } else if (antes.nacimiento.anio > despues.fallecimiento.anio) e.push(`${id}: las fechas no cuadran con ${r.artista}`);
+    }
+  return e;
+}
+
+/** Cada texto del catálogo tiene que estar en un grupo, y solo en uno, para que los filtros no dejen obras fuera. */
+export function revisarGrupos(grupos, textos) {
+  const e = [];
+  for (const t of new Set(textos)) {
+    const n = grupos.filter((g) => g.en_catalogo.includes(t)).length;
+    if (n !== 1) e.push(`«${t}» está en ${n} grupos`);
+  }
+  for (const g of grupos) if (!g.en_catalogo.some((t) => textos.includes(t))) e.push(`${g.id}: ninguna obra lo usa`);
+  return e;
+}
+
+/** La música solo se comparte, nunca se vende: por eso admite además la licencia no comercial sin cambios. */
+const LICENCIAS_MUSICA = ['Dominio público', 'CC0 1.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'];
+const SIN_CAMBIOS = 'CC BY-NC-ND 3.0';
+
+/** Revisa una grabación. `compositores` es el conjunto de identificadores que existen. */
+export function revisarPieza(p, compositores) {
+  const e = ['obra', 'parte', 'interprete', 'fuente', 'cambios', 'fecha_verificacion'].filter((c) => !p[c]).map((c) => `falta: ${c}`);
+  if (!compositores.has(p.compositor)) e.push(`el compositor «${p.compositor}» no existe`);
+  if (![...LICENCIAS_MUSICA, SIN_CAMBIOS].includes(p.licencia)) e.push(`licencia no admitida: ${p.licencia ?? 'sin licencia'}`);
+  if (p.licencia?.startsWith('CC') && !esWeb(p.licencia_url)) e.push('falta el enlace a la licencia');
+  if (!esWeb(p.fuente_url)) e.push('falta la web de origen');
+  if (p.licencia === SIN_CAMBIOS && !p.cambios?.startsWith('Solo se ha reducido el tamaño'))
+    e.push('su licencia no permite modificar la grabación');
+  if (!(p.segundos > 0)) e.push('falta la duración');
+  const marcas = [...(p.partes ?? []).map((x) => x.segundo), p.termina ?? p.segundos];
+  if (marcas.some((m, i) => m > p.segundos || (i && m <= marcas[i - 1]))) e.push('los tiempos de sus partes no cuadran');
+  return e;
+}
