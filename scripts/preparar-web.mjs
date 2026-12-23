@@ -41,6 +41,10 @@ const cabecera = `
       url ? `\n    <meta property="og:url" content="${url}/" />\n    <meta property="og:image" content="${url}/portada.jpg" />` : ''
     }
     <script>
+      addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        window.ofertaInstalar = e;
+      });
       if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('${base}/sin-conexion.js'));
     </script>
   </head>`;

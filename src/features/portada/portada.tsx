@@ -18,7 +18,7 @@ export function Portada({ ancho, alto }: Hueco) {
   const apaisado = ancho > alto;
   const columnas = apaisado ? 4 : 2;
   const w = Math.min((ancho - 76) / columnas - 14, apaisado ? 210 : 190);
-  const altoUtil = alto - (apaisado ? 150 : 250);
+  const altoUtil = alto - (apaisado ? 150 : 288);
   const h = Math.max(70, Math.min(w * 1.25, altoUtil / (4 / columnas) - 62));
   return (
     <View style={estilos.centro}>

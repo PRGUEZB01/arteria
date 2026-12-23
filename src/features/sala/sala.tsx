@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ObraCompleta } from '@/data/tipos';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { recoger } from '@/features/contemplar/memoria';
+import { BotonInstalar } from '@/features/instalar/boton-instalar';
 import { Altavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
 import { useAmbiental } from '@/ui/ambiental';
@@ -208,6 +209,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
           <View style={[estilos.ojo, { top: margen.top + 7 }]}>
             <BotonContemplar obra={estancias[actual]?.obra?.id ?? estancias.find((e) => e.obra)?.obra?.id ?? ''} sala={sala} />
           </View>
+          {sala === 'todas' && actual === 0 && <BotonInstalar arriba={margen.top} />}
           <Altavoz alto={alto} altoSuelo={altoSuelo} abajo={margen.bottom} ancha={vista >= 900} />
           <AccionesObra obra={estancias[actual]?.obra} juntas={vista >= 900} abajo={margen.bottom + 21} />
           {vista >= 900 && (

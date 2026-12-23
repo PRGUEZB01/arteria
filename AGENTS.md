@@ -18,6 +18,7 @@
 - La app es gratuita, de solo consulta y sin cuentas de usuario.
 - Si una página del Prado pide comprobar que no eres un robot, no se intenta pasar: se busca el dato en otra fuente fiable.
 - Fuente prioritaria: Museo del Prado. Después Wikimedia Commons, Europeana, The Met, Art Institute of Chicago y otros.
+- La forma de repartir la app es la web de Vercel, que se actualiza al subir cambios a `main`. El botón «Llévala en tu móvil» (`src/features/instalar`) solo sale en la entrada, en un móvil y si aún no está instalada.
 - Ambiente: la app no enseña temas burocráticos ni informáticos. Nada de licencias, dominio público, tamaños de archivo o avisos técnicos en salas, fichas, visor ni música. Las licencias que obligan a citarse están solo en la pantalla «Créditos», y la lista completa en `CREDITOS.md`. El nombre ARTÉRIA y el lema no se ven en ninguna pantalla.
 - Aspecto: pared azul oscuro, un foco por obra, marco dorado para pintura y pedestal para escultura. Los colores y letras salen de `src/ui/tema.ts`.
 - Las pantallas leen los datos solo a través de `src/data/catalogo.ts` y, para la música, `src/data/musica.ts`.

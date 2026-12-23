@@ -145,3 +145,9 @@ export const IconoPiezaSiguiente = (p: Props) => (
     <Path d="M18.5 5.5V18.5" />
   </Icono>
 );
+export const IconoMovil = (p: Props) => (
+  <Icono {...p}>
+    <Rect x={6.5} y={2.5} width={11} height={19} rx={2} />
+    <Path d="M12 7V14M9 11.2L12 14.2L15 11.2M10.5 18.3H13.5" />
+  </Icono>
+);

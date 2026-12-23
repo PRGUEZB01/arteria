@@ -60,7 +60,7 @@ export default function Raiz() {
             <Stack.Screen name="mi-sala/[id]" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="elegir/[sala]" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="contemplar/[obra]" options={{ animation: 'fade', contentStyle: { backgroundColor: '#000' } }} />
-            {['visor/[id]', 'guardar/[obra]', 'compartir/[obra]', 'filtrar/[campo]', 'musica'].map((nombre) => (
+            {['visor/[id]', 'guardar/[obra]', 'compartir/[obra]', 'filtrar/[campo]', 'musica', 'instalar'].map((nombre) => (
               <Stack.Screen key={nombre} name={nombre} options={{ presentation: 'transparentModal', animation: 'fade' }} />
             ))}
           </Stack>

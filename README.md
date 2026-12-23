@@ -42,7 +42,7 @@ Para verla en un móvil con Expo Go: `npm start` y escanea el código.
 
 ## Tenerla en el móvil
 
-**Desde la web (Android y iPhone).** Abre la dirección de la web y añádela a la pantalla de inicio:
+**Desde la web (Android y iPhone).** Abre la dirección de la web y toca «Llévala en tu móvil», arriba a la izquierda en la entrada. También se puede hacer desde el menú del navegador:
 
 - Android, con Chrome: menú de los tres puntos y «Instalar aplicación».
 - iPhone, con Safari: botón de compartir y «Añadir a pantalla de inicio».
