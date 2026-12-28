@@ -37,6 +37,7 @@ Para verla en un móvil con Expo Go: `npm start` y escanea el código.
 - `src/app/`: pantallas y navegación.
 - `src/features/`: la sala, la galería con su buscador, las fichas, las relaciones, la música, el visor y la parte personal.
 - `src/ui/`: marco, foco, pedestal, colores y letras.
+- `scripts/marcos.py`, `scripts/fuego.py` y `scripts/luz.py`: tallan los marcos y calculan el fuego y las luces.
 - `src/data/`: único acceso a los datos. `busqueda.ts` es el buscador y `guardado.ts` lee y escribe lo que cada persona guarda en su dispositivo.
 - `ARTERIA_seleccion_60_obras.html`: catálogo para revisar la selección.
 

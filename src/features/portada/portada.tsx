@@ -12,7 +12,7 @@ interface Hueco {
   alto: number;
 }
 
-const GROSOR = 11;
+const GROSOR = 13;
 
 /** Entrada de la casa: las cuatro salas. Sin nombre ni lema, por deseo expreso. */
 export function Portada({ ancho, alto }: Hueco) {
@@ -57,7 +57,7 @@ export function SeccionMusica({ ancho, alto }: Hueco) {
   const h = Math.round(w * (alto < 480 ? 0.5 : 0.78));
   return (
     <View style={estilos.centro}>
-      <Marco ancho={w} alto={h} grosor={18}>
+      <Marco ancho={w} alto={h} grosor={26} modelo="laurel">
         <View style={estilos.lienzo}>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.seccion} accessibilityRole="header">
             Sección de música

@@ -10,6 +10,8 @@ export interface Tramo {
 
 export interface Colocacion {
   escultura: boolean;
+  /** Grueso del marco. */
+  grosor: number;
   /** Medidas de la foto, siempre con su proporción original. */
   foto: { ancho: number; alto: number };
   /** Distancia desde el techo hasta el borde superior de lo expuesto. */
@@ -24,7 +26,8 @@ export interface Colocacion {
   ocupa: number;
 }
 
-export const GROSOR_MARCO = 20;
+/** Con menos, la talla no se aprecia; con más, el cuadro pierde sitio en el móvil. */
+const grosorDe = (ancho: number, alto: number) => (Math.min(ancho, alto) < 600 ? 28 : 34);
 const HUECO_CARTELA = 138;
 /** Entre la obra y la cartela, cuando va al lado. */
 export const SEPARACION = 26;
@@ -56,6 +59,7 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     const arriba = pie - altoPedestal - foto.alto;
     return {
       escultura: true,
+      grosor: 0,
       foto,
       arriba,
       luz: { centroY: arriba + foto.alto / 2, ancho: foto.ancho, alto: foto.alto },
@@ -65,23 +69,25 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     };
   }
 
+  const g = grosorDe(ancho, alto);
   // Los cuadros grandes se ven más grandes, sin llegar a la escala real.
   const escala = proporcion < 1 ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
   const foto = encajar(
     proporcion,
-    Math.min(ancho * 0.8, 680, ancho - lateral * 2) - GROSOR_MARCO * 2,
-    (alLado ? altoPared - 66 - GROSOR_MARCO * 2 : Math.min(altoPared * 0.58, altoPared - 70 - HUECO_CARTELA - GROSOR_MARCO * 2)) * escala,
+    Math.min(ancho * 0.8, 680, ancho - lateral * 2) - g * 2,
+    (alLado ? altoPared - 66 - g * 2 : Math.min(altoPared * 0.58, altoPared - 70 - HUECO_CARTELA - g * 2)) * escala,
   );
   // La cartela nunca debe tapar el rodapié.
-  const masBajo = altoPared - HUECO_CARTELA - GROSOR_MARCO - foto.alto / 2;
+  const masBajo = altoPared - HUECO_CARTELA - g - foto.alto / 2;
   const centroY = alLado ? altoPared * 0.57 : Math.min(altoPared * 0.48, masBajo);
   return {
     escultura: false,
+    grosor: g,
     foto,
-    arriba: centroY - foto.alto / 2 - GROSOR_MARCO,
-    luz: { centroY, ancho: foto.ancho + GROSOR_MARCO * 2, alto: foto.alto + GROSOR_MARCO * 2 },
+    arriba: centroY - foto.alto / 2 - g,
+    luz: { centroY, ancho: foto.ancho + g * 2, alto: foto.alto + g * 2 },
     pedestal: null,
     alLado,
-    ...contar(foto.ancho + GROSOR_MARCO * 2),
+    ...contar(foto.ancho + g * 2),
   };
 }

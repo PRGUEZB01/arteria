@@ -17,10 +17,10 @@ interface Props {
 
 /** Una pieza entera, iluminada en la pared. Al tocarla se abre el visor con ampliación. */
 export function Escenario({ pieza, ancho, alto, techo, pie }: Props) {
-  const g = pieza.escultura ? 0 : 18;
+  const g = pieza.escultura ? 0 : 28;
   const arriba = techo + 62;
   const hueco = alto - arriba - (pie ? 82 : 54);
-  const w = Math.round(Math.min(ancho * 0.84 - g * 2, (hueco - g * 2) * pieza.proporcion));
+  const w = Math.round(Math.min(ancho * 0.88 - g * 2, (hueco - g * 2) * pieza.proporcion));
   const h = Math.round(w / pieza.proporcion);
   const y = arriba + Math.max(0, (hueco - h - g * 2) / 2);
   return (

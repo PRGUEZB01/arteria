@@ -9,6 +9,7 @@ import museosJson from '../../content/museos.json';
 
 import { buscar, type Entrada, type Hallazgo, preparar } from './busqueda';
 import { IMAGENES, DE_SALA, MEDIANAS, MINIATURAS } from './imagenes';
+import { marcoDe } from './marcos';
 import type {
   Artista,
   Biografia,
@@ -74,6 +75,7 @@ export const piezaDeObra = (o: ObraCompleta): Pieza => ({
   deSala: DE_SALA[o.derechos.id],
   mediana: MEDIANAS[o.derechos.id],
   proporcion: o.derechos.ancho / o.derechos.alto,
+  marco: marcoDe(o.artista.id, fichaDe(o.id)?.movimiento),
   escultura: o.categoria === 'esculturas',
   ovalo: o.ovalo,
 });
@@ -105,6 +107,7 @@ export function retratoDe(artista: Artista) {
     deSala: DE_SALA[retrato.imagen],
     mediana: MEDIANAS[retrato.imagen],
     proporcion: derechos.ancho / derechos.alto,
+    marco: marcoDe(artista.id, fichaDe(obrasDeArtista(artista.id)[0]?.id)?.movimiento),
     ovalo: retrato.ovalo,
   };
   return { ...retrato, derechos, pieza };

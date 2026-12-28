@@ -40,11 +40,12 @@ const ObraSola = memo(function ObraSola({
   alto: number;
 }) {
   const escultura = obra.categoria === 'esculturas';
-  const g = escultura ? 0 : Math.round(Math.min(26, Math.max(14, Math.min(vista, alto) * 0.055)));
+  const g = escultura ? 0 : Math.round(Math.min(40, Math.max(20, Math.min(vista, alto) * 0.062)));
   const p = obra.derechos.ancho / obra.derechos.alto;
   const w = Math.round(Math.min(vista * 0.92 - g * 2, (alto * 0.88 - g * 2) * p));
   const h = Math.round(w / p);
-  const foto = <Foto pieza={piezaDeObra(obra)} ancho={w} alto={h} grande />;
+  const pieza = piezaDeObra(obra);
+  const foto = <Foto pieza={pieza} ancho={w} alto={h} grande />;
   return (
     <View style={[estilos.pagina, { width: vista, height: alto }]}>
       {/* La luz de cada obra se enciende al llegar y se apaga al salir. */}
@@ -64,7 +65,7 @@ const ObraSola = memo(function ObraSola({
         {escultura ? (
           <View style={[estilos.borde, { width: w, height: h }]}>{foto}</View>
         ) : (
-          <Marco ancho={w} alto={h} grosor={g}>
+          <Marco ancho={w} alto={h} grosor={g} modelo={pieza.marco}>
             {foto}
           </Marco>
         )}

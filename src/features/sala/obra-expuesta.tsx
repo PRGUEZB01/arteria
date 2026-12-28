@@ -8,7 +8,7 @@ import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 import { Pedestal } from '@/ui/pedestal';
 
-import { type Colocacion, GROSOR_MARCO, SEPARACION } from './medidas';
+import { type Colocacion, SEPARACION } from './medidas';
 
 interface Props {
   obra: ObraCompleta;
@@ -28,7 +28,8 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
   const etiqueta = `Ver de cerca: ${obra.titulo}, de ${obra.artista.nombre}`;
   const leer = `${obra.titulo}. ${detalle}. Leer ficha`;
   const ficha = { pathname: '/obra/[id]', params: { id: obra.id } } as const;
-  const imagen = <Foto pieza={piezaDeObra(obra)} ancho={foto.ancho} alto={foto.alto} grande />;
+  const pieza = piezaDeObra(obra);
+  const imagen = <Foto pieza={pieza} ancho={foto.ancho} alto={foto.alto} grande />;
 
   return (
     <View style={estilos.centrado}>
@@ -39,7 +40,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
           </Pressable>
         ) : (
           <Pressable accessibilityLabel={etiqueta}>
-            <Marco ancho={foto.ancho} alto={foto.alto} grosor={GROSOR_MARCO}>
+            <Marco ancho={foto.ancho} alto={foto.alto} grosor={sitio.grosor} modelo={pieza.marco}>
               {imagen}
             </Marco>
           </Pressable>

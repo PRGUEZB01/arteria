@@ -22,7 +22,7 @@ export function Cuadro({ pieza, ancho, alto, grosor, grande }: Props) {
   const foto = <Foto pieza={pieza} ancho={w} alto={h} grande={grande} />;
   if (pieza.escultura) return <View style={[estilos.vitrina, { width: w, height: h }]}>{foto}</View>;
   return (
-    <Marco ancho={w} alto={h} grosor={g}>
+    <Marco ancho={w} alto={h} grosor={g} modelo={pieza.marco}>
       {foto}
     </Marco>
   );

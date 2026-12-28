@@ -17,7 +17,7 @@ a=(haz*(.40*(1-t)**1.25+.07)+nucleo*.16*(1-t)**1.6)*np.clip((1-t)/.22,0,1)*np.cl
 k=np.clip(1-t*1.6,0,1)[...,None];guardar('luz-cono.png',c('#ffdf9f')*(1-k)+c('#fff4d8')*k,a)
 # Resplandor de la lente y de las velas
 radial('luz-lente.png',96,96,[(0,'#fff6de',.95),(.18,'#ffe9b8',.62),(.5,'#ffd58a',.2),(1,'#ffc766',0)])
-radial('luz-vela.png',128,128,[(0,'#ffe2a0',.72),(.12,'#ffcf78',.5),(.36,'#ffab4a',.2),(.68,'#ff9a38',.06),(1,'#ff8a28',0)])
+radial('luz-vela.png',128,128,[(0,'#ffe0a0',.74),(.1,'#ffc470',.5),(.3,'#ff9c42',.24),(.62,'#f57f2a',.08),(1,'#f07020',0)])
 # Sombras de la pared, el suelo y el techo
 radial('sombra-pared.png',96,96,[(0,'#050b16',.22),(1.5,'#030710',.86)])
 im=lambda n,p: guardar(n,np.broadcast_to(c('#060302'),(64,4,3)),np.repeat(np.interp((np.arange(64)+.5)/64,[0,.45,1],p)[:,None],4,1))

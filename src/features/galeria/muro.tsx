@@ -18,7 +18,7 @@ import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
 
-const GROSOR = 11;
+const GROSOR = 13;
 const PEANA = 14;
 const PIE = 146;
 const HUECO = 20;
@@ -72,7 +72,8 @@ function Tarjeta({
     };
   });
   const g = escultura ? 0 : GROSOR;
-  const foto = <Foto pieza={piezaDeObra(obra)} ancho={ancho - g * 2} alto={alto - g * 2 - (escultura ? PEANA : 0)} />;
+  const pieza = piezaDeObra(obra);
+  const foto = <Foto pieza={pieza} ancho={ancho - g * 2} alto={alto - g * 2 - (escultura ? PEANA : 0)} />;
   return (
     <Animated.View style={[{ position: 'absolute', top: y, width: ancho, height: alto + PIE }, estilo]}>
       <Link href={{ pathname: '/obra/[id]', params: { id: obra.id } }} asChild>
@@ -84,7 +85,7 @@ function Tarjeta({
               <View style={estilos.peana} />
             </View>
           ) : (
-            <Marco ancho={ancho - GROSOR * 2} alto={alto - GROSOR * 2} grosor={GROSOR}>
+            <Marco ancho={ancho - GROSOR * 2} alto={alto - GROSOR * 2} grosor={GROSOR} modelo={pieza.marco}>
               {foto}
             </Marco>
           )}

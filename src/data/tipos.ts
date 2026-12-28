@@ -93,18 +93,21 @@ export interface Biografia {
 }
 
 /** Lo mínimo para enseñar una imagen con su marco: sirve para obras y para retratos de artistas. */
+/** Modelos de marco que talla `scripts/marcos.py`. */
+export type ModeloMarco = 'rosetas' | 'gallones' | 'acanto' | 'laurel' | 'flamenco' | 'estrias';
+
 export interface Pieza {
   id: string;
   titulo: string;
   fuente: number;
   /** La misma foto en pequeño, para listas y para mostrar algo mientras llega la grande. */
   miniatura: number;
-  /** Tamaño de salas y fichas. */
-  /** Para el móvil. */
+  /** Tamaño de salas y fichas, para el móvil. */
   deSala: number;
   /** Para pantallas grandes. */
   mediana: number;
   proporcion: number;
+  marco?: ModeloMarco;
   escultura?: boolean;
   ovalo?: Ovalo;
 }

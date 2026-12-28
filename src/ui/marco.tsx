@@ -2,7 +2,10 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, G, Line, LinearGradient, Path, Polygon, Rect, Stop } from 'react-native-svg';
 
+import type { ModeloMarco } from '@/data/tipos';
+
 import { useIdentificador } from './identificador';
+import { moldura } from './molduras';
 import { color } from './tema';
 
 interface Props {
@@ -10,11 +13,23 @@ interface Props {
   ancho: number;
   alto: number;
   grosor: number;
+  modelo?: ModeloMarco;
   children?: ReactNode;
 }
 
-/** Marco dorado dibujado alrededor de la obra. Nunca la tapa ni la modifica. */
-export function Marco({ ancho, alto, grosor: g, children }: Props) {
+/** Marco tallado alrededor de la obra. Nunca la tapa ni la modifica. */
+export function Marco({ ancho, alto, grosor, modelo = 'gallones', children }: Props) {
+  const talla = moldura(modelo, grosor);
+  if (!talla) return <MarcoDibujado {...{ ancho, alto, grosor, children }} />;
+  return (
+    <View style={[estilos.marco, estilos.fondo, talla, { width: ancho + grosor * 2, height: alto + grosor * 2 }]}>
+      <View style={{ width: ancho, height: alto }}>{children}</View>
+    </View>
+  );
+}
+
+/** El marco de la app instalada, dibujado con líneas. */
+function MarcoDibujado({ ancho, alto, grosor: g, children }: Props) {
   const id = useIdentificador();
   const W = ancho + g * 2;
   const H = alto + g * 2;
@@ -108,5 +123,6 @@ export function Marco({ ancho, alto, grosor: g, children }: Props) {
 }
 
 const estilos = StyleSheet.create({
+  fondo: { backgroundColor: '#0c0805' },
   marco: { boxShadow: '0px 18px 26px rgba(3, 8, 16, 0.62), 0px 3px 6px rgba(3, 8, 16, 0.5)' },
 });
