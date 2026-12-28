@@ -1,5 +1,5 @@
-import { type Href, Link, useFocusEffect, useRouter } from 'expo-router';
-import { type ReactNode, useCallback, useDeferredValue, useEffect, useState } from 'react';
+import { type Href, Link, useRouter } from 'expo-router';
+import { type ReactNode, useDeferredValue, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { useAnimatedRef, useScrollViewOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,8 +7,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { encontrarObras, listaArtistas, sugerir } from '@/data/catalogo';
 import { filtrosDe, idDeLista } from '@/data/salas';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
-import { recoger } from '@/features/contemplar/memoria';
 import { Boton } from '@/ui/boton';
+import { useHueco } from '@/ui/hueco';
 import { SIN_BORDE } from '@/ui/entrada';
 import { IconoCerrar, IconoExplorar } from '@/ui/iconos';
 import { Pared } from '@/ui/pared';
@@ -43,7 +43,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
   const margen = useSafeAreaInsets();
   const lista = useAnimatedRef<Animated.ScrollView>();
   const scroll = useScrollViewOffset(lista);
-  const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
+  const [hueco, medir] = useHueco();
   const [cabecera, setCabecera] = useState(240);
   const [escribiendo, setEscribiendo] = useState(false);
   const [conMenciones, setConMenciones] = useState(false);
@@ -51,12 +51,6 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
   // La lista espera un instante a que se termine de escribir, para que el teclado no se atasque.
   const buscado = useDeferredValue(texto);
 
-  // La galería no continúa el recorrido del modo «solo la obra»: lo olvida al volver.
-  useFocusEffect(
-    useCallback(() => {
-      recoger();
-    }, []),
-  );
   const todo = id === 'explorar';
   // Explorar recuerda la búsqueda mientras la app esté abierta. Las demás galerías empiezan limpias.
   useEffect(() => (todo ? undefined : () => limpiarBusqueda(id)), [id, todo]);
@@ -77,7 +71,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
   };
 
   return (
-    <View style={estilos.pagina} onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
+    <View style={estilos.pagina} onLayout={medir}>
       <Pared style={StyleSheet.absoluteFill} />
       {hueco.ancho > 0 && (
         <Animated.ScrollView

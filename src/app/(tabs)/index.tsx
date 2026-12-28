@@ -1,13 +1,12 @@
-import { obrasSeleccionadas } from '@/data/catalogo';
-import { Artistas, Portada } from '@/features/portada/portada';
+import { Portada, SeccionMusica } from '@/features/portada/portada';
 import { type Estancia, Sala } from '@/features/sala/sala';
 
-const recorrido: Estancia[] = [
+/** Entrada de la casa. Los cuadros solo se ven al entrar en una de las cuatro salas; al lado está la futura sala de música. */
+const paradas: Estancia[] = [
   { id: 'portada', contenido: (h) => <Portada {...h} /> },
-  ...obrasSeleccionadas().map((obra) => ({ id: obra.id, obra })),
-  { id: 'artistas', contenido: (h) => <Artistas {...h} /> },
+  { id: 'musica', contenido: (h) => <SeccionMusica {...h} /> },
 ];
 
 export default function Inicio() {
-  return <Sala estancias={recorrido} sala="todas" />;
+  return <Sala estancias={paradas} sala="inicio" />;
 }

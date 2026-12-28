@@ -5,6 +5,7 @@ import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } 
 import { MOTAS, useAmbiental } from '@/ui/ambiental';
 import { useIdentificador } from '@/ui/identificador';
 import { Capa } from '@/ui/recorrido';
+import { Textura } from '@/ui/textura';
 import { color } from '@/ui/tema';
 
 type Valor = SharedValue<number>;
@@ -22,7 +23,6 @@ interface Plano {
 
 /** Pared del fondo. Se mueve más despacio que las obras. */
 export function ParedFondo({ x, ancho, alto, largoSala }: Plano) {
-  const id = useIdentificador();
   return (
     <View style={{ width: ancho, height: alto, overflow: 'hidden', backgroundColor: color.pared }}>
       <Capa
@@ -32,20 +32,14 @@ export function ParedFondo({ x, ancho, alto, largoSala }: Plano) {
         veces={(largoSala * 0.45) / LOSA}
         calcular={(v) => {
           'worklet';
-          return { transform: [{ translateX: -((v * 0.45) % LOSA) - LOSA }] };
+          return { transform: [{ translateX: -((v * 0.45) % LOSA) }] };
         }}
-        style={{ width: ancho + LOSA * 2, height: alto }}>
+        style={{ width: ancho + LOSA, height: alto }}>
         <Image source={require('@/assets/ambiente/pared.png')} resizeMode="repeat" style={estilos.lleno} accessible={false} />
       </Capa>
-      <Svg width={ancho} height={alto} style={StyleSheet.absoluteFill}>
-        <Defs>
-          <RadialGradient id={id} cx="50%" cy="46%" rx="75%" ry="62%">
-            <Stop offset="0" stopColor="#050b16" stopOpacity={0.22} />
-            <Stop offset="1" stopColor="#030710" stopOpacity={0.86} />
-          </RadialGradient>
-        </Defs>
-        <Rect width={ancho} height={alto} fill={`url(#${id})`} />
-      </Svg>
+      <View style={estilos.sombra}>
+        <Textura fuente={require('@/assets/ambiente/sombra-pared.png')} />
+      </View>
     </View>
   );
 }
@@ -55,7 +49,6 @@ export function Tarima({ x, ancho, alto, largoSala, techo }: Plano & { techo?: b
   // Solo se dibuja la parte del plano que llega a verse. Con uno mayor, el móvil se quedaba sin memoria.
   const largo = ancho + TARIMA + 40;
   const fondo = Math.ceil((420 * alto) / (420 * 0.438 + alto * 0.899)) + 12;
-  const id = useIdentificador();
   const grados = techo ? '-64deg' : '64deg';
   return (
     <View style={{ width: ancho, height: alto, overflow: 'hidden', backgroundColor: '#1c0f07' }}>
@@ -74,16 +67,9 @@ export function Tarima({ x, ancho, alto, largoSala, techo }: Plano & { techo?: b
         ]}>
         <Image source={require('@/assets/ambiente/suelo.png')} resizeMode="repeat" style={estilos.lleno} accessible={false} />
       </Capa>
-      <Svg width={ancho} height={alto} style={StyleSheet.absoluteFill}>
-        <Defs>
-          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor="#060302" stopOpacity={techo ? 0.86 : 0.7} />
-            <Stop offset="0.45" stopColor="#060302" stopOpacity={techo ? 0.74 : 0.1} />
-            <Stop offset="1" stopColor="#060302" stopOpacity={techo ? 0.6 : 0.45} />
-          </LinearGradient>
-        </Defs>
-        <Rect width={ancho} height={alto} fill={`url(#${id})`} />
-      </Svg>
+      <View style={estilos.sombra}>
+        <Textura fuente={techo ? require('@/assets/ambiente/sombra-techo.png') : require('@/assets/ambiente/sombra-suelo.png')} />
+      </View>
     </View>
   );
 }
@@ -202,7 +188,7 @@ export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
   if (quieto) return null;
   return (
     <View style={estilos.capa}>
-      {Array.from({ length: 12 }, (_, i) => {
+      {Array.from({ length: 8 }, (_, i) => {
         const azar = (n: number) => (((Math.sin((i + 1) * 91.7 + n * 47.3) * 43758.5) % 1) + 1) % 1;
         const medida = 1.6 + azar(4) * 2.6;
         return (
@@ -228,6 +214,7 @@ export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
 
 const estilos = StyleSheet.create({
   lleno: { width: '100%', height: '100%' },
+  sombra: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   capa: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   mota: { position: 'absolute', opacity: 0, backgroundColor: '#ffe9bd' },
   vela: { width: 12, alignItems: 'center' },

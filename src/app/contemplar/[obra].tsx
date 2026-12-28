@@ -21,6 +21,7 @@ import { datosDeSala } from '@/data/salas';
 import type { ObraCompleta } from '@/data/tipos';
 import { pantallaCompleta, recordar } from '@/features/contemplar/memoria';
 import { Foto } from '@/ui/foto';
+import { useHueco } from '@/ui/hueco';
 import { Marco } from '@/ui/marco';
 import { Capa, Recorrido } from '@/ui/recorrido';
 import { letra } from '@/ui/tema';
@@ -84,7 +85,7 @@ export default function Contemplar() {
     0,
     obras.findIndex((o) => o.id === desde),
   );
-  const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
+  const [hueco, medir] = useHueco();
   const [actual, setActual] = useState(inicio);
   const lista = useAnimatedRef<Animated.ScrollView>();
   const x = useSharedValue(0);
@@ -93,7 +94,7 @@ export default function Contemplar() {
   const { ancho: vista, alto } = hueco;
 
   const salir = () => {
-    recordar(obras[actual].id);
+    recordar(sala ?? 'todas', obras[actual].id);
     pantallaCompleta(false);
     if (router.canGoBack()) router.back();
     else router.replace('/');
@@ -141,7 +142,7 @@ export default function Contemplar() {
     <Animated.View
       entering={FadeIn.duration(500)}
       style={estilos.negro}
-      onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
+      onLayout={medir}>
       <StatusBar hidden />
       {vista > 0 && (
         <Recorrido

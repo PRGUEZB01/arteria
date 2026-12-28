@@ -20,7 +20,7 @@ export default function Artistas() {
   const columnas = ancho >= 900 ? 5 : ancho >= 600 ? 4 : 2;
   const w = Math.floor((contenido - 16 * (columnas - 1)) / columnas);
   return (
-    <View style={estilos.pagina} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
+    <View style={estilos.pagina} onLayout={(e) => e.nativeEvent.layout.width && setAncho(e.nativeEvent.layout.width)}>
       <Pared style={StyleSheet.absoluteFill} />
       {ancho > 0 && (
         <ScrollView contentContainerStyle={{ paddingTop: margen.top + 8, paddingBottom: margen.bottom + 48, alignItems: 'center' }}>

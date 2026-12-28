@@ -73,9 +73,6 @@ export default function Visor() {
                   style={[estilos.enlace, estilos.principal]}>
                   <Text style={[estilos.enlaceTexto, { color: color.tinta }]}>Leer la ficha completa</Text>
                 </Pressable>
-                <Link href={vista.derechos.web_origen as `https://${string}`} target="_blank" style={[estilos.enlace, estilos.enlaceTexto]}>
-                  Ver la foto original
-                </Link>
                 {vista.fichaMuseo && (
                   <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={[estilos.enlace, estilos.enlaceTexto]}>
                     Ver la página del museo

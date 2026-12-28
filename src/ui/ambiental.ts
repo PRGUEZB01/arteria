@@ -32,17 +32,21 @@ const mota = (lado: number): Pasos => ({
   '100%': { opacity: 0, transform: [{ translateX: lado - 11 }, { translateY: -184 }] },
 });
 
-// La lluvia baja justo lo que tarda su dibujo en repetirse.
+/** La lluvia baja, algo inclinada, justo lo que tarda su dibujo en repetirse. */
+export const LLUVIA = { trozo: 140, viento: 10 };
 const lluvia = (animationDuration: number) => ({
-  animationName: { from: { transform: [{ translateY: 0 }] }, to: { transform: [{ translateY: 340 }] } },
+  animationName: {
+    from: { transform: [{ translateX: LLUVIA.viento }, { translateY: -LLUVIA.trozo }] },
+    to: { transform: [{ translateX: 0 }, { translateY: 0 }] },
+  },
   animationDuration,
   animationIterationCount: 'infinite' as const,
   animationTimingFunction: 'linear' as const,
 });
 
 const MOVIMIENTOS = {
-  lluviaLejos: lluvia(1150),
-  lluviaCerca: lluvia(760),
+  lluviaLejos: lluvia(480),
+  lluviaCerca: lluvia(320),
   obra: vaiven({ from: giro(-1.6, 0.994), to: giro(1.6, 1.006) }, 5200),
   luz: vaiven({ from: { transform: [{ rotateZ: '-0.9deg' }] }, to: { transform: [{ rotateZ: '0.9deg' }] } }, 5200),
   columna: vaiven({ from: { transform: [{ translateX: 6 }] }, to: { transform: [{ translateX: -6 }] } }, 5200),

@@ -2,7 +2,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import Animated, { type SharedValue } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
-import { caer, useAmbiental } from '@/ui/ambiental';
+import { caer, LLUVIA, useAmbiental } from '@/ui/ambiental';
 import { useIdentificador } from '@/ui/identificador';
 import { Capa } from '@/ui/recorrido';
 import { color } from '@/ui/tema';
@@ -54,27 +54,33 @@ export function medirVentanas(sitios: Colocacion[], vista: number, altoPared: nu
   };
 }
 
-const TROZO = 340;
-const ANCHO_LLUVIA = 340;
-const VECES = 3;
-/** Rayas de lluvia que encajan consigo mismas cada `TROZO`, para que caigan sin fin. */
-const rayas = (cuantas: number, semilla: number, largo: number) =>
-  Array.from({ length: cuantas }, (_, i) => {
+/**
+ * Rayas de lluvia que encajan consigo mismas cada `LLUVIA.trozo`, para que caigan sin fin. El dibujo mide lo que la
+ * ventana y poco más: uno grande para todas llenaba la memoria del móvil y la sala parpadeaba en negro.
+ */
+const rayas = (ancho: number, veces: number, cada: number, semilla: number, largo: number) =>
+  Array.from({ length: Math.ceil(ancho / cada) }, (_, i) => {
     const azar = (n: number) => (((Math.sin((i + 1) * 57.3 + n * 31.7 + semilla) * 43758.5) % 1) + 1) % 1;
-    const x = (azar(1) * ANCHO_LLUVIA).toFixed(1);
-    const y = azar(2) * TROZO;
-    const l = (largo * (0.55 + azar(3) * 0.9)).toFixed(1);
-    return Array.from({ length: VECES }, (__, v) => `M${x} ${(y + v * TROZO).toFixed(1)}v${l}`).join('');
+    const x = azar(1) * ancho;
+    const y = azar(2) * LLUVIA.trozo;
+    const l = largo * (0.55 + azar(3) * 0.9);
+    const dx = ((-LLUVIA.viento * l) / LLUVIA.trozo).toFixed(1);
+    return Array.from(
+      { length: veces },
+      (__, v) => `M${(x - v * LLUVIA.viento).toFixed(1)} ${(y + v * LLUVIA.trozo).toFixed(1)}l${dx} ${l.toFixed(1)}`,
+    ).join('');
   }).join('');
-const LEJOS = [rayas(75, 3, 17), rayas(55, 8, 24)];
-const CERCA = [rayas(30, 21, 40), rayas(16, 34, 58)];
 
-function Cortina({ cerca }: { cerca?: boolean }) {
+function Cortina({ ancho, alto, cerca }: { ancho: number; alto: number; cerca?: boolean }) {
   const cae = useAmbiental(cerca ? 'lluviaCerca' : 'lluviaLejos');
-  const [fina, gruesa] = cerca ? CERCA : LEJOS;
+  const veces = Math.ceil(alto / LLUVIA.trozo) + 1;
+  const w = ancho + LLUVIA.viento * veces;
+  const [fina, gruesa] = cerca
+    ? [rayas(w, veces, 26, 21, 40), rayas(w, veces, 48, 34, 58)]
+    : [rayas(w, veces, 11, 3, 17), rayas(w, veces, 15, 8, 24)];
   return (
     <Animated.View style={[estilos.cortina, cae]}>
-      <Svg width={ANCHO_LLUVIA} height={TROZO * VECES}>
+      <Svg width={w} height={LLUVIA.trozo * veces}>
         <Path d={fina} stroke="#cfe0f7" strokeWidth={cerca ? 0.9 : 0.6} strokeOpacity={cerca ? 0.34 : 0.3} strokeLinecap="round" />
         <Path d={gruesa} stroke="#e6f0ff" strokeWidth={cerca ? 1.3 : 0.8} strokeOpacity={cerca ? 0.4 : 0.36} strokeLinecap="round" />
       </Svg>
@@ -85,7 +91,6 @@ function Cortina({ cerca }: { cerca?: boolean }) {
 /** Gotas que resbalan por el cristal: dónde, cada cuánto y con qué retraso. */
 const REGUEROS = [
   { x: 0.22, dura: 9400, espera: 400 },
-  { x: 0.68, dura: 12600, espera: 3900 },
   { x: 0.86, dura: 10800, espera: 7200 },
 ];
 
@@ -138,10 +143,8 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
           style={[estilos.cristal, espejo && { transform: [{ scaleX: -1 }] }]}
           accessible={false}
         />
-        <View style={[estilos.viento, { left: (w - ANCHO_LLUVIA) / 2 }]}>
-          <Cortina />
-          <Cortina cerca />
-        </View>
+        <Cortina ancho={w} alto={h} />
+        <Cortina ancho={w} alto={h} cerca />
         {REGUEROS.map((q) => (
           <Reguero key={q.x} dura={q.dura} espera={q.espera + (espejo ? 5200 : 0)} x={espejo ? 0.92 - q.x : q.x} ancho={w} alto={h} />
         ))}
@@ -328,6 +331,5 @@ export function Ventanas({ x, m, vista, altoPared, altoSala, arriba, paradas }: 
 const estilos = StyleSheet.create({
   arriba: { position: 'absolute', left: 0, top: 0 },
   cristal: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
-  viento: { position: 'absolute', top: -40, width: ANCHO_LLUVIA, height: TROZO * VECES, transform: [{ rotateZ: '4deg' }] },
-  cortina: { position: 'absolute', left: 0, top: -TROZO },
+  cortina: { position: 'absolute', left: 0, top: 0 },
 });

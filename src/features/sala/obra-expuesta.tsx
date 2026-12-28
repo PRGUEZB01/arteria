@@ -10,9 +10,20 @@ import { Pedestal } from '@/ui/pedestal';
 
 import { type Colocacion, GROSOR_MARCO, SEPARACION } from './medidas';
 
+interface Props {
+  obra: ObraCompleta;
+  sitio: Colocacion;
+  /** La sala decide qué obra se abre: siempre la que está en el centro. */
+  alAbrir: (que: 'visor' | 'obra') => void;
+}
+
 /** Una obra en su sitio, con marco o pedestal. Al pulsarla se abre el visor. */
-export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Colocacion }) {
-  const { foto, arriba, pedestal, alLado } = sitio;
+export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
+  const { foto, pedestal, alLado } = sitio;
+  const abrir = (que: 'visor' | 'obra') => (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+    alAbrir(que);
+  };
   const detalle = `${obra.artista.nombre}${obra.fecha ? `, ${obra.fecha}` : ''}`;
   const etiqueta = `Ver de cerca: ${obra.titulo}, de ${obra.artista.nombre}`;
   const leer = `${obra.titulo}. ${detalle}. Leer la ficha`;
@@ -20,8 +31,8 @@ export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Coloc
   const imagen = <Foto pieza={piezaDeObra(obra)} ancho={foto.ancho} alto={foto.alto} grande />;
 
   return (
-    <View style={[estilos.centrado, { top: arriba }]}>
-      <Link href={{ pathname: '/visor/[id]', params: { id: obra.id } }} asChild>
+    <View style={estilos.centrado}>
+      <Link href={{ pathname: '/visor/[id]', params: { id: obra.id } }} asChild onPress={abrir('visor')}>
         {pedestal ? (
           <Pressable accessibilityLabel={etiqueta} style={StyleSheet.flatten([estilos.vitrina, { width: foto.ancho, height: foto.alto }])}>
             {imagen}
@@ -35,14 +46,14 @@ export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Coloc
         )}
       </Link>
       {pedestal ? (
-        <Link href={ficha} asChild>
+        <Link href={ficha} asChild onPress={abrir('obra')}>
           <Pressable accessibilityLabel={leer}>
             <Pedestal ancho={pedestal.ancho} alto={pedestal.alto} titulo={alLado ? undefined : obra.titulo} detalle={detalle} />
           </Pressable>
         </Link>
       ) : alLado ? null : (
         <View style={[estilos.pie, { width: foto.ancho + GROSOR_MARCO * 2 }]}>
-          <Link href={ficha} asChild>
+          <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
               <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
             </Pressable>
@@ -51,7 +62,7 @@ export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Coloc
       )}
       {alLado && (
         <View style={[estilos.lado, { marginLeft: sitio.luz.ancho / 2 + SEPARACION, bottom: pedestal ? pedestal.alto + 8 : 4 }]}>
-          <Link href={ficha} asChild>
+          <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
               <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
             </Pressable>
@@ -63,7 +74,7 @@ export function ObraExpuesta({ obra, sitio }: { obra: ObraCompleta; sitio: Coloc
 }
 
 const estilos = StyleSheet.create({
-  centrado: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  centrado: { alignItems: 'center' },
   pie: { alignItems: 'flex-end', marginTop: 16 },
   lado: { position: 'absolute', left: '50%' },
   vitrina: {

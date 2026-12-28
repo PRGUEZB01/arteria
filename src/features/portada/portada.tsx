@@ -2,8 +2,9 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { artistasDestacados, caraDe, CATEGORIAS, listaArtistas, obraPorId, piezaDeObra } from '@/data/catalogo';
+import { CATEGORIAS, obraPorId, piezaDeObra } from '@/data/catalogo';
 import { Cuadro } from '@/ui/cuadro';
+import { Marco } from '@/ui/marco';
 import { color, letra, TOPE_LETRA } from '@/ui/tema';
 
 interface Hueco {
@@ -48,44 +49,26 @@ export function Portada({ ancho, alto }: Hueco) {
           );
         })}
       </View>
-      <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.pista}>
-        Desliza para entrar
-      </Text>
     </View>
   );
 }
 
-/** Última parada: artistas destacados. Cada uno abre su ficha. */
-export function Artistas({ ancho, alto }: Hueco) {
-  const lista = artistasDestacados();
-  const columnas = ancho > alto ? 6 : 3;
-  // En horizontal, con poca altura, los cuadros se encogen para que quepa todo.
-  const w = Math.min((ancho - 72) / columnas - 12, 150, ancho > alto ? (alto - 265) / 1.25 : 150);
+/** Al lado de la entrada: un marco iluminado y vacío para la sección que está por llegar. */
+export function SeccionMusica({ ancho, alto }: Hueco) {
+  const w = Math.round(Math.min(ancho * 0.72, 460, alto * 0.8));
+  const h = Math.round(w * (alto < 480 ? 0.5 : 0.78));
   return (
     <View style={estilos.centro}>
-      <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.titulo} accessibilityRole="header">
-        Artistas destacados
-      </Text>
-      <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: 22 }]}>
-        {lista.map((artista) => (
-          <Link key={artista.id} href={{ pathname: '/artista/[id]', params: { id: artista.id } }} asChild>
-            <Pressable accessibilityLabel={`Ficha de ${artista.nombre}`} style={StyleSheet.flatten([estilos.puerta, { width: w }])}>
-              <View style={{ height: w * 1.25, justifyContent: 'flex-end' }}>
-                <Cuadro pieza={caraDe(artista)} ancho={w} alto={w * 1.25} grosor={GROSOR} />
-              </View>
-              <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.artista}>
-                {artista.nombre}
-              </Text>
-            </Pressable>
-          </Link>
-        ))}
-      </View>
-      <Link href="/artistas" style={estilos.todos}>
-        Ver los {listaArtistas().length} artistas
-      </Link>
-      <Link href={{ pathname: '/relaciones/[id]', params: { id: 'velazquez' } }} style={[estilos.todos, { marginTop: 0 }]}>
-        Cómo se relacionan
-      </Link>
+      <Marco ancho={w} alto={h} grosor={18}>
+        <View style={estilos.lienzo}>
+          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.seccion} accessibilityRole="header">
+            Sección de música
+          </Text>
+          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.pronto}>
+            - próximamente -
+          </Text>
+        </View>
+      </Marco>
     </View>
   );
 }
@@ -96,16 +79,7 @@ const estilos = StyleSheet.create({
   puerta: { alignItems: 'center' },
   categoria: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, color: color.oroClaro, marginTop: 7, textAlign: 'center' },
   texto: { fontFamily: letra.texto, fontSize: 13, lineHeight: 17, color: color.marfil, textAlign: 'center' },
-  pista: { fontFamily: letra.texto, fontSize: 14, color: color.beige, marginTop: 14 },
-  titulo: { fontFamily: letra.titulo, fontSize: 34, lineHeight: 38, color: color.oroClaro, marginBottom: 22, textAlign: 'center' },
-  todos: {
-    fontFamily: letra.textoFuerte,
-    fontSize: 16,
-    lineHeight: 22,
-    paddingVertical: 12,
-    marginTop: 12,
-    color: color.oroClaro,
-    textDecorationLine: 'underline',
-  },
-  artista: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 20, color: color.marfil, textAlign: 'center', marginTop: 8 },
+  lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, backgroundColor: '#101d31' },
+  seccion: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 36, color: color.oroClaro, textAlign: 'center' },
+  pronto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.marfil, textAlign: 'center' },
 });

@@ -27,7 +27,7 @@ import { Boton } from '@/ui/boton';
 import { IconoColeccion, IconoCompartir, IconoHecho } from '@/ui/iconos';
 import { color, letra, mayuscula } from '@/ui/tema';
 
-const DATO = { fecha: 'fecha', tecnica: 'técnica', dimensiones: 'dimensiones' } as const;
+const DATO = { fecha: 'fecha', tecnica: 'técnica' } as const;
 const enumerar = (partes: string[]) => (partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes.at(-1)}`);
 
 function Acciones({ obra }: { obra: ObraCompleta }) {
@@ -55,8 +55,8 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
   const autor = obra.atribucion ?? artista.nombre;
   const cercanas = relacionadasCon(obra);
   const otras = obrasDeArtista(artista.id).filter((o) => o.id !== obra.id);
-  // El número de inventario se guarda para comprobar los datos, pero no se enseña.
-  const sin = (obra.sin_contrastar ?? []).filter((s) => s !== 'inventario');
+  // El número de inventario y las medidas se guardan para comprobar los datos, pero no se enseñan.
+  const sin = (obra.sin_contrastar ?? []).filter((s) => s === 'fecha' || s === 'tecnica');
   const museo = museoDe(obra);
   const movimiento = movimientoDe(obra);
   const siglo = sigloDe(obra);
@@ -75,7 +75,6 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
       <View style={ficha.datos}>
         <Dato nombre="Fecha" valor={obra.fecha && mayuscula(obra.fecha)} nota={sin.includes('fecha')} />
         <Dato nombre="Técnica" valor={obra.tecnica} nota={sin.includes('tecnica')} />
-        <Dato nombre="Dimensiones" valor={obra.dimensiones && mayuscula(obra.dimensiones)} nota={sin.includes('dimensiones')} />
         <Dato nombre="Movimiento" valor={textos?.movimiento ?? null} enlace={movimiento && grupo('movimiento', movimiento.id)} />
         <Dato nombre="Época" valor={siglo && `Siglo ${siglo}`} enlace={siglo ? grupo('siglo', siglo) : null} />
         <Dato nombre="Museo" valor={obra.museo} enlace={museo && grupo('museo', museo.id)} />

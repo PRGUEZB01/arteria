@@ -50,7 +50,7 @@ interface PropsSaberMas {
   fuentes: Fuente[];
 }
 
-/** Enlaces de la ficha: el museo, la foto y las fuentes. Las licencias están solo en la pantalla de créditos. */
+/** Enlaces de la ficha: el museo y las fuentes. El origen de las fotos y las licencias están solo en la pantalla de créditos. */
 export function SaberMas({ derechos, fichaMuseo, fuentes }: PropsSaberMas) {
   return (
     <Apartado titulo="Para saber más">
@@ -60,9 +60,6 @@ export function SaberMas({ derechos, fichaMuseo, fuentes }: PropsSaberMas) {
             Ver la página del museo
           </Link>
         )}
-        <Link href={enlaceWeb(derechos.web_origen)} target="_blank" style={ficha.boton}>
-          Ver la foto original
-        </Link>
       </View>
       {derechos.autor_fotografia && <Text style={ficha.nota}>Fotografía: {derechos.autor_fotografia}</Text>}
       <View style={{ marginTop: 12 }}>

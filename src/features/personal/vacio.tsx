@@ -13,7 +13,7 @@ export function Vacio({ ancho, titulo, texto, children }: { ancho: number; titul
   const y = 48;
   return (
     <View style={{ alignItems: 'center' }}>
-      <Foco x={ancho / 2} ancho={ancho} alto={h + 190} centroY={y + 18 + h / 2} anchoObra={w + 36} altoObra={h + 36} />
+      <Foco x={ancho / 2} alto={h + 190} centroY={y + 18 + h / 2} anchoObra={w + 36} altoObra={h + 36} />
       <View style={{ marginTop: y }}>
         <Marco ancho={w} alto={h} grosor={18}>
           <View style={estilos.lienzo}>

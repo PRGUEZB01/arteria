@@ -26,7 +26,7 @@ export function Escenario({ pieza, ancho, alto, techo, pie }: Props) {
   return (
     <View style={{ width: ancho, height: alto }}>
       <Carril />
-      <Foco x={ancho / 2} ancho={ancho * 1.3} alto={alto} centroY={y + g + h / 2} anchoObra={w + g * 2} altoObra={h + g * 2} />
+      <Foco x={ancho / 2} alto={alto} centroY={y + g + h / 2} anchoObra={w + g * 2} altoObra={h + g * 2} />
       <View style={[estilos.colgada, { top: y }]}>
         <Link href={{ pathname: '/visor/[id]', params: { id: pieza.id } }} asChild>
           <Pressable accessibilityLabel={`Ampliar ${pieza.titulo}`}>

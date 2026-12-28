@@ -12,6 +12,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BotonRedondo } from '@/ui/boton-redondo';
+import { useHueco } from '@/ui/hueco';
 import { IconoAnterior } from '@/ui/iconos';
 import { Pared } from '@/ui/pared';
 import { RECORTE } from '@/ui/recorrido';
@@ -29,7 +30,7 @@ interface Props {
 export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
   const router = useRouter();
   const margen = useSafeAreaInsets();
-  const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
+  const [hueco, medir] = useHueco();
   const lista = useAnimatedRef<Animated.ScrollView>();
   const scroll = useScrollViewOffset(lista);
   const quieto = useReducedMotion();
@@ -59,7 +60,7 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
   const pieza = ancho > 0 && escenario({ ancho: anchoEscena, alto: escena, techo: margen.top });
 
   return (
-    <View style={estilos.pagina} onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
+    <View style={estilos.pagina} onLayout={medir}>
       <Pared style={StyleSheet.absoluteFill} />
       <View style={{ flex: 1, flexDirection: 'row' }}>
         {lateral && pieza}

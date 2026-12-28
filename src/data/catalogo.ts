@@ -123,7 +123,7 @@ export function paraVisor(id: string) {
     return {
       pieza: piezaDeObra(obra),
       autor: `${obra.artista.nombre}${obra.fecha ? `, ${obra.fecha}` : ''}`,
-      lineas: [[obra.tecnica, obra.dimensiones].filter(Boolean).join(' · '), obra.museo],
+      lineas: [obra.tecnica ?? '', obra.museo],
       derechos: obra.derechos,
       fichaMuseo: obra.ficha_museo,
       ficha: { pathname: '/obra/[id]', params: { id } } as const,
@@ -150,10 +150,6 @@ export const recorridoCompleto = () => {
   const primero = obrasSeleccionadas();
   return [...primero, ...obras.filter((o) => !primero.includes(o))];
 };
-
-const DESTACADOS = ['el-greco', 'velazquez', 'haes', 'rodin', 'goya', 'canova'];
-/** Artistas destacados de la portada. */
-export const artistasDestacados = () => DESTACADOS.flatMap((id) => artistaPorId(id) ?? []);
 
 // ---------------------------------------------------------------- Filtros y buscador
 

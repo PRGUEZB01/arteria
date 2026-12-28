@@ -1,18 +1,19 @@
-import { useIsFocused } from 'expo-router';
-import { memo, type ReactNode, startTransition, useEffect, useRef, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { useIsFocused, useRouter } from 'expo-router';
+import { memo, type ReactNode, startTransition, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { Extrapolation, interpolate, type SharedValue, useAnimatedRef, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ObraCompleta } from '@/data/tipos';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
-import { recoger } from '@/features/contemplar/memoria';
+import { consultar, olvidar, recordar } from '@/features/contemplar/memoria';
 import { BotonInstalar } from '@/features/instalar/boton-instalar';
 import { Altavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
 import { useAmbiental } from '@/ui/ambiental';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Foco } from '@/ui/foco';
+import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { AMBITO, Capa, Recorrido } from '@/ui/recorrido';
 import { color, letra } from '@/ui/tema';
@@ -22,8 +23,10 @@ import { colocar } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
 import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
 
-/** Obras a cada lado que se dibujan. Las demás se guardan ocultas, sin gastar nada. */
+/** Obras a cada lado que se ven dibujadas: la de al lado con su luz y la siguiente ya sin ella. */
 const CERCA = 2;
+/** Obras a cada lado que se dejan preparadas y ocultas mientras la sala está quieta. */
+const LISTAS = 4;
 /** Lo que se deja libre a cada lado de la obra en las salas con ventanas. */
 const PARA_VENTANA = 62;
 /** En la web, lo ya cargado no se borra: así las fotos no se vuelven a pedir al volver atrás. */
@@ -36,6 +39,8 @@ export interface Estancia {
   contenido?: (hueco: { ancho: number; alto: number }) => ReactNode;
 }
 
+type Abrir = (que: 'visor' | 'obra') => void;
+
 interface PaginaProps {
   estancia: Estancia;
   indice: number;
@@ -44,50 +49,41 @@ interface PaginaProps {
   alto: number;
   altoPared: number;
   lateral: number;
+  /** Solo la obra que se ve y sus vecinas llevan luz. En las demás no se notaría y gasta memoria. */
+  conLuz: boolean;
+  alAbrir: Abrir;
 }
 
 /** Una parada del recorrido: gira y se aleja al salir, y su foco se enciende al llegar. */
-const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral }: PaginaProps) {
+const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, conLuz, alAbrir }: PaginaProps) {
   const respira = useAmbiental('obra');
   const oscila = useAmbiental('luz');
   const { obra } = estancia;
   const sitio = obra && colocar(obra, { ancho: Math.min(vista, 820), alto, altoPared, lateral });
+  const encendida = (luz: ReactNode, style: ViewStyle, clave: string) => (
+    <Capa
+      key={clave}
+      x={x}
+      mueve="luz"
+      segun="parada"
+      calcular={(v) => {
+        'worklet';
+        return { opacity: interpolate(Math.abs(v / vista - indice), [0, 0.3, 0.75], [1, 0.75, 0.06], Extrapolation.CLAMP) };
+      }}
+      style={style}>
+      {luz}
+    </Capa>
+  );
+  const zona = sitio
+    ? { centroY: sitio.luz.centroY, anchoObra: sitio.luz.ancho, altoObra: sitio.luz.alto }
+    : { centroY: alto * 0.42, anchoObra: Math.min(vista * 0.9, 900), altoObra: alto * 0.56 };
   return (
     <>
-      <Capa
-        x={x}
-        mueve="luz"
-        segun="parada"
-        calcular={(v) => {
-          'worklet';
-          return { opacity: interpolate(Math.abs(v / vista - indice), [0, 0.3, 0.75], [1, 0.75, 0.06], Extrapolation.CLAMP) };
-        }}
-        style={[StyleSheet.absoluteFill, { pointerEvents: 'none' }]}>
-        <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: 'top' }, oscila]}>
-          {sitio ? (
-            <Foco
-              x={vista / 2}
-              ancho={Math.round(Math.min(vista * 1.5, 1300))}
-              alto={alto}
-              centroY={sitio.luz.centroY}
-              anchoObra={sitio.luz.ancho}
-              altoObra={sitio.luz.alto}
-              sueloY={altoPared}
-            />
-          ) : (
-            <View style={{ opacity: 0.5 }}>
-              <Foco
-                x={vista / 2}
-                ancho={vista * 1.5}
-                alto={alto}
-                centroY={alto * 0.42}
-                anchoObra={Math.min(vista * 0.9, 900)}
-                altoObra={alto * 0.56}
-              />
-            </View>
-          )}
+      {conLuz && (
+        <Animated.View style={[estilos.luces, !sitio && { opacity: 0.5 }, oscila]}>
+          <Foco x={vista / 2} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
         </Animated.View>
-      </Capa>
+      )}
       <Capa
         x={x}
         mueve="giro"
@@ -105,9 +101,14 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
           };
         }}
         style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>
-        <Animated.View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }, respira]}>
-          {obra && sitio ? <ObraExpuesta obra={obra} sitio={sitio} /> : estancia.contenido?.({ ancho: vista, alto })}
-        </Animated.View>
+        {obra && sitio ? (
+          // La capa que respira mide lo que la obra, no lo que la pantalla.
+          <Animated.View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, respira]}>
+            <ObraExpuesta obra={obra} sitio={sitio} alAbrir={alAbrir} />
+          </Animated.View>
+        ) : (
+          <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>{estancia.contenido?.({ ancho: vista, alto })}</View>
+        )}
       </Capa>
     </>
   );
@@ -116,10 +117,14 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
 /** Sala de museo en profundidad. Se desliza de obra en obra. */
 export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string }) {
   const lista = useAnimatedRef<Animated.ScrollView>();
+  const router = useRouter();
   const margen = useSafeAreaInsets();
-  const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
-  const [actual, setActual] = useState(0);
-  const indice = useRef(0);
+  const [hueco, medir] = useHueco();
+  const buscar = (id?: string) => estancias.findIndex((e) => e.id === id);
+  const [actual, setActual] = useState(() => Math.max(0, buscar(consultar(sala))));
+  const indice = useRef(actual);
+  const tapado = useRef(false);
+  const abriendo = useRef(false);
   const [montadas, setMontadas] = useState<number[]>([]);
   const x = useSharedValue(0);
 
@@ -149,26 +154,64 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
     setActual(i);
     if (GUARDA) setMontadas((m) => [...new Set([...m, ...estancias.keys()].filter((k) => m.includes(k) || Math.abs(k - i) <= CERCA))]);
   };
-  // Con la sala en reposo se van preparando las demás obras, de una en una.
+  // Con la sala en reposo se van preparando las obras siguientes, de una en una.
   useEffect(() => {
     if (!GUARDA || !vista) return;
     const falta = [...estancias.keys()]
-      .filter((k) => !montadas.includes(k) && Math.abs(k - actual) > CERCA)
+      .filter((k) => !montadas.includes(k) && Math.abs(k - actual) > CERCA && Math.abs(k - actual) <= LISTAS)
       .sort((a, b) => Math.abs(a - actual) - Math.abs(b - actual))[0];
     if (falta === undefined) return;
-    const t = setTimeout(() => startTransition(() => setMontadas((m) => [...m, falta])), 450);
+    const t = setTimeout(() => startTransition(() => setMontadas((m) => [...m, falta])), 700);
     return () => clearTimeout(t);
   }, [actual, montadas, vista, estancias]);
   const ir = (i: number) => lista.current?.scrollTo({ x: Math.max(0, Math.min(ultimo, i)) * vista, animated: true });
 
   const visible = useIsFocused();
-  // Al volver del modo «solo la obra», la sala sigue por la última que se vio.
+  // Al volver de otra pantalla, la sala está donde se dejó, o en la última obra que se vio en el modo «solo la obra».
+  useLayoutEffect(() => {
+    tapado.current = !visible;
+    abriendo.current = false;
+    if (!vista) return;
+    if (!visible) {
+      if (consultar(sala) === undefined) recordar(sala, estancias[indice.current].id);
+      return;
+    }
+    const guardada = estancias.findIndex((e) => e.id === consultar(sala));
+    olvidar(sala);
+    if (guardada >= 0 && guardada !== indice.current) {
+      indice.current = guardada;
+      setActual(guardada);
+    }
+    const colocarse = () => lista.current?.scrollTo({ x: indice.current * vista, animated: false });
+    colocarse();
+    // Algunos navegadores devuelven la lista al principio un instante después de volver a enseñarla.
+    const t = requestAnimationFrame(colocarse);
+    return () => cancelAnimationFrame(t);
+  }, [visible, vista, estancias, lista, sala]);
+  // Si el móvil descarga la página con la sala abierta, al recuperarla sigue por la misma obra.
   useEffect(() => {
-    if (!visible || !vista) return;
-    const id = recoger();
-    const i = id ? estancias.findIndex((e) => e.obra?.id === id) : -1;
-    if (i >= 0) lista.current?.scrollTo({ x: i * vista, animated: false });
-  }, [visible, vista, estancias, lista]);
+    if (Platform.OS !== 'web' || !visible) return;
+    const cambio = () => (document.hidden ? recordar(sala, estancias[indice.current].id) : olvidar(sala));
+    document.addEventListener('visibilitychange', cambio);
+    return () => document.removeEventListener('visibilitychange', cambio);
+  }, [visible, sala, estancias]);
+
+  /**
+   * Abre la obra que está en el centro de la pantalla. En un móvil lento, el toque puede llegar antes de que la página
+   * sepa que la sala ya se ha movido, y se abría la obra anterior: por eso se espera un fotograma y se mira dónde está.
+   */
+  const alAbrir: Abrir = (que) => {
+    if (abriendo.current) return;
+    abriendo.current = true;
+    requestAnimationFrame(() => {
+      const caja = (lista.current as unknown as { getScrollableNode?: () => HTMLElement } | null)?.getScrollableNode?.();
+      const i = Platform.OS === 'web' && caja ? Math.round(caja.scrollLeft / caja.clientWidth) : indice.current;
+      const id = estancias[i]?.obra?.id;
+      if (id) router.push({ pathname: que === 'visor' ? '/visor/[id]' : '/obra/[id]', params: { id } });
+      else abriendo.current = false;
+    });
+  };
+
   useEffect(() => {
     if (Platform.OS !== 'web' || !visible) return;
     const tecla = (e: KeyboardEvent) => {
@@ -182,7 +225,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
   return (
     <View
       style={[estilos.sala, AMBITO]}
-      onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
+      onLayout={medir}>
       {alto > 0 && (
         <>
           <View style={estilos.fondo}>
@@ -201,6 +244,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
             vista={vista}
             alto={altoSala}
             actual={indice}
+            tapado={tapado}
             alCambiar={alCambiar}
             style={{ position: 'absolute', left: 0, right: 0, top: techo, height: altoSala }}>
             {(i) => {
@@ -208,7 +252,17 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
               if (!cerca && !montadas.includes(i)) return null;
               return (
                 <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none', display: cerca ? 'flex' : 'none' }]}>
-                  <Pagina estancia={estancias[i]} indice={i} x={x} vista={vista} alto={altoSala} altoPared={altoPared} lateral={lateral} />
+                  <Pagina
+                    estancia={estancias[i]}
+                    indice={i}
+                    x={x}
+                    vista={vista}
+                    alto={altoSala}
+                    altoPared={altoPared}
+                    lateral={lateral}
+                    conLuz={Math.abs(i - actual) <= 1}
+                    alAbrir={alAbrir}
+                  />
                 </View>
               );
             }}
@@ -223,17 +277,29 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
             </View>
           )}
 
-          <Text
-            // En Inicio, el medallón del menú ocupa el centro de abajo.
-            style={[estilos.cuenta, { bottom: margen.bottom + (sala === 'todas' ? 86 : 32) }]}
-            accessibilityLiveRegion="polite"
-            accessibilityLabel={`${actual + 1} de ${estancias.length}`}>
-            {actual + 1} de {estancias.length}
-          </Text>
-          <View style={[estilos.ojo, { top: margen.top + 7 }]}>
-            <BotonContemplar obra={estancias[actual]?.obra?.id ?? estancias.find((e) => e.obra)?.obra?.id ?? ''} sala={sala} />
-          </View>
-          {sala === 'todas' && actual === 0 && !estancias[0].obra && <BotonInstalar arriba={margen.top} />}
+          {obras.length > 0 ? (
+            <>
+              <Text
+                style={[estilos.cuenta, { bottom: margen.bottom + 32 }]}
+                accessibilityLiveRegion="polite"
+                accessibilityLabel={`${actual + 1} de ${estancias.length}`}>
+                {actual + 1} de {estancias.length}
+              </Text>
+              <View style={[estilos.ojo, { top: margen.top + 7 }]}>
+                <BotonContemplar obra={(estancias[actual].obra ?? obras[0]).id} sala={sala} />
+              </View>
+            </>
+          ) : (
+            <>
+              {/* El medallón del menú ocupa el centro de abajo. */}
+              <View style={[estilos.puntos, { bottom: margen.bottom + 92 }]}>
+                {estancias.map((e, i) => (
+                  <View key={e.id} style={[estilos.punto, i === actual && estilos.puntoActual]} />
+                ))}
+              </View>
+              {actual === 0 && <BotonInstalar arriba={margen.top} />}
+            </>
+          )}
           <Altavoz alto={alto} altoSuelo={altoSuelo} abajo={margen.bottom} ancha={vista >= 900} />
           <AccionesObra obra={estancias[actual]?.obra} juntas={vista >= 900} abajo={margen.bottom + 21} />
           {vista >= 900 && (
@@ -254,6 +320,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
 
 const estilos = StyleSheet.create({
   sala: { flex: 1, backgroundColor: color.noche, overflow: 'hidden' },
+  luces: { ...StyleSheet.absoluteFill, transformOrigin: 'top', pointerEvents: 'none' },
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none', overflow: 'hidden' },
   cornisa: {
     height: 6,
@@ -277,6 +344,9 @@ const estilos = StyleSheet.create({
     color: color.oroClaro,
     pointerEvents: 'none',
   },
+  puntos: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8, pointerEvents: 'none' },
+  punto: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.marfil, opacity: 0.35 },
+  puntoActual: { opacity: 1 },
   ojo: { position: 'absolute', right: 12 },
   mandos: { position: 'absolute', right: 20, bottom: 20, flexDirection: 'row', gap: 8 },
 });

@@ -32,7 +32,7 @@ const FOTOGRAMAS = {
   luz: '0%,12.5%{opacity:.06}35%{opacity:.75}50%{opacity:1}65%{opacity:.75}87.5%,100%{opacity:.06}',
   encender:
     '0%{opacity:0;transform:scale(.9)}15%{opacity:0}37.5%{opacity:.8}50%{opacity:1;transform:scale(1)}62.5%{opacity:.8}85%{opacity:0}100%{opacity:0;transform:scale(.9)}',
-  pared: 'from{transform:translateX(-160px)}to{transform:translateX(-320px)}',
+  pared: 'from{transform:translateX(0)}to{transform:translateX(-160px)}',
   suelo: `from{${plano(64, 360)}}to{${plano(64, -360)}}`,
   techo: `from{${plano(-64, 360)}}to{${plano(-64, -360)}}`,
   columnas: 'from{transform:translateX(0)}to{transform:translateX(-100%)}',
@@ -61,9 +61,12 @@ interface CapaProps {
   children?: ReactNode;
 }
 
+/** Sin esto, el navegador repinta la sala entera cada vez que se mueve una capa. */
+const PROPIA = web({ willChange: 'transform, opacity' });
+
 function CapaCalculada({ x, calcular, style, children }: CapaProps) {
   const estilo = useAnimatedStyle(() => calcular(x.get()));
-  return <Animated.View style={[style, estilo]}>{children}</Animated.View>;
+  return <Animated.View style={[style, PROPIA, estilo]}>{children}</Animated.View>;
 }
 
 /** Capa que se mueve al deslizar. */
@@ -134,16 +137,18 @@ interface RecorridoProps {
   vista: number;
   alto: number;
   actual: RefObject<number>;
+  /** Con otra pantalla encima, el navegador devuelve la lista al principio: esos avisos no cuentan. */
+  tapado?: RefObject<boolean>;
   alCambiar: (i: number) => void;
   style?: StyleProp<ViewStyle>;
   children: (i: number) => ReactNode;
 }
 
 /** Lista que se para en cada obra: un gesto, por rápido que sea, pasa solo una. */
-export function Recorrido({ lista, x, total, vista, alto, actual, alCambiar, style, children }: RecorridoProps) {
+export function Recorrido({ lista, x, total, vista, alto, actual, tapado, alCambiar, style, children }: RecorridoProps) {
   useUnaCadaVez(lista, vista);
   const avisar = (i: number) => {
-    if (i === actual.current || i < 0 || i >= total) return;
+    if (tapado?.current || !(i >= 0 && i < total) || i === actual.current) return;
     actual.current = i;
     alCambiar(i);
   };

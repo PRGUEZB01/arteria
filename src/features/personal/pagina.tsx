@@ -5,6 +5,7 @@ import Animated, { type SharedValue, useAnimatedRef, useScrollViewOffset } from 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BotonRedondo } from '@/ui/boton-redondo';
+import { useHueco } from '@/ui/hueco';
 import { IconoAnterior } from '@/ui/iconos';
 import { Pared } from '@/ui/pared';
 import { color, letra } from '@/ui/tema';
@@ -34,11 +35,11 @@ export function Pagina({ titulo, volverA, derecha, cabecera, children }: Props) 
   const margen = useSafeAreaInsets();
   const lista = useAnimatedRef<Animated.ScrollView>();
   const scroll = useScrollViewOffset(lista);
-  const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
+  const [hueco, medir] = useHueco();
   const [altoCabecera, setAltoCabecera] = useState(120);
   const contenido = Math.min(hueco.ancho, 1100) - 28;
   return (
-    <View style={estilos.pagina} onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
+    <View style={estilos.pagina} onLayout={medir}>
       <Pared style={StyleSheet.absoluteFill} />
       {hueco.ancho > 0 && (
         <Animated.ScrollView

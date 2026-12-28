@@ -75,7 +75,7 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
   const ir = (i: number) => lista.current?.scrollTo({ x: i * PASO, animated: true });
 
   return (
-    <View style={estilos.todo} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
+    <View style={estilos.todo} onLayout={(e) => e.nativeEvent.layout.width && setAncho(e.nativeEvent.layout.width)}>
       <View style={estilos.cabecera}>
         <Text style={estilos.titulo} accessibilityRole="header">
           Cronología
