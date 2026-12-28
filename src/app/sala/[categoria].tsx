@@ -30,7 +30,7 @@ export default function SalaCategoria() {
         <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
           <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
-        {/* En el ordenador lo dice la placa de la pared; aquí queda solo para los lectores de pantalla. */}
+        {/* En el ordenador lo dice el letrero de pie; aquí queda solo para los lectores de pantalla. */}
         <Text style={[estilos.titulo, ordenador && { opacity: 0 }]} accessibilityRole="header" numberOfLines={1}>
           {datos.nombre}
         </Text>

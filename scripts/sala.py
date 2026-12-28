@@ -1,4 +1,4 @@
-"""Construye la sala: columnas, apliques de las velas, cornisa, rodapié, parqué y techo de casetones.
+"""Construye la sala: columnas, apliques de las velas, cornisa, rodapié, parqué, techo de casetones y el letrero de pie.
 
 Usa la misma talla y el mismo oro que `scripts/marcos.py`, y pone las velas donde están de verdad para que la madera se
 encienda a su alrededor. Medidas en puntos de pantalla. Uso, desde la carpeta del proyecto: python3 scripts/sala.py"""
@@ -269,30 +269,57 @@ def rodapie(x, y):
     return h
 
 
-# ---- Placa de la sala, de latón macizo: grabada, con las esquinas en media caña y cuatro tornillos. El nombre lo pone la app.
-def placa(W=320, h=112, aire=12, detalle=6):
-    x, y = lienzo(W, h, detalle); cx, cy = x - W / 2, y - h / 2 + 2; hx, hy = W / 2 - aire, h / 2 - aire; r = 13
-    # Distancia al borde, hacia dentro: el rectángulo menos un cuarto de círculo en cada esquina.
-    ax, ay = np.abs(cx), np.abs(cy); esquina = np.hypot(ax - hx, ay - hy) - r; d = np.minimum(np.minimum(hx - ax, hy - ay), esquina)
-    H = perfil(d, [(0, .02), (.7, .18), (2.2, .34), (4.4, .36), (5.2, .30), (6.0, .15), (7.6, .13), (8.2, .20), (9.0, .20), (9.6, .13), (200, .13)])
-    H = H + .05 * np.sqrt(np.clip(1 - (cy / hy) ** 2, 0, 1)) * suave(10, 18, d)
-    tornillo = np.zeros(x.shape, bool)
-    for s in (-1, 1):
-        for t, giro in ((-1, .5), (1, -.8)):
-            u, v = cx - s * (hx - 24), cy - t * (hy - 20); rr = np.hypot(u, v); a = giro * s
-            m = rr < 4.4; ran = np.abs(u * np.sin(a) - v * np.cos(a)) < .62
-            H = np.where(m, .16 + .17 * np.sqrt(np.clip(1 - (rr / 4.7) ** 2, 0, 1)) - np.where(ran, .15, 0), np.where(rr < 5.5, H - .07, H)); tornillo |= m
-    luz, ch, _ = luz_de(H, 1 / detalle / U, ARRIBA, .9)
-    # Latón cepillado: rayas finas a lo ancho, un brillo que cruza y algo de pátina hacia los bordes.
-    raya = gaussian_filter(np.random.default_rng(11).standard_normal(x.shape), (.5 * detalle / 6, 26 * detalle)); raya /= raya.std()
-    mancha = ruido(x.shape, 34, 5); brillo = np.exp(-((cx + cy * 1.3 + W * .16) / 46) ** 2) + .45 * np.exp(-((cx + cy * 1.3 - W * .27) / 22) ** 2)
-    campo = suave(9.5, 12, d) * (1 - tornillo); tono = luz * 1.18 + ch * .8
-    tono = tono * (1 - campo) + (.60 + .020 * raya + .035 * mancha + .13 * brillo + .05 * (-cy / hy) - .07 * np.exp(-(d - 10) / 5) + (luz - np.median(luz[campo > .9])) * .7) * campo
-    rgb = RAMPA(np.clip(tono, 0, 1), ORO); a = np.clip(d * detalle / 1.6 + .5, 0, 1)
-    # Sombra en la pared, hacia abajo.
-    som = np.clip(gaussian_filter(np.roll(a, round(5 * detalle), 0), 3.6 * detalle) * .78, 0, .75) * np.clip((h - y) / 7, 0, 1) * np.clip((W / 2 - ax) / 7, 0, 1); al = a + som * (1 - a)
-    rgb = np.where(al[..., None] > 1e-4, rgb * (a / np.maximum(al, 1e-4))[..., None], 0)
-    guardar('placa.webp', rgb, al, detalle, 3, 90)
+# ---- Letrero de pie, de latón: base redonda en el suelo, poste y panel inclinado hacia atrás. El nombre de la sala lo pone la app.
+# Está a la derecha de quien mira, así que el canto de arriba del panel, que queda más lejos, se va hacia el centro de la sala.
+LETRERO = dict(ancho=196, alto=318, eje=74, suelo=294, panel=(116, 84), canto=104, ladeo=11)
+
+
+def letrero(detalle=6):
+    L = LETRERO; x, y = lienzo(L['ancho'], L['alto'], detalle); x = x - L['eje']; suelo, (pw, ph), yb, ladeo = L['suelo'], L['panel'], L['canto'], L['ladeo']
+    capas = []                                              # De atrás adelante: color y cuánto tapa.
+    borde = lambda d: np.clip(d * detalle / 1.6 + .5, 0, 1)
+    # Metal redondo: el foco le da por la izquierda, y por la derecha recoge las velas. `nx`, `ny`: hacia dónde mira cada punto.
+    brunido = lambda nx, ny: .20 + .74 * np.exp(-((nx + .40 - .25 * ny) / .24) ** 2) + .26 * np.exp(-((nx - .70) / .16) ** 2) + .16 * np.exp(-((nx + .05) / .30) ** 2) - .30 * ny
+    # Sombras en el parqué: una pegada a la base y otra ancha, que cae hacia el lado contrario al foco.
+    rx, ry, grueso = 43.0, 10.4, 3.6
+    q = lambda dx, dy, a, b: np.hypot((x - dx) / a, (y - suelo - dy) / b)
+    som = .72 * (1 - suave(.80, 1.16, q(1.5, 4.6, rx + 2, ry + 2))) + .40 * (1 - suave(.2, 1.0, q(20, 5, 78, 15)))
+    # El poste y el panel, alargados sobre el suelo.
+    t = np.clip((x - 20) / 88, 0, 1); som = np.maximum(som, .30 * np.exp(-((y - suelo - 3 - 5 * t) / (1.6 + 2.6 * t)) ** 2) * suave(.05, .3, t) * (1 - suave(.7, 1, t)))
+    capas.append((np.zeros(x.shape + (3,)) + [.035, .016, .006], np.clip(som, 0, .8)))
+    # Reflejo de la base en la madera encerada.
+    r = q(0, grueso + 2.2, rx - 1, ry); capas.append((np.zeros(x.shape + (3,)) + [.62, .40, .15], .20 * (1 - suave(.72, 1.05, r)) * np.clip((y - suelo - 4) / 5, 0, 1)))
+    # Base: el canto y la cara de arriba, torneada, con el brillo en abanico que deja el torno.
+    dentro = np.sqrt(np.clip(1 - (x / rx) ** 2, 0, 1)) * ry; canto = np.minimum(np.minimum(rx - np.abs(x), y - suelo + .5), suelo + dentro + grueso - y)
+    fi = np.arcsin(np.clip(x / rx, -1, 1)); capas.append((RAMPA(np.clip(brunido(np.sin(fi), .1) * .80, 0, 1), ORO), borde(canto)))
+    rr = q(0, 0, rx, ry); an = np.arctan2((y - suelo) / ry, x / rx); vuelta = lambda a: np.angle(np.exp(1j * (an - a)))
+    abanico = sum(f * np.exp(-(vuelta(a) / s) ** 2) for a, s, f in ((-2.35, .40, .34), (.80, .34, .26), (2.45, .22, .14), (-.70, .22, .10)))
+    surco = gaussian_filter(np.random.default_rng(3).standard_normal(900), 1.1); surco = np.interp(rr * 600, np.arange(900), surco / surco.std())
+    tono = .50 + abanico * suave(.04, .5, rr) + .020 * surco - .12 * np.exp(-((rr - .955) / .018) ** 2) + .30 * suave(.965, .985, rr) * (y > suelo - 4)
+    tono = tono - .30 * np.exp(-((y - suelo - .06 * x) / 1.7) ** 2) * suave(2, 9, x) * (1 - suave(24, 40, x)) - .26 * np.exp(-(np.hypot(x - 1.5, (y - suelo) * 3.4) / 10) ** 2)
+    capas.append((RAMPA(np.clip(tono, 0, 1), ORO), borde((1 - rr) * ry * 1.6)))
+    # Poste torneado: casquillo arriba, donde agarra el panel, y una media caña abajo, donde entra en la base.
+    b = Bronce(x, y); b.torno(0, [(yb - 12, 2.1), (yb + 1, 2.1), (yb + 3, 2.5), (yb + 11, 3.3), (yb + 12.5, 3.7), (yb + 14, 3.3), (yb + 15, 2.75), (yb + 30, 2.75), (suelo - 24, 2.85), (suelo - 11, 2.95), (suelo - 9.6, 3.9), (suelo - 8.4, 4.3), (suelo - 7.2, 3.8), (suelo - 6, 3.7), (suelo - 3.2, 5.0), (suelo - 1.2, 7.6), (suelo + .6, 9.2), (suelo + 1.2, 9.3)])
+    n = b.n / np.linalg.norm(b.n, axis=2, keepdims=True); hay = b.z > -50; pie = suelo + 1.2 * np.sqrt(np.clip(1 - (x / 9.3) ** 2, 0, 1)) - .6
+    luz = (1 - .55 * np.exp(-np.clip(y - yb, 0, None) / 7)) * (1 - .30 * np.exp(-np.clip(suelo - y, 0, None) / 5)); a = gaussian_filter((hay & (y < pie)).astype(float), .9)
+    capas.append((RAMPA(np.clip(brunido(n[..., 0], n[..., 1]) * luz, 0, 1), ORO), a))
+    # Panel: rectángulo en perspectiva. `v` va de abajo arriba; el dorso asoma por abajo y por el lado del centro.
+    def hoja_de(dx, dy):
+        v = (yb + dy - y) / ph; k = 1 - .035 * v; u = (x - dx + ladeo * v) / k; ax, ay = np.abs(u) - pw / 2 + 3.2, np.abs(v - .5) * ph - ph / 2 + 3.2
+        return u, v, 3.2 - np.hypot(np.maximum(ax, 0), np.maximum(ay, 0)) - np.minimum(np.maximum(ax, ay), 0)
+    _, v, d = hoja_de(-1.5, 2.4); capas.append((RAMPA(np.clip(.30 + .10 * v + .16 * np.exp(-((x + 30) / 26) ** 2), 0, 1), ORO), borde(d)))
+    u, v, d = hoja_de(0, 0); cy = (.5 - v) * ph
+    H = perfil(d, [(0, .04), (.8, .20), (2.0, .27), (3.6, .27), (4.2, .22), (4.9, .13), (200, .13)]); H = H - .055 * np.exp(-((d - 7.6) / .55) ** 2)
+    luz, ch, _ = luz_de(H, 1 / detalle / U, [((-.62, -.60, .60), .78), ((.80, -.10, .45), .26)], .9)
+    raya = gaussian_filter(np.random.default_rng(11).standard_normal(x.shape), (.5, 24 * detalle)); raya /= raya.std(); mancha = ruido(x.shape, 30, 5)
+    brillo = np.exp(-((u + cy * 1.2 + 26) / 20) ** 2) + .55 * np.exp(-((u + cy * 1.2 - 4) / 5) ** 2) + .30 * np.exp(-((u + cy * 1.2 - 46) / 9) ** 2)
+    campo = suave(4.9, 6, d); tono = (luz * 1.50 + ch * 1.1) * (1 - campo) + (.64 + .020 * raya + .03 * mancha + .13 * brillo + .07 * (v - .5) - .05 * np.exp(-(d - 5) / 4) + (luz - np.median(luz[campo > .9])) * .8) * campo
+    capas.append((RAMPA(np.clip(tono, 0, 1), ORO), borde(d)))
+    rgb, al = np.zeros(x.shape + (3,)), np.zeros(x.shape)
+    for c, a in capas:
+        nuevo = a + al * (1 - a); rgb = (c * a[..., None] + rgb * (al * (1 - a))[..., None]) / np.maximum(nuevo, 1e-4)[..., None]; al = nuevo
+    orilla = np.minimum(np.minimum(x + L['eje'], L['ancho'] - L['eje'] - x), L['alto'] - y); al = al * np.clip(orilla / 5, 0, 1)
+    guardar('letrero.webp', rgb, al, detalle, 3, 90)
 
 # ---- Parqué en espiga y techo de casetones: planos que luego se tumban en perspectiva
 def parque(detalle=4, final=2):
@@ -341,4 +368,4 @@ if __name__ == '__main__':
     fila, detalle = columna(); luz_en_madera(fila, detalle); aplique()
     tira('cornisa.webp', 26, cornisa, lambda x, y: ((y > 5.1) & (y < 7.1)) | ((y > 14.2) & (y < 24.9)), sube=.84)
     tira('rodapie.webp', 28, rodapie, lambda x, y: (y > 3.1) & (y < 6.1), sube=.72)
-    parque(); casetones(); placa()
+    parque(); casetones(); letrero()

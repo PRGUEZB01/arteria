@@ -14,13 +14,13 @@ import { BotonRedondo } from '@/ui/boton-redondo';
 import { Foco } from '@/ui/foco';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
+import { Letrero } from '@/ui/letrero';
 import { useOrdenador } from '@/ui/ordenador';
-import { PlacaSala } from '@/ui/placa-sala';
 import { AMBITO, Capa, Recorrido } from '@/ui/recorrido';
 import { color, letra } from '@/ui/tema';
 
 import { Columnas, ParedFondo, Polvo, Tarima } from './ambiente';
-import { alturas, ANCHO_TRAMO, colocar } from './medidas';
+import { alturas, ANCHO_TRAMO, colocar, sitioLetrero } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
 import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
 
@@ -84,12 +84,6 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
       <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
         <Foco x={vista / 2} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
       </View>
-      {/* En la esquina de la pared, bajo la cornisa. No gira con la obra: está atornillada a la pared, y girada asomaba por el otro borde. */}
-      {ordenador && nombre && (
-        <View style={[estilos.placa, SUELTA]}>
-          <PlacaSala nombre={nombre} ancho={Math.round(Math.min(150, Math.max(104, vista * 0.086)))} />
-        </View>
-      )}
       <Capa
         x={x}
         mueve="giro"
@@ -117,6 +111,12 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
           <View style={activa ? estilos.libre : estilos.quieta}>{estancia.contenido?.({ ancho: vista, alto })}</View>
         )}
       </Capa>
+      {/* De pie en el suelo, a la derecha, donde no llega ninguna obra. No gira con ella: está más cerca que la pared. */}
+      {ordenador && nombre && (
+        <View style={[estilos.quieta, SUELTA]}>
+          <Letrero nombre={nombre} {...sitioLetrero({ ancho: vista, alto, altoPared, lateral })} />
+        </View>
+      )}
     </>
   );
 });
@@ -329,7 +329,6 @@ const estilos = StyleSheet.create({
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none', overflow: 'hidden' },
   /** Deja pasar los toques a lo de detrás. Tiene que ir aquí: puesto en línea, el navegador no hace caso a `box-none`. */
   libre: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none' },
-  placa: { position: 'absolute', right: 54, top: 46, pointerEvents: 'none' },
   quieta: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   cuenta: {
     position: 'absolute',

@@ -63,16 +63,36 @@ export const ANCHO_TRAMO = 820;
 
 const entre = (menos: number, v: number, mas: number) => Math.round(Math.min(mas, Math.max(menos, v)));
 
+/** Lo que se reserva a cada lado de la obra en el ordenador: su cartela y, más afuera, el candelabro o la ventana. */
+const lados = (ancho: number, lateral?: number) => ({
+  anchoCartela: entre(150, ancho * 0.128, 210),
+  calle: entre(26, ancho * 0.025, 44),
+  afuera: lateral ? entre(154, ancho * 0.158, 280) : 50,
+});
+const anchoMayor = (ancho: number, lateral?: number) => {
+  const { anchoCartela, calle, afuera } = lados(ancho, lateral);
+  return Math.min(1180, ancho - (anchoCartela + calle + afuera) * 2);
+};
+
+/** Dónde se apoya el letrero de pie: a la derecha, entre la obra más ancha que puede haber y la columna o la ventana. */
+export function sitioLetrero({ ancho, alto, altoPared, lateral }: Tramo) {
+  const { calle, anchoCartela } = lados(ancho, lateral);
+  const altura = entre(208, altoPared * 0.44, 330);
+  return {
+    x: Math.round((ancho + anchoMayor(ancho, lateral)) / 2 + calle * 0.5 + anchoCartela / 2),
+    // Por encima de las flechas de pasar, que ocupan los 64 puntos de abajo.
+    pie: Math.round(Math.min(altoPared + (alto - altoPared) * 0.31, alto - 68 - altura * 0.054)),
+    altura,
+  };
+}
+
 /** En el ordenador: la obra centrada, casi de la cornisa al rodapié, y su cartela pequeña a la izquierda. */
 function colocarAmplia(obra: ObraCompleta, { ancho, altoPared, lateral }: Tramo): Colocacion {
   const proporcion = obra.derechos.ancho / obra.derechos.alto;
-  const anchoCartela = entre(150, ancho * 0.128, 210);
-  const calle = entre(26, ancho * 0.025, 44);
+  const { anchoCartela, calle } = lados(ancho, lateral);
   const [desde, hasta] = [58, altoPared - RODAPIE - 16];
   const g = obra.categoria === 'esculturas' ? entre(26, altoPared * 0.075, 56) : entre(28, altoPared * 0.066, 46);
-  // A cada lado caben la cartela y, más afuera, el candelabro o la ventana.
-  const maxAncho = Math.min(1180, ancho - (anchoCartela + calle + (lateral ? entre(154, ancho * 0.158, 280) : 50)) * 2);
-  const foto = encajar(proporcion, maxAncho - g * 2, hasta - desde - g * 2);
+  const foto = encajar(proporcion, anchoMayor(ancho, lateral) - g * 2, hasta - desde - g * 2);
   const centroY = (desde + hasta) / 2;
   const luz = { centroY, ancho: foto.ancho + g * 2, alto: foto.alto + g * 2 };
   return {
