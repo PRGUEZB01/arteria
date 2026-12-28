@@ -270,12 +270,18 @@ def rodapie(x, y):
 
 
 # ---- Letrero de pie, de latón: base redonda en el suelo, poste y panel inclinado hacia atrás. El nombre de la sala lo pone la app.
-# Está a la derecha de quien mira, así que el canto de arriba del panel, que queda más lejos, se va hacia el centro de la sala.
-LETRERO = dict(ancho=196, alto=318, eje=74, suelo=294, panel=(116, 84), canto=104, ladeo=11)
+# El panel mira hacia la izquierda, a la obra: está girado `giro` grados sobre el poste y echado `caida` grados hacia atrás. La app
+# coloca el nombre con las mismas cuentas (`src/ui/letrero.tsx`), que son las de `perspective() rotateY() rotateX()`.
+LETRERO = dict(ancho=196, alto=318, eje=74, suelo=294, panel=(126, 91), centro=62, giro=-24, caida=24, ojo=400)
 
 
 def letrero(detalle=6):
-    L = LETRERO; x, y = lienzo(L['ancho'], L['alto'], detalle); x = x - L['eje']; suelo, (pw, ph), yb, ladeo = L['suelo'], L['panel'], L['canto'], L['ladeo']
+    L = LETRERO; x, y = lienzo(L['ancho'], L['alto'], detalle); x = x - L['eje']; suelo, (pw, ph), ojo = L['suelo'], L['panel'], L['ojo']
+    (cg, sg), (cc, sc) = [(np.cos(np.radians(a)), np.sin(np.radians(a))) for a in (L['giro'], L['caida'])]
+    ejes = np.array([[cg, sg * sc, sg * cc], [0, cc, -sc], [-sg, cg * sc, cg * cc]])      # A lo ancho, a lo alto y hacia fuera.
+    poner = lambda u, v, w=0: (lambda p: p[:2] * ojo / (ojo - p[2]))(ejes @ [u, v, w])
+    # El centro del panel, de modo que el poste lo agarre por la mitad de su canto de abajo.
+    mx, my = -poner(0, ph / 2)[0], L['centro']; yb = my + poner(0, ph / 2)[1]
     capas = []                                              # De atrás adelante: color y cuánto tapa.
     borde = lambda d: np.clip(d * detalle / 1.6 + .5, 0, 1)
     # Metal redondo: el foco le da por la izquierda, y por la derecha recoge las velas. `nx`, `ny`: hacia dónde mira cada punto.
@@ -303,17 +309,23 @@ def letrero(detalle=6):
     n = b.n / np.linalg.norm(b.n, axis=2, keepdims=True); hay = b.z > -50; pie = suelo + 1.2 * np.sqrt(np.clip(1 - (x / 9.3) ** 2, 0, 1)) - .6
     luz = (1 - .55 * np.exp(-np.clip(y - yb, 0, None) / 7)) * (1 - .30 * np.exp(-np.clip(suelo - y, 0, None) / 5)); a = gaussian_filter((hay & (y < pie)).astype(float), .9)
     capas.append((RAMPA(np.clip(brunido(n[..., 0], n[..., 1]) * luz, 0, 1), ORO), a))
-    # Panel: rectángulo en perspectiva. `v` va de abajo arriba; el dorso asoma por abajo y por el lado del centro.
-    def hoja_de(dx, dy):
-        v = (yb + dy - y) / ph; k = 1 - .035 * v; u = (x - dx + ladeo * v) / k; ax, ay = np.abs(u) - pw / 2 + 3.2, np.abs(v - .5) * ph - ph / 2 + 3.2
-        return u, v, 3.2 - np.hypot(np.maximum(ax, 0), np.maximum(ay, 0)) - np.minimum(np.maximum(ax, ay), 0)
-    _, v, d = hoja_de(-1.5, 2.4); capas.append((RAMPA(np.clip(.30 + .10 * v + .16 * np.exp(-((x + 30) / 26) ** 2), 0, 1), ORO), borde(d)))
-    u, v, d = hoja_de(0, 0); cy = (.5 - v) * ph
+    # Panel: de cada punto del dibujo, qué punto del panel le toca. El canto asoma por abajo y por la derecha, que es el lado más cercano.
+    def hoja_de(fondo):
+        X, Y = x - mx, y - my; c = ejes @ [0, 0, fondo]
+        a, b, e = ojo * ejes[0, 0] + X * ejes[2, 0], ojo * ejes[0, 1] + X * ejes[2, 1], X * (ojo - c[2]) - ojo * c[0]
+        f, g, h = ojo * ejes[1, 0] + Y * ejes[2, 0], ojo * ejes[1, 1] + Y * ejes[2, 1], Y * (ojo - c[2]) - ojo * c[1]
+        det = a * g - b * f; u, w = (e * g - b * h) / det, (a * h - e * f) / det
+        ax, ay = np.abs(u) - pw / 2 + 3.2, np.abs(w) - ph / 2 + 3.2
+        return u, w, 3.2 - np.hypot(np.maximum(ax, 0), np.maximum(ay, 0)) - np.minimum(np.maximum(ax, ay), 0)
+    for f in np.linspace(-4.2, -.3, 9):
+        u, w, d = hoja_de(f); lado = suave(-2.5, 1, np.abs(u) - pw / 2 - (np.abs(w) - ph / 2)); tono = .24 + .30 * lado + .10 * (f > -.9) - .06 * (f < -3.4)
+        capas.append((RAMPA(np.clip(tono, 0, 1), ORO), borde(d)))
+    u, cy, d = hoja_de(0); v = .5 - cy / ph
     H = perfil(d, [(0, .04), (.8, .20), (2.0, .27), (3.6, .27), (4.2, .22), (4.9, .13), (200, .13)]); H = H - .055 * np.exp(-((d - 7.6) / .55) ** 2)
     luz, ch, _ = luz_de(H, 1 / detalle / U, [((-.62, -.60, .60), .78), ((.80, -.10, .45), .26)], .9)
     raya = gaussian_filter(np.random.default_rng(11).standard_normal(x.shape), (.5, 24 * detalle)); raya /= raya.std(); mancha = ruido(x.shape, 30, 5)
     brillo = np.exp(-((u + cy * 1.2 + 26) / 20) ** 2) + .55 * np.exp(-((u + cy * 1.2 - 4) / 5) ** 2) + .30 * np.exp(-((u + cy * 1.2 - 46) / 9) ** 2)
-    campo = suave(4.9, 6, d); tono = (luz * 1.50 + ch * 1.1) * (1 - campo) + (.64 + .020 * raya + .03 * mancha + .13 * brillo + .07 * (v - .5) - .05 * np.exp(-(d - 5) / 4) + (luz - np.median(luz[campo > .9])) * .8) * campo
+    campo = suave(4.9, 6, d); tono = (luz * 1.50 + ch * 1.1) * (1 - campo) + (.66 + .020 * raya + .03 * mancha + .13 * brillo + .07 * (v - .5) - .05 * np.exp(-(d - 5) / 4) + (luz - np.median(luz[campo > .9])) * .8) * campo
     capas.append((RAMPA(np.clip(tono, 0, 1), ORO), borde(d)))
     rgb, al = np.zeros(x.shape + (3,)), np.zeros(x.shape)
     for c, a in capas:

@@ -3,11 +3,15 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { letra } from './tema';
 
 /** Medidas del dibujo de `letrero()` en `scripts/sala.py`. */
-const DIBUJO = { ancho: 196, alto: 318, eje: 74, pie: 294, panel: { ancho: 116, alto: 84, abajo: 104, ladeo: 11 } };
+const DIBUJO = { ancho: 196, alto: 318, eje: 74, pie: 294, panel: { ancho: 126, alto: 91, centro: 62, giro: -24, caida: 24, ojo: 400 } };
 /** Del suelo al canto de arriba. */
-const ALTURA = DIBUJO.pie - DIBUJO.panel.abajo + DIBUJO.panel.alto;
-/** El panel está en perspectiva: su letra se tumba lo mismo que él. */
-const TUMBADA = `${((Math.atan(DIBUJO.panel.ladeo / DIBUJO.panel.alto) * 180) / Math.PI).toFixed(2)}deg`;
+const ALTURA = 274;
+/** Lo que el centro del panel se aparta del poste, que lo agarra por la mitad del canto de abajo. */
+const APARTE = (() => {
+  const { alto, giro, caida, ojo } = DIBUJO.panel;
+  const [g, c] = [giro, caida].map((grados) => (grados * Math.PI) / 180);
+  return ((-alto / 2) * Math.sin(g) * Math.sin(c) * ojo) / (ojo - (alto / 2) * Math.cos(g) * Math.sin(c));
+})();
 
 /** Letras de la línea más larga si las palabras se reparten en `n` líneas. */
 function repartir(palabras: string[], n: number) {
@@ -27,9 +31,9 @@ function componer(nombre: string) {
   const palabras = nombre.split(' ');
   const larga = Math.max(...palabras.map((p) => p.length));
   // A cada letra le toca, de media, algo más de medio cuerpo de ancho.
-  const enLineas = (n: number) => Math.min(96 / 0.56 / Math.max(larga, repartir(palabras, n)), [23, 20, 15][n - 1]);
+  const enLineas = (n: number) => Math.min(104 / 0.56 / Math.max(larga, repartir(palabras, n)), [25, 21.5, 16][n - 1]);
   const lineas = [1, 2, 3].reduce((mejor, n) => (n <= palabras.length && enLineas(n) > enLineas(mejor) + 1 ? n : mejor), 1);
-  return Math.max(10, enLineas(lineas));
+  return Math.max(11, enLineas(lineas));
 }
 
 /** Letrero de pie, de latón, con el nombre de la sala grabado. `x` y `pie` dicen en qué punto del suelo se apoya. */
@@ -45,16 +49,17 @@ export function Letrero({ nombre, x, pie, altura }: { nombre: string; x: number;
         style={[
           estilos.panel,
           {
-            left: (DIBUJO.eje - panel.ladeo / 2 - panel.ancho / 2) * k,
-            top: (panel.abajo - panel.alto) * k,
+            left: (DIBUJO.eje + APARTE - panel.ancho / 2) * k,
+            top: (panel.centro - panel.alto / 2) * k,
             width: panel.ancho * k,
             height: panel.alto * k,
             paddingHorizontal: 9 * k,
-            transform: [{ skewX: TUMBADA }],
+            // Girado hacia la obra y echado hacia atrás, igual que el dibujo.
+            transform: [{ perspective: panel.ojo * k }, { rotateY: `${panel.giro}deg` }, { rotateX: `${panel.caida}deg` }],
           },
         ]}
       >
-        <Text style={[estilos.grabado, { fontFamily: letra.texto, fontSize: 13 * k, lineHeight: 15 * k }]}>Sala</Text>
+        <Text style={[estilos.grabado, { fontFamily: letra.texto, fontSize: 14 * k, lineHeight: 16 * k }]}>Sala</Text>
         <Text style={[estilos.grabado, { fontFamily: letra.titulo, fontSize: cuerpo * k, lineHeight: cuerpo * 1.04 * k, marginTop: 1 * k }]} numberOfLines={3}>
           {nombre}
         </Text>

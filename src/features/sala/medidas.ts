@@ -79,7 +79,7 @@ export function sitioLetrero({ ancho, alto, altoPared, lateral }: Tramo) {
   const { calle, anchoCartela } = lados(ancho, lateral);
   const altura = entre(208, altoPared * 0.44, 330);
   return {
-    x: Math.round((ancho + anchoMayor(ancho, lateral)) / 2 + calle * 0.5 + anchoCartela / 2),
+    x: Math.round((ancho + anchoMayor(ancho, lateral)) / 2 + calle * 0.3 + anchoCartela / 2),
     // Por encima de las flechas de pasar, que ocupan los 64 puntos de abajo.
     pie: Math.round(Math.min(altoPared + (alto - altoPared) * 0.31, alto - 68 - altura * 0.054)),
     altura,
