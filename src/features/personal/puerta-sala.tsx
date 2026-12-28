@@ -18,7 +18,7 @@ export function PuertaSala({ sala, ancho }: { sala: SalaPropia; ancho: number })
   const w = Math.floor((ancho - 32 - 24) / 3);
   return (
     <Link href={{ pathname: '/mi-sala/[id]', params: { id: sala.id } }} asChild>
-      <Pressable style={StyleSheet.flatten([estilos.puerta, { width: ancho }])}>
+      <Pressable style={{ width: ancho }}>
         <View style={estilos.colgados}>
           <Svg width={ancho} height={142} style={StyleSheet.absoluteFill}>
             <Defs>
@@ -47,19 +47,9 @@ export function PuertaSala({ sala, ancho }: { sala: SalaPropia; ancho: number })
 }
 
 const estilos = StyleSheet.create({
-  puerta: { borderWidth: 1, borderColor: color.oroOscuro, backgroundColor: 'rgba(9, 18, 33, 0.72)' },
-  colgados: { height: 142, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, overflow: 'hidden' },
-  rotulo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    minHeight: 50,
-    paddingHorizontal: 16,
-    backgroundColor: color.nogal,
-    borderTopWidth: 2,
-    borderTopColor: color.oro,
-  },
-  nombre: { flex: 1, fontFamily: letra.titulo, fontSize: 23, lineHeight: 28, color: color.oroClaro },
-  cuenta: { fontFamily: letra.texto, fontSize: 15, color: color.beige },
-  vacia: { fontFamily: letra.texto, fontSize: 15, color: color.beige },
+  colgados: { height: 142, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
+  rotulo: { gap: 1, marginTop: 4 },
+  nombre: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
+  vacia: { fontFamily: letra.texto, fontSize: 16, color: color.bruma },
 });

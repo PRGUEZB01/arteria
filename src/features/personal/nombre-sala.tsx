@@ -26,7 +26,7 @@ export function NombreSala({ sala, boton, alAceptar, alCancelar }: Props) {
   };
   return (
     <View style={{ gap: 10 }}>
-      <View style={[estilos.caja, problema && { borderColor: color.oroClaro }]}>
+      <View style={[estilos.caja, problema && { borderBottomColor: color.luz }]}>
         <TextInput
           value={nombre}
           onChangeText={(t) => {
@@ -37,7 +37,7 @@ export function NombreSala({ sala, boton, alAceptar, alCancelar }: Props) {
           autoFocus={Boolean(alCancelar)}
           maxLength={LARGO_NOMBRE}
           placeholder="Nombre de la sala"
-          placeholderTextColor={color.beige}
+          placeholderTextColor={color.bruma}
           accessibilityLabel="Nombre de la sala"
           returnKeyType="done"
           style={[estilos.entrada, SIN_BORDE]}
@@ -57,8 +57,8 @@ export function NombreSala({ sala, boton, alAceptar, alCancelar }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  caja: { height: 48, paddingHorizontal: 14, borderWidth: 1, borderColor: color.oroOscuro, backgroundColor: 'rgba(9, 15, 26, 0.86)' },
-  entrada: { flex: 1, minWidth: 0, fontFamily: letra.texto, fontSize: 17, color: color.marfil },
-  problema: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.oroClaro },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  caja: { height: 52, borderBottomWidth: 2, borderBottomColor: color.bruma },
+  entrada: { flex: 1, minWidth: 0, fontFamily: letra.titulo, fontSize: 24, letterSpacing: -0.4, color: color.cal },
+  problema: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.luz },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 24, marginTop: 6 },
 });

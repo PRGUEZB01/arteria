@@ -181,8 +181,8 @@ const estilos = StyleSheet.create({
   aviso: { position: 'absolute', left: 0, right: 0, bottom: 8, alignItems: 'center', pointerEvents: 'none' },
   texto: {
     fontFamily: letra.texto,
-    fontSize: 14,
-    color: '#b9a57f',
+    fontSize: 16,
+    color: '#f4f3ef',
     backgroundColor: 'rgba(0, 0, 0, 0.82)',
     paddingHorizontal: 14,
     paddingVertical: 5,

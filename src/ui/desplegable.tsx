@@ -32,7 +32,7 @@ export function Desplegable({ titulo, inicial = false, children }: { titulo: str
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: abierto }} onPress={cambiar} style={estilos.cabecera}>
         <Text style={estilos.titulo}>{titulo}</Text>
         <Animated.View style={flecha}>
-          <IconoAnterior tinta={color.oro} medida={22} />
+          <IconoAnterior tinta={color.cal} medida={22} />
         </Animated.View>
       </Pressable>
       <Animated.View style={[estilos.caja, caja]}>
@@ -47,9 +47,9 @@ export function Desplegable({ titulo, inicial = false, children }: { titulo: str
 }
 
 const estilos = StyleSheet.create({
-  bloque: { borderBottomWidth: 1, borderBottomColor: '#2b3c56' },
+  bloque: { borderBottomWidth: 1, borderBottomColor: color.linea },
   cabecera: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 58 },
-  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, color: color.oroClaro },
+  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 22, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
   caja: { overflow: 'hidden' },
   contenido: { position: 'absolute', left: 0, right: 0, top: 0, paddingBottom: 22, gap: 12 },
 });

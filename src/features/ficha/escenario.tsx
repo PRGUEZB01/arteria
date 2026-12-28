@@ -45,5 +45,5 @@ export function Escenario({ pieza, ancho, alto, techo, pie }: Props) {
 
 const estilos = StyleSheet.create({
   colgada: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-  pie: { marginTop: 14, fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.marfil, textAlign: 'center' },
+  pie: { marginTop: 14, fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: '#cdd7e4', textAlign: 'center' },
 });

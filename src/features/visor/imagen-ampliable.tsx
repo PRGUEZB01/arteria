@@ -134,11 +134,11 @@ export function ImagenAmpliable({ alCerrar, fuente, miniatura, proporcion, descr
         </View>
       </GestureDetector>
       <View style={estilos.botones}>
-        <BotonRedondo etiqueta="Ampliar" alPulsar={() => ampliar(escala.get() * 1.7, 0, 0, true)}>
-          <IconoMas tinta={color.oroClaro} />
+        <BotonRedondo sobreFoto etiqueta="Ampliar" alPulsar={() => ampliar(escala.get() * 1.7, 0, 0, true)}>
+          <IconoMas tinta={color.cal} />
         </BotonRedondo>
-        <BotonRedondo etiqueta="Reducir" alPulsar={() => ampliar(escala.get() / 1.7, 0, 0, true)}>
-          <IconoMenos tinta={color.oroClaro} />
+        <BotonRedondo sobreFoto etiqueta="Reducir" alPulsar={() => ampliar(escala.get() / 1.7, 0, 0, true)}>
+          <IconoMenos tinta={color.cal} />
         </BotonRedondo>
       </View>
     </View>

@@ -19,3 +19,6 @@ a=a.reshape(H,S,W,S).mean((1,3));guardar('luz-cono.png',np.broadcast_to(c('#ffdf
 radial('sombra-pared.png',96,96,[(0,'#050b16',.22),(1.5,'#030710',.86)])
 im=lambda n,p: guardar(n,np.broadcast_to(c('#060302'),(64,4,3)),np.repeat(np.interp((np.arange(64)+.5)/64,[0,.45,1],p)[:,None],4,1))
 im('sombra-suelo.png',[.7,.1,.45]);im('sombra-techo.png',[.86,.74,.6])
+# Paso de la pared al texto de la ficha
+h=np.arange(64)[:,None]/63;guardar('fundido.png',np.broadcast_to(c('#0d1a2d'),(64,4,3)),np.repeat(h*h*(3-2*h),4,1))
+guardar('fundido-lado.png',np.broadcast_to(c('#0d1a2d'),(4,64,3)),np.repeat((h*h*(3-2*h)).T,4,0))

@@ -22,7 +22,7 @@ export default function GaleriaCategoria() {
           alPulsar={() =>
             router.canGoBack() ? router.back() : router.replace({ pathname: '/sala/[categoria]', params: { categoria: datos.id } })
           }>
-          <IconoSala tinta={color.oroClaro} />
+          <IconoSala tinta={color.cal} />
         </BotonRedondo>
       }
     />

@@ -20,8 +20,8 @@ import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
 
 const GROSOR = 11;
 const PEANA = 14;
-const PIE = 104;
-const HUECO = 14;
+const PIE = 112;
+const HUECO = 20;
 /** Cada cuánto desplazamiento se revisa qué tarjetas están cerca. */
 const PASO = 300;
 
@@ -156,8 +156,8 @@ const estilos = StyleSheet.create({
     borderBottomWidth: 4,
     borderBottomColor: '#341d10',
   },
-  titulo: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 20, color: color.marfil, marginTop: 12 },
-  artista: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.oroClaro, marginTop: 2, paddingRight: 34 },
-  fecha: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige, paddingRight: 34 },
-  corazon: { position: 'absolute', right: -9 },
+  titulo: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 20, letterSpacing: -0.3, color: color.cal, marginTop: 12 },
+  artista: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, marginTop: 3, paddingRight: 34 },
+  fecha: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, paddingRight: 34 },
+  corazon: { position: 'absolute', right: -11 },
 });

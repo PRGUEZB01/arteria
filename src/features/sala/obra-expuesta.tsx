@@ -61,7 +61,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
         </View>
       )}
       {alLado && (
-        <View style={[estilos.lado, { marginLeft: sitio.luz.ancho / 2 + SEPARACION, bottom: pedestal ? pedestal.alto + 8 : 4 }]}>
+        <View style={[estilos.lado, { width: sitio.anchoCartela, marginLeft: sitio.luz.ancho / 2 + SEPARACION, bottom: pedestal ? pedestal.alto + 8 : 4 }]}>
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
               <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
@@ -75,8 +75,8 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
 
 const estilos = StyleSheet.create({
   centrado: { alignItems: 'center' },
-  pie: { alignItems: 'flex-end', marginTop: 16 },
-  lado: { position: 'absolute', left: '50%' },
+  pie: { alignItems: 'flex-start', marginTop: 16 },
+  lado: { position: 'absolute', left: '50%', alignItems: 'flex-start' },
   vitrina: {
     borderWidth: 2,
     borderBottomWidth: 0,

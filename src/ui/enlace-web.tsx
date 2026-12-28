@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 import { color, letra } from './tema';
 
-/** Enlace a una página de fuera de la app. `boton` lo dibuja con recuadro. */
+/** Enlace a una página de fuera de la app. `boton` le da el tamaño de un botón. */
 export function EnlaceWeb({ url, texto, boton }: { url: string; texto: string; boton?: boolean }) {
   return (
     <Link href={url as `https://${string}`} target="_blank" style={boton ? estilos.boton : estilos.enlace}>
@@ -13,17 +13,6 @@ export function EnlaceWeb({ url, texto, boton }: { url: string; texto: string; b
 }
 
 const estilos = StyleSheet.create({
-  enlace: { fontFamily: letra.texto, fontSize: 15, lineHeight: 26, color: color.oroClaro, textDecorationLine: 'underline' },
-  boton: {
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    borderWidth: 1,
-    borderColor: color.oro,
-    backgroundColor: 'rgba(9, 15, 26, 0.7)',
-    fontFamily: letra.textoFuerte,
-    fontSize: 15,
-    lineHeight: 20,
-    color: color.oroClaro,
-    textAlign: 'center',
-  },
+  enlace: { fontFamily: letra.texto, fontSize: 16, lineHeight: 27, color: color.cal, textDecorationLine: 'underline' },
+  boton: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline' },
 });

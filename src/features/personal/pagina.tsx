@@ -37,7 +37,7 @@ export function Pagina({ titulo, volverA, derecha, cabecera, children }: Props) 
   const scroll = useScrollViewOffset(lista);
   const [hueco, medir] = useHueco();
   const [altoCabecera, setAltoCabecera] = useState(120);
-  const contenido = Math.min(hueco.ancho, 1100) - 28;
+  const contenido = Math.min(hueco.ancho, 1100) - 40;
   return (
     <View style={estilos.pagina} onLayout={medir}>
       <Pared style={StyleSheet.absoluteFill} />
@@ -46,22 +46,24 @@ export function Pagina({ titulo, volverA, derecha, cabecera, children }: Props) 
           ref={lista}
           scrollEventThrottle={16}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingTop: margen.top + 8, paddingBottom: margen.bottom + 110, paddingHorizontal: 14 }}>
+          contentContainerStyle={{ paddingTop: margen.top + 8, paddingBottom: margen.bottom + 110, paddingHorizontal: 20 }}>
           <View style={{ width: contenido, alignSelf: 'center' }}>
             <View onLayout={(e) => setAltoCabecera(e.nativeEvent.layout.height)} style={{ paddingBottom: 14 }}>
               <View style={estilos.barra}>
-                <View style={estilos.lado}>
-                  {volverA && (
+                {volverA ? (
+                  <View style={estilos.volver}>
                     <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace(volverA))}>
-                      <IconoAnterior tinta={color.oroClaro} />
+                      <IconoAnterior tinta={color.cal} />
                     </BotonRedondo>
-                  )}
-                </View>
-                <Text style={estilos.titulo} accessibilityRole="header" numberOfLines={2}>
-                  {titulo}
-                </Text>
-                <View style={estilos.lado}>{derecha}</View>
+                  </View>
+                ) : (
+                  <View />
+                )}
+                {derecha}
               </View>
+              <Text style={estilos.titulo} accessibilityRole="header" numberOfLines={3}>
+                {titulo}
+              </Text>
               {cabecera?.(contenido)}
             </View>
             {children({ contenido, alto: hueco.alto, scroll, arriba: altoCabecera + margen.top + 8 })}
@@ -74,15 +76,15 @@ export function Pagina({ titulo, volverA, derecha, cabecera, children }: Props) 
 
 const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche },
-  barra: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
-  lado: { width: 44 },
-  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 30, lineHeight: 34, color: color.oroClaro, textAlign: 'center' },
+  barra: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginRight: -10 },
+  volver: { marginLeft: -12 },
+  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6 },
 });
 
 /** Textos comunes de estas páginas. */
 export const personalEstilos = StyleSheet.create({
-  cuenta: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.beige },
-  subtitulo: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, color: color.oroClaro },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 },
-  nota: { fontFamily: letra.texto, fontSize: 14, lineHeight: 20, color: color.beige },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma },
+  subtitulo: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 24, rowGap: 6 },
+  nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma },
 });

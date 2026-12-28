@@ -1,6 +1,6 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { datosDeSala, filtrosDe } from '@/data/salas';
@@ -14,6 +14,7 @@ export default function SalaCategoria() {
   const { categoria } = useLocalSearchParams<{ categoria: string }>();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   // Las obras se fijan al entrar: si quitas una de favoritos mientras paseas, la sala no se descoloca.
   const [datos] = useState(() => {
     const d = datosDeSala(categoria);
@@ -23,16 +24,16 @@ export default function SalaCategoria() {
   return (
     <View style={{ flex: 1 }}>
       <Sala estancias={datos.estancias} sala={categoria} />
-      <View style={[estilos.cabecera, { top: top + 7 }]}>
+      <View style={[estilos.cabecera, { top: top + (height < 480 ? -5 : 7) }]}>
         <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
-          <IconoAnterior tinta={color.oroClaro} />
+          <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
         <Text style={estilos.titulo} accessibilityRole="header" numberOfLines={1}>
           {datos.nombre}
         </Text>
         {'sala' in filtrosDe(categoria) ? (
           <BotonRedondo etiqueta="Ver en galería" alPulsar={() => router.push({ pathname: '/galeria/[categoria]', params: { categoria } })}>
-            <IconoGaleria tinta={color.oroClaro} />
+            <IconoGaleria tinta={color.cal} />
           </BotonRedondo>
         ) : (
           <View style={{ width: 0 }} />
@@ -43,6 +44,6 @@ export default function SalaCategoria() {
 }
 
 const estilos = StyleSheet.create({
-  cabecera: { position: 'absolute', left: 12, right: 64, flexDirection: 'row', alignItems: 'center', gap: 8, pointerEvents: 'box-none' },
-  titulo: { flex: 1, textAlign: 'center', fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, color: color.oroClaro },
+  cabecera: { position: 'absolute', left: 6, right: 52, flexDirection: 'row', alignItems: 'center', gap: 2, pointerEvents: 'box-none' },
+  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal },
 });

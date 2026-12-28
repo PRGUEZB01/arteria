@@ -27,7 +27,7 @@ export function Corazon({ obra, redondo }: { obra: ObraCompleta; redondo?: boole
   };
   const icono = (
     <Animated.View style={late}>
-      <IconoFavoritos tinta={marcada || redondo ? color.oroClaro : color.beige} medida={redondo ? 24 : 22} lleno={marcada} />
+      <IconoFavoritos tinta={marcada ? color.luz : redondo ? color.cal : color.bruma} medida={redondo ? 26 : 22} lleno={marcada} />
     </Animated.View>
   );
   if (redondo)

@@ -58,7 +58,7 @@ export default function Visitadas() {
             ))}
           </View>
         ) : (
-          <Text style={[personalEstilos.cuenta, { textAlign: 'center', marginTop: 30 }]}>
+          <Text style={[personalEstilos.cuenta, { marginTop: 12 }]}>
             Aquí aparecerán las obras cuya ficha abras o amplíes.
           </Text>
         )
@@ -68,14 +68,6 @@ export default function Visitadas() {
 }
 
 const estilos = StyleSheet.create({
-  columna: { width: '100%', maxWidth: 640, alignSelf: 'center' },
-  dia: {
-    fontFamily: letra.titulo,
-    fontSize: 24,
-    lineHeight: 28,
-    fontVariant: ['lining-nums'],
-    color: color.oroClaro,
-    marginTop: 26,
-    marginBottom: 2,
-  },
+  columna: { width: '100%', maxWidth: 640 },
+  dia: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.4, color: color.cal, marginTop: 30, marginBottom: 4 },
 });

@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { obraPorId, paraVisor } from '@/data/catalogo';
 import { anotarVisita } from '@/data/guardado';
 import { ImagenAmpliable } from '@/features/visor/imagen-ampliable';
+import { Boton } from '@/ui/boton';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { useDialogo } from '@/ui/dialogo';
 import { IconoCerrar } from '@/ui/iconos';
@@ -67,14 +68,9 @@ export default function Visor() {
                 </Text>
               ))}
               <View style={estilos.enlaces}>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => router.dismissTo(vista.ficha)}
-                  style={[estilos.enlace, estilos.principal]}>
-                  <Text style={[estilos.enlaceTexto, { color: color.tinta }]}>Leer la ficha completa</Text>
-                </Pressable>
+                <Boton texto="Leer la ficha completa" principal alPulsar={() => router.dismissTo(vista.ficha)} />
                 {vista.fichaMuseo && (
-                  <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={[estilos.enlace, estilos.enlaceTexto]}>
+                  <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={estilos.enlace}>
                     Ver la página del museo
                   </Link>
                 )}
@@ -88,8 +84,8 @@ export default function Visor() {
           </View>
         )}
         <View style={estilos.cerrar}>
-          <BotonRedondo etiqueta="Cerrar" alPulsar={cerrar}>
-            <IconoCerrar tinta={color.oroClaro} />
+          <BotonRedondo etiqueta="Cerrar" alPulsar={cerrar} sobreFoto>
+            <IconoCerrar tinta={color.cal} />
           </BotonRedondo>
         </View>
       </Animated.View>
@@ -98,30 +94,18 @@ export default function Visor() {
 }
 
 const estilos = StyleSheet.create({
-  fondo: { flex: 1, backgroundColor: 'rgba(5, 10, 19, 0.82)' },
-  ventana: {
-    flex: 1,
-    width: '100%',
-    maxWidth: 1280,
-    alignSelf: 'center',
-    backgroundColor: '#0f1c30',
-    borderWidth: 1,
-    borderColor: color.oroOscuro,
-    overflow: 'hidden',
-    boxShadow: '0px 24px 60px rgba(0, 0, 0, 0.6)',
-  },
+  fondo: { flex: 1, backgroundColor: 'rgba(5, 10, 19, 0.86)' },
+  ventana: { flex: 1, width: '100%', maxWidth: 1280, alignSelf: 'center', backgroundColor: color.hoja, overflow: 'hidden' },
   ventanaLateral: { flexDirection: 'row' },
-  datos: { flexGrow: 0, flexShrink: 0, maxHeight: '55%', borderTopWidth: 1, borderTopColor: color.oroOscuro },
-  datosLateral: { width: 340, maxHeight: '100%', borderTopWidth: 0, borderLeftWidth: 1, borderLeftColor: color.oroOscuro },
-  contenido: { padding: 18 },
-  contenidoLateral: { padding: 24, paddingTop: 66 },
-  titulo: { fontFamily: letra.titulo, fontSize: 27, lineHeight: 29, color: color.oroClaro },
-  artista: { fontFamily: letra.textoFuerte, fontSize: 17, lineHeight: 24, color: color.marfil, marginTop: 3 },
-  linea: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.beige },
-  enlaces: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 14 },
-  enlace: { borderWidth: 1, borderColor: color.oro, paddingHorizontal: 14, paddingVertical: 11 },
-  enlaceTexto: { fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 20, color: color.oroClaro, textDecorationLine: 'none' },
-  principal: { backgroundColor: color.oro },
-  credito: { fontFamily: letra.texto, fontSize: 13, lineHeight: 18, color: color.beige, marginTop: 14 },
+  datos: { flexGrow: 0, flexShrink: 0, maxHeight: '55%' },
+  datosLateral: { width: 360, maxHeight: '100%' },
+  contenido: { padding: 20, paddingBottom: 14 },
+  contenidoLateral: { padding: 28, paddingTop: 70 },
+  titulo: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 34, letterSpacing: -0.8, color: color.cal },
+  artista: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 25, letterSpacing: -0.2, color: color.cal, marginTop: 6 },
+  linea: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma },
+  enlaces: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 24, rowGap: 4, marginTop: 16 },
+  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 12, color: color.cal, textDecorationLine: 'underline' },
+  credito: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: color.bruma, marginTop: 8 },
   cerrar: { position: 'absolute', top: 10, right: 10 },
 });

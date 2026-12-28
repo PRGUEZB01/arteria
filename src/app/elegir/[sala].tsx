@@ -29,10 +29,10 @@ export default function Elegir() {
         volverA="/coleccion"
         cabecera={() => (
           <>
-            <Text style={[personalEstilos.cuenta, { textAlign: 'center' }]}>
+            <Text style={[personalEstilos.cuenta, { marginTop: 6 }]}>
               A la sala «{sala.nombre}». Toca una obra para ponerla o quitarla.
             </Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingTop: 12 }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 22, paddingTop: 10 }}>
               {favoritas.length > 0 && <Filtro texto="Favoritos" activo={grupo === 'favoritas'} alPulsar={() => setGrupo('favoritas')} />}
               <Filtro texto="Todas" activo={grupo === 'todas'} alPulsar={() => setGrupo('todas')} />
               {CATEGORIAS.map((c) => (
@@ -92,26 +92,19 @@ export default function Elegir() {
 }
 
 const estilos = StyleSheet.create({
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 14 },
-  casilla: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: '#2b3c56',
-    backgroundColor: 'rgba(9, 15, 26, 0.7)',
-  },
-  puesta: { borderColor: color.oroClaro, backgroundColor: '#3a2a12' },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 16 },
+  casilla: { alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'transparent', backgroundColor: 'rgba(9, 15, 26, 0.6)' },
+  puesta: { borderColor: color.luz },
   marca: {
     position: 'absolute',
-    right: 4,
-    top: 4,
+    right: 0,
+    top: 0,
     width: 28,
     height: 28,
-    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.oroClaro,
+    backgroundColor: color.luz,
   },
-  titulo: { fontFamily: letra.texto, fontSize: 13, lineHeight: 16, color: color.marfil, marginTop: 5 },
+  titulo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 17, color: color.cal, marginTop: 6 },
   pie: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', padding: 14, pointerEvents: 'box-none' },
 });

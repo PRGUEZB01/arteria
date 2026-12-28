@@ -29,7 +29,7 @@ function Sonando({ pieza }: { pieza: Pieza }) {
       <Barra segundo={segundo - desde} total={hasta - desde} alMover={(s) => irA(desde + s)} />
       <View style={estilos.mandos}>
         <BotonRedondo etiqueta="Pieza anterior" alPulsar={() => saltar(-1)}>
-          <IconoPiezaAnterior tinta={color.oroClaro} />
+          <IconoPiezaAnterior tinta={color.cal} />
         </BotonRedondo>
         <Pressable
           accessibilityRole="button"
@@ -39,7 +39,7 @@ function Sonando({ pieza }: { pieza: Pieza }) {
           {suena ? <IconoPausa tinta={color.tinta} medida={30} /> : <IconoReproducir tinta={color.tinta} medida={30} />}
         </Pressable>
         <BotonRedondo etiqueta="Pieza siguiente" alPulsar={() => saltar(1)}>
-          <IconoPiezaSiguiente tinta={color.oroClaro} />
+          <IconoPiezaSiguiente tinta={color.cal} />
         </BotonRedondo>
       </View>
       {pieza.partes && (
@@ -63,10 +63,10 @@ function Fila({ pieza }: { pieza: Pieza }) {
       accessibilityState={{ selected: puesta }}
       accessibilityLabel={`${pieza.obra} ${pieza.parte} ${pieza.interprete} ${reloj(hasta - desde)}. ${suena ? 'Pausar' : 'Reproducir'}`}
       onPress={() => (puesta ? alternar() : tocar(pieza.id))}
-      style={({ pressed }) => [estilos.pieza, puesta && estilos.puesta, pressed && { opacity: 0.75 }]}>
-      {suena ? <IconoPausa tinta={color.oroClaro} medida={22} /> : <IconoReproducir tinta={color.oro} medida={22} />}
+      style={({ pressed }) => [estilos.pieza, pressed && { opacity: 0.75 }]}>
+      {suena ? <IconoPausa tinta={color.luz} medida={24} /> : <IconoReproducir tinta={puesta ? color.luz : color.cal} medida={24} />}
       <View style={{ flex: 1 }}>
-        <Text style={estilos.filaObra}>{pieza.obra}</Text>
+        <Text style={[estilos.filaObra, puesta && { color: color.luz }]}>{pieza.obra}</Text>
         <Text style={estilos.filaParte}>{pieza.parte}</Text>
         <Text style={estilos.interprete}>{pieza.interprete}</Text>
       </View>
@@ -96,7 +96,7 @@ export default function Musica() {
           {compositor.nacimiento}-{compositor.fallecimiento}
         </Text>
       </View>
-      <View style={{ gap: 8 }}>
+      <View>
         {piezasDe(elegido).map((p) => (
           <Fila key={p.id} pieza={p} />
         ))}
@@ -112,28 +112,18 @@ export default function Musica() {
 }
 
 const estilos = StyleSheet.create({
-  sonando: { gap: 10, padding: 14, backgroundColor: '#16273f', borderWidth: 1, borderColor: color.oroOscuro },
-  autor: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige },
-  obra: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, color: color.oroClaro },
-  parte: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 22, color: color.marfil },
-  interprete: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: color.beige },
-  mandos: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 22 },
-  principal: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: color.oroClaro },
-  fila: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  compositor: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, color: color.oroClaro },
-  pieza: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 13,
-    minHeight: 58,
-    paddingHorizontal: 13,
-    paddingVertical: 9,
-    borderWidth: 1,
-    borderColor: '#2b3c56',
-  },
-  puesta: { borderColor: color.oro, backgroundColor: '#2c2417' },
-  filaObra: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, color: color.marfil },
-  filaParte: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.beige },
-  duracion: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige },
-  credito: { fontFamily: letra.texto, fontSize: 14, lineHeight: 20, color: color.beige },
+  sonando: { gap: 10, marginBottom: 14 },
+  autor: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
+  obra: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, letterSpacing: -0.6, color: color.cal, marginTop: 2 },
+  parte: { fontFamily: letra.texto, fontSize: 18, lineHeight: 25, color: color.cal, marginTop: 2 },
+  interprete: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma },
+  mandos: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 26 },
+  principal: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: color.cal },
+  fila: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 22, rowGap: 2 },
+  compositor: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal },
+  pieza: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 58, paddingVertical: 9 },
+  filaObra: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 22, letterSpacing: -0.2, color: color.cal },
+  filaParte: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
+  duracion: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma },
+  credito: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma },
 });

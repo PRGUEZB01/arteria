@@ -19,7 +19,7 @@ export default function Grupo() {
       detalle={datos.detalle}
       izquierda={
         <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/explorar'))}>
-          <IconoAnterior tinta={color.oroClaro} />
+          <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
       }
     />

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { type ReactNode, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -17,6 +17,7 @@ import { IconoAnterior } from '@/ui/iconos';
 import { Pared } from '@/ui/pared';
 import { RECORTE } from '@/ui/recorrido';
 import { color, letra } from '@/ui/tema';
+import { Textura } from '@/ui/textura';
 
 interface Props {
   titulo: string;
@@ -50,11 +51,10 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
       ],
     };
   });
-  // Cuando la hoja llega arriba, el título se queda fijo entre los botones.
-  const barra = useAnimatedStyle(() => {
-    const desde = lateral ? 90 : escena + 10;
-    return { opacity: interpolate(scroll.get(), [desde - 30, desde + 10], [0, 1], Extrapolation.CLAMP) };
-  });
+  // Al subir la hoja, primero se cierra el fondo tras los botones y después, ya sin el título grande debajo, sale el pequeño.
+  const llega = lateral ? 78 : escena - 52;
+  const barra = useAnimatedStyle(() => ({ opacity: interpolate(scroll.get(), [llega - 14, llega], [0, 1], Extrapolation.CLAMP) }));
+  const rotulo = useAnimatedStyle(() => ({ opacity: interpolate(scroll.get(), [llega + 44, llega + 64], [0, 1], Extrapolation.CLAMP) }));
 
   const anchoEscena = lateral ? Math.round(ancho * 0.54) : ancho;
   const pieza = ancho > 0 && escenario({ ancho: anchoEscena, alto: escena, techo: margen.top });
@@ -63,7 +63,14 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
     <View style={estilos.pagina} onLayout={medir}>
       <Pared style={StyleSheet.absoluteFill} />
       <View style={{ flex: 1, flexDirection: 'row' }}>
-        {lateral && pieza}
+        {lateral && (
+          <View>
+            {pieza}
+            <View style={estilos.fundidoLado}>
+              <Textura fuente={require('@/assets/ambiente/fundido-lado.png')} />
+            </View>
+          </View>
+        )}
         <Animated.ScrollView
           ref={lista}
           scrollEventThrottle={16}
@@ -71,22 +78,26 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
           style={{ flex: 1 }}
           showsVerticalScrollIndicator={lateral}>
           {!lateral && <Animated.View style={fondo}>{pieza}</Animated.View>}
-          <View style={[estilos.hoja, { minHeight: alto, paddingBottom: margen.bottom + 48 }, lateral && { paddingTop: margen.top + 72 }]}>
-            {!lateral && <View style={estilos.tirador} />}
+          {!lateral && (
+            <View style={estilos.fundido}>
+              <Textura fuente={require('@/assets/ambiente/fundido.png')} />
+            </View>
+          )}
+          <View style={[estilos.hoja, { minHeight: alto, paddingBottom: margen.bottom + 48 }, lateral && estilos.hojaLateral, lateral && { paddingTop: margen.top + 84 }]}>
             <View style={estilos.columna}>{children}</View>
           </View>
         </Animated.ScrollView>
       </View>
       <Animated.View
-        style={[estilos.barra, { height: margen.top + 58, left: lateral ? anchoEscena : 0, paddingLeft: lateral ? 20 : 66 }, barra]}
+        style={[estilos.barra, { height: margen.top + 58, left: lateral ? anchoEscena : 0, paddingLeft: lateral ? 32 : 56 }, barra]}
         aria-hidden>
-        <Text style={[estilos.barraTitulo, lateral && { textAlign: 'left' }]} numberOfLines={1}>
+        <Animated.Text style={[estilos.barraTitulo, rotulo]} numberOfLines={1}>
           {titulo}
-        </Text>
+        </Animated.Text>
       </Animated.View>
       <View style={[estilos.cabecera, { top: margen.top + 7 }]}>
         <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/explorar'))}>
-          <IconoAnterior tinta={color.oroClaro} />
+          <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
         {derecha}
       </View>
@@ -96,35 +107,22 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
 
 const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche, overflow: 'hidden' },
-  cabecera: { position: 'absolute', left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', pointerEvents: 'box-none' },
+  cabecera: { position: 'absolute', left: 6, right: 6, flexDirection: 'row', justifyContent: 'space-between', pointerEvents: 'box-none' },
   barra: {
     position: 'absolute',
     top: 0,
     right: 0,
     justifyContent: 'flex-end',
-    paddingRight: 122,
-    paddingBottom: 13,
-    backgroundColor: '#0f1c30',
-    borderBottomWidth: 1,
-    borderBottomColor: color.oroOscuro,
+    paddingRight: 104,
+    paddingBottom: 15,
+    backgroundColor: color.hoja,
     pointerEvents: 'none',
   },
-  barraTitulo: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 30, color: color.oroClaro, textAlign: 'center' },
-  hoja: {
-    backgroundColor: '#0f1c30',
-    borderTopWidth: 2,
-    borderTopColor: color.oro,
-    paddingHorizontal: 20,
-    boxShadow: '0px -20px 40px rgba(3, 8, 16, 0.6)',
-  },
+  barraTitulo: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
+  // La pared se va oscureciendo hasta el texto: así no hay ninguna línea entre la obra y lo que se cuenta de ella.
+  fundido: { height: 90, marginTop: -90, pointerEvents: 'none' },
+  fundidoLado: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 120, pointerEvents: 'none' },
+  hoja: { backgroundColor: color.hoja, paddingHorizontal: 22, paddingTop: 6 },
+  hojaLateral: { paddingHorizontal: 32 },
   columna: { width: '100%', maxWidth: 640, alignSelf: 'center' },
-  tirador: {
-    alignSelf: 'center',
-    width: 44,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: color.oroOscuro,
-    marginTop: 12,
-    marginBottom: 16,
-  },
 });

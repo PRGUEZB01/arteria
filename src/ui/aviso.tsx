@@ -56,10 +56,9 @@ const estilos = StyleSheet.create({
     minHeight: 48,
     paddingLeft: 16,
     paddingRight: 16,
-    backgroundColor: color.marfil,
-    boxShadow: '0px 10px 26px rgba(0, 0, 0, 0.55)',
+    backgroundColor: color.cal,
   },
   texto: { flexShrink: 1, fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.tinta, paddingVertical: 10 },
   accion: { minHeight: 48, justifyContent: 'center', paddingLeft: 18 },
-  accionTexto: { fontFamily: letra.textoFuerte, fontSize: 15, color: '#7c4a16', textDecorationLine: 'underline' },
+  accionTexto: { fontFamily: letra.textoFuerte, fontSize: 15, color: color.tinta, textDecorationLine: 'underline' },
 });

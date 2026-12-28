@@ -64,10 +64,10 @@ export default function Guardar() {
 }
 
 const estilos = StyleSheet.create({
-  sala: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 58, borderBottomWidth: 1, borderBottomColor: '#2b3c56' },
-  casilla: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: color.oro },
-  puesta: { backgroundColor: color.oroClaro, borderColor: color.oroClaro },
-  nombre: { flex: 1, fontFamily: letra.titulo, fontSize: 22, lineHeight: 28, color: color.marfil },
-  cuenta: { fontFamily: letra.texto, fontSize: 15, color: color.beige },
-  texto: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.marfil },
+  sala: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },
+  casilla: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: color.bruma },
+  puesta: { backgroundColor: color.luz, borderColor: color.luz },
+  nombre: { flex: 1, fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, color: color.bruma },
+  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.bruma },
 });

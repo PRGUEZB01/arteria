@@ -36,9 +36,9 @@ export default function Filtrar() {
               aria-checked={puesta}
               onPress={() => elegir(o.id)}
               style={estilos.opcion}>
-              <View style={estilos.marca}>{puesta && <IconoHecho tinta={color.oroClaro} medida={22} />}</View>
+              <View style={estilos.marca}>{puesta && <IconoHecho tinta={color.luz} medida={22} />}</View>
               <View style={{ flex: 1 }}>
-                <Text style={[estilos.nombre, puesta && { color: color.oroClaro }]}>{o.nombre}</Text>
+                <Text style={[estilos.nombre, puesta && { color: color.luz }]}>{o.nombre}</Text>
                 {o.detalle && <Text style={estilos.detalle}>{o.detalle}</Text>}
               </View>
               <Text style={estilos.cuantas}>{o.cuantas}</Text>
@@ -51,17 +51,9 @@ export default function Filtrar() {
 }
 
 const estilos = StyleSheet.create({
-  opcion: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    minHeight: 54,
-    paddingVertical: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: '#2b3c56',
-  },
+  opcion: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 5 },
   marca: { width: 24 },
-  nombre: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 25, color: color.marfil },
-  detalle: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige },
-  cuantas: { fontFamily: letra.texto, fontSize: 16, color: color.beige },
+  nombre: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 24, letterSpacing: -0.3, color: color.cal },
+  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma },
+  cuantas: { fontFamily: letra.texto, fontSize: 16, color: color.bruma },
 });

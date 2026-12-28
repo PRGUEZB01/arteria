@@ -99,4 +99,4 @@ Solo se ha reducido su tamaño.
 
 ## Letras
 
-Cormorant Garamond y Source Sans 3, con licencia SIL Open Font 1.1.
+Familjen Grotesk, con licencia SIL Open Font 1.1.

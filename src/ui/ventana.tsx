@@ -37,13 +37,13 @@ export function Ventana({ titulo, detalle, children }: { titulo: string; detalle
             )}
           </View>
           <BotonRedondo etiqueta="Cerrar" alPulsar={cerrar}>
-            <IconoCerrar tinta={color.oroClaro} />
+            <IconoCerrar tinta={color.cal} />
           </BotonRedondo>
         </View>
         <ScrollView
           keyboardShouldPersistTaps="handled"
           style={{ flexGrow: 0, flexShrink: 1 }}
-          contentContainerStyle={{ padding: 18, paddingTop: 6, paddingBottom: 22 + (ancha ? 0 : margen.bottom), gap: 14 }}>
+          contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 6, paddingBottom: 26 + (ancha ? 0 : margen.bottom), gap: 14 }}>
           {children}
         </ScrollView>
       </Animated.View>
@@ -53,16 +53,9 @@ export function Ventana({ titulo, detalle, children }: { titulo: string; detalle
 
 const estilos = StyleSheet.create({
   fondo: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(5, 10, 19, 0.78)' },
-  hoja: {
-    maxHeight: '100%',
-    flexShrink: 1,
-    backgroundColor: '#0f1c30',
-    borderTopWidth: 2,
-    borderTopColor: color.oro,
-    boxShadow: '0px -20px 40px rgba(3, 8, 16, 0.6)',
-  },
-  centrada: { width: '100%', maxWidth: 520, alignSelf: 'center', borderWidth: 1, borderTopWidth: 2, borderColor: color.oroOscuro },
-  cabecera: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: 18, paddingBottom: 10 },
-  titulo: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, color: color.oroClaro },
-  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.beige, marginTop: 2 },
+  hoja: { maxHeight: '100%', flexShrink: 1, backgroundColor: color.hoja },
+  centrada: { width: '100%', maxWidth: 540, alignSelf: 'center' },
+  cabecera: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingLeft: 22, paddingRight: 12, paddingTop: 20, paddingBottom: 12 },
+  titulo: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 35, letterSpacing: -0.7, color: color.cal },
+  detalle: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma, marginTop: 5 },
 });

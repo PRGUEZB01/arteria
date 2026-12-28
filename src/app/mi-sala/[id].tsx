@@ -39,7 +39,7 @@ export default function MiSala() {
       derecha={obras.length > 0 && <BotonContemplar obra={obras[0].id} sala={id} />}
       cabecera={() => (
         <View style={{ gap: 14, marginTop: 8 }}>
-          <Text style={[personalEstilos.cuenta, { textAlign: 'center' }]}>{cuantas(obras.length)}</Text>
+          <Text style={personalEstilos.cuenta}>{cuantas(obras.length)}</Text>
           {modo === 'nombre' ? (
             <NombreSala
               sala={sala}
@@ -67,7 +67,7 @@ export default function MiSala() {
               <Boton texto="Terminar" principal alPulsar={() => setModo('ver')} />
             </View>
           ) : (
-            <View style={[personalEstilos.botones, { justifyContent: 'center' }]}>
+            <View style={personalEstilos.botones}>
               {obras.length > 0 && (
                 <Boton
                   texto="Recorrer en sala"
@@ -90,16 +90,16 @@ export default function MiSala() {
             {obras.map((obra, i) => (
               <FilaObra key={obra.id} obra={obra}>
                 <BotonRedondo etiqueta={`Subir ${obra.titulo}`} desactivado={i === 0} alPulsar={() => moverEnSala(id, obra.id, -1)}>
-                  <IconoSubir tinta={color.oroClaro} medida={20} />
+                  <IconoSubir tinta={color.cal} medida={20} />
                 </BotonRedondo>
                 <BotonRedondo
                   etiqueta={`Bajar ${obra.titulo}`}
                   desactivado={i === obras.length - 1}
                   alPulsar={() => moverEnSala(id, obra.id, 1)}>
-                  <IconoBajar tinta={color.oroClaro} medida={20} />
+                  <IconoBajar tinta={color.cal} medida={20} />
                 </BotonRedondo>
                 <BotonRedondo etiqueta={`Quitar ${obra.titulo} de la sala`} alPulsar={() => alternarEnSala(id, obra.id)}>
-                  <IconoCerrar tinta={color.oroClaro} medida={18} />
+                  <IconoCerrar tinta={color.cal} medida={18} />
                 </BotonRedondo>
               </FilaObra>
             ))}
@@ -107,8 +107,8 @@ export default function MiSala() {
         ) : obras.length > 0 ? (
           <Muro obras={obras} contenido={contenido} scroll={scroll} arriba={arriba} vista={alto} />
         ) : (
-          <View style={{ alignItems: 'center', gap: 16, marginTop: 24 }}>
-            <Text style={[personalEstilos.cuenta, { textAlign: 'center' }]}>
+          <View style={{ alignItems: 'flex-start', gap: 12, marginTop: 16 }}>
+            <Text style={personalEstilos.cuenta}>
               También puedes añadir obras desde cualquier sala o ficha, con el botón del cuadro colgado.
             </Text>
             {favoritas.length > 0 && (
@@ -124,4 +124,4 @@ export default function MiSala() {
   );
 }
 
-const estilos = StyleSheet.create({ columna: { width: '100%', maxWidth: 640, alignSelf: 'center' } });
+const estilos = StyleSheet.create({ columna: { width: '100%', maxWidth: 640 } });

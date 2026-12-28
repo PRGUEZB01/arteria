@@ -17,7 +17,7 @@ function BotonGuardar({ obra }: { obra: ObraCompleta }) {
       etiqueta={`Añadir a mi colección: ${obra.titulo}`}
       activo={guardada}
       alPulsar={() => router.push({ pathname: '/guardar/[obra]', params: { obra: obra.id } })}>
-      <IconoColeccion tinta={color.oroClaro} />
+      <IconoColeccion tinta={guardada ? color.luz : color.cal} medida={26} />
     </BotonRedondo>
   );
 }

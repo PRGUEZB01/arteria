@@ -2,7 +2,7 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { CATEGORIAS, obraPorId, piezaDeObra } from '@/data/catalogo';
+import { CATEGORIAS, obraPorId, obrasDe, piezaDeObra } from '@/data/catalogo';
 import { Cuadro } from '@/ui/cuadro';
 import { Marco } from '@/ui/marco';
 import { color, letra, TOPE_LETRA } from '@/ui/tema';
@@ -38,11 +38,9 @@ export function Portada({ ancho, alto }: Hueco) {
                   <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.categoria}>
                     {c.nombre}
                   </Text>
-                  {!apaisado || alto > 480 ? (
-                    <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
-                      {c.texto}
-                    </Text>
-                  ) : null}
+                  <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
+                    {obrasDe(c.id).length} obras
+                  </Text>
                 </Pressable>
               </Link>
             </Animated.View>
@@ -76,10 +74,10 @@ export function SeccionMusica({ ancho, alto }: Hueco) {
 const estilos = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 96 },
   rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 14 },
-  puerta: { alignItems: 'center' },
-  categoria: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, color: color.oroClaro, marginTop: 7, textAlign: 'center' },
-  texto: { fontFamily: letra.texto, fontSize: 13, lineHeight: 17, color: color.marfil, textAlign: 'center' },
-  lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, padding: 12, backgroundColor: '#101d31' },
-  seccion: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 36, color: color.oroClaro, textAlign: 'center' },
-  pronto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.marfil, textAlign: 'center' },
+  puerta: { alignItems: 'flex-start' },
+  categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10 },
+  texto: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4' },
+  lienzo: { flex: 1, justifyContent: 'flex-end', gap: 2, padding: 18, backgroundColor: color.hoja },
+  seccion: { fontFamily: letra.titulo, fontSize: 38, lineHeight: 39, letterSpacing: -1, color: color.cal },
+  pronto: { fontFamily: letra.texto, fontSize: 19, lineHeight: 26, color: color.bruma },
 });

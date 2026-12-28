@@ -1,6 +1,6 @@
 import { Link, Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import {
   type Campo,
@@ -21,11 +21,11 @@ import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { Escenario } from '@/features/ficha/escenario';
 import { HojaFicha } from '@/features/ficha/hoja';
 import { ObrasEnFila } from '@/features/ficha/obras-en-fila';
-import { Apartado, Dato, ficha, SaberMas } from '@/features/ficha/partes';
+import { Apartado, ficha, SaberMas } from '@/features/ficha/partes';
 import { Corazon } from '@/features/personal/corazon';
 import { Boton } from '@/ui/boton';
 import { IconoColeccion, IconoCompartir, IconoHecho } from '@/ui/iconos';
-import { color, letra, mayuscula } from '@/ui/tema';
+import { color, mayuscula } from '@/ui/tema';
 
 const DATO = { fecha: 'fecha', tecnica: 'técnica' } as const;
 const enumerar = (partes: string[]) => (partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes.at(-1)}`);
@@ -34,7 +34,7 @@ function Acciones({ obra }: { obra: ObraCompleta }) {
   const router = useRouter();
   const guardada = useEnMiColeccion(obra.id);
   return (
-    <View style={[ficha.enlaces, { marginTop: 18 }]}>
+    <View style={[ficha.enlaces, { marginTop: 16 }]}>
       <Boton
         texto={guardada ? 'En mi colección' : 'Añadir a mi colección'}
         icono={guardada ? IconoHecho : IconoColeccion}
@@ -70,47 +70,70 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
       <Link href={irAlArtista} style={[ficha.autor, estilos.autor]}>
         {autor}
       </Link>
-      <Acciones obra={obra} />
-
-      <View style={ficha.datos}>
-        <Dato nombre="Fecha" valor={obra.fecha && mayuscula(obra.fecha)} nota={sin.includes('fecha')} />
-        <Dato nombre="Técnica" valor={obra.tecnica} nota={sin.includes('tecnica')} />
-        <Dato nombre="Movimiento" valor={textos?.movimiento ?? null} enlace={movimiento && grupo('movimiento', movimiento.id)} />
-        <Dato nombre="Época" valor={siglo && `Siglo ${siglo}`} enlace={siglo ? grupo('siglo', siglo) : null} />
-        <Dato nombre="Museo" valor={obra.museo} enlace={museo && grupo('museo', museo.id)} />
+      <View style={{ marginTop: 14 }}>
+        {obra.fecha && (
+          <Text style={ficha.linea}>
+            {mayuscula(obra.fecha)}
+            {sin.includes('fecha') && ' *'}
+          </Text>
+        )}
+        {obra.tecnica && (
+          <Text style={ficha.linea}>
+            {obra.tecnica}
+            {sin.includes('tecnica') && ' *'}
+          </Text>
+        )}
+        {museo ? (
+          <Link href={grupo('museo', museo.id)} style={[ficha.linea, estilos.enlace]}>
+            {obra.museo}
+          </Link>
+        ) : (
+          <Text style={ficha.linea}>{obra.museo}</Text>
+        )}
       </View>
+      <Acciones obra={obra} />
       {sin.length > 0 && (
         <Text style={ficha.nota}>* Dato de Wikidata, sin comprobar todavía en el museo: {enumerar(sin.map((s) => DATO[s]))}.</Text>
       )}
 
       {textos && (
         <>
-          <Apartado titulo="Qué representa">
-            <Text style={ficha.texto}>{textos.descripcion}</Text>
-          </Apartado>
+          <Text style={[ficha.grande, { marginTop: 34 }]}>{textos.descripcion}</Text>
           <Apartado titulo="Contexto histórico">
             <Text style={ficha.texto}>{textos.contexto}</Text>
           </Apartado>
           <Apartado titulo="Dato curioso">
             <Text style={ficha.texto}>{textos.curiosidad}</Text>
           </Apartado>
-          <View style={ficha.papel}>
-            <Text style={[ficha.subtitulo, { color: color.tinta }]} accessibilityRole="header">
-              Interpretación artística
-            </Text>
-            <Text style={[ficha.texto, { color: color.tinta }]}>{textos.interpretacion}</Text>
-            <Text style={ficha.papelAviso}>Es una lectura de especialistas, no un dato comprobable.</Text>
-          </View>
+          <Apartado titulo="Interpretación artística">
+            <Text style={[ficha.nota, { marginTop: -4, marginBottom: 8 }]}>Es una lectura de especialistas, no un dato comprobable.</Text>
+            <Text style={ficha.texto}>{textos.interpretacion}</Text>
+          </Apartado>
         </>
+      )}
+
+      {(movimiento || siglo) && (
+        <Apartado titulo="Más obras como esta">
+          <View style={[ficha.enlaces, { marginTop: 0 }]}>
+            {movimiento && (
+              <Link href={grupo('movimiento', movimiento.id)} style={ficha.boton}>
+                {movimiento.nombre}
+              </Link>
+            )}
+            {siglo && (
+              <Link href={grupo('siglo', siglo)} style={ficha.boton}>
+                Siglo {siglo}
+              </Link>
+            )}
+          </View>
+        </Apartado>
       )}
 
       <Apartado titulo={artista.nombre}>
         <Text style={ficha.texto}>{artista.resumen}</Text>
         <View style={ficha.enlaces}>
-          <Link href={irAlArtista} asChild>
-            <Pressable accessibilityRole="link" style={estilos.conocer}>
-              <Text style={estilos.conocerTexto}>Conocer al artista</Text>
-            </Pressable>
+          <Link href={irAlArtista} style={ficha.boton}>
+            Conocer al artista
           </Link>
           <Link href={{ pathname: '/relaciones/[id]', params: { id: artista.id } }} style={ficha.boton}>
             Ver sus relaciones
@@ -142,7 +165,7 @@ export default function FichaObra() {
       titulo={obra.titulo}
       escenario={(hueco) => <Escenario pieza={piezaDeObra(obra)} {...hueco} />}
       derecha={
-        <View style={{ flexDirection: 'row', gap: 8 }}>
+        <View style={{ flexDirection: 'row' }}>
           <Corazon obra={obra} redondo />
           <BotonContemplar obra={obra.id} sala="todas" />
         </View>
@@ -153,7 +176,6 @@ export default function FichaObra() {
 }
 
 const estilos = StyleSheet.create({
-  autor: { alignSelf: 'flex-start', textDecorationLine: 'underline', textDecorationColor: color.oro },
-  conocer: { backgroundColor: color.oro, paddingHorizontal: 16, paddingVertical: 12 },
-  conocerTexto: { fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 20, color: color.tinta },
+  autor: { alignSelf: 'flex-start', textDecorationLine: 'underline', textDecorationColor: color.bruma },
+  enlace: { alignSelf: 'flex-start', textDecorationLine: 'underline' },
 });

@@ -39,7 +39,7 @@ function Creencias({ creencias }: { creencias: Biografia['creencias'] }) {
           <Text style={estilos.rotulo}>En qué se basa</Text>
           {evidencias.map((e) => (
             <View key={e} style={estilos.prueba}>
-              <View style={estilos.rombo} />
+              <View style={estilos.punto} />
               <Text style={[ficha.texto, { flex: 1 }]}>{e}</Text>
             </View>
           ))}
@@ -106,7 +106,7 @@ function Contenido({ artista }: { artista: Artista }) {
       <Text style={ficha.titulo} accessibilityRole="header">
         {artista.nombre}
       </Text>
-      <Text style={ficha.autor}>{aniosDe(artista)}</Text>
+      <Text style={[ficha.autor, { color: color.bruma }]}>{aniosDe(artista)}</Text>
       <Text style={[ficha.texto, { marginTop: 14 }]}>{artista.resumen}</Text>
 
       <View style={ficha.datos}>
@@ -124,12 +124,9 @@ function Contenido({ artista }: { artista: Artista }) {
       </View>
       {artista.nota && <Text style={ficha.nota}>{artista.nota}</Text>}
 
-      <View style={ficha.papel}>
-        <Text style={[ficha.subtitulo, { color: color.tinta }]} accessibilityRole="header">
-          Por qué es importante
-        </Text>
-        <Text style={[ficha.texto, { color: color.tinta }]}>{artista.importancia}</Text>
-      </View>
+      <Apartado titulo="Por qué es importante">
+        <Text style={ficha.grande}>{artista.importancia}</Text>
+      </Apartado>
 
       {bio ? (
         <>
@@ -208,13 +205,13 @@ export default function FichaArtista() {
 }
 
 const estilos = StyleSheet.create({
-  bloques: { marginTop: 26, borderTopWidth: 1, borderTopColor: '#2b3c56' },
-  rotulo: { fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 20, color: color.beige, marginTop: 6 },
+  bloques: { marginTop: 30, borderTopWidth: 1, borderTopColor: color.linea },
+  rotulo: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 22, color: color.bruma, marginTop: 6 },
   prueba: { flexDirection: 'row', gap: 12 },
-  rombo: { width: 7, height: 7, marginTop: 10, marginLeft: 3, backgroundColor: color.oro, transform: [{ rotate: '45deg' }] },
-  grupo: { marginBottom: 14 },
-  relacion: { paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#2b3c56' },
-  nombre: { alignSelf: 'flex-start', fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, color: color.marfil },
-  enlazado: { color: color.oroClaro, textDecorationLine: 'underline', textDecorationColor: color.oro },
-  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.beige, marginTop: 2 },
+  punto: { width: 5, height: 5, borderRadius: 3, marginTop: 12, backgroundColor: color.bruma },
+  grupo: { marginBottom: 22 },
+  relacion: { paddingVertical: 10 },
+  nombre: { alignSelf: 'flex-start', fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
+  enlazado: { color: color.cal, textDecorationLine: 'underline' },
+  detalle: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma, marginTop: 2 },
 });

@@ -40,7 +40,7 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
   const alLado = altoPared < 330;
   /** Con la cartela al lado, se estrecha si hace falta sitio para la ventana. */
   const contar = (luz: number) => {
-    const anchoCartela = alLado ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - lateral)) : Math.min(230, luz);
+    const anchoCartela = alLado ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - lateral)) : Math.min(340, luz);
     return { anchoCartela, ocupa: luz / 2 + (alLado ? SEPARACION + anchoCartela + 6 : 0) };
   };
 

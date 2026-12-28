@@ -21,7 +21,7 @@ export default function Favoritos() {
       derecha={obras.length > 0 && <BotonContemplar obra={obras[0].id} sala="favoritos" />}
       cabecera={() =>
         obras.length > 0 && (
-          <View style={[personalEstilos.botones, { justifyContent: 'space-between', marginTop: 8 }]}>
+          <View style={[personalEstilos.botones, { justifyContent: 'space-between', marginTop: 4 }]}>
             <Text style={personalEstilos.cuenta}>{cuantas(obras.length)}</Text>
             <Boton
               texto="Recorrer en sala"

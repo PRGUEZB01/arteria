@@ -38,7 +38,7 @@ function Momento({ hito, i, x }: { hito: Hito; i: number; x: SharedValue<number>
   return (
     <View style={[estilos.momento, web({ scrollSnapAlign: 'start' })]}>
       <Animated.View style={cuerpo}>
-        <Text style={[estilos.anio, hito.destacado && { color: color.oroClaro }]}>
+        <Text style={[estilos.anio, hito.destacado && { color: color.luz }]}>
           {hito.aprox && <Text style={estilos.hacia}>hacia </Text>}
           {hito.anio}
         </Text>
@@ -81,10 +81,10 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
           Cronología
         </Text>
         <BotonRedondo etiqueta="Momento anterior" alPulsar={() => ir(actual - 1)} desactivado={actual <= 0}>
-          <IconoAnterior tinta={color.oroClaro} />
+          <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
         <BotonRedondo etiqueta="Momento siguiente" alPulsar={() => ir(actual + 1)} desactivado={actual >= hitos.length - 1}>
-          <IconoSiguiente tinta={color.oroClaro} />
+          <IconoSiguiente tinta={color.cal} />
         </BotonRedondo>
       </View>
       <Animated.ScrollView
@@ -109,31 +109,31 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
 
 const estilos = StyleSheet.create({
   todo: { marginTop: 34 },
-  cabecera: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
-  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 26, lineHeight: 30, color: color.oroClaro },
+  cabecera: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
+  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal },
   momento: { width: PASO, paddingRight: 20, paddingLeft: 4 },
-  anio: { height: 40, fontFamily: letra.titulo, fontSize: 34, lineHeight: 40, color: color.beige },
+  anio: { height: 40, fontFamily: letra.titulo, fontSize: 32, lineHeight: 40, letterSpacing: -0.8, color: color.cal },
   hacia: { fontFamily: letra.texto, fontSize: 15 },
-  linea: { position: 'absolute', left: 8, top: 52, height: 2, backgroundColor: '#2b3c56' },
-  lineaVivida: { left: 0, backgroundColor: color.oro },
+  linea: { position: 'absolute', left: 8, top: 52, height: 2, backgroundColor: color.linea },
+  lineaVivida: { left: 0, backgroundColor: color.cal },
   punto: {
     width: 11,
     height: 11,
     borderRadius: 6,
     marginTop: 7,
     marginBottom: 14,
-    backgroundColor: color.oroOscuro,
+    backgroundColor: color.bruma,
     borderWidth: 2,
-    borderColor: '#0f1c30',
+    borderColor: color.hoja,
   },
-  puntoDestacado: { backgroundColor: color.oroClaro, boxShadow: '0px 0px 10px rgba(255, 210, 122, 0.8)' },
-  texto: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.marfil },
+  puntoDestacado: { backgroundColor: color.luz },
+  texto: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.cal },
   enlace: {
     fontFamily: letra.textoFuerte,
     fontSize: 15,
     lineHeight: 20,
     paddingVertical: 10,
-    color: color.oroClaro,
+    color: color.cal,
     textDecorationLine: 'underline',
   },
 });

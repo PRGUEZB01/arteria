@@ -18,42 +18,45 @@ import { recorridoCompleto } from '@/data/catalogo';
 import { pantallaCompleta } from '@/features/contemplar/memoria';
 
 import { useAmbiental } from './ambiental';
-import { IconoCerrar, IconoColeccion, IconoContemplar, IconoExplorar, IconoFavoritos, IconoInicio } from './iconos';
+import { IconoCerrar, IconoContemplar } from './iconos';
 import { color, letra } from './tema';
 
-const ICONOS = { index: IconoInicio, explorar: IconoExplorar, favoritos: IconoFavoritos, coleccion: IconoColeccion };
 const RUTAS = { index: '/', explorar: '/explorar', favoritos: '/favoritos', coleccion: '/coleccion' } as const;
 const NOMBRES = { index: 'Inicio', explorar: 'Explorar', favoritos: 'Favoritos', coleccion: 'Mi colección' };
-type Clave = keyof typeof ICONOS;
+type Clave = keyof typeof RUTAS;
 const MUELLE = { damping: 17, stiffness: 170, mass: 0.8 };
-const ALTO = 318;
+/** Alto del panel: una palabra por línea en el móvil y todas en una fila cuando hay ancho. */
+const ALTO = 416;
+const ALTO_EN_FILA = 250;
 
 function Opcion({
   m,
   i,
   clave,
   activa,
+  enFila,
   alPulsar,
 }: {
   m: SharedValue<number>;
   i: number;
   clave: Clave;
   activa: boolean;
+  enFila: boolean;
   alPulsar: () => void;
 }) {
-  const Icono = ICONOS[clave];
-  // Cada cuadrito sube un poco después que el anterior.
+  // Cada palabra sube un poco después que la anterior.
   const estilo = useAnimatedStyle(() => {
     const t = interpolate(m.get(), [i * 0.12, 0.62 + i * 0.12], [0, 1], Extrapolation.CLAMP);
-    return { opacity: t, transform: [{ perspective: 600 }, { translateY: (1 - t) * 90 }, { rotateX: `${(1 - t) * -60}deg` }] };
+    return { opacity: t, transform: [{ translateY: (1 - t) * 48 }] };
   });
   return (
-    <Animated.View style={[estilos.opcion, estilo]}>
-      <Pressable accessibilityRole="button" accessibilityState={{ selected: activa }} onPress={alPulsar} style={estilos.pulsable}>
-        <View style={[estilos.cuadro, activa && estilos.cuadroActivo]}>
-          <Icono tinta={activa ? color.tinta : color.oroClaro} medida={30} />
-        </View>
-        <Text style={[estilos.nombre, activa && { color: color.oroClaro }]}>{NOMBRES[clave]}</Text>
+    <Animated.View style={estilo}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ selected: activa }}
+        onPress={alPulsar}
+        style={({ pressed }) => [estilos.pulsable, pressed && { opacity: 0.55 }]}>
+        <Text style={[estilos.nombre, enFila && { fontSize: 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -63,11 +66,12 @@ function Opcion({
 export function MenuMedallon({ state }: BottomTabBarProps) {
   const [abierto, setAbierto] = useState(false);
   const { bottom } = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const enFila = width >= 700 || width > height;
+  const alto = enFila ? ALTO_EN_FILA : ALTO;
   const m = useSharedValue(0);
   const inicio = useSharedValue(0);
   const late = useAmbiental('medallon');
-  const brilla = useAmbiental('brillo');
 
   const mover = (si: boolean) => {
     setAbierto(si);
@@ -81,7 +85,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
     },
     onUpdate: (e) => {
       'worklet';
-      m.set(Math.min(1.06, Math.max(0, inicio.get() - e.translationY / ALTO)));
+      m.set(Math.min(1.06, Math.max(0, inicio.get() - e.translationY / alto)));
     },
     onDeactivate: (e) => {
       'worklet';
@@ -92,9 +96,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
   });
 
   const velo = useAnimatedStyle(() => ({ opacity: Math.min(1, m.get()) }));
-  const panel = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - m.get()) * (ALTO + bottom + 40) }] }));
-  const boton = useAnimatedStyle(() => ({ transform: [{ translateY: -m.get() * (ALTO - 62) }] }));
-  const brillo = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, m.get()) }));
+  const panel = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - m.get()) * (alto + bottom + 40) }] }));
 
   return (
     <View style={estilos.todo}>
@@ -102,18 +104,18 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
         <Pressable style={StyleSheet.absoluteFill} onPress={() => mover(false)} aria-hidden tabIndex={-1} />
       </Animated.View>
       <Animated.View
-        style={[estilos.panel, { height: ALTO + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, panel]}
+        style={[estilos.panel, { height: alto + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, panel]}
         aria-hidden={!abierto}>
-        <View style={[estilos.arco, { left: width / 2 - 900 }]} />
-        <View style={estilos.opciones}>
+        <View style={[estilos.opciones, enFila && estilos.enFila]}>
           {state.routes.map((r, i) =>
-            r.name in ICONOS ? (
+            r.name in RUTAS ? (
               <Opcion
                 key={r.key}
                 m={m}
                 i={i}
                 clave={r.name as Clave}
                 activa={state.index === i}
+                enFila={enFila}
                 alPulsar={() => {
                   mover(false);
                   if (state.index !== i) router.navigate(RUTAS[r.name as Clave]);
@@ -129,16 +131,13 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
             pantallaCompleta(true);
             router.push({ pathname: '/contemplar/[obra]', params: { obra: recorridoCompleto()[0].id, sala: 'todas' } });
           }}
-          style={estilos.solo}>
-          <IconoContemplar tinta={color.oroClaro} medida={22} />
+          style={({ pressed }) => [estilos.solo, enFila && { alignSelf: 'center' }, pressed && { opacity: 0.55 }]}>
+          <IconoContemplar tinta={color.bruma} medida={22} />
           <Text style={estilos.soloTexto}>Ver solo las obras</Text>
         </Pressable>
       </Animated.View>
       <GestureDetector gesture={arrastre}>
-        <Animated.View style={[estilos.medallon, { bottom: bottom + 14 }, boton]}>
-          <Animated.View style={[estilos.brillo, brillo]}>
-            <Animated.View style={[estilos.resplandor, brilla]} />
-          </Animated.View>
+        <Animated.View style={[estilos.medallon, { bottom: bottom + 14 }]}>
           <Animated.View style={late}>
             <Pressable
               accessibilityRole="button"
@@ -157,46 +156,15 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
 const estilos = StyleSheet.create({
   todo: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none', overflow: 'hidden' },
   velo: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(3, 7, 14, 0.72)' },
-  panel: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
-  arco: {
-    position: 'absolute',
-    top: 34,
-    width: 1800,
-    height: 1800,
-    borderRadius: 900,
-    backgroundColor: color.nogal,
-    borderWidth: 3,
-    borderColor: color.oro,
-  },
-  opciones: { flexDirection: 'row', justifyContent: 'center', gap: 4, paddingTop: 118, paddingHorizontal: 8 },
-  opcion: { flex: 1, maxWidth: 130 },
-  pulsable: { alignItems: 'center', gap: 8 },
-  cuadro: {
-    width: 66,
-    height: 66,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#101d31',
-    borderWidth: 5,
-    borderColor: color.oro,
-    boxShadow: '0px 8px 16px rgba(0, 0, 0, 0.5)',
-  },
-  cuadroActivo: { backgroundColor: color.oroClaro },
-  nombre: { fontFamily: letra.textoFuerte, fontSize: 14, color: color.beige, textAlign: 'center' },
-  solo: {
-    flexDirection: 'row',
-    alignSelf: 'center',
-    alignItems: 'center',
-    gap: 10,
-    height: 46,
-    marginTop: 22,
-    paddingHorizontal: 20,
-    backgroundColor: '#000',
-    borderWidth: 1,
-    borderColor: color.oro,
-  },
-  soloTexto: { fontFamily: letra.textoFuerte, fontSize: 16, color: color.oroClaro },
+  panel: { position: 'absolute', left: 0, right: 0, backgroundColor: color.hoja },
+  opciones: { paddingTop: 26, paddingHorizontal: 24 },
+  enFila: { flexDirection: 'row', justifyContent: 'center', gap: 48 },
+  pulsable: { minHeight: 58, justifyContent: 'center' },
+  nombre: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 48, letterSpacing: -1.2, color: color.cal },
+  solo: { flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: 10, minHeight: 48, marginTop: 6, marginHorizontal: 24 },
+  soloTexto: { fontFamily: letra.textoFuerte, fontSize: 17, lineHeight: 22, color: color.bruma },
   medallon: { position: 'absolute', alignSelf: 'center', width: 58, height: 58 },
+  // Un pomo de latón: lo único dorado que se toca.
   cara: {
     width: 58,
     height: 58,
@@ -204,23 +172,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: color.oro,
-    borderWidth: 3,
-    borderColor: color.oroClaro,
-    boxShadow: '0px 6px 16px rgba(0, 0, 0, 0.6), inset 0px 0px 0px 2px #80602a',
+    boxShadow: '0px 6px 16px rgba(0, 0, 0, 0.55)',
   },
-  brillo: {
-    position: 'absolute',
-    left: -12,
-    top: -12,
-    width: 82,
-    height: 82,
-  },
-  resplandor: {
-    flex: 1,
-    opacity: 0.5,
-    borderRadius: 41,
-    backgroundColor: 'rgba(255, 210, 122, 0.4)',
-    boxShadow: '0px 0px 26px rgba(255, 210, 122, 0.7)',
-  },
-  inicial: { fontFamily: letra.titulo, fontSize: 34, lineHeight: 38, color: color.tinta },
+  inicial: { fontFamily: letra.textoFuerte, fontSize: 28, lineHeight: 33, color: color.tinta },
 });

@@ -16,24 +16,23 @@ export default function Artistas() {
   const router = useRouter();
   const margen = useSafeAreaInsets();
   const [ancho, setAncho] = useState(0);
-  const contenido = Math.min(ancho, 1080) - 28;
+  const contenido = Math.min(ancho, 1080) - 40;
   const columnas = ancho >= 900 ? 5 : ancho >= 600 ? 4 : 2;
-  const w = Math.floor((contenido - 16 * (columnas - 1)) / columnas);
+  const w = Math.floor((contenido - 20 * (columnas - 1)) / columnas);
   return (
     <View style={estilos.pagina} onLayout={(e) => e.nativeEvent.layout.width && setAncho(e.nativeEvent.layout.width)}>
       <Pared style={StyleSheet.absoluteFill} />
       {ancho > 0 && (
         <ScrollView contentContainerStyle={{ paddingTop: margen.top + 8, paddingBottom: margen.bottom + 48, alignItems: 'center' }}>
           <View style={{ width: contenido }}>
-            <View style={estilos.barra}>
+            <View style={estilos.volver}>
               <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/explorar'))}>
-                <IconoAnterior tinta={color.oroClaro} />
+                <IconoAnterior tinta={color.cal} />
               </BotonRedondo>
-              <Text style={estilos.titulo} accessibilityRole="header">
-                Artistas
-              </Text>
-              <View style={{ width: 44 }} />
             </View>
+            <Text style={estilos.titulo} accessibilityRole="header">
+              Artistas
+            </Text>
             <Link href={{ pathname: '/relaciones/[id]', params: { id: 'velazquez' } }} style={estilos.relaciones}>
               Ver cómo se relacionan entre ellos
             </Link>
@@ -67,21 +66,21 @@ export default function Artistas() {
 
 const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche },
-  barra: { flexDirection: 'row', alignItems: 'center', minHeight: 48, marginBottom: 6 },
-  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 30, lineHeight: 34, color: color.oroClaro, textAlign: 'center' },
+  volver: { marginLeft: -12 },
+  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6 },
   relaciones: {
-    alignSelf: 'center',
+    alignSelf: 'flex-start',
     fontFamily: letra.textoFuerte,
     fontSize: 16,
-    lineHeight: 22,
-    paddingVertical: 10,
+    lineHeight: 21,
+    paddingVertical: 11,
     marginBottom: 14,
-    color: color.oroClaro,
+    color: color.cal,
     textDecorationLine: 'underline',
   },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 26 },
-  tarjeta: { alignItems: 'center' },
-  nombre: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, color: color.marfil, marginTop: 11, textAlign: 'center' },
-  anios: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.oroClaro },
-  pie: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige, textAlign: 'center' },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20, rowGap: 28 },
+  tarjeta: { alignItems: 'flex-start' },
+  nombre: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, letterSpacing: -0.4, color: color.cal, marginTop: 12 },
+  anios: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, marginTop: 2 },
+  pie: { alignSelf: 'stretch', fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma },
 });

@@ -285,7 +285,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
                 accessibilityLabel={`${actual + 1} de ${estancias.length}`}>
                 {actual + 1} de {estancias.length}
               </Text>
-              <View style={[estilos.ojo, { top: margen.top + 7 }]}>
+              <View style={[estilos.ojo, { top: margen.top + (alto < 480 ? -5 : 7) }]}>
                 <BotonContemplar obra={(estancias[actual].obra ?? obras[0]).id} sala={sala} />
               </View>
             </>
@@ -297,7 +297,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
                   <View key={e.id} style={[estilos.punto, i === actual && estilos.puntoActual]} />
                 ))}
               </View>
-              {actual === 0 && <BotonInstalar arriba={margen.top} />}
+              {actual === 0 && <BotonInstalar arriba={margen.top + (alto < 480 ? -12 : 0)} />}
             </>
           )}
           <Altavoz alto={alto} altoSuelo={altoSuelo} abajo={margen.bottom} ancha={vista >= 900} />
@@ -305,10 +305,10 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
           {vista >= 900 && (
             <View style={estilos.mandos}>
               <BotonRedondo etiqueta="Anterior" alPulsar={() => ir(actual - 1)} desactivado={actual === 0}>
-                <IconoAnterior tinta={color.oroClaro} />
+                <IconoAnterior tinta={color.cal} />
               </BotonRedondo>
               <BotonRedondo etiqueta="Siguiente" alPulsar={() => ir(actual + 1)} desactivado={actual === ultimo}>
-                <IconoSiguiente tinta={color.oroClaro} />
+                <IconoSiguiente tinta={color.cal} />
               </BotonRedondo>
             </View>
           )}
@@ -338,15 +338,15 @@ const estilos = StyleSheet.create({
     left: 0,
     right: 0,
     textAlign: 'center',
-    fontFamily: letra.textoFuerte,
+    fontFamily: letra.texto,
     fontSize: 17,
     lineHeight: 22,
-    color: color.oroClaro,
+    color: color.cal,
     pointerEvents: 'none',
   },
   puntos: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8, pointerEvents: 'none' },
-  punto: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.marfil, opacity: 0.35 },
+  punto: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.cal, opacity: 0.35 },
   puntoActual: { opacity: 1 },
-  ojo: { position: 'absolute', right: 12 },
+  ojo: { position: 'absolute', right: 8 },
   mandos: { position: 'absolute', right: 20, bottom: 20, flexDirection: 'row', gap: 8 },
 });

@@ -17,7 +17,7 @@ export function Vacio({ ancho, titulo, texto, children }: { ancho: number; titul
       <View style={{ marginTop: y }}>
         <Marco ancho={w} alto={h} grosor={18}>
           <View style={estilos.lienzo}>
-            <IconoFavoritos tinta={color.oro} medida={46} />
+            <IconoFavoritos tinta={color.bruma} medida={46} />
           </View>
         </Marco>
       </View>
@@ -31,16 +31,8 @@ export function Vacio({ ancho, titulo, texto, children }: { ancho: number; titul
 }
 
 const estilos = StyleSheet.create({
-  lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#101d31' },
-  titulo: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, color: color.oroClaro, textAlign: 'center', marginTop: 30 },
-  texto: {
-    maxWidth: 380,
-    fontFamily: letra.texto,
-    fontSize: 17,
-    lineHeight: 25,
-    color: color.marfil,
-    textAlign: 'center',
-    marginTop: 8,
-  },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 20 },
+  lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.hoja },
+  titulo: { alignSelf: 'stretch', fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, letterSpacing: -0.6, color: color.cal, marginTop: 34 },
+  texto: { alignSelf: 'stretch', fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.bruma, marginTop: 6 },
+  botones: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', gap: 24, marginTop: 20 },
 });

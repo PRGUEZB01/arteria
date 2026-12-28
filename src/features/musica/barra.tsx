@@ -64,17 +64,17 @@ export function Barra({ segundo, total, alMover }: Props) {
 const estilos = StyleSheet.create({
   zona: { height: 32, justifyContent: 'center' },
   // Lo de dentro no recibe toques: así la posición del dedo se mide siempre desde el principio de la barra.
-  via: { height: 4, backgroundColor: '#33445f', pointerEvents: 'none' },
-  hecho: { position: 'absolute', left: 0, height: 4, backgroundColor: color.oro, pointerEvents: 'none' },
+  via: { height: 4, backgroundColor: color.linea, pointerEvents: 'none' },
+  hecho: { position: 'absolute', left: 0, height: 4, backgroundColor: color.cal, pointerEvents: 'none' },
   bola: {
     position: 'absolute',
     width: 16,
     height: 16,
     marginLeft: -8,
     borderRadius: 8,
-    backgroundColor: color.oroClaro,
+    backgroundColor: color.cal,
     pointerEvents: 'none',
   },
   tiempos: { flexDirection: 'row', justifyContent: 'space-between' },
-  tiempo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige },
+  tiempo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma },
 });

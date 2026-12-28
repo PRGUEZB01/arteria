@@ -7,10 +7,13 @@ interface Props {
   desactivado?: boolean;
   /** Para botones que se encienden y se apagan. Sin él, el botón no tiene estado. */
   activo?: boolean;
+  /** Encima de una foto lleva un fondo oscuro para que siempre se distinga. */
+  sobreFoto?: boolean;
   children: ReactNode;
 }
 
-export function BotonRedondo({ etiqueta, alPulsar, desactivado, activo, children }: Props) {
+/** Un icono suelto, con sitio de sobra para el dedo. */
+export function BotonRedondo({ etiqueta, alPulsar, desactivado, activo, sobreFoto, children }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -19,24 +22,15 @@ export function BotonRedondo({ etiqueta, alPulsar, desactivado, activo, children
       aria-pressed={activo}
       disabled={desactivado}
       onPress={alPulsar}
-      style={({ pressed }) => [estilos.boton, activo && estilos.activo, pressed && estilos.pulsado, desactivado && estilos.apagado]}>
+      style={({ pressed }) => [estilos.boton, sobreFoto && estilos.sobreFoto, pressed && estilos.pulsado, desactivado && estilos.apagado]}>
       {children}
     </Pressable>
   );
 }
 
 const estilos = StyleSheet.create({
-  boton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(9, 15, 26, 0.86)',
-    borderWidth: 1,
-    borderColor: 'rgba(194, 154, 82, 0.55)',
-  },
-  activo: { backgroundColor: '#3a2a12', borderColor: '#f3dfa8' },
-  pulsado: { backgroundColor: '#2d190e' },
-  apagado: { opacity: 0.35 },
+  boton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  sobreFoto: { backgroundColor: 'rgba(11, 21, 38, 0.74)' },
+  pulsado: { opacity: 0.55 },
+  apagado: { opacity: 0.3 },
 });

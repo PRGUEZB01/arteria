@@ -30,7 +30,7 @@ function Pieza({ nodo, elegido, alPulsar }: { nodo: Nodo; elegido: boolean; alPu
       accessibilityState={{ selected: elegido }}
       accessibilityLabel={`Qué lo une con ${relacion.nombre}`}
       onPress={alPulsar}
-      style={artista ? estilos.retrato : [estilos.placa, { height: nodo.alto }, elegido && estilos.placaElegida]}>
+      style={artista ? estilos.retrato : [estilos.placa, { height: nodo.alto }]}>
       {artista && (
         <View style={estilos.cuadro}>
           {elegido && <View style={estilos.halo} />}
@@ -39,7 +39,7 @@ function Pieza({ nodo, elegido, alPulsar }: { nodo: Nodo; elegido: boolean; alPu
       )}
       <Text
         maxFontSizeMultiplier={TOPE_LETRA}
-        style={[artista ? estilos.nombre : estilos.nombrePlaca, elegido && { color: color.oroClaro }]}
+        style={[artista ? estilos.nombre : estilos.nombrePlaca, elegido && { color: color.luz }]}
         numberOfLines={artista ? 2 : 4}>
         {relacion.nombre}
       </Text>
@@ -77,14 +77,14 @@ export function Arbol({ artista, relaciones, ancho: disponible, elegida, alElegi
           </Defs>
           <Ellipse cx={centro.x} cy={centro.y + CENTRO.cuadro / 2} rx={170} ry={150} fill={`url(#${id})`} />
           {troncos.map((d) => (
-            <Path key={d} d={d} fill="none" stroke={color.oro} strokeOpacity={elegida ? 0.35 : 0.9} strokeWidth={2} strokeLinecap="round" />
+            <Path key={d} d={d} fill="none" stroke={color.bruma} strokeOpacity={elegida ? 0.35 : 0.9} strokeWidth={2} strokeLinecap="round" />
           ))}
           {nodos.map((n) => (
             <Path
               key={n.relacion.nombre + n.relacion.tipo}
               d={n.linea}
               fill="none"
-              stroke={color.oro}
+              stroke={color.bruma}
               strokeOpacity={elegida ? 0.35 : 0.9}
               strokeWidth={n.relacion.tipo === 'contemporaneo' ? 2.4 : 1.6}
               strokeDasharray={TRAZO[n.relacion.tipo]}
@@ -95,7 +95,7 @@ export function Arbol({ artista, relaciones, ancho: disponible, elegida, alElegi
             <Path
               d={suyo.camino}
               fill="none"
-              stroke={color.oroClaro}
+              stroke={color.luz}
               strokeWidth={3}
               strokeDasharray={TRAZO[suyo.relacion.tipo]}
               strokeLinecap="round"
@@ -115,7 +115,7 @@ export function Arbol({ artista, relaciones, ancho: disponible, elegida, alElegi
           </View>
           <Text
             maxFontSizeMultiplier={TOPE_LETRA}
-            style={[estilos.nombreCentro, artista.nombre.length > 20 && { fontSize: 18 }]}
+            style={[estilos.nombreCentro, artista.nombre.length > 20 && { fontSize: 17 }]}
             numberOfLines={2}>
             {artista.nombre}
           </Text>
@@ -141,20 +141,13 @@ const estilos = StyleSheet.create({
   retrato: { alignItems: 'center' },
   cuadro: { height: 82, justifyContent: 'flex-end', alignItems: 'center' },
   halo: { position: 'absolute', left: 8, right: 8, top: 8, bottom: 8, boxShadow: '0px 0px 22px 8px rgba(255, 223, 159, 0.55)' },
-  nombre: { fontFamily: letra.textoFuerte, fontSize: 14, lineHeight: 17, color: color.marfil, textAlign: 'center', marginTop: 6 },
-  placa: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 6,
-    backgroundColor: '#1a2c47',
-    borderWidth: 1,
-    borderColor: color.oroOscuro,
-  },
-  placaElegida: { borderColor: color.oroClaro, backgroundColor: '#3a2a12' },
-  nombrePlaca: { fontFamily: letra.texto, fontSize: 14, lineHeight: 16, color: color.marfil, textAlign: 'center' },
+  nombre: { fontFamily: letra.textoFuerte, fontSize: 14, lineHeight: 17, color: color.cal, textAlign: 'center', marginTop: 6 },
+  // Sin borde: el fondo solo sirve para que la línea no cruce el nombre.
+  placa: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, backgroundColor: '#111f35' },
+  nombrePlaca: { fontFamily: letra.texto, fontSize: 14, lineHeight: 16, color: color.cal, textAlign: 'center' },
   centro: { position: 'absolute', width: CENTRO.ancho },
-  nombreCentro: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 21, color: color.oroClaro, textAlign: 'center', marginTop: 7 },
-  anios: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.beige },
+  nombreCentro: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 21, letterSpacing: -0.3, color: color.cal, textAlign: 'center', marginTop: 7 },
+  anios: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma },
   rotulo: {
     position: 'absolute',
     width: 220,
@@ -162,7 +155,7 @@ const estilos = StyleSheet.create({
     fontFamily: letra.texto,
     fontSize: 14,
     lineHeight: 20,
-    color: color.beige,
+    color: color.bruma,
     textAlign: 'center',
   },
 });

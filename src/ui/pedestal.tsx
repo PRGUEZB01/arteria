@@ -7,12 +7,12 @@ import { color, letra, TOPE_LETRA } from './tema';
 interface Props {
   ancho: number;
   alto: number;
-  /** Sin título no se dibuja la placa. */
+  /** Sin título, el pedestal va liso. */
   titulo?: string;
   detalle: string;
 }
 
-/** Pedestal de nogal con placa de latón para las esculturas. */
+/** Pedestal de nogal para las esculturas, con su texto puesto en la madera. */
 export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
   const id = useIdentificador();
   const vuelo = 12;
@@ -29,24 +29,15 @@ export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
         </Defs>
         <Rect x={vuelo} y={tapa} width={w - vuelo * 2} height={h - tapa - base} fill={`url(#${id})`} />
         <Rect x={vuelo} y={tapa} width={w - vuelo * 2} height={6} fill="#1a0e07" fillOpacity={0.6} />
-        <Rect
-          x={vuelo + 9}
-          y={tapa + 14}
-          width={w - vuelo * 2 - 18}
-          height={Math.max(0, h - tapa - base - 24)}
-          fill="none"
-          stroke="#1f1108"
-          strokeWidth={1.5}
-        />
         <Rect width={w} height={tapa} fill="#7a4e2d" />
         <Rect width={w} height={3} fill="#a87647" />
         <Rect y={tapa - 2} width={w} height={2} fill={color.oro} />
         <Rect x={3} y={h - base} width={w - 6} height={base} fill="#4a2b17" />
         <Rect x={3} y={h - base} width={w - 6} height={2} fill="#8a5c36" />
       </Svg>
+      {/* En el móvil, el altavoz se apoya junto al pedestal: el texto empieza un poco más adentro. */}
       {titulo && (
-        <View style={[estilos.zona, { top: tapa + 14, bottom: base + 10, left: vuelo + 9, right: vuelo + 9 }]}>
-          <View style={estilos.placa}>
+        <View style={[estilos.zona, { top: tapa + 6, bottom: base, left: vuelo + (w < 420 ? 34 : 18), right: vuelo + 8 }]}>
             <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.titulo} numberOfLines={2}>
               {titulo}
             </Text>
@@ -56,7 +47,6 @@ export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
             <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.leer}>
               Leer la ficha
             </Text>
-          </View>
         </View>
       )}
     </View>
@@ -64,17 +54,8 @@ export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  zona: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
-  placa: {
-    maxWidth: '94%',
-    backgroundColor: '#d3b170',
-    borderWidth: 1,
-    borderColor: '#8a6930',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.5)',
-  },
-  titulo: { fontFamily: letra.titulo, fontSize: 17, lineHeight: 19, color: color.tinta, textAlign: 'center' },
-  leer: { fontFamily: letra.textoFuerte, fontSize: 13, lineHeight: 17, color: '#5a3209', textAlign: 'center' },
-  detalle: { fontFamily: letra.texto, fontSize: 13, lineHeight: 17, color: '#3b2a12', textAlign: 'center' },
+  zona: { position: 'absolute', justifyContent: 'center' },
+  titulo: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 21, letterSpacing: -0.2, color: color.cal },
+  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#e2d3bf', marginTop: 2 },
+  leer: { fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 20, color: color.cal, textDecorationLine: 'underline', marginTop: 3 },
 });

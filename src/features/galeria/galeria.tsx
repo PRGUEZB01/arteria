@@ -64,7 +64,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
   const buscando = Boolean(texto.trim());
   const filtrando = Object.values(filtros).some(Boolean);
   const recorrido = buscando || filtrando ? idDeLista(obras) : todo ? 'todas' : id;
-  const contenido = Math.min(hueco.ancho, 1240) - 28;
+  const contenido = Math.min(hueco.ancho, 1240) - 40;
   const escribir = (t: string) => {
     cambiarBusqueda(id, { texto: t });
     setConMenciones(false);
@@ -78,30 +78,28 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
           ref={lista}
           scrollEventThrottle={16}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingTop: margen.top + 8, paddingBottom: margen.bottom + 110, paddingHorizontal: 14 }}>
+          contentContainerStyle={{ paddingTop: margen.top + 8, paddingBottom: margen.bottom + 110, paddingHorizontal: 20 }}>
           <View style={{ width: contenido, alignSelf: 'center' }}>
             <View onLayout={(e) => setCabecera(e.nativeEvent.layout.height + margen.top + 8)}>
               <View style={estilos.barra}>
-                <View style={estilos.lado}>{izquierda}</View>
-                <View style={{ flex: 1 }}>
-                  <Text style={estilos.titulo} accessibilityRole="header">
-                    {titulo}
-                  </Text>
-                  {detalle && <Text style={estilos.detalle}>{detalle}</Text>}
-                </View>
-                <View style={estilos.lado}>{obras.length > 0 && <BotonContemplar obra={obras[0].id} sala={recorrido} />}</View>
+                {izquierda ? <View style={estilos.volver}>{izquierda}</View> : <View />}
+                {obras.length > 0 && <BotonContemplar obra={obras[0].id} sala={recorrido} />}
               </View>
+              <Text style={estilos.titulo} accessibilityRole="header">
+                {titulo}
+              </Text>
+              {detalle && <Text style={estilos.detalle}>{detalle}</Text>}
 
               {!pocas && (
-                <View style={[estilos.caja, escribiendo && { borderColor: color.oroClaro }]}>
-                  <IconoExplorar tinta={color.beige} medida={20} />
+                <View style={[estilos.caja, escribiendo && { borderBottomColor: color.cal }]}>
+                  <IconoExplorar tinta={color.bruma} medida={20} />
                   <TextInput
                     value={texto}
                     onChangeText={escribir}
                     onFocus={() => setEscribiendo(true)}
                     onBlur={() => setEscribiendo(false)}
                     placeholder={todo ? 'Obra, artista, museo, época…' : 'Buscar aquí'}
-                    placeholderTextColor={color.beige}
+                    placeholderTextColor={color.bruma}
                     accessibilityLabel="Buscar"
                     autoCorrect={false}
                     returnKeyType="search"
@@ -113,7 +111,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
                       accessibilityLabel="Borrar lo escrito"
                       onPress={() => escribir('')}
                       style={estilos.borrar}>
-                      <IconoCerrar tinta={color.beige} medida={18} />
+                      <IconoCerrar tinta={color.bruma} medida={18} />
                     </Pressable>
                   )}
                 </View>
@@ -178,34 +176,17 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
 
 const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche },
-  barra: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
-  lado: { width: 44 },
-  titulo: { fontFamily: letra.titulo, fontSize: 30, lineHeight: 34, color: color.oroClaro, textAlign: 'center' },
-  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.beige, textAlign: 'center' },
-  caja: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    minHeight: 46,
-    marginTop: 10,
-    paddingLeft: 14,
-    backgroundColor: 'rgba(9, 15, 26, 0.86)',
-    borderWidth: 1,
-    borderColor: color.oroOscuro,
-  },
-  entrada: { flex: 1, height: 44, minWidth: 0, fontFamily: letra.texto, fontSize: 16, color: color.marfil },
+  barra: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginRight: -10 },
+  volver: { marginLeft: -12 },
+  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6 },
+  detalle: { fontFamily: letra.texto, fontSize: 17, lineHeight: 23, color: color.bruma, marginTop: 4 },
+  caja: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 54, marginTop: 14, borderBottomWidth: 2, borderBottomColor: color.bruma },
+  entrada: { flex: 1, height: 50, minWidth: 0, fontFamily: letra.titulo, fontSize: 21, letterSpacing: -0.3, color: color.cal },
   borrar: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  resumen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 18, marginTop: 4, marginBottom: 6 },
-  enlace: {
-    fontFamily: letra.textoFuerte,
-    fontSize: 15,
-    lineHeight: 20,
-    paddingVertical: 12,
-    color: color.oroClaro,
-    textDecorationLine: 'underline',
-  },
-  cuenta: { flexGrow: 1, fontFamily: letra.texto, fontSize: 15, lineHeight: 20, paddingVertical: 12, color: color.beige },
-  nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.marfil, marginBottom: 14 },
-  vacio: { alignItems: 'center', gap: 16, paddingTop: 50 },
-  vacioTexto: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, color: color.marfil, textAlign: 'center' },
+  resumen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 22, marginTop: 10, marginBottom: 10 },
+  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline' },
+  cuenta: { flexGrow: 1, fontFamily: letra.texto, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.bruma },
+  nota: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.cal, marginBottom: 16 },
+  vacio: { alignItems: 'flex-start', gap: 18, paddingTop: 30 },
+  vacioTexto: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, letterSpacing: -0.6, color: color.cal },
 });

@@ -16,7 +16,7 @@ export function BotonContemplar({ obra, sala }: { obra: string; sala: string }) 
         pantallaCompleta(true);
         router.push({ pathname: '/contemplar/[obra]', params: { obra, sala } });
       }}>
-      <IconoContemplar tinta={color.oroClaro} />
+      <IconoContemplar tinta={color.cal} />
     </BotonRedondo>
   );
 }

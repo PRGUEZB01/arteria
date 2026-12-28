@@ -43,7 +43,7 @@ function Lazo({ relacion, de, alCerrar }: { relacion: Relacion; de: Artista; alC
             <Text style={estilos.lazoTexto}>{relacion.texto}</Text>
           </View>
           <BotonRedondo etiqueta="Cerrar" alPulsar={alCerrar}>
-            <IconoCerrar tinta={color.oroClaro} medida={20} />
+            <IconoCerrar tinta={color.cal} medida={20} />
           </BotonRedondo>
         </View>
         {(relacion.artista || retrato || otros.length > 0) && (
@@ -81,8 +81,9 @@ export default function Relaciones() {
       <Pagina titulo="Relaciones" volverA="/artistas">
         {({ contenido }) => (
           <View style={{ gap: 34, paddingBottom: elegida ? 170 : 0 }}>
-            <View style={{ alignItems: 'center' }}>
+            <View>
               <Text style={estilos.pista}>Toca un nombre para saber qué los une</Text>
+              <View style={{ alignItems: 'center' }}>
               <Arbol
                 artista={artista}
                 relaciones={relacionesDe(id)}
@@ -91,6 +92,7 @@ export default function Relaciones() {
                 alElegir={(r) => setElegida(r === elegida ? null : r)}
                 alCentro={irAFicha}
               />
+              </View>
               <Text style={estilos.leyenda}>
                 Línea continua: trato de taller o de clases. A rayas: influencia. A puntos: vivieron en el mismo tiempo.
               </Text>
@@ -141,33 +143,14 @@ export default function Relaciones() {
 }
 
 const estilos = StyleSheet.create({
-  pista: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.marfil, textAlign: 'center', marginBottom: 14 },
-  leyenda: {
-    maxWidth: 420,
-    fontFamily: letra.texto,
-    fontSize: 14,
-    lineHeight: 20,
-    color: color.beige,
-    textAlign: 'center',
-    marginTop: 10,
-  },
-  cercanos: { gap: 14, paddingTop: 14 },
-  cercano: { width: 96, alignItems: 'center' },
-  cercanoNombre: { fontFamily: letra.texto, fontSize: 14, lineHeight: 17, color: color.marfil, textAlign: 'center', marginTop: 7 },
-  lazo: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingTop: 16,
-    paddingHorizontal: 18,
-    backgroundColor: '#0f1c30',
-    borderTopWidth: 2,
-    borderTopColor: color.oro,
-    boxShadow: '0px -14px 34px rgba(3, 8, 16, 0.6)',
-  },
-  lazoDentro: { width: '100%', maxWidth: 640, alignSelf: 'center', gap: 14 },
-  lazoTipo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: color.beige },
-  lazoNombre: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 28, color: color.oroClaro },
-  lazoTexto: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.marfil, marginTop: 3 },
+  pista: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.bruma, marginBottom: 18 },
+  leyenda: { maxWidth: 480, fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, marginTop: 14 },
+  cercanos: { gap: 16, paddingTop: 14 },
+  cercano: { width: 96 },
+  cercanoNombre: { fontFamily: letra.texto, fontSize: 15, lineHeight: 18, color: color.cal, marginTop: 8 },
+  lazo: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 18, paddingHorizontal: 20, backgroundColor: color.hoja },
+  lazoDentro: { width: '100%', maxWidth: 640, alignSelf: 'center', gap: 10 },
+  lazoTipo: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
+  lazoNombre: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, letterSpacing: -0.6, color: color.cal },
+  lazoTexto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.cal, marginTop: 5 },
 });

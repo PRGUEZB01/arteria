@@ -54,13 +54,11 @@ interface PropsSaberMas {
 export function SaberMas({ derechos, fichaMuseo, fuentes }: PropsSaberMas) {
   return (
     <Apartado titulo="Para saber más">
-      <View style={ficha.enlaces}>
-        {fichaMuseo && (
-          <Link href={enlaceWeb(fichaMuseo)} target="_blank" style={[ficha.boton, ficha.principal]}>
+      {fichaMuseo && (
+          <Link href={enlaceWeb(fichaMuseo)} target="_blank" style={ficha.boton}>
             Ver la página del museo
           </Link>
-        )}
-      </View>
+      )}
       {derechos.autor_fotografia && <Text style={ficha.nota}>Fotografía: {derechos.autor_fotografia}</Text>}
       <View style={{ marginTop: 12 }}>
         <Fuentes lista={fuentes} />
@@ -78,41 +76,25 @@ export function Fuentes({ lista }: { lista: Fuente[] }) {
 }
 
 export const ficha = StyleSheet.create({
-  titulo: { fontFamily: letra.titulo, fontSize: 36, lineHeight: 38, color: color.oroClaro },
-  autor: { fontFamily: letra.textoFuerte, fontSize: 18, lineHeight: 25, color: color.marfil, marginTop: 6 },
-  datos: { marginTop: 20, borderTopWidth: 1, borderTopColor: '#2b3c56' },
-  dato: { flexDirection: 'row', gap: 14, paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#2b3c56' },
-  datoNombre: { width: 126, fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.beige },
-  datoValor: { flex: 1, fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 21, color: color.marfil },
-  nota: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: color.beige, marginTop: 10 },
-  apartado: { marginTop: 30 },
-  subtitulo: { fontFamily: letra.titulo, fontSize: 26, lineHeight: 30, color: color.oroClaro, marginBottom: 8 },
-  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 26, color: color.marfil },
-  papel: { marginTop: 32, padding: 18, backgroundColor: '#e2cd9b', boxShadow: '0px 10px 24px rgba(3, 8, 16, 0.45)' },
-  papelAviso: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: '#5c4524', marginTop: 10 },
-  obras: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 14 },
-  obra: { width: 132, alignItems: 'center' },
-  obraTitulo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.marfil, marginTop: 8, textAlign: 'center' },
-  subrayado: { color: color.oroClaro, textDecorationLine: 'underline' },
-  enlaces: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 16 },
-  boton: {
-    fontFamily: letra.textoFuerte,
-    fontSize: 15,
-    lineHeight: 20,
-    color: color.oroClaro,
-    borderWidth: 1,
-    borderColor: color.oro,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    textDecorationLine: 'none',
-  },
-  principal: { backgroundColor: color.oro, color: color.tinta },
-  fuente: {
-    fontFamily: letra.texto,
-    fontSize: 16,
-    lineHeight: 22,
-    paddingVertical: 7,
-    color: color.oroClaro,
-    textDecorationLine: 'underline',
-  },
+  titulo: { fontFamily: letra.titulo, fontSize: 46, lineHeight: 46, letterSpacing: -1.4, color: color.cal },
+  autor: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 29, letterSpacing: -0.3, color: color.cal, marginTop: 10 },
+  /** Datos de la obra como en la pared de un museo: una línea debajo de otra, sin tabla. */
+  linea: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.bruma },
+  datos: { marginTop: 26, gap: 7 },
+  dato: { flexDirection: 'row', gap: 14 },
+  datoNombre: { width: 122, fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma },
+  datoValor: { flex: 1, fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.cal },
+  nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, marginTop: 10 },
+  apartado: { marginTop: 42 },
+  subtitulo: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal, marginBottom: 8 },
+  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 28, color: '#e3e6ea' },
+  /** La frase que se lee desde lejos. */
+  grande: { fontFamily: letra.titulo, fontSize: 27, lineHeight: 35, letterSpacing: -0.4, color: color.cal },
+  obras: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, marginTop: 14 },
+  obra: { width: 132 },
+  obraTitulo: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.cal, marginTop: 9 },
+  subrayado: { color: color.cal, textDecorationLine: 'underline' },
+  enlaces: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 26, rowGap: 2, marginTop: 14 },
+  boton: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline' },
+  fuente: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, paddingVertical: 7, color: color.cal, textDecorationLine: 'underline' },
 });

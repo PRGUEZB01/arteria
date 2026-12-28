@@ -28,9 +28,9 @@ export default function Coleccion() {
     <Pagina titulo="Mi colección">
       {({ contenido }) => {
         const columnas = contenido >= 640 ? 2 : 1;
-        const ancho = Math.floor((contenido - 16 * (columnas - 1)) / columnas);
+        const ancho = Math.floor((contenido - 26 * (columnas - 1)) / columnas);
         return (
-          <View style={{ gap: 38 }}>
+          <View style={{ gap: 48, paddingTop: 10 }}>
             <View style={{ gap: 16 }}>
               {salas.length > 0 ? (
                 <>
@@ -97,15 +97,8 @@ export default function Coleccion() {
 }
 
 const estilos = StyleSheet.create({
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
-  primera: { gap: 12, padding: 18, borderWidth: 1, borderColor: color.oroOscuro, backgroundColor: 'rgba(9, 18, 33, 0.72)' },
-  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.marfil },
-  enlace: {
-    fontFamily: letra.textoFuerte,
-    fontSize: 15,
-    lineHeight: 20,
-    paddingVertical: 12,
-    color: color.oroClaro,
-    textDecorationLine: 'underline',
-  },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: 26 },
+  primera: { gap: 10, maxWidth: 560 },
+  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.bruma },
+  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 12, color: color.cal, textDecorationLine: 'underline' },
 });
