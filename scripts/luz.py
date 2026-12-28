@@ -21,7 +21,9 @@ radial('luz-vela.png',128,128,[(0,'#ffe0a0',.74),(.1,'#ffc470',.5),(.3,'#ff9c42'
 # Sombras de la pared, el suelo y el techo
 radial('sombra-pared.png',96,96,[(0,'#050b16',.22),(1.5,'#030710',.86)])
 im=lambda n,p: guardar(n,np.broadcast_to(c('#060302'),(64,4,3)),np.repeat(np.interp((np.arange(64)+.5)/64,[0,.45,1],p)[:,None],4,1))
-im('sombra-suelo.png',[.7,.1,.45]);im('sombra-techo.png',[.86,.74,.6])
+im('sombra-techo.png',[.80,.62,.42])
+t=(np.arange(64)+.5)/64;suelo=np.interp(t,[0,.05,.16,.34,.62,1],[.86,.66,.40,.18,.30,.66]);guardar('sombra-suelo.png',np.broadcast_to(c('#0a0402'),(64,4,3)),np.repeat(suelo[:,None],4,1))
+guardar('sombra-cornisa.png',np.broadcast_to(c('#02060d'),(64,4,3)),np.repeat((.62*(1-t)**2.2)[:,None],4,1))
 # Paso de la pared al texto de la ficha
 h=np.arange(64)[:,None]/63;guardar('fundido.png',np.broadcast_to(c('#0d1a2d'),(64,4,3)),np.repeat(h*h*(3-2*h),4,1))
 guardar('fundido-lado.png',np.broadcast_to(c('#0d1a2d'),(4,64,3)),np.repeat((h*h*(3-2*h)).T,4,0))

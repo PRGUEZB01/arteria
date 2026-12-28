@@ -19,6 +19,31 @@ const DE_FRENTE = 150;
 const PILASTRA = 7;
 /** Aire entre el marco del cuadro y la pared lateral. */
 const AIRE = 5;
+/**
+ * La cornisa y el rodapié de la pared del fondo siguen por las laterales: dónde empieza y acaba cada moldura y su tono
+ * medio, sacados de los dibujos de `scripts/sala.py`.
+ */
+const CORNISA: [number, number, string][] = [
+  [0, 3, '#7c4d27'],
+  [3, 5, '#33190b'],
+  [5, 7, '#cba45c'],
+  [7, 14.2, '#2a1509'],
+  [14.2, 15.8, '#b08c4b'],
+  [15.8, 23.2, '#5f4111'],
+  [23.2, 25, '#cca75c'],
+  [25, 26, '#3a1f0e'],
+];
+const RODAPIE: [number, number, string][] = [
+  [0, 2, '#885a34'],
+  [2, 3, '#321603'],
+  [3, 5, '#d2b674'],
+  [5, 6.2, '#4a2a0c'],
+  [6.2, 10, '#8c5a30'],
+  [10, 22, '#744724'],
+  [22, 23.2, '#351b0e'],
+  [23.2, 26.4, '#8f5d32'],
+  [26.4, 28, '#3f220f'],
+];
 const ANGULO = 58;
 const LEJANIA = 460;
 const SENO = Math.sin((ANGULO * Math.PI) / 180);
@@ -66,10 +91,9 @@ const rayas = (ancho: number, veces: number, cada: number, semilla: number, larg
     const y = azar(2) * LLUVIA.trozo;
     const l = largo * (0.55 + azar(3) * 0.9);
     const dx = ((-LLUVIA.viento * l) / LLUVIA.trozo).toFixed(1);
-    return Array.from(
-      { length: veces },
-      (__, v) => `M${(x - v * LLUVIA.viento).toFixed(1)} ${(y + v * LLUVIA.trozo).toFixed(1)}l${dx} ${l.toFixed(1)}`,
-    ).join('');
+    return Array.from({ length: veces }, (__, v) => `M${(x - v * LLUVIA.viento).toFixed(1)} ${(y + v * LLUVIA.trozo).toFixed(1)}l${dx} ${l.toFixed(1)}`).join(
+      '',
+    );
   }).join('');
 
 type Lluvia = 'lejos' | 'cerca' | 'junta';
@@ -113,7 +137,8 @@ function Reguero({ x, dura, espera, ancho, alto }: { x: number; dura: number; es
       style={[
         { position: 'absolute', left: ancho * x, top: -46, opacity: 0 },
         { ...caer(alto + 46), animationDuration: dura, animationDelay: espera },
-      ]}>
+      ]}
+    >
       <Svg width={5} height={46}>
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
@@ -122,7 +147,11 @@ function Reguero({ x, dura, espera, ancho, alto }: { x: number; dura: number; es
           </LinearGradient>
         </Defs>
         <Rect x={1.7} y={0} width={1.6} height={40} fill={`url(#${id})`} />
-        <Path d="M2.5 36C4 39 4.6 40.6 4.4 42.6C4.2 44.6 3.4 45.4 2.5 45.4C1.6 45.4 0.8 44.6 0.6 42.6C0.4 40.6 1 39 2.5 36Z" fill="#e6f0ff" fillOpacity={0.78} />
+        <Path
+          d="M2.5 36C4 39 4.6 40.6 4.4 42.6C4.2 44.6 3.4 45.4 2.5 45.4C1.6 45.4 0.8 44.6 0.6 42.6C0.4 40.6 1 39 2.5 36Z"
+          fill="#e6f0ff"
+          fillOpacity={0.78}
+        />
       </Svg>
     </Animated.View>
   );
@@ -177,23 +206,18 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
         <Path d={hueco} stroke="#120804" strokeWidth={2.6} fill="none" />
         <Path d={hueco} stroke={color.oro} strokeWidth={1.1} fill="none" />
         <Rect x={0.6} y={0.6} width={ancho - 1.2} height={alto - 1.2} stroke={color.oroOscuro} strokeWidth={1.2} fill="none" />
-            <Rect x={g * 0.42} y={g * 0.42} width={ancho - g * 0.84} height={alto - g * 0.84} stroke="#1c0f07" strokeOpacity={0.6} strokeWidth={1} fill="none" />
-            {/* Clave del arco y rosetas de las esquinas. */}
-            <Path
-              d={`M${ancho / 2 - 9} 1H${ancho / 2 + 9}L${ancho / 2 + 6} ${g + 9}H${ancho / 2 - 6}Z`}
-              fill={color.oro}
-              stroke={color.bronce}
-              strokeWidth={1}
-            />
-            {[g + r * 0.17, ancho - g - r * 0.17].map((cx) => (
-              <Path
-                key={cx}
-                d={`M${cx} ${g + r * 0.17 - 7}L${cx + 7} ${g + r * 0.17}L${cx} ${g + r * 0.17 + 7}L${cx - 7} ${g + r * 0.17}Z`}
-                fill={color.oro}
-                stroke={color.bronce}
-                strokeWidth={1}
-              />
-            ))}
+        <Rect x={g * 0.42} y={g * 0.42} width={ancho - g * 0.84} height={alto - g * 0.84} stroke="#1c0f07" strokeOpacity={0.6} strokeWidth={1} fill="none" />
+        {/* Clave del arco y rosetas de las esquinas. */}
+        <Path d={`M${ancho / 2 - 9} 1H${ancho / 2 + 9}L${ancho / 2 + 6} ${g + 9}H${ancho / 2 - 6}Z`} fill={color.oro} stroke={color.bronce} strokeWidth={1} />
+        {[g + r * 0.17, ancho - g - r * 0.17].map((cx) => (
+          <Path
+            key={cx}
+            d={`M${cx} ${g + r * 0.17 - 7}L${cx + 7} ${g + r * 0.17}L${cx} ${g + r * 0.17 + 7}L${cx - 7} ${g + r * 0.17}Z`}
+            fill={color.oro}
+            stroke={color.bronce}
+            strokeWidth={1}
+          />
+        ))}
         <Path d={`M0 ${alto - 4}H${ancho}V${alto + 8}H0Z`} fill="#6d4427" />
         <Rect x={0} y={alto - 4} width={ancho} height={1.6} fill={color.oro} />
         <Rect x={0} y={alto + 5} width={ancho} height={3} fill="#1c0f07" />
@@ -218,9 +242,14 @@ function ParedLateral({ m, altoPared, derecha }: { m: MedidasVentana; altoPared:
     const s = LEJANIA / (LEJANIA - u * SENO);
     return [reflejo(m.lado - u * COSENO * s), H / 2 + v * s] as const;
   };
-  const punto = (u: number, v: number) => ver(u, v).map((n) => n.toFixed(1)).join(' ');
-  const panel = (u0: number, u1: number, v0: number, v1: number) =>
-    `M${punto(u0, v0)}L${punto(u1, v0)}L${punto(u1, v1)}L${punto(u0, v1)}Z`;
+  const punto = (u: number, v: number) =>
+    ver(u, v)
+      .map((n) => n.toFixed(1))
+      .join(' ');
+  const panel = (u0: number, u1: number, v0: number, v1: number) => `M${punto(u0, v0)}L${punto(u1, v0)}L${punto(u1, v1)}L${punto(u0, v1)}Z`;
+  /** Dientes y óvalos: una pieza de medio ancho `g` cada `p`. */
+  const cada = (p: number, g: number, v0: number, v1: number) =>
+    Array.from({ length: Math.floor(ancho / p) }, (_, i) => panel(i * p + p / 2 - g, i * p + p / 2 + g, v0, v1)).join('');
   const raya = (v: number, u0 = 0, u1 = ancho) => `M${punto(u0, v)}L${punto(u1, v)}`;
 
   const g = Math.max(6, m.ancho * 0.075);
@@ -263,6 +292,15 @@ function ParedLateral({ m, altoPared, derecha }: { m: MedidasVentana; altoPared:
             <Stop offset="0" stopColor="#050a13" stopOpacity={0.7} />
             <Stop offset="0.3" stopColor="#050a13" stopOpacity={0} />
           </LinearGradient>
+          <LinearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#02060d" stopOpacity={0.6} />
+            <Stop offset="1" stopColor="#02060d" stopOpacity={0} />
+          </LinearGradient>
+          <LinearGradient id={`${id}r`} x1={derecha ? '0' : '1'} y1="0" x2={derecha ? '1' : '0'} y2="0">
+            <Stop offset="0" stopColor="#060201" stopOpacity={0.55} />
+            <Stop offset="0.5" stopColor="#060201" stopOpacity={0.3} />
+            <Stop offset="1" stopColor="#060201" stopOpacity={0.5} />
+          </LinearGradient>
           <LinearGradient id={`${id}l`} x1={derecha ? '1' : '0'} y1="0" x2={derecha ? '0' : '1'} y2="0">
             <Stop offset="0" stopColor="#1c0f07" />
             <Stop offset="0.22" stopColor="#6d4427" />
@@ -273,10 +311,17 @@ function ParedLateral({ m, altoPared, derecha }: { m: MedidasVentana; altoPared:
         <Path d={travesanos} stroke="#1c0f07" strokeWidth={3.6} />
         <Path d={travesanos} stroke="#5d3920" strokeWidth={2} />
         <Path d={panel(0, ancho, -medio, medio) + hueco} fillRule="evenodd" fill={`url(#${id}p)`} />
-        <Path d={panel(0, ancho, -medio, 7 - medio)} fill="#4a2b17" />
-        <Path d={raya(0.5 - medio)} stroke={color.oro} strokeWidth={1.2} />
-        <Path d={panel(0, ancho, medio - 7, medio)} fill={color.nogal} />
-        <Path d={raya(medio - 7)} stroke="#8a5c36" strokeWidth={1.6} />
+        {CORNISA.map(([a, b, tono]) => (
+          <Path key={a} d={panel(0, ancho, a - medio, b + 0.2 - medio)} fill={tono} />
+        ))}
+        <Path d={cada(8, 2.7, 8.4 - medio, 13.8 - medio)} fill="#6b4222" />
+        <Path d={cada(16, 4.4, 17 - medio, 22.6 - medio)} fill="#8f6a26" />
+        <Path d={panel(0, ancho, 26 - medio, 46 - medio)} fill={`url(#${id}b)`} />
+        {RODAPIE.map(([a, b, tono]) => (
+          <Path key={a} d={panel(0, ancho, medio - 28 + a, medio - 28 + b + 0.2)} fill={tono} />
+        ))}
+        {/* El rincón queda en penumbra. */}
+        <Path d={panel(0, ancho, -medio, 26 - medio) + panel(0, ancho, medio - 28, medio)} fill={`url(#${id}r)`} />
         <Path d={panel(u0, u1, v0, v1) + hueco} fillRule="evenodd" fill={`url(#${id}m)`} />
         <Path d={hueco} stroke="#120804" strokeWidth={2.4} fill="none" />
         <Path d={hueco} stroke={color.oro} strokeWidth={1.1} fill="none" />
@@ -346,7 +391,8 @@ export function Ventanas({ x, m, vista, altoPared, altoSala, arriba, paradas }: 
         'worklet';
         return { transform: [{ translateX: -(v % vista) }] };
       }}
-      style={{ position: 'absolute', left: 0, top: arriba, width: vista, height: altoSala, pointerEvents: 'none' }}>
+      style={{ position: 'absolute', left: 0, top: arriba, width: vista, height: altoSala, pointerEvents: 'none' }}
+    >
       {[0, 1].map((k) => (
         <View key={k} style={{ position: 'absolute', left: k * vista, top: 0, width: vista, height: altoSala }}>
           {[false, true].map((derecha) =>

@@ -3,21 +3,13 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  type SharedValue,
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
+import Animated, { Extrapolation, interpolate, type SharedValue, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { recorridoCompleto } from '@/data/catalogo';
 import { pantallaCompleta } from '@/features/contemplar/memoria';
 
-import { useAmbiental } from './ambiental';
 import { IconoCerrar, IconoContemplar } from './iconos';
 import { color, letra } from './tema';
 
@@ -55,7 +47,8 @@ function Opcion({
         accessibilityRole="button"
         accessibilityState={{ selected: activa }}
         onPress={alPulsar}
-        style={({ pressed }) => [estilos.pulsable, pressed && { opacity: 0.55 }]}>
+        style={({ pressed }) => [estilos.pulsable, pressed && { opacity: 0.55 }]}
+      >
         <Text style={[estilos.nombre, enFila && { fontSize: 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
       </Pressable>
     </Animated.View>
@@ -71,7 +64,6 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
   const alto = enFila ? ALTO_EN_FILA : ALTO;
   const m = useSharedValue(0);
   const inicio = useSharedValue(0);
-  const late = useAmbiental('medallon');
 
   const mover = (si: boolean) => {
     setAbierto(si);
@@ -105,7 +97,8 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
       </Animated.View>
       <Animated.View
         style={[estilos.panel, { height: alto + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, panel]}
-        aria-hidden={!abierto}>
+        aria-hidden={!abierto}
+      >
         <View style={[estilos.opciones, enFila && estilos.enFila]}>
           {state.routes.map((r, i) =>
             r.name in RUTAS ? (
@@ -131,22 +124,22 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
             pantallaCompleta(true);
             router.push({ pathname: '/contemplar/[obra]', params: { obra: recorridoCompleto()[0].id, sala: 'todas' } });
           }}
-          style={({ pressed }) => [estilos.solo, pressed && { opacity: 0.55 }]}>
+          style={({ pressed }) => [estilos.solo, pressed && { opacity: 0.55 }]}
+        >
           <IconoContemplar tinta={color.bruma} medida={22} />
           <Text style={estilos.soloTexto}>Ver solo las obras</Text>
         </Pressable>
       </Animated.View>
       <GestureDetector gesture={arrastre}>
         <Animated.View style={[estilos.medallon, { bottom: bottom + 14 }]}>
-          <Animated.View style={late}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={abierto ? 'Cerrar el menú' : 'Abrir el menú'}
-              onPress={() => mover(!abierto)}
-              style={estilos.cara}>
-              {abierto ? <IconoCerrar tinta={color.tinta} /> : <Text style={estilos.inicial}>A</Text>}
-            </Pressable>
-          </Animated.View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={abierto ? 'Cerrar el menú' : 'Abrir el menú'}
+            onPress={() => mover(!abierto)}
+            style={estilos.cara}
+          >
+            {abierto ? <IconoCerrar tinta={color.tinta} /> : <Text style={estilos.inicial}>A</Text>}
+          </Pressable>
         </Animated.View>
       </GestureDetector>
     </View>

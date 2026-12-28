@@ -10,7 +10,6 @@ import { consultar, olvidar, recordar } from '@/features/contemplar/memoria';
 import { BotonInstalar } from '@/features/instalar/boton-instalar';
 import { Altavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
-import { useAmbiental } from '@/ui/ambiental';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Foco } from '@/ui/foco';
 import { useHueco } from '@/ui/hueco';
@@ -23,7 +22,7 @@ import { colocar } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
 import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
 
-/** Obras a cada lado que se ven dibujadas: la de al lado con su luz y la siguiente ya sin ella. */
+/** Obras a cada lado que se ven dibujadas. */
 const CERCA = 2;
 /** Lo que se deja libre a cada lado de la obra en las salas con ventanas. */
 const PARA_VENTANA = 62;
@@ -49,15 +48,11 @@ interface PaginaProps {
   alto: number;
   altoPared: number;
   lateral: number;
-  /** Solo la obra que se ve y sus vecinas llevan luz. En las demás no se notaría y gasta memoria. */
-  conLuz: boolean;
   alAbrir: Abrir;
 }
 
 /** Una parada del recorrido: gira y se aleja al salir, y su foco se enciende al llegar. */
-const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, conLuz, alAbrir }: PaginaProps) {
-  const respira = useAmbiental('obra');
-  const oscila = useAmbiental('luz');
+const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, alAbrir }: PaginaProps) {
   const { obra } = estancia;
   const sitio = obra && colocar(obra, { ancho: Math.min(vista, 820), alto, altoPared, lateral });
   const encendida = (luz: ReactNode, style: ViewStyle, clave: string) => (
@@ -68,9 +63,10 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
       segun="parada"
       calcular={(v) => {
         'worklet';
-        return { opacity: interpolate(Math.abs(v / vista - indice), [0, 0.3, 0.75], [1, 0.75, 0.06], Extrapolation.CLAMP) };
+        return { opacity: interpolate(Math.abs(v / vista - indice), [0, 0.3, 0.7], [1, 0.75, 0], Extrapolation.CLAMP) };
       }}
-      style={style}>
+      style={style}
+    >
       {luz}
     </Capa>
   );
@@ -79,11 +75,9 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
     : { centroY: alto * 0.42, anchoObra: Math.min(vista * 0.9, 900), altoObra: alto * 0.56 };
   return (
     <>
-      {conLuz && (
-        <Animated.View style={[estilos.luces, !sitio && { opacity: 0.5 }, oscila]}>
-          <Foco x={vista / 2} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
-        </Animated.View>
-      )}
+      <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
+        <Foco x={vista / 2} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
+      </View>
       <Capa
         x={x}
         mueve="giro"
@@ -92,21 +86,16 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
           'worklet';
           const d = v / vista - indice;
           return {
-            transform: [
-              { perspective: 900 },
-              { translateX: d * vista * 0.2 },
-              { rotateY: `${d * -48}deg` },
-              { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 },
-            ],
+            transform: [{ perspective: 900 }, { translateX: d * vista * 0.2 }, { rotateY: `${d * -48}deg` }, { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 }],
           };
         }}
-        style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>
+        style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}
+      >
         {obra && sitio ? (
-          // La capa que respira mide lo que la obra, no lo que la pantalla.
-          <Animated.View
-            style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, SUELTA, conLuz && respira]}>
+          // Su capa mide lo que la obra, no lo que la pantalla.
+          <View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, SUELTA]}>
             <ObraExpuesta obra={obra} sitio={sitio} alAbrir={alAbrir} />
-          </Animated.View>
+          </View>
         ) : (
           <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>{estancia.contenido?.({ ancho: vista, alto })}</View>
         )}
@@ -224,16 +213,12 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
   });
 
   return (
-    <View
-      style={[estilos.sala, AMBITO]}
-      onLayout={medir}>
+    <View style={[estilos.sala, AMBITO]} onLayout={medir}>
       {alto > 0 && (
         <>
           <View style={estilos.fondo}>
             <Tarima techo x={x} ancho={vista} alto={techo} largoSala={ultimo * vista} />
-            <View style={estilos.cornisa} />
-            <ParedFondo x={x} ancho={vista} alto={altoPared - 6} largoSala={ultimo * vista} />
-            <View style={estilos.rodapie} />
+            <ParedFondo x={x} ancho={vista} alto={altoPared} largoSala={ultimo * vista} />
             <Tarima x={x} ancho={vista} alto={altoSuelo} largoSala={ultimo * vista} />
           </View>
 
@@ -247,23 +232,14 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
             actual={indice}
             tapado={tapado}
             alCambiar={alCambiar}
-            style={{ position: 'absolute', left: 0, right: 0, top: techo, height: altoSala }}>
+            style={{ position: 'absolute', left: 0, right: 0, top: techo, height: altoSala }}
+          >
             {(i) => {
               const cerca = Math.abs(i - actual) <= CERCA;
               if (!cerca && !montadas.includes(i)) return null;
               return (
                 <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none', display: cerca ? 'flex' : 'none' }]}>
-                  <Pagina
-                    estancia={estancias[i]}
-                    indice={i}
-                    x={x}
-                    vista={vista}
-                    alto={altoSala}
-                    altoPared={altoPared}
-                    lateral={lateral}
-                    conLuz={Math.abs(i - actual) <= 1}
-                    alAbrir={alAbrir}
-                  />
+                  <Pagina estancia={estancias[i]} indice={i} x={x} vista={vista} alto={altoSala} altoPared={altoPared} lateral={lateral} alAbrir={alAbrir} />
                 </View>
               );
             }}
@@ -283,7 +259,8 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
               <Text
                 style={[estilos.cuenta, { bottom: margen.bottom + 32 }]}
                 accessibilityLiveRegion="polite"
-                accessibilityLabel={`${actual + 1} de ${estancias.length}`}>
+                accessibilityLabel={`${actual + 1} de ${estancias.length}`}
+              >
                 {actual + 1} de {estancias.length}
               </Text>
               <View style={[estilos.ojo, { top: margen.top + (alto < 480 ? -5 : 7) }]}>
@@ -321,19 +298,8 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
 
 const estilos = StyleSheet.create({
   sala: { flex: 1, backgroundColor: color.noche, overflow: 'hidden' },
-  luces: { ...StyleSheet.absoluteFill, transformOrigin: 'top', pointerEvents: 'none' },
+  luces: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none', overflow: 'hidden' },
-  cornisa: {
-    height: 6,
-    marginBottom: -6,
-    zIndex: 1,
-    backgroundColor: '#4a2b17',
-    borderTopWidth: 1,
-    borderTopColor: color.oro,
-    borderBottomWidth: 2,
-    borderBottomColor: '#0c0603',
-  },
-  rodapie: { height: 12, marginBottom: -6, zIndex: 1, backgroundColor: color.nogal, borderTopWidth: 2, borderTopColor: '#8a5c36' },
   cuenta: {
     position: 'absolute',
     left: 0,

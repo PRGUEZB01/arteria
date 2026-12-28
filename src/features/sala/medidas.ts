@@ -27,8 +27,17 @@ export interface Colocacion {
 }
 
 /** Con menos, la talla no se aprecia; con más, el cuadro pierde sitio en el móvil. */
-const grosorDe = (ancho: number, alto: number) => (Math.min(ancho, alto) < 600 ? 28 : 34);
-const HUECO_CARTELA = 138;
+const grosorDe = (ancho: number, alto: number) => (alto < 420 ? 20 : Math.min(ancho, alto) < 600 ? 28 : 34);
+/** Lo que ocupan por arriba la cornisa y el foco, y por abajo el rodapié, sin contar el aire. */
+const TECHO = 62;
+const RODAPIE = 28;
+/** De la obra al suelo: la separación, la cartela con las líneas que vaya a tener y el rodapié, que siempre se ve. */
+function huecoCartela(obra: ObraCompleta, ancho: number) {
+  const letra = Math.min(300, Math.max(200, ancho - 20)) - 38;
+  const titulo = obra.titulo.length * 9.4 > letra ? 2 : 1;
+  const detalle = (obra.artista.nombre.length + (obra.fecha?.length ?? 0) + 2) * 7.3 > letra ? 2 : 1;
+  return 14 + 61 + titulo * 21 + detalle * 19 + RODAPIE + 5;
+}
 /** Entre la obra y la cartela, cuando va al lado. */
 export const SEPARACION = 26;
 
@@ -43,7 +52,9 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
   const alLado = altoPared < 330;
   /** Con la cartela al lado, se estrecha si hace falta sitio para la ventana. */
   const contar = (luz: number) => {
-    const anchoCartela = alLado ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - Math.max(12, lateral))) : Math.min(300, Math.max(200, luz - 20));
+    const anchoCartela = alLado
+      ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - Math.max(12, lateral)))
+      : Math.min(300, Math.max(200, luz - 20));
     return { anchoCartela, ocupa: luz / 2 + (alLado ? SEPARACION + anchoCartela + 6 : 0) };
   };
 
@@ -72,14 +83,17 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
   const g = grosorDe(ancho, alto);
   // Los cuadros grandes se ven más grandes, sin llegar a la escala real.
   const escala = proporcion < 1 ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
-  const foto = encajar(
-    proporcion,
-    Math.min(ancho * 0.8, 680, ancho - lateral * 2) - g * 2,
-    (alLado ? altoPared - 66 - g * 2 : Math.min(altoPared * 0.58, altoPared - 70 - HUECO_CARTELA - g * 2)) * escala,
-  );
+  const maxAncho = Math.min(ancho * 0.8, 680, ancho - lateral * 2);
+  // Con el móvil tumbado, la obra se cuelga entre el foco y el rodapié.
+  const [desde, hasta] = [40, altoPared - RODAPIE - 10];
+  const colgar = (cartela: number) =>
+    encajar(proporcion, maxAncho - g * 2, ((alLado ? hasta - desde : Math.min(altoPared * 0.58, altoPared - TECHO - cartela)) - g * 2) * escala);
+  // El ancho de la cartela depende del de la obra, y el alto que queda para la obra, de la cartela: se afina en dos vueltas.
+  const cartela = huecoCartela(obra, colgar(huecoCartela(obra, maxAncho)).ancho + g * 2);
+  const foto = colgar(cartela);
   // La cartela nunca debe tapar el rodapié.
-  const masBajo = altoPared - HUECO_CARTELA - g - foto.alto / 2;
-  const centroY = alLado ? altoPared * 0.57 : Math.min(altoPared * 0.48, masBajo);
+  const masBajo = altoPared - cartela - g - foto.alto / 2;
+  const centroY = alLado ? (desde + hasta) / 2 : Math.min(altoPared * 0.48, masBajo);
   return {
     escultura: false,
     grosor: g,

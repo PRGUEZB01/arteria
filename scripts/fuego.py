@@ -9,8 +9,8 @@ from scipy.ndimage import gaussian_filter, zoom
 from PIL import Image
 
 D = 'assets/ambiente/'
-ANCHO, ALTO, DOBLE = 26, 54, 2            # Tamaño de la llama en pantalla y detalle del dibujo.
-CUADROS, COLUMNAS, SEGUNDOS = 120, 12, 4.4
+ANCHO, ALTO, DOBLE = 22, 50, 2            # Tamaño de la llama en pantalla y detalle del dibujo.
+CUADROS, COLUMNAS, SEGUNDOS = 96, 12, 3.7
 FINO = 3                                  # Se calcula tres veces más grande y se reduce.
 rng = np.random.default_rng(11)
 suave = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -81,7 +81,7 @@ for i in range(CUADROS):
 Image.fromarray((np.clip(tira, 0, 1) * 255).round().astype('uint8'), 'RGBA').save(D + 'llama.webp', quality=88, alpha_quality=92, method=6)
 luz = np.array(luz); luz = gaussian_filter(luz / luz.mean(), 1.2, mode='wrap')
 
-# ---- Cera
+# ---- Cera. La pone en su sitio `scripts/sala.py`, que talla el aplique: hay que ejecutarlo después.
 n = 6 * 2; CW, CH = 19, 48                                            # En pantalla; dos puntos de aire a cada lado.
 y, x = np.mgrid[0:CH * n, 0:CW * n]; x = (x + .5) / n - CW / 2; y = (y + .5) / n
 R = 6.4
@@ -102,7 +102,7 @@ hueco = np.exp(-np.clip(gaussian_filter(H, n * .55) - H, 0, None) * .55)
 profundo = np.clip(y - 4.6, 0, None)
 traspasa = np.exp(-profundo / 9)                                    # La llama atraviesa la cera de arriba.
 frente = np.sqrt(np.clip(1 - (x / (R + 1.6)) ** 2, 0, 1))
-base = np.array([.92, .74, .47]) * (.06 + .62 * frente ** 1.5 * (.45 + .55 * foco))[..., None] * hueco[..., None]
+base = np.array([.95, .71, .39]) * (.06 + .62 * frente ** 1.5 * (.45 + .55 * foco))[..., None] * hueco[..., None]
 sangra = np.array([1.0, .60, .20]) * (traspasa * (.62 + 1.25 * frente) * (.70 + .30 * hueco))[..., None]
 brillo = np.clip(foco, 0, 1)[..., None] ** 26 * .30
 cera = 1 - np.exp(-(base * 1.35 + sangra * 1.15 + brillo) * 1.25)

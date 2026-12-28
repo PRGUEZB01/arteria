@@ -1,7 +1,7 @@
 import { useReducedMotion } from 'react-native-reanimated';
 
 /**
- * Movimientos que no paran nunca: la luz, las velas, el polvo. Se declaran como animaciones CSS de Reanimated: el
+ * Movimientos que no paran nunca: el fuego, el polvo, la lluvia y el altavoz cuando suena. Nada más se mueve solo. Se declaran como animaciones CSS de Reanimated: el
  * sistema las mueve solo y no gastan procesador. Solo cambian posición y opacidad, que no obligan a repintar.
  */
 type Pasos = Record<string, object>;
@@ -13,7 +13,6 @@ const vaiven = (animationName: Pasos, animationDuration: number) => ({
   animationTimingFunction: 'ease-in-out' as const,
 });
 
-const giro = (g: number, e: number) => ({ transform: [{ perspective: 900 }, { rotateY: `${g}deg` }, { scale: e }] });
 const llama = (f: number) => ({ transform: [{ scaleY: 0.88 + f * 0.2 }, { scaleX: 1.06 - f * 0.12 }, { rotateZ: `${(f - 0.5) * 6}deg` }] });
 const halo = (f: number) => ({ opacity: 0.62 + f * 0.38 });
 const parpadeo = (de: (f: number) => object): Pasos => ({
@@ -48,11 +47,6 @@ const MOVIMIENTOS = {
   lluviaLejos: lluvia(480),
   lluviaCerca: lluvia(320),
   lluviaJunta: lluvia(390),
-  obra: vaiven({ from: giro(-1.6, 0.994), to: giro(1.6, 1.006) }, 5200),
-  luz: vaiven({ from: { transform: [{ rotateZ: '-0.9deg' }] }, to: { transform: [{ rotateZ: '0.9deg' }] } }, 5200),
-  columna: vaiven({ from: { transform: [{ translateX: 6 }] }, to: { transform: [{ translateX: -6 }] } }, 5200),
-  medallon: vaiven({ from: { transform: [{ scale: 0.975 }] }, to: { transform: [{ scale: 1.025 }] } }, 1900),
-  brillo: vaiven({ from: { opacity: 0.25 }, to: { opacity: 0.75 } }, 1900),
   llama: vaiven(parpadeo(llama), 1040),
   halo: vaiven(parpadeo(halo), 1040),
   cono: vaiven({ from: { transform: [{ scale: 0.95 }] }, to: { transform: [{ scale: 1.06 }] } }, 460),

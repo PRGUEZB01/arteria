@@ -29,7 +29,7 @@ const plano = (r: number, x: number) => `transform:perspective(420px) rotateX(${
 /** En las paradas, 0 % es la obra entrando por la derecha, 50 % en su sitio y 100 % saliendo por la izquierda. */
 const FOTOGRAMAS = {
   giro: `0%{${giro(-1)}}50%{${giro(0)}}100%{${giro(1)}}`,
-  luz: '0%,12.5%{opacity:.06}35%{opacity:.75}50%{opacity:1}65%{opacity:.75}87.5%,100%{opacity:.06}',
+  luz: '0%,15%{opacity:0}35%{opacity:.75}50%{opacity:1}65%{opacity:.75}85%,100%{opacity:0}',
   encender:
     '0%{opacity:0;transform:scale(.9)}15%{opacity:0}37.5%{opacity:.8}50%{opacity:1;transform:scale(1)}62.5%{opacity:.8}85%{opacity:0}100%{opacity:0;transform:scale(.9)}',
   pared: 'from{transform:translateX(0)}to{transform:translateX(-160px)}',

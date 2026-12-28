@@ -3,8 +3,8 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { useIdentificador } from './identificador';
+import { Luz } from './luz';
 import { color } from './tema';
-import { Textura } from './textura';
 
 interface Props {
   /** Centro del foco. */
@@ -15,7 +15,7 @@ interface Props {
   altoObra: number;
   /** Altura a la que empieza el suelo, para dejar en él el reflejo. */
   sueloY?: number;
-  /** Envuelve cada luz, para que cada una se encienda y se apague por su cuenta. */
+  /** Envuelve la luz, para que se encienda y se apague al pasar. */
   capa?: (luz: ReactNode, style: ViewStyle, clave: string) => ReactNode;
 }
 
@@ -73,32 +73,33 @@ function Lampara({ x, escala }: { x: number; escala: number }) {
   );
 }
 
-/** Foco del techo y la luz que deja en la pared, siempre por detrás de la obra. */
+/** Foco del techo y la luz que deja en la pared y en el suelo, siempre por detrás de la obra. */
 export function Foco({ x, alto, centroY, anchoObra, altoObra, sueloY, capa = sinCapa }: Props) {
-  const zona = (cx: number, cy: number, rx: number, ry: number): ViewStyle => ({
-    position: 'absolute',
-    left: Math.round(cx - rx),
-    top: Math.round(cy - ry),
-    width: Math.round(rx * 2),
-    height: Math.round(ry * 2),
-  });
   const rx = Math.min(anchoObra * 1.02, 650);
   const suelo = sueloY === undefined ? 0 : alto - sueloY;
   // Con poca altura, el proyector se encoge para no tocar el marco.
   const escala = Math.max(0.5, Math.min(1.12, (centroY - altoObra / 2 - 6) / LAMPARA.alto));
   const lente = LAMPARA.lente * escala;
+  // Todo se coloca dentro de una caja que va de donde empieza la luz a donde acaba.
+  const arriba = Math.min(0, Math.floor(centroY - altoObra * 1.01));
+  const izquierda = Math.round(x - rx);
+  const ancho = Math.round(rx * 2);
+  const fondo = Math.ceil(sueloY === undefined ? centroY + altoObra * 0.89 : Math.max(sueloY + suelo * 0.82, centroY + altoObra * 0.89));
+  const mancha = (dibujo: number, cy: number, mx: number, my: number) => ({ dibujo, x: rx - mx, y: cy - my - arriba, ancho: mx * 2, alto: my * 2 });
+  const manchas = [
+    mancha(require('@/assets/ambiente/luz-halo.png'), centroY - altoObra * 0.06, rx, altoObra * 0.95),
+    mancha(require('@/assets/ambiente/luz-cono.png'), (lente + centroY) / 2, Math.min(anchoObra * 0.72, 420), (centroY - lente) / 2),
+    mancha(require('@/assets/ambiente/luz-lente.png'), lente + 2, 38 * escala, 20 * escala),
+    ...(sueloY === undefined ? [] : [mancha(require('@/assets/ambiente/luz-suelo.png'), sueloY + suelo * 0.42, rx * 0.95, suelo * 0.4)]),
+  ];
   return (
     <View style={estilos.todo}>
-      {capa(<Textura fuente={require('@/assets/ambiente/luz-halo.png')} />, zona(x, centroY - altoObra * 0.06, rx, altoObra * 0.95), 'halo')}
       {capa(
-        <Textura fuente={require('@/assets/ambiente/luz-cono.png')} />,
-        zona(x, (lente + centroY) / 2, Math.min(anchoObra * 0.72, 420), (centroY - lente) / 2),
-        'haz',
+        <Luz ancho={ancho} alto={fondo - arriba} manchas={manchas} />,
+        { position: 'absolute', left: izquierda, top: arriba, width: ancho, height: fondo - arriba },
+        'luz',
       )}
-      {sueloY !== undefined &&
-        capa(<Textura fuente={require('@/assets/ambiente/luz-suelo.png')} />, zona(x, sueloY + suelo * 0.42, rx * 0.95, suelo * 0.4), 'suelo')}
       <Lampara x={x} escala={escala} />
-      {capa(<Textura fuente={require('@/assets/ambiente/luz-lente.png')} />, zona(x, lente + 2, 38 * escala, 20 * escala), 'lente')}
     </View>
   );
 }
@@ -108,5 +109,14 @@ export const Carril = () => <View style={estilos.carril} />;
 
 const estilos = StyleSheet.create({
   todo: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
-  carril: { position: 'absolute', left: 0, right: 0, top: 0, height: 3, backgroundColor: color.nogalOscuro, borderBottomWidth: 1, borderBottomColor: color.bronce },
+  carril: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: 3,
+    backgroundColor: color.nogalOscuro,
+    borderBottomWidth: 1,
+    borderBottomColor: color.bronce,
+  },
 });

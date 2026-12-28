@@ -35,6 +35,19 @@ export function moldura(modelo: keyof typeof DIBUJOS, g: number): ViewStyle | nu
   } as ViewStyle;
 }
 
+/** Pedestal tallado por `scripts/sala.py`: las molduras no se deforman y el frente se estira. */
+export const PEDESTAL: ViewStyle | null = EN_WEB
+  ? ({
+      borderWidth: 1,
+      borderStyle: 'solid',
+      borderColor: 'transparent',
+      borderImageSource: `url("${Asset.fromModule(require('@/assets/ambiente/pedestal.webp')).uri}")`,
+      borderImageSlice: '96 84 120 84 fill',
+      borderImageWidth: '32px 28px 40px 28px',
+      borderImageRepeat: 'stretch',
+    } as ViewStyle)
+  : null;
+
 /** Se piden al abrir para que ningún cuadro aparezca sin su marco. */
 if (EN_WEB && typeof window !== 'undefined')
   for (const m of Object.keys(DIBUJOS) as (keyof typeof DIBUJOS)[]) new window.Image().src = direccion(m);
