@@ -15,6 +15,7 @@ import { Foco } from '@/ui/foco';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { useOrdenador } from '@/ui/ordenador';
+import { PlacaSala } from '@/ui/placa-sala';
 import { AMBITO, Capa, Recorrido } from '@/ui/recorrido';
 import { color, letra } from '@/ui/tema';
 
@@ -60,7 +61,6 @@ interface PaginaProps {
 const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, ordenador, activa, nombre, alAbrir }: PaginaProps) {
   const { obra } = estancia;
   const sitio = obra && colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto, altoPared, lateral, ordenador });
-  const desvio = sitio?.desvio ?? 0;
   const encendida = (luz: ReactNode, style: ViewStyle, clave: string) => (
     <Capa
       key={clave}
@@ -82,8 +82,14 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
   return (
     <>
       <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
-        <Foco x={vista / 2 + desvio} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
+        <Foco x={vista / 2} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
       </View>
+      {/* En la esquina de la pared, bajo la cornisa. No gira con la obra: está atornillada a la pared, y girada asomaba por el otro borde. */}
+      {ordenador && nombre && (
+        <View style={[estilos.placa, SUELTA]}>
+          <PlacaSala nombre={nombre} ancho={Math.round(Math.min(150, Math.max(104, vista * 0.086)))} />
+        </View>
+      )}
       <Capa
         x={x}
         mueve="giro"
@@ -92,15 +98,20 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
           'worklet';
           const d = v / vista - indice;
           return {
-            transform: [{ perspective: Math.max(900, vista * 2.3) }, { translateX: d * vista * 0.2 }, { rotateY: `${d * -48}deg` }, { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 }],
+            transform: [
+              { perspective: Math.max(900, vista * 2.3) },
+              { translateX: d * vista * 0.2 },
+              { rotateY: `${d * -48}deg` },
+              { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 },
+            ],
           };
         }}
         style={activa ? estilos.libre : estilos.quieta}
       >
         {obra && sitio ? (
           // Su capa mide lo que la obra, no lo que la pantalla.
-          <View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2 + desvio, width: sitio.luz.ancho }, SUELTA]}>
-            <ObraExpuesta obra={obra} sitio={sitio} nombre={nombre} alAbrir={alAbrir} />
+          <View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, SUELTA]}>
+            <ObraExpuesta obra={obra} sitio={sitio} alAbrir={alAbrir} />
           </View>
         ) : (
           <View style={activa ? estilos.libre : estilos.quieta}>{estancia.contenido?.({ ancho: vista, alto })}</View>
@@ -243,7 +254,19 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
               if (!cerca && !montadas.includes(i)) return null;
               return (
                 <View style={[estilos.libre, { display: cerca ? 'flex' : 'none' }]}>
-                  <Pagina estancia={estancias[i]} indice={i} x={x} vista={vista} alto={altoSala} altoPared={altoPared} lateral={lateral} ordenador={ordenador} activa={i === actual} nombre={nombre} alAbrir={alAbrir} />
+                  <Pagina
+                    estancia={estancias[i]}
+                    indice={i}
+                    x={x}
+                    vista={vista}
+                    alto={altoSala}
+                    altoPared={altoPared}
+                    lateral={lateral}
+                    ordenador={ordenador}
+                    activa={i === actual}
+                    nombre={nombre}
+                    alAbrir={alAbrir}
+                  />
                 </View>
               );
             }}
@@ -306,6 +329,7 @@ const estilos = StyleSheet.create({
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none', overflow: 'hidden' },
   /** Deja pasar los toques a lo de detrás. Tiene que ir aquí: puesto en línea, el navegador no hace caso a `box-none`. */
   libre: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none' },
+  placa: { position: 'absolute', right: 54, top: 46, pointerEvents: 'none' },
   quieta: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   cuenta: {
     position: 'absolute',

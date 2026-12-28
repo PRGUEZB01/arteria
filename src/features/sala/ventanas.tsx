@@ -63,8 +63,9 @@ export interface MedidasVentana {
 export function medirVentanas(sitios: Colocacion[], vista: number, altoPared: number): MedidasVentana {
   const lado = Math.floor(Math.min(...sitios.map((s) => vista / 2 - s.ocupa)));
   if (lado >= DE_FRENTE) {
-    const alto = Math.round(Math.min(altoPared * 0.7, lado * 0.62 * 2.3, 640));
-    return { lado, ancho: Math.round(Math.min(lado * 0.62, alto / 2)), alto, arriba: Math.round(altoPared * 0.47 - alto / 2), pared: null };
+    const cabe = lado * (sitios[0].amplia ? 0.7 : 0.62);
+    const alto = Math.round(Math.min(altoPared * 0.7, cabe * 2.3, 640));
+    return { lado, ancho: Math.round(Math.min(cabe, alto / 2)), alto, arriba: Math.round(altoPared * 0.47 - alto / 2), pared: null };
   }
   // Se mete un poco bajo la pilastra para que no quede ninguna rendija.
   const visto = lado - AIRE - PILASTRA + 2;
