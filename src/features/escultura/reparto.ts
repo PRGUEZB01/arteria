@@ -25,8 +25,6 @@ export function encajeDe(pedestal: { ancho: number; alto: number }, escultura: {
   const { ancho, alto, pie } = lienzoDe(pedestal, escultura);
   return { ancho, alto, pie, pedestal: pedestal.ancho, escultura: escultura.alto };
 }
-export type Encaje = ReturnType<typeof encajeDe>;
-export const mismoEncaje = (a: Encaje, b: Encaje) => (Object.keys(a) as (keyof Encaje)[]).every((k) => a[k] === b[k]);
 
 /** Lo que sube en la pantalla el punto donde apoya la escultura, respecto al borde de delante, por cada punto de ancho del pedestal. */
 export const subidaDe = ({ altura, apoyo }: { altura: number; apoyo: number }) => (altura * apoyo) / (900 + apoyo) / medidas.ancho;

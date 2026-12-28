@@ -89,7 +89,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
             transform: [{ perspective: 900 }, { translateX: d * vista * 0.2 }, { rotateY: `${d * -48}deg` }, { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 }],
           };
         }}
-        style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}
+        style={estilos.libre}
       >
         {obra && sitio ? (
           // Su capa mide lo que la obra, no lo que la pantalla.
@@ -97,7 +97,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
             <ObraExpuesta obra={obra} sitio={sitio} alAbrir={alAbrir} />
           </View>
         ) : (
-          <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>{estancia.contenido?.({ ancho: vista, alto })}</View>
+          <View style={estilos.libre}>{estancia.contenido?.({ ancho: vista, alto })}</View>
         )}
       </Capa>
     </>
@@ -235,7 +235,7 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
               const cerca = Math.abs(i - actual) <= CERCA;
               if (!cerca && !montadas.includes(i)) return null;
               return (
-                <View style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none', display: cerca ? 'flex' : 'none' }]}>
+                <View style={[estilos.libre, { display: cerca ? 'flex' : 'none' }]}>
                   <Pagina estancia={estancias[i]} indice={i} x={x} vista={vista} alto={altoSala} altoPared={altoPared} lateral={lateral} alAbrir={alAbrir} />
                 </View>
               );
@@ -297,6 +297,8 @@ const estilos = StyleSheet.create({
   sala: { flex: 1, backgroundColor: color.noche, overflow: 'hidden' },
   luces: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none', overflow: 'hidden' },
+  /** Deja pasar los toques a lo de detrás. Tiene que ir aquí: puesto en línea, el navegador no hace caso a `box-none`. */
+  libre: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none' },
   cuenta: {
     position: 'absolute',
     left: 0,

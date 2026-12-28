@@ -92,10 +92,10 @@ export interface Biografia {
   relaciones: Relacion[];
 }
 
-/** Lo mínimo para enseñar una imagen con su marco: sirve para obras y para retratos de artistas. */
-/** Modelos de marco que talla `scripts/marcos.py`. */
-export type ModeloMarco = 'rosetas' | 'gallones' | 'acanto' | 'laurel' | 'flamenco' | 'estrias';
+/** Los que talla `scripts/marcos.py` y el `moderno` de las esculturas, que es `src/ui/marco-moderno.tsx`. */
+export type ModeloMarco = 'rosetas' | 'gallones' | 'acanto' | 'laurel' | 'flamenco' | 'estrias' | 'moderno';
 
+/** Lo mínimo para enseñar una imagen con su marco: sirve para obras y para retratos de artistas. */
 export interface Pieza {
   id: string;
   titulo: string;
@@ -108,7 +108,6 @@ export interface Pieza {
   mediana: number;
   proporcion: number;
   marco?: ModeloMarco;
-  escultura?: boolean;
   ovalo?: Ovalo;
 }
 

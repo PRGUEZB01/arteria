@@ -1,4 +1,4 @@
-"""Construye la sala: columnas, apliques de las velas, cornisa, rodapié, pedestal, parqué y techo de casetones.
+"""Construye la sala: columnas, apliques de las velas, cornisa, rodapié, parqué y techo de casetones.
 
 Usa la misma talla y el mismo oro que `scripts/marcos.py`, y pone las velas donde están de verdad para que la madera se
 encienda a su alrededor. Medidas en puntos de pantalla. Uso, desde la carpeta del proyecto: python3 scripts/sala.py"""
@@ -269,22 +269,6 @@ def rodapie(x, y):
     return h
 
 
-# ---- Pedestal de las esculturas: esquinas fijas y centro que se estira
-def pedestal(detalle=6):
-    W, H0 = 120, 110; x, y = lienzo(W, H0, detalle); b = W / 2 - np.abs(x - W / 2); f = H0 - y
-    vuelo = perfil(y, [(0, .6), (1, 0), (7, 0), (8, 1.5), (9.4, 1.5), (10, 3.5), (15, 8.5), (16.4, 9.2), (17.6, 9.2), (18.4, 11), (H0 - 25, 11), (H0 - 24, 9.4), (H0 - 22.4, 9.4), (H0 - 21.6, 8), (H0 - 16, 3.4), (H0 - 14.6, 2.6), (H0 - 14, 1.6), (H0, 1.6)])
-    z = perfil(vuelo, [(0, 1.5), (11, .55)]); dentro = b > vuelo
-    h = np.where(dentro, z - .12 * np.clip((1.6 - (b - vuelo)) / 1.6, 0, 1), 0)
-    marco = np.maximum(np.clip((b - 11), 0, None), 0); d = np.minimum(b - 18, np.minimum(y - 26, f - 32))        # Panel rehundido del frente.
-    h = np.where((d > 0) & dentro, h - perfil(d, [(0, 0), (.8, .10), (1.6, .02), (3.4, .02), (4.4, .12), (6, .14)]), h)
-    oro = dentro & (((y > 7.6) & (y < 9.8)) | ((y > 15.8) & (y < 18.0)) | ((f > 22) & (f < 24.4)) | ((d > .1) & (d < 1.9)))
-    luz, chispa, _ = luz_de(h, 1 / detalle / U, [((-.12, -.60, .78), .95), ((-.7, -.1, .6), .16), ((.7, -.1, .6), .16)], .8)
-    veta = gaussian_filter(np.random.default_rng(12).standard_normal(h.shape), (.32 * detalle, 26 * detalle)); veta /= veta.std()
-    k = np.clip(gaussian_filter(oro.astype(float), .8), 0, 1)[..., None]
-    rgb = RAMPA(np.clip(luz * .86 * (1 + .05 * np.clip(veta, -2, 2)) + chispa * .4, 0, 1), NOGAL) * (1 - k) + RAMPA(np.clip((luz + chispa) * 1.25, 0, 1), ORO) * k
-    a = gaussian_filter(dentro.astype(float), .7); guardar('pedestal.webp', rgb, a, detalle, 3)
-
-
 # ---- Parqué en espiga y techo de casetones: planos que luego se tumban en perspectiva
 def parque(detalle=4, final=2):
     W, A = 720, 256; n, periodo = 5, 144; w = periodo / (np.sqrt(2) * n)
@@ -329,7 +313,7 @@ def casetones(detalle=6, final=3):
 
 
 if __name__ == '__main__':
-    fila, detalle = columna(); luz_en_madera(fila, detalle); aplique(); pedestal()
+    fila, detalle = columna(); luz_en_madera(fila, detalle); aplique()
     tira('cornisa.webp', 26, cornisa, lambda x, y: ((y > 5.1) & (y < 7.1)) | ((y > 14.2) & (y < 24.9)), sube=.84)
     tira('rodapie.webp', 28, rodapie, lambda x, y: (y > 3.1) & (y < 6.1), sube=.72)
     parque(); casetones()

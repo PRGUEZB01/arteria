@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Boton } from '@/ui/boton';
 import { IconoMovil } from '@/ui/iconos';
@@ -12,7 +12,7 @@ export function BotonInstalar({ arriba }: { arriba: number }) {
   const modo = useInstalar();
   if (modo === 'no') return null;
   return (
-    <View style={{ position: 'absolute', left: 0, right: 0, top: arriba + 7, alignItems: 'center', pointerEvents: 'box-none' }}>
+    <View style={[estilos.fila, { top: arriba + 7 }]}>
       <Boton
         compacto
         texto="Llévala en tu móvil"
@@ -22,3 +22,7 @@ export function BotonInstalar({ arriba }: { arriba: number }) {
     </View>
   );
 }
+
+const estilos = StyleSheet.create({
+  fila: { position: 'absolute', left: 0, right: 0, alignItems: 'center', pointerEvents: 'box-none' },
+});

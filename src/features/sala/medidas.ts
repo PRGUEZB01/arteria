@@ -11,7 +11,6 @@ export interface Tramo {
 }
 
 export interface Colocacion {
-  escultura: boolean;
   /** Grueso del marco. */
   grosor: number;
   /** Medidas de la foto, siempre con su proporción original. */
@@ -20,7 +19,6 @@ export interface Colocacion {
   arriba: number;
   /** Zona que debe iluminar el foco. */
   luz: { centroY: number; ancho: number; alto: number };
-  pedestal: { ancho: number; alto: number } | null;
   /** Con el móvil en horizontal la cartela va al lado de la obra. */
   alLado: boolean;
   anchoCartela: number;
@@ -70,31 +68,11 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     return { anchoCartela, ocupa: luz / 2 + (alLado ? SEPARACION + anchoCartela + 6 : 0) };
   };
 
-  if (obra.categoria === 'esculturas') {
-    const altoPedestal = alLado ? 46 : Math.round(Math.min(164, Math.max(150, alto * 0.21)));
-    const pie = altoPared + (alto - altoPared) * 0.42;
-    const foto = encajar(
-      proporcion,
-      // En horizontal se deja sitio a la derecha para la cartela.
-      alLado ? ancho - 392 : Math.min(ancho * 0.76, 560),
-      Math.min(pie - altoPedestal - (alLado ? 42 : 62), altoPared * (alLado ? 1 : 0.62)),
-    );
-    const arriba = pie - altoPedestal - foto.alto;
-    return {
-      escultura: true,
-      grosor: 0,
-      foto,
-      arriba,
-      luz: { centroY: arriba + foto.alto / 2, ancho: foto.ancho, alto: foto.alto },
-      pedestal: { ancho: Math.min(ancho - 8, Math.max(foto.ancho + 28, alLado ? 0 : 216)), alto: altoPedestal },
-      alLado,
-      ...contar(foto.ancho),
-    };
-  }
-
-  const g = grosorDe(ancho, alto);
+  const escultura = obra.categoria === 'esculturas';
+  // El de las esculturas lleva paspartú: en una pantalla pequeña se estrecha, para que no le quite sitio a la foto.
+  const g = escultura ? Math.round(Math.max(20, Math.min(ancho * 0.087, altoPared * 0.056, 44))) : grosorDe(ancho, alto);
   // Los cuadros grandes se ven más grandes, sin llegar a la escala real.
-  const escala = proporcion < 1 ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
+  const escala = proporcion < 1 && !escultura ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
   const maxAncho = Math.min(ancho * 0.8, 680, ancho - lateral * 2);
   // Con el móvil tumbado, la obra se cuelga entre el foco y el rodapié.
   const [desde, hasta] = [40, altoPared - RODAPIE - 10];
@@ -107,12 +85,10 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
   const masBajo = altoPared - cartela - g - foto.alto / 2;
   const centroY = alLado ? (desde + hasta) / 2 : Math.min(altoPared * 0.48, masBajo);
   return {
-    escultura: false,
     grosor: g,
     foto,
     arriba: centroY - foto.alto / 2 - g,
     luz: { centroY, ancho: foto.ancho + g * 2, alto: foto.alto + g * 2 },
-    pedestal: null,
     alLado,
     ...contar(foto.ancho + g * 2),
   };

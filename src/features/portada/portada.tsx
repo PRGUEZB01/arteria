@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { CATEGORIAS, obraPorId, obrasDe, piezaDeObra } from '@/data/catalogo';
+import type { Pieza } from '@/data/tipos';
 import { Cuadro } from '@/ui/cuadro';
 import { Marco } from '@/ui/marco';
 import { color, letra, TOPE_LETRA } from '@/ui/tema';
@@ -13,6 +14,9 @@ interface Hueco {
 }
 
 const GROSOR = 13;
+
+/** Las cuatro puertas de la casa llevan marco dorado, también la de esculturas. */
+const dorada = (p: Pieza): Pieza => (p.marco === 'moderno' ? { ...p, marco: 'gallones' } : p);
 
 /** Entrada de la casa: las cuatro salas. Sin nombre ni lema, por deseo expreso. */
 export function Portada({ ancho, alto }: Hueco) {
@@ -32,7 +36,7 @@ export function Portada({ ancho, alto }: Hueco) {
                 <Pressable style={estilos.puerta}>
                   {obra && (
                     <View style={{ height: h, justifyContent: 'flex-end' }}>
-                      <Cuadro pieza={{ ...piezaDeObra(obra), escultura: false }} ancho={w} alto={h} grosor={GROSOR} />
+                      <Cuadro pieza={dorada(piezaDeObra(obra))} ancho={w} alto={h} grosor={GROSOR} />
                     </View>
                   )}
                   <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.categoria, w < 156 && { fontSize: 19 }]}>

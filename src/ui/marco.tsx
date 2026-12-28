@@ -5,6 +5,7 @@ import Svg, { Defs, G, Line, LinearGradient, Path, Polygon, Rect, Stop } from 'r
 import type { ModeloMarco } from '@/data/tipos';
 
 import { useIdentificador } from './identificador';
+import { MarcoModerno } from './marco-moderno';
 import { moldura } from './molduras';
 import { color } from './tema';
 
@@ -19,6 +20,7 @@ interface Props {
 
 /** Marco tallado alrededor de la obra. Nunca la tapa ni la modifica. */
 export function Marco({ ancho, alto, grosor, modelo = 'gallones', children }: Props) {
+  if (modelo === 'moderno') return <MarcoModerno {...{ ancho, alto, grosor, children }} />;
   const talla = moldura(modelo, grosor);
   if (!talla) return <MarcoDibujado {...{ ancho, alto, grosor, children }} />;
   return (

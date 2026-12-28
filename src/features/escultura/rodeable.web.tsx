@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import { Pedestal } from '@/ui/pedestal';
+import { Cartela } from '@/ui/cartela';
 
 import medidas from './peana.json';
 import { type Mando, PeanaBulto } from './peana-bulto';
@@ -109,7 +109,19 @@ export function Rodeable({ bulto, arriba, escultura, pedestal, titulo, detalle, 
         <div style={{ height: escultura.alto }} />
         <div style={{ perspective: OJO * k, perspectiveOrigin: `50% ${-bulto.vista.altura * k}px` }}>
           <div ref={frente}>
-            <Pedestal ancho={pedestal.ancho} alto={pedestal.alto} titulo={conCartela ? titulo : undefined} detalle={detalle} sinCaja sinLeer />
+            <div
+              style={{
+                boxSizing: 'border-box',
+                width: pedestal.ancho,
+                height: pedestal.alto,
+                padding: '15px 0 17px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {conCartela && <Cartela titulo={titulo} detalle={detalle} ancho={Math.min(250, pedestal.ancho * 0.765)} sinLeer />}
+            </div>
           </div>
         </div>
       </div>

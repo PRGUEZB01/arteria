@@ -8,7 +8,7 @@ import type { ModeloMarco } from '@/data/tipos';
  * un número entero de veces: así el marco se ajusta a cualquier obra sin estirar los adornos.
  */
 const GRUESO = 108;
-const DIBUJOS: Record<ModeloMarco | 'filete', { dibujo: number; esquina: number }> = {
+const DIBUJOS: Record<Exclude<ModeloMarco, 'moderno'> | 'filete', { dibujo: number; esquina: number }> = {
   rosetas: { dibujo: require('@/assets/ambiente/marcos/rosetas.webp'), esquina: 155 },
   gallones: { dibujo: require('@/assets/ambiente/marcos/gallones.webp'), esquina: 139 },
   acanto: { dibujo: require('@/assets/ambiente/marcos/acanto.webp'), esquina: 192 },
@@ -34,19 +34,6 @@ export function moldura(modelo: keyof typeof DIBUJOS, g: number): ViewStyle | nu
     borderImageRepeat: 'round',
   } as ViewStyle;
 }
-
-/** Pedestal tallado por `scripts/sala.py`: las molduras no se deforman y el frente se estira. */
-export const PEDESTAL: ViewStyle | null = EN_WEB
-  ? ({
-      borderWidth: 1,
-      borderStyle: 'solid',
-      borderColor: 'transparent',
-      borderImageSource: `url("${Asset.fromModule(require('@/assets/ambiente/pedestal.webp')).uri}")`,
-      borderImageSlice: '96 84 120 84 fill',
-      borderImageWidth: '32px 28px 40px 28px',
-      borderImageRepeat: 'stretch',
-    } as ViewStyle)
-  : null;
 
 /** Se piden al abrir para que ningún cuadro aparezca sin su marco. */
 if (EN_WEB && typeof window !== 'undefined')
