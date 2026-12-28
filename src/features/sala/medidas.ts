@@ -65,9 +65,13 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     // Sin marco, la escultura se queda con todo el sitio que hay entre el foco y su pedestal, que siempre es algo más ancho que ella.
     const pie = altoPared + (alto - altoPared) * (alLado ? 0.2 : 0.44);
     const libre = pie - (alLado ? 36 : 64);
-    const ideal = (libre * bulto.proporcion * 1.22 * PROPORCION_PEANA) / (1 + bulto.proporcion * 1.22 * PROPORCION_PEANA);
+    // Las anchas ocupan más pared, y su pedestal sobresale menos: si no, en el móvil saldrían pequeñas.
+    const [cabe, vuelo] = bulto.proporcion > 0.75 ? [0.86, 1.14] : [0.76, 1.22];
+    const maxAncho = Math.min(ancho * cabe, 520);
+    const q = bulto.proporcion * vuelo * PROPORCION_PEANA;
+    const ideal = Math.min((libre * q) / (1 + q), maxAncho * vuelo * PROPORCION_PEANA);
     const altoPedestal = Math.round(Math.min((ancho - 8) * PROPORCION_PEANA, alLado ? 60 : Math.max(150, ideal)));
-    const foto = encajar(bulto.proporcion, alLado ? ancho - 392 : Math.min(ancho * 0.76, 520), libre - altoPedestal);
+    const foto = encajar(bulto.proporcion, alLado ? ancho - 392 : maxAncho, libre - altoPedestal);
     const arriba = pie - altoPedestal - foto.alto;
     const pedestal = { ancho: Math.round(altoPedestal / PROPORCION_PEANA), alto: altoPedestal };
     return {

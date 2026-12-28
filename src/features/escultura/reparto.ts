@@ -10,4 +10,4 @@ export function lienzoDe(pedestal: { ancho: number; alto: number }, escultura: {
   return { ancho: Math.round(pedestal.ancho * 1.44), alto: escultura.alto + pedestal.alto + pie + aire, pie, aire };
 }
 /** Alto de la imagen fija del pedestal, por cada punto de ancho. */
-export const ALTO_FIJA = 0.8;
+export const ALTO_FIJA = 0.86;

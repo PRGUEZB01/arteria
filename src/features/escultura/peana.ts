@@ -17,19 +17,15 @@ import {
   WebGLRenderTarget,
 } from 'three';
 
+import type { Bulto } from './modelos';
 import medidas from './peana.json';
 import { ajustar, entrar, pintar, salir } from './taller';
 
 const { ancho: W, alto: H, fondo: D, chaflan: C, caras, perfil } = medidas;
-/** Distancia del ojo, la misma que usa la sala al girar las obras, y altura del ojo sobre la tapa. */
+/** Distancia del ojo, la misma que usa la sala al girar las obras. */
 const OJO = 900;
-const ALTURA = 300;
-/** Dónde toca la escultura la tapa, contando desde el borde de delante, y dónde está la pared. */
-const APOYO = 62;
+/** Dónde está la pared, contando desde el borde de delante. */
 const PARED = 205;
-
-/** Lo que sube en la pantalla el punto de apoyo respecto al borde de delante, con el pedestal a tamaño 1. */
-export const SUBE = (ALTURA * APOYO) / (OJO + APOYO);
 
 export interface Reparto {
   /** Lienzo. */
@@ -150,7 +146,7 @@ const HORNO_V = /* glsl */ `
   }
 `;
 const HORNO_F = /* glsl */ `
-  uniform float mesa; uniform vec2 base;
+  uniform float mesa; uniform vec3 base;
   ${COMUN}
   void main() {
     if (mesa > .5) {
@@ -158,8 +154,8 @@ const HORNO_F = /* glsl */ `
       float s = sombra(lugar, vec3(-90., 760., 250.), 60.);
       float vela = sombra(lugar, vec3(250., 300., 120.), 70.) * .35;
       // La sombra justa donde apoya la roca.
-      vec2 r = (lugar.xz - vec2(sitio.x + sitio.z * base.y, sitio.y - 44.)) / vec2(sitio.z * base.x * .5, 46.);
-      float lejos = max((length(r) - 1.) * 44., 0.);
+      vec2 r = (lugar.xz - vec2(sitio.x + sitio.z * base.y, sitio.y - base.z)) / vec2(sitio.z * base.x * .5, base.z + 1.);
+      float lejos = max((length(r) - 1.) * base.z, 0.);
       float junto = exp(-lejos / 7.) * .86 + exp(-lejos / 26.) * .30;
       float luz = (.55 + 1.75 * exp(-dot(f, f))) * (1. - .72 * s) * (1. - vela) * (1. - min(junto, .95));
       vec2 b = (lugar.xz - vec2(-40., -40.)) / vec2(120., 46.);
@@ -244,7 +240,8 @@ interface Dibujos {
   figura: string;
   madera: string;
   piedra: string;
-  base: { ancho: number; centro: number };
+  base: Bulto['base'];
+  vista: Bulto['vista'];
   /** Para sacar la imagen fija del pedestal. */
   sinFigura?: boolean;
 }
@@ -258,6 +255,9 @@ export interface EscenaPeana {
 
 export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): Promise<EscenaPeana> {
   const motor = entrar();
+  const { altura: ALTURA, apoyo: APOYO } = dibujos.vista;
+  // Lo que sube en la pantalla el punto de apoyo respecto al borde de delante.
+  const SUBE = (ALTURA * APOYO) / (OJO + APOYO);
   const [figura, madera, piedra] = await Promise.all([dibujos.figura, dibujos.madera, dibujos.piedra].map(cargar));
   guardado ??= { cuerpo: cuerpo(), tapa: tapa() };
   const hoja = figura.image as { width: number; height: number };
@@ -276,7 +276,7 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
   const mesaOno = { value: 0 };
   const horno = new Mesh(
     new PlaneGeometry(2, 2),
-    dibujo(HORNO_F, { ...comun, mesa: mesaOno, base: { value: new Vector2(dibujos.base.ancho, dibujos.base.centro) } }, HORNO_V, false),
+    dibujo(HORNO_F, { ...comun, mesa: mesaOno, base: { value: new Vector3(dibujos.base.ancho, dibujos.base.centro, dibujos.base.fondo) } }, HORNO_V, false),
   );
   horno.frustumCulled = false;
   const hornear = () => {

@@ -23,7 +23,7 @@ export function Pedestal({ ancho: w, alto: h, titulo, detalle, sinCaja }: Props)
       {sinCaja ? null : PEDESTAL ? <View style={[StyleSheet.absoluteFill, estilos.sombra, PEDESTAL]} /> : <PedestalDibujado ancho={w} alto={h} />}
       {titulo && (
         <View style={estilos.zona}>
-          <Cartela titulo={titulo} detalle={detalle} ancho={Math.min(300, sinCaja ? w * 0.765 : w - (w < 420 ? 84 : 60))} />
+          <Cartela titulo={titulo} detalle={detalle} ancho={sinCaja ? Math.min(250, w * 0.765) : Math.min(300, w - (w < 420 ? 84 : 60))} />
         </View>
       )}
     </View>
