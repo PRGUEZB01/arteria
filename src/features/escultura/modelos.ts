@@ -27,14 +27,23 @@ export interface Bulto {
   /** El pedestal de frente, ya con la sombra de esta escultura: es lo que se ve hasta que llega el 3D, y donde no lo haya. */
   peana: number;
   proporcion: number;
+  /** Lo que ocupa la base en la tapa, respecto al ancho de la escultura, y cuánto está movida del centro. */
+  base: { ancho: number; centro: number };
 }
 
-/** De momento es una prueba con una sola. El recorte lo hace `scripts/relieve/recorte.py`; el visor enseña siempre la foto entera. */
+/** De momento son una prueba. El recorte lo hace `scripts/relieve/recorte.py`; el visor enseña siempre la foto entera. */
 const BULTOS: Record<string, Bulto> = {
+  'obra-041': {
+    recorte: require('@/assets/modelos/obra-041.webp'),
+    peana: require('@/assets/modelos/obra-041-peana.webp'),
+    proporcion: 699 / 1400,
+    base: { ancho: 0.76, centro: 0 },
+  },
   'obra-042': {
     recorte: require('@/assets/modelos/obra-042.webp'),
     peana: require('@/assets/modelos/obra-042-peana.webp'),
     proporcion: 772 / 1400,
+    base: { ancho: 0.87, centro: 0 },
   },
 };
 

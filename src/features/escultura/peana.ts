@@ -150,7 +150,7 @@ const HORNO_V = /* glsl */ `
   }
 `;
 const HORNO_F = /* glsl */ `
-  uniform float mesa;
+  uniform float mesa; uniform vec2 base;
   ${COMUN}
   void main() {
     if (mesa > .5) {
@@ -158,7 +158,7 @@ const HORNO_F = /* glsl */ `
       float s = sombra(lugar, vec3(-90., 760., 250.), 60.);
       float vela = sombra(lugar, vec3(250., 300., 120.), 70.) * .35;
       // La sombra justa donde apoya la roca.
-      vec2 r = (lugar.xz - vec2(sitio.x, sitio.y - 44.)) / vec2(sitio.z * .435, 46.);
+      vec2 r = (lugar.xz - vec2(sitio.x + sitio.z * base.y, sitio.y - 44.)) / vec2(sitio.z * base.x * .5, 46.);
       float lejos = max((length(r) - 1.) * 44., 0.);
       float junto = exp(-lejos / 7.) * .86 + exp(-lejos / 26.) * .30;
       float luz = (.55 + 1.75 * exp(-dot(f, f))) * (1. - .72 * s) * (1. - vela) * (1. - min(junto, .95));
@@ -244,6 +244,7 @@ interface Dibujos {
   figura: string;
   madera: string;
   piedra: string;
+  base: { ancho: number; centro: number };
   /** Para sacar la imagen fija del pedestal. */
   sinFigura?: boolean;
 }
@@ -273,7 +274,10 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
   const enPared = new WebGLRenderTarget(340, 400, { depthBuffer: false });
   const enMesa = new WebGLRenderTarget(600, 344, { depthBuffer: false });
   const mesaOno = { value: 0 };
-  const horno = new Mesh(new PlaneGeometry(2, 2), dibujo(HORNO_F, { ...comun, mesa: mesaOno }, HORNO_V, false));
+  const horno = new Mesh(
+    new PlaneGeometry(2, 2),
+    dibujo(HORNO_F, { ...comun, mesa: mesaOno, base: { value: new Vector2(dibujos.base.ancho, dibujos.base.centro) } }, HORNO_V, false),
+  );
   horno.frustumCulled = false;
   const hornear = () => {
     for (const [hoja, mesa] of [

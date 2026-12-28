@@ -22,6 +22,7 @@ export function PeanaBulto({ bulto, escultura, pedestal }: PeanaProps) {
         figura: uri(bulto.recorte),
         madera: uri(require('@/assets/modelos/peana.webp')),
         piedra: uri(require('@/assets/modelos/peana-tapa.webp')),
+        base: bulto.base,
       }),
     repintar: (e) => {
       e.medir({ ancho, alto, pie, pedestal: pedestal.ancho, escultura: escultura.alto });
