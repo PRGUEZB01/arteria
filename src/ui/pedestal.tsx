@@ -12,16 +12,18 @@ interface Props {
   /** Sin título, el pedestal va liso. */
   titulo?: string;
   detalle: string;
+  /** Solo la cartela: el pedestal lo pone otro. */
+  sinCaja?: boolean;
 }
 
 /** Pedestal de nogal para las esculturas, con su cartela enmarcada en el frente. */
-export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
+export function Pedestal({ ancho: w, alto: h, titulo, detalle, sinCaja }: Props) {
   return (
     <View style={{ width: w, height: h }}>
-      {PEDESTAL ? <View style={[StyleSheet.absoluteFill, estilos.sombra, PEDESTAL]} /> : <PedestalDibujado ancho={w} alto={h} />}
+      {sinCaja ? null : PEDESTAL ? <View style={[StyleSheet.absoluteFill, estilos.sombra, PEDESTAL]} /> : <PedestalDibujado ancho={w} alto={h} />}
       {titulo && (
         <View style={estilos.zona}>
-          <Cartela titulo={titulo} detalle={detalle} ancho={Math.min(300, w - (w < 420 ? 84 : 60))} />
+          <Cartela titulo={titulo} detalle={detalle} ancho={Math.min(300, sinCaja ? w * 0.765 : w - (w < 420 ? 84 : 60))} />
         </View>
       )}
     </View>

@@ -1,8 +1,9 @@
 import { Asset } from 'expo-asset';
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef } from 'react';
 
-import type { Escena, Postura } from './escena';
+import type { EscenaBusto, Postura } from './escena';
 import type { EsculturaProps } from './escultura';
+import { useDesvio, useLienzo } from './lienzo';
 
 /** El lienzo es algo más ancho que la escultura, para que al girarla no se corte. */
 const VUELO = 0.09;
@@ -18,99 +19,29 @@ const LLENO: CSSProperties = { position: 'absolute', inset: 0, width: '100%', he
  */
 export function Escultura({ modelo, ancho, alto, interactiva, descripcion }: EsculturaProps) {
   const caja = useRef<HTMLDivElement>(null);
-  const escena = useRef<Escena | null>(null);
   const postura = useRef<Postura>({ ...FRENTE });
-  const [cerca, setCerca] = useState(false);
-  const [lista, setLista] = useState(false);
   const w = Math.round(ancho * (1 + VUELO * 2));
   const h = Math.round(alto);
-
-  // Solo hay un lienzo 3D encendido por cada escultura que se ve o está a una pantalla.
-  useEffect(() => {
-    const vigia = new IntersectionObserver(([c]) => setCerca(c.isIntersecting), { rootMargin: '0px 110% 0px 110%' });
-    if (caja.current) vigia.observe(caja.current);
-    return () => vigia.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const zona = caja.current;
-    if (!cerca || !zona) return;
-    let vale = true;
-    let espera: ReturnType<typeof setTimeout>;
-    // Un lienzo soltado no se puede volver a encender: cada vez se pone uno nuevo.
-    const tela = document.createElement('canvas');
-    Object.assign(tela.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '0', transition: 'opacity .25s' });
-    zona.append(tela);
-    const deslizante = zona.closest<HTMLElement>('[style*="scroll-timeline"]');
-    let encendida = false;
-    const encender = async () => {
-      encendida = true;
-      quitar();
-      try {
-        const { montar } = await import('./escena');
-        const e = await montar(tela, Asset.fromModule(modelo.malla).uri, interactiva ? TECHO : 0);
-        if (!vale) return e.soltar();
-        escena.current = e;
-        e.medir(tela.clientWidth, tela.clientHeight);
-        e.pintar(postura.current);
-        tela.style.opacity = '1';
-        setLista(true);
-      } catch {
-        // Sin gráfica 3D o sin conexión se queda el recorte.
-      }
-    };
-    // En la sala se espera a que la lista esté quieta; en el visor, no.
-    const aplazar = () => {
-      clearTimeout(espera);
-      if (encendida) return;
-      espera = setTimeout(encender, interactiva ? 0 : 350);
-    };
-    const quitar = () => deslizante?.removeEventListener('scroll', aplazar);
-    // Al volver a la app, algunos móviles han borrado el dibujo.
-    const repintar = () => escena.current?.pintar(postura.current);
-    tela.addEventListener('webglcontextrestored', repintar);
-    document.addEventListener('visibilitychange', repintar);
-    aplazar();
-    if (!interactiva) deslizante?.addEventListener('scroll', aplazar, { passive: true });
-    return () => {
-      vale = false;
-      clearTimeout(espera);
-      quitar();
-      document.removeEventListener('visibilitychange', repintar);
-      escena.current?.soltar();
-      escena.current = null;
-      tela.remove();
-      setLista(false);
-    };
-  }, [cerca, modelo.malla, interactiva]);
+  const { escena, lista } = useLienzo<EscenaBusto>(caja, {
+    encender: async (tela) => (await import('./escena')).montarBusto(tela, Asset.fromModule(modelo.malla).uri, interactiva ? TECHO : 0),
+    repintar: (e) => {
+      e.medir(w, h);
+      e.pintar(postura.current);
+    },
+    sinPrisa: !interactiva,
+  });
 
   useEffect(() => {
     escena.current?.medir(w, h);
     escena.current?.pintar(postura.current);
-  }, [w, h]);
+  }, [escena, w, h]);
 
   // En la sala, al pasar de obra se va viendo de lado.
-  useEffect(() => {
-    const deslizante = caja.current?.closest<HTMLElement>('[style*="scroll-timeline"]');
-    if (!lista || interactiva || !deslizante || !caja.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let pedido = 0;
-    const pagina = [...(deslizante.firstElementChild?.children ?? [])].findIndex((p) => p.contains(caja.current));
-    const mover = () => {
-      pedido ||= requestAnimationFrame(() => {
-        pedido = 0;
-        const d = deslizante.scrollLeft / deslizante.clientWidth - pagina;
-        if (Math.abs(d) >= 1) return;
-        postura.current.giro = entre(d * 0.95, -modelo.giro, modelo.giro);
-        escena.current?.pintar(postura.current);
-      });
-    };
-    mover();
-    deslizante.addEventListener('scroll', mover, { passive: true });
-    return () => {
-      cancelAnimationFrame(pedido);
-      deslizante.removeEventListener('scroll', mover);
-    };
-  }, [lista, interactiva, modelo.giro]);
+  useDesvio(caja, lista && !interactiva, (d, _, alPasar) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    postura.current.giro = entre(d * 0.95, -modelo.giro, modelo.giro);
+    escena.current?.pintar(postura.current, alPasar);
+  });
 
   // En el visor se gira arrastrando, se acerca con dos dedos o la rueda, y con doble toque vuelve al frente.
   useEffect(() => {
@@ -221,7 +152,7 @@ export function Escultura({ modelo, ancho, alto, interactiva, descripcion }: Esc
       zona.removeEventListener('wheel', rueda);
       zona.removeEventListener('keydown', tecla);
     };
-  }, [lista, interactiva, modelo.giro]);
+  }, [escena, lista, interactiva, modelo.giro]);
 
   return (
     <div

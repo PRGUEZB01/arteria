@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { piezaDeObra } from '@/data/catalogo';
 import type { ObraCompleta } from '@/data/tipos';
 import { Escultura } from '@/features/escultura/escultura';
-import { modeloDe } from '@/features/escultura/modelos';
+import { bultoDe, modeloDe } from '@/features/escultura/modelos';
+import { PeanaBulto } from '@/features/escultura/peana-bulto';
 import { Cartela } from '@/ui/cartela';
 import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
@@ -32,12 +33,17 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
   const ficha = { pathname: '/obra/[id]', params: { id: obra.id } } as const;
   const pieza = piezaDeObra(obra);
   const modelo = modeloDe(obra.id);
+  const bulto = bultoDe(obra.id);
   const imagen = <Foto pieza={pieza} ancho={foto.ancho} alto={foto.alto} grande />;
 
   return (
     <View style={estilos.centrado}>
+      {bulto && pedestal && <PeanaBulto bulto={bulto} escultura={foto} pedestal={pedestal} />}
       <Link href={{ pathname: '/visor/[id]', params: { id: obra.id } }} asChild onPress={abrir('visor')}>
-        {modelo ? (
+        {bulto ? (
+          // La escultura y su pedestal ya están dibujados detrás: aquí solo se pulsa.
+          <Pressable accessibilityLabel={etiqueta} style={{ width: foto.ancho, height: foto.alto }} />
+        ) : modelo ? (
           // En 3D no hay foto ni borde: la escultura se apoya de verdad en su pedestal.
           <Pressable accessibilityLabel={etiqueta} style={{ width: foto.ancho, height: foto.alto }}>
             <View style={estilos.contacto} />
@@ -58,7 +64,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
       {pedestal ? (
         <Link href={ficha} asChild onPress={abrir('obra')}>
           <Pressable accessibilityLabel={leer}>
-            <Pedestal ancho={pedestal.ancho} alto={pedestal.alto} titulo={alLado ? undefined : obra.titulo} detalle={detalle} />
+            <Pedestal ancho={pedestal.ancho} alto={pedestal.alto} titulo={alLado ? undefined : obra.titulo} detalle={detalle} sinCaja={!!bulto} />
           </Pressable>
         </Link>
       ) : alLado ? null : (
