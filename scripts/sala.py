@@ -269,6 +269,31 @@ def rodapie(x, y):
     return h
 
 
+# ---- Placa de la sala, de latón macizo: grabada, con las esquinas en media caña y cuatro tornillos. El nombre lo pone la app.
+def placa(W=320, h=112, aire=12, detalle=6):
+    x, y = lienzo(W, h, detalle); cx, cy = x - W / 2, y - h / 2 + 2; hx, hy = W / 2 - aire, h / 2 - aire; r = 13
+    # Distancia al borde, hacia dentro: el rectángulo menos un cuarto de círculo en cada esquina.
+    ax, ay = np.abs(cx), np.abs(cy); esquina = np.hypot(ax - hx, ay - hy) - r; d = np.minimum(np.minimum(hx - ax, hy - ay), esquina)
+    H = perfil(d, [(0, .02), (.7, .18), (2.2, .34), (4.4, .36), (5.2, .30), (6.0, .15), (7.6, .13), (8.2, .20), (9.0, .20), (9.6, .13), (200, .13)])
+    H = H + .05 * np.sqrt(np.clip(1 - (cy / hy) ** 2, 0, 1)) * suave(10, 18, d)
+    tornillo = np.zeros(x.shape, bool)
+    for s in (-1, 1):
+        for t, giro in ((-1, .5), (1, -.8)):
+            u, v = cx - s * (hx - 24), cy - t * (hy - 20); rr = np.hypot(u, v); a = giro * s
+            m = rr < 4.4; ran = np.abs(u * np.sin(a) - v * np.cos(a)) < .62
+            H = np.where(m, .16 + .17 * np.sqrt(np.clip(1 - (rr / 4.7) ** 2, 0, 1)) - np.where(ran, .15, 0), np.where(rr < 5.5, H - .07, H)); tornillo |= m
+    luz, ch, _ = luz_de(H, 1 / detalle / U, ARRIBA, .9)
+    # Latón cepillado: rayas finas a lo ancho, un brillo que cruza y algo de pátina hacia los bordes.
+    raya = gaussian_filter(np.random.default_rng(11).standard_normal(x.shape), (.5 * detalle / 6, 26 * detalle)); raya /= raya.std()
+    mancha = ruido(x.shape, 34, 5); brillo = np.exp(-((cx + cy * 1.3 + W * .16) / 46) ** 2) + .45 * np.exp(-((cx + cy * 1.3 - W * .27) / 22) ** 2)
+    campo = suave(9.5, 12, d) * (1 - tornillo); tono = luz * 1.18 + ch * .8
+    tono = tono * (1 - campo) + (.60 + .020 * raya + .035 * mancha + .13 * brillo + .05 * (-cy / hy) - .07 * np.exp(-(d - 10) / 5) + (luz - np.median(luz[campo > .9])) * .7) * campo
+    rgb = RAMPA(np.clip(tono, 0, 1), ORO); a = np.clip(d * detalle / 1.6 + .5, 0, 1)
+    # Sombra en la pared, hacia abajo.
+    som = np.clip(gaussian_filter(np.roll(a, round(5 * detalle), 0), 3.6 * detalle) * .78, 0, .75) * np.clip((h - y) / 7, 0, 1) * np.clip((W / 2 - ax) / 7, 0, 1); al = a + som * (1 - a)
+    rgb = np.where(al[..., None] > 1e-4, rgb * (a / np.maximum(al, 1e-4))[..., None], 0)
+    guardar('placa.webp', rgb, al, detalle, 3, 90)
+
 # ---- Parqué en espiga y techo de casetones: planos que luego se tumban en perspectiva
 def parque(detalle=4, final=2):
     W, A = 720, 256; n, periodo = 5, 144; w = periodo / (np.sqrt(2) * n)
@@ -316,4 +341,4 @@ if __name__ == '__main__':
     fila, detalle = columna(); luz_en_madera(fila, detalle); aplique()
     tira('cornisa.webp', 26, cornisa, lambda x, y: ((y > 5.1) & (y < 7.1)) | ((y > 14.2) & (y < 24.9)), sube=.84)
     tira('rodapie.webp', 28, rodapie, lambda x, y: (y > 3.1) & (y < 6.1), sube=.72)
-    parque(); casetones()
+    parque(); casetones(); placa()

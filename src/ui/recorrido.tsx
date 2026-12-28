@@ -24,7 +24,8 @@ const POR_CSS =
 // Estilos que React Native no conoce pero el navegador sí.
 const web = (estilo: Record<string, unknown>) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
 
-const giro = (d: number) => `transform:perspective(900px) translateX(${d * 20}%) rotateY(${d * -48}deg) scale(${1 - Math.abs(d) * 0.2})`;
+/** Desde lejos en proporción al ancho: si no, en una pantalla ancha la obra de al lado se agranda tanto que asoma por el borde. */
+const giro = (d: number) => `transform:perspective(max(900px,230vw)) translateX(${d * 20}%) rotateY(${d * -48}deg) scale(${1 - Math.abs(d) * 0.2})`;
 const plano = (r: number, x: number) => `transform:perspective(420px) rotateX(${r}deg) translateX(${x}px)`;
 /** En las paradas, 0 % es la obra entrando por la derecha, 50 % en su sitio y 100 % saliendo por la izquierda. */
 const FOTOGRAMAS = {

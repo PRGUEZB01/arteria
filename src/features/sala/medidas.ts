@@ -8,6 +8,8 @@ export interface Tramo {
   altoPared: number;
   /** Hueco que hay que dejar libre a cada lado, para las ventanas. */
   lateral?: number;
+  /** En el ordenador la obra ocupa casi toda la pared y lo escrito va en una columna, a su derecha. */
+  ordenador?: boolean;
 }
 
 export interface Colocacion {
@@ -22,6 +24,10 @@ export interface Colocacion {
   /** Con el móvil en horizontal la cartela va al lado de la obra. */
   alLado: boolean;
   anchoCartela: number;
+  /** Ancho de la columna de la placa y la ficha, en el ordenador. */
+  columna?: number;
+  /** Lo que se aparta la obra del centro de la pantalla, para que ella y su columna queden centradas. */
+  desvio?: number;
   /** Desde el centro hasta el borde de lo expuesto, con su cartela. */
   ocupa: number;
 }
@@ -40,6 +46,8 @@ function huecoCartela(obra: ObraCompleta, ancho: number) {
 }
 /** Entre la obra y la cartela, cuando va al lado. */
 export const SEPARACION = 26;
+/** Entre la obra y su columna, en el ordenador. */
+export const CALLE = 44;
 
 const encajar = (proporcion: number, maxAncho: number, maxAlto: number) => {
   const ancho = Math.min(maxAncho, maxAlto * proporcion);
@@ -47,17 +55,46 @@ const encajar = (proporcion: number, maxAncho: number, maxAlto: number) => {
 };
 
 /** Cómo se reparte el alto de la pantalla entre techo, pared y suelo. */
-export function alturas(alto: number, margenArriba: number) {
+export function alturas(alto: number, margenArriba: number, ordenador = false) {
   const techo = margenArriba + (alto < 480 ? 34 : 58);
-  const altoSuelo = Math.round(Math.min(210, Math.max(84, alto * 0.21)));
+  // En el ordenador, menos suelo: esa altura la gana la obra.
+  const altoSuelo = Math.round(ordenador ? Math.min(150, Math.max(92, alto * 0.15)) : Math.min(210, Math.max(84, alto * 0.21)));
   return { techo, altoSuelo, altoSala: alto - techo, altoPared: alto - techo - altoSuelo };
 }
 
 /** Lo más ancho que se cuenta para exponer una obra. */
 export const ANCHO_TRAMO = 820;
 
+const entre = (menos: number, v: number, mas: number) => Math.round(Math.min(mas, Math.max(menos, v)));
+
+/** En el ordenador: la obra, casi de la cornisa al rodapié, y su columna al lado. */
+function colocarAmplia(obra: ObraCompleta, { ancho, altoPared, lateral }: Tramo): Colocacion {
+  const proporcion = obra.derechos.ancho / obra.derechos.alto;
+  const columna = entre(236, ancho * 0.2, 340);
+  const [desde, hasta] = [58, altoPared - RODAPIE - 16];
+  const g = obra.categoria === 'esculturas' ? entre(26, altoPared * 0.075, 56) : entre(28, altoPared * 0.066, 46);
+  // A los lados quedan los candelabros y, si las hay, las ventanas.
+  const maxAncho = Math.min(1180, ancho - (lateral ? 210 : 104) * 2 - columna - CALLE);
+  const foto = encajar(proporcion, maxAncho - g * 2, hasta - desde - g * 2);
+  const centroY = (desde + hasta) / 2;
+  const luz = { centroY, ancho: foto.ancho + g * 2, alto: foto.alto + g * 2 };
+  return {
+    grosor: g,
+    foto,
+    arriba: centroY - luz.alto / 2,
+    luz,
+    alLado: true,
+    anchoCartela: columna,
+    columna,
+    desvio: -(CALLE + columna) / 2,
+    ocupa: (luz.ancho + CALLE + columna) / 2,
+  };
+}
+
 /** Decide el tamaño y la altura a la que se expone cada obra. */
-export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 0 }: Tramo): Colocacion {
+export function colocar(obra: ObraCompleta, tramo: Tramo): Colocacion {
+  if (tramo.ordenador) return colocarAmplia(obra, tramo);
+  const { ancho, alto, altoPared, lateral = 0 } = tramo;
   const proporcion = obra.derechos.ancho / obra.derechos.alto;
   const alLado = altoPared < 330;
   /** Con la cartela al lado, se estrecha si hace falta sitio para la ventana. */

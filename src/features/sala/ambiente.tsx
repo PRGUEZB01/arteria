@@ -139,12 +139,14 @@ interface ColumnasProps {
   arriba: number;
   alto: number;
   paradas: number;
+  ordenador?: boolean;
 }
 
 /** Columnas en primer plano, una entre cada dos obras. Pasan por delante, un poco más deprisa. */
-export function Columnas({ x, vista, arriba, alto, paradas }: ColumnasProps) {
+export function Columnas({ x, vista, arriba, alto, paradas, ordenador }: ColumnasProps) {
   // Tres columnas bastan para toda la sala: al salir una por la izquierda, vuelve a entrar por la derecha.
-  const paso = vista * 1.13;
+  // En reposo asoma media por cada borde. En una pantalla ancha y baja no caben junto a la cartela, salvo en el ordenador.
+  const paso = ordenador ? vista + 44 : vista * 1.13;
   return (
     <Capa
       x={x}
@@ -153,7 +155,7 @@ export function Columnas({ x, vista, arriba, alto, paradas }: ColumnasProps) {
       veces={paradas - 1}
       calcular={(v) => {
         'worklet';
-        return { transform: [{ translateX: -((v * 1.13) % paso) }] };
+        return { transform: [{ translateX: -(((v * paso) / vista) % paso) }] };
       }}
       style={{ position: 'absolute', left: 0, top: arriba, width: paso, height: alto }}
     >
