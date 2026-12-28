@@ -104,7 +104,7 @@ Archivo generado por \`npm run validar\`. Todo es de dominio público o tiene un
 
 ## Fotos (${fotos.length})
 
-Se ha reducido su tamaño. En la sala, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
+Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
 ${fotos
   .map((id) => imagenes.get(id))

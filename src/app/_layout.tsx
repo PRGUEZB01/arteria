@@ -56,6 +56,7 @@ export default function Raiz() {
             <Stack.Screen name="artistas" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="artista/[id]" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="obra/[id]" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="en-3d/[id]" options={{ animation: 'fade' }} />
             <Stack.Screen name="creditos" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="visitadas" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="mi-sala/[id]" options={{ animation: 'fade_from_bottom' }} />

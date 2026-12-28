@@ -1,5 +1,5 @@
 import type { ObraCompleta } from '@/data/tipos';
-import { bultoDe } from '@/features/escultura/modelos';
+import type { Bulto } from '@/features/escultura/modelos';
 import { altoDe, holgura, PROPORCION_PEANA } from '@/features/escultura/reparto';
 
 export interface Tramo {
@@ -70,32 +70,6 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     return { anchoCartela, ocupa: luz / 2 + (alLado ? SEPARACION + anchoCartela + 6 : 0) };
   };
 
-  const bulto = bultoDe(obra.id);
-  if (bulto) {
-    // Sin marco, la escultura se queda con todo el sitio que hay entre el foco y su pedestal, que siempre es algo más ancho que ella.
-    const pie = altoPared + (alto - altoPared) * (alLado ? 0.2 : 0.44);
-    const libre = pie - (alLado ? 36 : 64);
-    const { cabe, vuelo, tope } = holgura(bulto.proporcion);
-    const maxAncho = alLado ? Math.min(ancho - 392, libre * 0.68) : Math.min(ancho * cabe, tope);
-    const q = bulto.proporcion * vuelo * PROPORCION_PEANA;
-    const ideal = Math.min((libre * q) / (1 + q), maxAncho * vuelo * PROPORCION_PEANA);
-    const altoPedestal = Math.round(Math.min((ancho - 8) * PROPORCION_PEANA, Math.max(alLado ? 60 : 150, ideal)));
-    const pedestal = { ancho: Math.round(altoPedestal / PROPORCION_PEANA), alto: altoPedestal };
-    const figura = encajar(bulto.proporcion, maxAncho, libre - altoPedestal);
-    const foto = { ancho: figura.ancho, alto: altoDe(bulto, figura.ancho, pedestal.ancho) };
-    const arriba = pie - altoPedestal - foto.alto;
-    return {
-      escultura: true,
-      grosor: 0,
-      foto,
-      arriba,
-      luz: { centroY: arriba + foto.alto / 2, ancho: foto.ancho, alto: foto.alto },
-      pedestal,
-      alLado,
-      ...contar(Math.max(foto.ancho, pedestal.ancho)),
-    };
-  }
-
   if (obra.categoria === 'esculturas') {
     const altoPedestal = alLado ? 46 : Math.round(Math.min(164, Math.max(150, alto * 0.21)));
     const pie = altoPared + (alto - altoPared) * 0.42;
@@ -142,4 +116,20 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     alLado,
     ...contar(foto.ancho + g * 2),
   };
+}
+
+/** Dónde queda una escultura recortada en su pedestal con volumen, para verla en 3D. El pedestal siempre es algo más ancho que ella. */
+export function colocarEnPeana(bulto: Bulto, { ancho, alto, altoPared }: Tramo) {
+  const bajo = altoPared < 330;
+  const pie = altoPared + (alto - altoPared) * (bajo ? 0.2 : 0.44);
+  const libre = pie - (bajo ? 36 : 64);
+  const { cabe, vuelo, tope } = holgura(bulto.proporcion);
+  const maxAncho = bajo ? Math.min(ancho * 0.6, libre) : Math.min(ancho * cabe, tope);
+  const q = bulto.proporcion * vuelo * PROPORCION_PEANA;
+  const ideal = Math.min((libre * q) / (1 + q), maxAncho * vuelo * PROPORCION_PEANA);
+  const altoPedestal = Math.round(Math.min((ancho - 8) * PROPORCION_PEANA, Math.max(bajo ? 108 : 150, ideal)));
+  const pedestal = { ancho: Math.round(altoPedestal / PROPORCION_PEANA), alto: altoPedestal };
+  const figura = encajar(bulto.proporcion, maxAncho, libre - altoPedestal);
+  const foto = { ancho: figura.ancho, alto: altoDe(bulto, figura.ancho, pedestal.ancho) };
+  return { foto, pedestal, arriba: pie - altoPedestal - foto.alto };
 }

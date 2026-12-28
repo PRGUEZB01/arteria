@@ -26,6 +26,8 @@ const { ancho: W, alto: H, fondo: D, chaflan: C, caras, perfil } = medidas;
 const OJO = 900;
 /** Dónde está la pared, contando desde el borde de delante. */
 const PARED = 205;
+/** Sobre qué línea gira al rodearlo: el centro de la tapa. */
+const EJE = D / 2;
 
 export interface Reparto {
   /** Lienzo. */
@@ -128,7 +130,7 @@ const COMUN = /* glsl */ `
 `;
 const VERTICE = /* glsl */ `
   varying vec3 lugar; varying vec2 vUv;
-  void main() { lugar = position; vUv = uv; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }
+  void main() { lugar = position; vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }
 `;
 
 /**
@@ -266,8 +268,8 @@ export interface Dibujos {
 
 export interface EscenaPeana {
   medir: (r: Reparto) => void;
-  /** `giro`: cuánto se ha ido la obra del centro, de -1 a 1. */
-  pintar: (giro: number, vista: number, alPasar?: boolean) => void;
+  /** Vista de lado, como si se girara el pedestal sobre sí mismo. En radianes; positivo, el frente va hacia la derecha. */
+  rodear: (angulo: number, alPasar?: boolean) => void;
   soltar: () => void;
 }
 
@@ -332,11 +334,46 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
   let medida = { ancho: 1, alto: 1 };
   const camara = new PerspectiveCamera();
   camara.matrixAutoUpdate = false;
+  camara.matrixWorldAutoUpdate = false;
+  // La sombra de la pared no gira con el pedestal.
+  pared.matrixAutoUpdate = pared.matrixWorldAutoUpdate = false;
+  const vuelta = new Matrix4();
   if (dibujos.sinFigura) talla.visible = false;
   let r: Reparto = { ancho: 1, alto: 1, pie: 0, pedestal: W, escultura: 1 };
   // La primera vez se preparan los programas; luego ya están hechos y esperar solo retrasaría.
   if (!compilado) await motor.compileAsync(sala, camara);
   compilado = true;
+
+  const dibujar = (angulo: number, alPasar: boolean) => {
+    // Girar el pedestal es lo mismo que moverse alrededor de él: así las luces y las sombras no hay que tocarlas.
+    vuelta.makeTranslation(0, 0, -EJE).multiply(new Matrix4().makeRotationY(-angulo)).multiply(new Matrix4().makeTranslation(0, 0, EJE));
+    const k = r.pedestal / W;
+    const [x0, x1] = [-r.ancho / 2 / k, r.ancho / 2 / k];
+    const y0 = -H - r.pie / k;
+    const y1 = y0 + r.alto / k;
+    const n = 60 / OJO;
+    camara.projectionMatrix.makePerspective(x0 * n, x1 * n, (y1 - ALTURA) * n, (y0 - ALTURA) * n, 60, OJO + 900);
+    camara.projectionMatrixInverse.copy(camara.projectionMatrix).invert();
+    camara.matrixWorld.copy(vuelta).multiply(new Matrix4().makeTranslation(0, ALTURA, OJO));
+    camara.matrixWorldInverse.copy(camara.matrixWorld).invert();
+    const ojo = comun.ojo.value as Vector3;
+    ojo.setFromMatrixPosition(camara.matrixWorld);
+    pared.matrixWorld.copy(vuelta);
+    // La figura mira casi del todo a quien pasa: así no se ve plana, y lo que le falta por girar le da relieve.
+    const mira = Math.atan2(ojo.x, ojo.z + APOYO) * 0.8;
+    // De frente es la foto tal cual, idéntica a la imagen fija. Al girar se abomba un poco; lo abombado queda más cerca y se compensa.
+    bulto.value = medida.ancho * 0.16 * Math.min(1, Math.abs(angulo) * 5);
+    const menos = 1 - (bulto.value * 0.3) / (OJO + APOYO);
+    talla.scale.set(medida.ancho * menos, medida.alto * menos, 1);
+    talla.position.set(medida.ancho * dibujos.corrida, (medida.alto * menos) / 2, -APOYO);
+    talla.rotation.y = mira;
+    pintar(lienzo, sala, camara, {
+      alPasar,
+      alMedir: (p) => {
+        marco.value = [lienzo.width * p, lienzo.height * p, lienzo.width * p * 0.12, 0];
+      },
+    });
+  };
 
   return {
     medir(nuevo) {
@@ -349,38 +386,7 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
       medida = { ancho, alto };
       hornear();
     },
-    pintar(giro, vista, alPasar = false) {
-      const k = r.pedestal / W;
-      // El ojo, visto desde la obra ya girada: deshace el mismo giro que la sala da a la página.
-      const a = (giro * -48 * Math.PI) / 180;
-      const e = (1 - Math.abs(giro) * 0.2) * k;
-      const ex = (-0.2 * giro * vista * Math.cos(a) - OJO * k * Math.sin(a)) / e;
-      const ez = Math.max(320, (-0.2 * giro * vista * Math.sin(a) + OJO * k * Math.cos(a)) / e);
-      comun.ojo.value.set(ex, ALTURA, ez);
-      const [x0, x1] = [-r.ancho / 2 / k, r.ancho / 2 / k];
-      const y0 = -H - r.pie / k;
-      const y1 = y0 + r.alto / k;
-      const n = 60 / ez;
-      camara.projectionMatrix.makePerspective((x0 - ex) * n, (x1 - ex) * n, (y1 - ALTURA) * n, (y0 - ALTURA) * n, 60, ez + 900);
-      camara.projectionMatrixInverse.copy(camara.projectionMatrix).invert();
-      camara.matrixWorld.copy(new Matrix4().makeTranslation(ex, ALTURA, ez));
-      camara.matrixWorldInverse.copy(camara.matrixWorld).invert();
-      camara.matrixWorldAutoUpdate = false;
-      // La figura mira casi del todo a quien pasa: así no se ve plana, y lo que le falta por girar le da relieve.
-      const mira = Math.atan2(ex, ez + APOYO) * 0.8;
-      // De frente es la foto tal cual, idéntica a la imagen fija. Al girar se abomba un poco; lo abombado queda más cerca y se compensa.
-      bulto.value = medida.ancho * 0.16 * Math.min(1, Math.abs(giro) * 5);
-      const menos = 1 - (bulto.value * 0.3) / (OJO + APOYO);
-      talla.scale.set(medida.ancho * menos, medida.alto * menos, 1);
-      talla.position.set(medida.ancho * dibujos.corrida, (medida.alto * menos) / 2, -APOYO);
-      talla.rotation.y = mira;
-      pintar(lienzo, sala, camara, {
-        alPasar,
-        alMedir: (n) => {
-          marco.value = [lienzo.width * n, lienzo.height * n, lienzo.width * n * 0.12, 0];
-        },
-      });
-    },
+    rodear: (angulo, alPasar = false) => dibujar(angulo, alPasar),
     soltar() {
       for (const uri of [dibujos.figura, dibujos.madera, dibujos.piedra]) descargar(uri);
       for (const t of [enPared, enMesa]) t.dispose();

@@ -32,18 +32,15 @@ export function salir() {
   }, 20000);
 }
 
-/** Mientras se desliza se dibuja con menos puntos: no se nota y el móvil no se ahoga. Al parar se repite con todos. */
-const AL_PASAR = 0.6;
-/** Dibujos lentos seguidos. Con cuatro, el aparato no da más: al deslizar se deja el último dibujo, y en cada gesto se prueba otra vez. */
-let lentos = 0;
+/** Mientras se gira se dibuja con menos puntos: no se nota y el móvil no se ahoga. Al parar se repite con todos. */
+let alGirar = 0.6;
 
 /** Dibuja la escena y la copia en el lienzo de su obra. */
 export function pintar(lienzo: HTMLCanvasElement, escena: Scene, camara: Camera, { tono = false, alPasar = false, alMedir = (_: number) => {} } = {}) {
   const hoja = lienzo.getContext('2d');
   if (!motor || !hoja || !lienzo.width || motor.getContext().isContextLost()) return;
-  if (alPasar && lentos >= 4) return;
   const desde = performance.now();
-  const n = alPasar ? AL_PASAR : 1;
+  const n = alPasar ? alGirar : 1;
   const [w, h] = [Math.round(lienzo.width * n), Math.round(lienzo.height * n)];
   const taller = motor.domElement;
   // Solo crece: cambiarlo de tamaño a cada dibujo sería lento.
@@ -56,8 +53,8 @@ export function pintar(lienzo: HTMLCanvasElement, escena: Scene, camara: Camera,
   motor.render(escena, camara);
   hoja.clearRect(0, 0, lienzo.width, lienzo.height);
   hoja.drawImage(taller, 0, taller.height - h, w, h, 0, 0, lienzo.width, lienzo.height);
-  if (!alPasar) lentos = Math.min(3, lentos);
-  else lentos = performance.now() - desde > 40 ? lentos + 1 : 0;
+  // Si aun así va lento, menos todavía.
+  if (alPasar && performance.now() - desde > 40) alGirar = Math.max(0.35, alGirar * 0.85);
 }
 
 /** Con más puntos, el motor ocupa demasiada memoria en un móvil. */

@@ -10,7 +10,7 @@ export function EsculturaGirable({ modelo, descripcion }: { modelo: Modelo; desc
   return (
     <View style={estilos.zona} onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
       {/* El lienzo llena la zona: así se gira desde cualquier punto y al ampliar no se corta. */}
-      {hueco.alto > 0 && <Escultura modelo={modelo} ancho={hueco.ancho} alto={hueco.alto} interactiva descripcion={descripcion} />}
+      {hueco.alto > 0 && <Escultura modelo={modelo} ancho={hueco.ancho} alto={hueco.alto} descripcion={descripcion} />}
     </View>
   );
 }

@@ -4,7 +4,7 @@ Archivo generado por `npm run validar`. Todo es de dominio público o tiene una 
 
 ## Fotos (64)
 
-Se ha reducido su tamaño. En la sala, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
+Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
 - Recuerdos de Granada, de Antonio Muñoz Degrain. [Original](https://commons.wikimedia.org/wiki/File:Antonio_Mu%C3%B1oz_Degrain_-_Averse_sur_Grenade.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Paisaje del Pardo al disiparse la niebla, de Antonio Muñoz Degrain. [Original](https://commons.wikimedia.org/wiki/File:Mu%C3%B1oz_Degrain_Paisaje_del_Pardo_tras_la_niebla_1866.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

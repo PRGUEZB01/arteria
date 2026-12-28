@@ -4,7 +4,7 @@ import { Placa } from './placa';
 import { color, letra, TOPE_LETRA } from './tema';
 
 /** Ficha breve enmarcada que acompaña a cada obra: qué es, de quién y la entrada a la ficha completa. */
-export function Cartela({ titulo, detalle, ancho }: { titulo: string; detalle: string; ancho: number }) {
+export function Cartela({ titulo, detalle, ancho, sinLeer }: { titulo: string; detalle: string; ancho: number; sinLeer?: boolean }) {
   return (
     <Placa style={{ width: ancho }}>
       <View style={estilos.datos}>
@@ -15,11 +15,13 @@ export function Cartela({ titulo, detalle, ancho }: { titulo: string; detalle: s
           {detalle}
         </Text>
       </View>
-      <View style={estilos.leer}>
-        <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.leerTexto}>
-          Leer ficha
-        </Text>
-      </View>
+      {!sinLeer && (
+        <View style={estilos.leer}>
+          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.leerTexto}>
+            Leer ficha
+          </Text>
+        </View>
+      )}
     </Placa>
   );
 }

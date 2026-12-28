@@ -12,5 +12,5 @@ lienzo.style.cssText = `position:absolute;left:0;top:0;width:${medida.ancho}px;h
 const { base, vista, corrida } = bulto;
 const escena = await montarPeana(lienzo, { base, vista, corrida, figura: `${obra}.webp`, madera: 'peana.webp', piedra: 'peana-tapa.webp', sinFigura: true });
 escena.medir({ ancho: medida.ancho, alto: medida.alto, pie: medida.pie, pedestal: medida.pedestal.ancho, escultura: medida.escultura.alto });
-escena.pintar(0, 390);
+escena.rodear(0);
 window.listo = [medida.ancho, medida.alto];

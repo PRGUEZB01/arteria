@@ -36,10 +36,14 @@ export interface EscenaBusto {
   soltar: () => void;
 }
 
+/** Cuántas veces cabe de alto la escultura en su hueco, cuando lo que manda es el ancho. Igual en `escultura.web.tsx`. */
+const sobra = (ancho: number, alto: number, techo: number) => Math.max(1, (1.02 * alto) / ancho / (1 + techo));
+
 /** Prepara una escultura en un lienzo transparente. Solo dibuja cuando se le pide: quieta no gasta nada. `techo` es el aire sobre la cabeza. */
 export async function montarBusto(lienzo: HTMLCanvasElement, malla: string, techo = 0): Promise<EscenaBusto> {
   const total = ALTO * (1 + techo);
-  const d = total / 2 / Math.tan(((CAMPO / 2) * Math.PI) / 180);
+  /** Alto que se abarca sin ampliar: en una pantalla estrecha, más, para que quepan los hombros. */
+  let campo = total;
   const { scene: modelo } = await new GLTFLoader().loadAsync(malla);
   const motor = entrar();
   const sala = new Scene();
@@ -77,10 +81,12 @@ export async function montarBusto(lienzo: HTMLCanvasElement, malla: string, tech
     medir(ancho, alto) {
       ajustar(lienzo, ancho, alto);
       camara.aspect = ancho / alto;
+      campo = total * sobra(ancho, alto, techo);
     },
     pintar({ giro, cabeceo, zoom, altura }, alPasar = false) {
-      const visto = total / zoom;
-      const y = visto / 2 + altura * (total - visto) - AIRE;
+      const visto = campo / zoom;
+      const y = (visto < total ? visto / 2 + altura * (total - visto) : total / 2) - AIRE;
+      const d = campo / 2 / Math.tan(((CAMPO / 2) * Math.PI) / 180);
       camara.zoom = zoom;
       camara.position.set(Math.sin(giro) * Math.cos(cabeceo) * d, y + Math.sin(cabeceo) * d, Math.cos(giro) * Math.cos(cabeceo) * d);
       camara.lookAt(0, y, 0);

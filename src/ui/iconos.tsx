@@ -32,6 +32,12 @@ export const IconoExplorar = (p: Props) => (
     <Path d="M15.5 15.5L21 21" />
   </Icono>
 );
+/** Un cubo visto en esquina. */
+export const Icono3D = (p: Props) => (
+  <Icono {...p}>
+    <Path d="M12 2.8L20 7.2V16.8L12 21.2L4 16.8V7.2ZM4 7.2L12 11.7L20 7.2M12 11.7V21.2" />
+  </Icono>
+);
 export const IconoFavoritos = ({ lleno, ...p }: Props & { lleno?: boolean }) => (
   <Icono {...p}>
     <Path

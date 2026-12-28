@@ -3,11 +3,11 @@ import { type CSSProperties, useEffect, useRef } from 'react';
 
 import type { EscenaBusto, Postura } from './escena';
 import type { EsculturaProps } from './escultura';
-import { useDesvio, useLienzo } from './lienzo';
+import { useLienzo } from './lienzo';
 
 /** El lienzo es algo más ancho que la escultura, para que al girarla no se corte. */
 const VUELO = 0.09;
-/** En el visor, aire sobre la cabeza, para que al ampliar no toque el borde. */
+/** Aire sobre la cabeza, para que al ampliar no toque el borde. */
 const TECHO = 0.1;
 const FRENTE: Postura = { giro: 0, cabeceo: 0, zoom: 1, altura: 0.5 };
 const entre = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -15,20 +15,21 @@ const LLENO: CSSProperties = { position: 'absolute', inset: 0, width: '100%', he
 
 /**
  * Escultura en 3D con three.js. Primero se ve su recorte, y el 3D lo sustituye cuando está listo. La librería y la malla
- * solo se piden al acercarse a una escultura que las usa, y en un momento en que no se esté deslizando.
+ * solo se piden al abrirla.
  */
-export function Escultura({ modelo, ancho, alto, interactiva, descripcion }: EsculturaProps) {
+export function Escultura({ modelo, ancho, alto, descripcion }: EsculturaProps) {
   const caja = useRef<HTMLDivElement>(null);
   const postura = useRef<Postura>({ ...FRENTE });
   const w = Math.round(ancho * (1 + VUELO * 2));
   const h = Math.round(alto);
+  // Lo mismo que hace `busto.ts` para que quepa a lo ancho. No se importa de allí porque arrastraría todo el 3D.
+  const cabe = Math.max(1, (1.02 * h) / w / (1 + TECHO));
   const { escena, lista } = useLienzo<EscenaBusto>(caja, {
-    encender: async (tela) => (await import('./escena')).montarBusto(tela, Asset.fromModule(modelo.malla).uri, interactiva ? TECHO : 0),
+    encender: async (tela) => (await import('./escena')).montarBusto(tela, Asset.fromModule(modelo.malla).uri, TECHO),
     repintar: (e) => {
       e.medir(w, h);
       e.pintar(postura.current);
     },
-    sinPrisa: !interactiva,
   });
 
   useEffect(() => {
@@ -36,17 +37,10 @@ export function Escultura({ modelo, ancho, alto, interactiva, descripcion }: Esc
     escena.current?.pintar(postura.current);
   }, [escena, w, h]);
 
-  // En la sala, al pasar de obra se va viendo de lado.
-  useDesvio(caja, lista && !interactiva, (d, _, alPasar) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    postura.current.giro = entre(d * 0.95, -modelo.giro, modelo.giro);
-    escena.current?.pintar(postura.current, alPasar);
-  });
-
-  // En el visor se gira arrastrando, se acerca con dos dedos o la rueda, y con doble toque vuelve al frente.
+  // Se gira arrastrando, se acerca con dos dedos o la rueda, y con doble toque vuelve al frente.
   useEffect(() => {
     const zona = caja.current;
-    if (!lista || !interactiva || !zona) return;
+    if (!lista || !zona) return;
     const p = postura.current;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dedos = new Map<number, { x: number; y: number }>();
@@ -152,22 +146,21 @@ export function Escultura({ modelo, ancho, alto, interactiva, descripcion }: Esc
       zona.removeEventListener('wheel', rueda);
       zona.removeEventListener('keydown', tecla);
     };
-  }, [escena, lista, interactiva, modelo.giro]);
+  }, [escena, lista, modelo.giro]);
 
   return (
     <div
       ref={caja}
-      role={interactiva ? 'group' : undefined}
-      aria-label={interactiva ? `${descripcion}. Escultura en 3D: arrastra o usa las flechas para girarla` : undefined}
-      aria-hidden={interactiva ? undefined : true}
-      tabIndex={interactiva ? 0 : undefined}
+      role="group"
+      aria-label={`${descripcion}. Escultura en 3D: arrastra o usa las flechas para girarla`}
+      tabIndex={0}
       style={{
         position: 'relative',
         width: w,
         height: h,
         marginLeft: (ancho - w) / 2,
-        touchAction: interactiva ? 'none' : undefined,
-        cursor: interactiva ? 'grab' : undefined,
+        touchAction: 'none',
+        cursor: 'grab',
       }}
     >
       <img
@@ -176,9 +169,9 @@ export function Escultura({ modelo, ancho, alto, interactiva, descripcion }: Esc
         draggable={false}
         style={{
           ...LLENO,
-          top: interactiva ? 'auto' : 0,
-          bottom: 0,
-          height: interactiva ? `${100 / (1 + TECHO)}%` : '100%',
+          top: 'auto',
+          bottom: (h - h / cabe) / 2,
+          height: h / cabe / (1 + TECHO),
           objectFit: 'contain',
           objectPosition: '50% 100%',
           opacity: lista ? 0 : 1,

@@ -19,12 +19,13 @@ import { idDeGrupo } from '@/data/salas';
 import type { ObraCompleta } from '@/data/tipos';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { Escenario } from '@/features/ficha/escenario';
+import { bultoDe, modeloDe } from '@/features/escultura/modelos';
 import { HojaFicha } from '@/features/ficha/hoja';
 import { ObrasEnFila } from '@/features/ficha/obras-en-fila';
 import { Apartado, ficha, SaberMas } from '@/features/ficha/partes';
 import { Corazon } from '@/features/personal/corazon';
 import { Boton } from '@/ui/boton';
-import { IconoColeccion, IconoCompartir, IconoHecho } from '@/ui/iconos';
+import { Icono3D, IconoColeccion, IconoCompartir, IconoHecho } from '@/ui/iconos';
 import { Placa } from '@/ui/placa';
 import { color, mayuscula } from '@/ui/tema';
 
@@ -34,8 +35,14 @@ const enumerar = (partes: string[]) => (partes.length < 2 ? partes.join('') : `$
 function Acciones({ obra }: { obra: ObraCompleta }) {
   const router = useRouter();
   const guardada = useEnMiColeccion(obra.id);
+  const tiene3D = !!(bultoDe(obra.id) || modeloDe(obra.id));
   return (
     <View style={[ficha.enlaces, { marginTop: 16 }]}>
+      {tiene3D && (
+        <View style={estilos.en3D}>
+          <Boton texto="Ver en 3D" icono={Icono3D} principal alPulsar={() => router.push({ pathname: '/en-3d/[id]', params: { id: obra.id } })} />
+        </View>
+      )}
       <Boton
         texto={guardada ? 'En mi colección' : 'Añadir a mi colección'}
         icono={guardada ? IconoHecho : IconoColeccion}
@@ -179,6 +186,7 @@ export default function FichaObra() {
 }
 
 const estilos = StyleSheet.create({
+  en3D: { width: '100%', alignItems: 'center', marginBottom: 4 },
   autor: { alignSelf: 'center', textDecorationLine: 'underline', textDecorationColor: color.bruma },
   enlace: { alignSelf: 'center', textDecorationLine: 'underline' },
 });
