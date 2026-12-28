@@ -56,11 +56,13 @@ cpSync(`${dist}index.html`, `${dist}404.html`);
 const archivos = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile())
   .map((f) => `${f.parentPath.slice(dist.length).replaceAll('\\', '/')}/${f.name}`.replace(/^\/*/, '/'));
+// La librería 3D pesa y casi nadie la necesita al instalar: se guarda la primera vez que se ve una escultura que la usa.
+const EN_3D = /\/escena-.*\.js$|\/modelos\//;
 // Lo imprescindible se guarda al instalar. Las fotos, según se van viendo. La música siempre se pide a la red.
 const armazon = archivos
-  .filter((f) => /\.(js|ttf)$/.test(f) && f !== '/sin-conexion.js')
+  .filter((f) => /\.(js|ttf)$/.test(f) && f !== '/sin-conexion.js' && !EN_3D.test(f))
   .concat(archivos.filter((f) => f.includes('/ambiente/')));
-const fotos = archivos.filter((f) => /\/assets\/.*\.(jpg|png)$/.test(f) && !armazon.includes(f));
+const fotos = archivos.filter((f) => (/\/assets\/.*\.(jpg|png)$/.test(f) || EN_3D.test(f)) && !armazon.includes(f));
 const version = createHash('sha256').update(pagina).update(archivos.join()).digest('hex').slice(0, 12);
 
 writeFileSync(
