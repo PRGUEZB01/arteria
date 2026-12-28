@@ -60,9 +60,12 @@ export function pintar(lienzo: HTMLCanvasElement, escena: Scene, camara: Camera,
   else lentos = performance.now() - desde > 40 ? lentos + 1 : 0;
 }
 
+/** Con más puntos, el motor ocupa demasiada memoria en un móvil. */
+const TOPE = 1.7e6;
+
 /** Pone el lienzo a la nitidez de la pantalla. */
 export function ajustar(lienzo: HTMLCanvasElement, ancho: number, alto: number) {
-  const n = Math.min(2.5, window.devicePixelRatio || 1);
+  const n = Math.min(2.5, window.devicePixelRatio || 1, Math.sqrt(TOPE / (ancho * alto)));
   const [w, h] = [Math.round(ancho * n), Math.round(alto * n)];
   if (lienzo.width !== w || lienzo.height !== h) [lienzo.width, lienzo.height] = [w, h];
 }

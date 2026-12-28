@@ -18,7 +18,7 @@ import { AMBITO, Capa, Recorrido } from '@/ui/recorrido';
 import { color, letra } from '@/ui/tema';
 
 import { Columnas, ParedFondo, Polvo, Tarima } from './ambiente';
-import { colocar } from './medidas';
+import { alturas, ANCHO_TRAMO, colocar } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
 import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
 
@@ -54,7 +54,7 @@ interface PaginaProps {
 /** Una parada del recorrido: gira y se aleja al salir, y su foco se enciende al llegar. */
 const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, alAbrir }: PaginaProps) {
   const { obra } = estancia;
-  const sitio = obra && colocar(obra, { ancho: Math.min(vista, 820), alto, altoPared, lateral });
+  const sitio = obra && colocar(obra, { ancho: Math.min(vista, ANCHO_TRAMO), alto, altoPared, lateral });
   const encendida = (luz: ReactNode, style: ViewStyle, clave: string) => (
     <Capa
       key={clave}
@@ -119,17 +119,14 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
   const x = useSharedValue(0);
 
   const { ancho: vista, alto } = hueco;
-  const techo = margen.top + (alto < 480 ? 34 : 58);
-  const altoSuelo = Math.round(Math.min(210, Math.max(84, alto * 0.21)));
-  const altoSala = alto - techo;
-  const altoPared = altoSala - altoSuelo;
+  const { techo, altoSuelo, altoSala, altoPared } = alturas(alto, margen.top);
   const ultimo = estancias.length - 1;
   const lateral = tieneVentanas(sala) ? PARA_VENTANA : 0;
   const obras = estancias.flatMap((e) => e.obra ?? []);
   const ventanas =
     lateral && alto > 0
       ? medirVentanas(
-          obras.map((obra) => colocar(obra, { ancho: Math.min(vista, 820), alto: altoSala, altoPared, lateral })),
+          obras.map((obra) => colocar(obra, { ancho: Math.min(vista, ANCHO_TRAMO), alto: altoSala, altoPared, lateral })),
           vista,
           altoPared,
         )

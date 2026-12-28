@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { PixelRatio, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue, useReducedMotion } from 'react-native-reanimated';
 
 import { MOTAS } from '@/ui/ambiental';
@@ -78,7 +78,7 @@ export function Tarima({ x, ancho, alto, largoSala, techo }: Plano & { techo?: b
         ]}
       >
         {techo ? (
-          <Repetida fuente={require('@/assets/ambiente/techo.webp')} ancho={TARIMA} alto={132} style={[StyleSheet.absoluteFill, estilos.desdeAbajo]} />
+          <Repetida fuente={require('@/assets/ambiente/techo.webp')} ancho={TARIMA} alto={144} style={[StyleSheet.absoluteFill, estilos.desdeAbajo]} />
         ) : (
           <Repetida fuente={require('@/assets/ambiente/suelo.webp')} ancho={TARIMA} alto={256} style={StyleSheet.absoluteFill} />
         )}
@@ -97,7 +97,10 @@ const APLIQUE = { ancho: 132, alto: 170, platillo: 62, brazo: 42 };
 const LLAMA = 66;
 
 /** Columna de nogal con capitel dorado y un aplique de dos velas. Está quieta: solo se mueve el fuego. */
-function Columna({ izquierda, h, n }: { izquierda: number; h: number; n: number }) {
+function Columna({ izquierda, h: alto, n }: { izquierda: number; h: number; n: number }) {
+  // Las piezas encajan justas, en puntos enteros de la pantalla: si se pisan o dejan hueco, se ve una raya en la unión.
+  const justo = PixelRatio.roundToNearestPixel;
+  const h = justo(alto);
   // Altura del platillo donde se apoyan las velas.
   const y = Math.round(h * 0.43);
   const { ancho, capitel, basa, reflejo, luz } = COLUMNA;
@@ -108,9 +111,9 @@ function Columna({ izquierda, h, n }: { izquierda: number; h: number; n: number 
   );
   return (
     <View style={[{ position: 'absolute', left: Math.round(izquierda - ancho / 2), top: 0, width: ancho, height: h + reflejo }, SUELTA]}>
-      {pieza(require('@/assets/ambiente/columna-fuste.webp'), { top: capitel - 1, bottom: basa + reflejo - 1 })}
-      {pieza(require('@/assets/ambiente/columna-capitel.webp'), { top: 0, height: capitel })}
-      {pieza(require('@/assets/ambiente/columna-basa.webp'), { bottom: 0, height: basa + reflejo })}
+      {pieza(require('@/assets/ambiente/columna-fuste.webp'), { top: justo(capitel), height: h + reflejo - justo(capitel) - justo(basa + reflejo) })}
+      {pieza(require('@/assets/ambiente/columna-capitel.webp'), { top: 0, height: justo(capitel) })}
+      {pieza(require('@/assets/ambiente/columna-basa.webp'), { top: h + reflejo - justo(basa + reflejo), height: justo(basa + reflejo) })}
       {/* Lo que las velas alumbran en la madera, sin salirse del fuste. */}
       <View style={{ position: 'absolute', left: 0, width: ancho, top: capitel - 22, bottom: basa + reflejo - 38, overflow: 'hidden' }}>
         {pieza(require('@/assets/ambiente/columna-luz.webp'), { top: y - LLAMA - luz / 2 - capitel + 22, height: luz })}

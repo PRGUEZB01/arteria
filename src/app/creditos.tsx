@@ -69,7 +69,8 @@ export default function Creditos() {
             )}
           </View>
           <Text style={personalEstilos.nota}>
-            Las fotos se ven enteras, a menor tamaño que las originales. En la música, salvo en El Archiduque, se ha igualado el volumen.
+            Las fotos se ven enteras, a menor tamaño que las originales. En la sala, las esculturas se muestran sin el fondo de la foto, y esos
+            recortes tienen la misma licencia que ella. En la música, salvo en El Archiduque, se ha igualado el volumen.
           </Text>
         </View>
       )}

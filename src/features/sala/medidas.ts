@@ -1,6 +1,6 @@
 import type { ObraCompleta } from '@/data/tipos';
 import { bultoDe } from '@/features/escultura/modelos';
-import { PROPORCION_PEANA } from '@/features/escultura/reparto';
+import { altoDe, holgura, PROPORCION_PEANA } from '@/features/escultura/reparto';
 
 export interface Tramo {
   ancho: number;
@@ -48,6 +48,16 @@ const encajar = (proporcion: number, maxAncho: number, maxAlto: number) => {
   return { ancho: Math.round(ancho), alto: Math.round(ancho / proporcion) };
 };
 
+/** Cómo se reparte el alto de la pantalla entre techo, pared y suelo. */
+export function alturas(alto: number, margenArriba: number) {
+  const techo = margenArriba + (alto < 480 ? 34 : 58);
+  const altoSuelo = Math.round(Math.min(210, Math.max(84, alto * 0.21)));
+  return { techo, altoSuelo, altoSala: alto - techo, altoPared: alto - techo - altoSuelo };
+}
+
+/** Lo más ancho que se cuenta para exponer una obra. */
+export const ANCHO_TRAMO = 820;
+
 /** Decide el tamaño y la altura a la que se expone cada obra. */
 export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 0 }: Tramo): Colocacion {
   const proporcion = obra.derechos.ancho / obra.derechos.alto;
@@ -65,15 +75,15 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
     // Sin marco, la escultura se queda con todo el sitio que hay entre el foco y su pedestal, que siempre es algo más ancho que ella.
     const pie = altoPared + (alto - altoPared) * (alLado ? 0.2 : 0.44);
     const libre = pie - (alLado ? 36 : 64);
-    // Las anchas ocupan más pared, y su pedestal sobresale menos: si no, en el móvil saldrían pequeñas.
-    const [cabe, vuelo] = bulto.proporcion > 0.75 ? [0.86, 1.14] : [0.76, 1.22];
-    const maxAncho = Math.min(ancho * cabe, 520);
+    const { cabe, vuelo, tope } = holgura(bulto.proporcion);
+    const maxAncho = alLado ? Math.min(ancho - 392, libre * 0.68) : Math.min(ancho * cabe, tope);
     const q = bulto.proporcion * vuelo * PROPORCION_PEANA;
     const ideal = Math.min((libre * q) / (1 + q), maxAncho * vuelo * PROPORCION_PEANA);
-    const altoPedestal = Math.round(Math.min((ancho - 8) * PROPORCION_PEANA, alLado ? 60 : Math.max(150, ideal)));
-    const foto = encajar(bulto.proporcion, alLado ? ancho - 392 : maxAncho, libre - altoPedestal);
-    const arriba = pie - altoPedestal - foto.alto;
+    const altoPedestal = Math.round(Math.min((ancho - 8) * PROPORCION_PEANA, Math.max(alLado ? 60 : 150, ideal)));
     const pedestal = { ancho: Math.round(altoPedestal / PROPORCION_PEANA), alto: altoPedestal };
+    const figura = encajar(bulto.proporcion, maxAncho, libre - altoPedestal);
+    const foto = { ancho: figura.ancho, alto: altoDe(bulto, figura.ancho, pedestal.ancho) };
+    const arriba = pie - altoPedestal - foto.alto;
     return {
       escultura: true,
       grosor: 0,

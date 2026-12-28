@@ -1,10 +1,8 @@
 import { Image } from 'expo-image';
 import { type ComponentRef, useEffect, useRef, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { GestureDetector, usePinchGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
-
-import { scheduleOnRN } from 'react-native-worklets';
 
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { IconoMas, IconoMenos } from '@/ui/iconos';
@@ -18,16 +16,17 @@ const limitar = (v: number, tope: number) => {
 };
 
 interface Props {
-  /** Se llama al arrastrar la foto hacia abajo sin ampliar. */
-  alCerrar: () => void;
   fuente: number;
   miniatura: number;
   proporcion: number;
   descripcion: string;
 }
 
-/** Imagen que se amplía con dos dedos, doble toque, rueda del ratón o botones. */
-export function ImagenAmpliable({ alCerrar, fuente, miniatura, proporcion, descripcion }: Props) {
+/**
+ * Foto fija que se amplía con dos dedos, doble toque, rueda del ratón o botones. No se puede arrastrar: se queda siempre en su
+ * sitio, y para ver otra zona se amplía sobre ella.
+ */
+export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion }: Props) {
   const caja = useRef<ComponentRef<typeof View>>(null);
   const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
   const sinMovimiento = useReducedMotion();
@@ -59,24 +58,6 @@ export function ImagenAmpliable({ alCerrar, fuente, miniatura, proporcion, descr
       ampliar(escala.get() * e.scaleChange, e.focalX - hueco.ancho / 2, e.focalY - hueco.alto / 2, false);
     },
   });
-  const arrastre = usePanGesture({
-    onUpdate: (e) => {
-      'worklet';
-      const s = escala.get();
-      if (s < 1.02) {
-        y.set(Math.max(0, e.translationY) * 0.7);
-        return;
-      }
-      x.set(limitar(x.get() + e.changeX, Math.max(0, (ancho * s - hueco.ancho) / 2)));
-      y.set(limitar(y.get() + e.changeY, Math.max(0, (alto * s - hueco.alto) / 2)));
-    },
-    onDeactivate: (e) => {
-      'worklet';
-      if (escala.get() >= 1.02) return;
-      if (e.translationY > 110 || e.velocityY > 900) scheduleOnRN(alCerrar);
-      else y.set(withTiming(0, { duration: 200 }));
-    },
-  });
   const dobleToque = useTapGesture({
     numberOfTaps: 2,
     onActivate: (e) => {
@@ -84,7 +65,7 @@ export function ImagenAmpliable({ alCerrar, fuente, miniatura, proporcion, descr
       ampliar(escala.get() > 1.05 ? 1 : 2.6, e.x - hueco.ancho / 2, e.y - hueco.alto / 2, true);
     },
   });
-  const gestos = useSimultaneousGestures(pellizco, arrastre, dobleToque);
+  const gestos = useSimultaneousGestures(pellizco, dobleToque);
 
   // La rueda del ratón solo existe en el navegador.
   const conRueda = useRef(ampliar);
@@ -97,12 +78,7 @@ export function ImagenAmpliable({ alCerrar, fuente, miniatura, proporcion, descr
     const rueda = (e: WheelEvent) => {
       e.preventDefault();
       const r = nodo!.getBoundingClientRect();
-      conRueda.current(
-        escala.get() * Math.exp(-e.deltaY * 0.0016),
-        e.clientX - r.left - r.width / 2,
-        e.clientY - r.top - r.height / 2,
-        false,
-      );
+      conRueda.current(escala.get() * Math.exp(-e.deltaY * 0.0016), e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2, false);
     };
     nodo?.addEventListener('wheel', rueda, { passive: false });
     return () => nodo?.removeEventListener('wheel', rueda);
@@ -119,7 +95,8 @@ export function ImagenAmpliable({ alCerrar, fuente, miniatura, proporcion, descr
           ref={caja}
           collapsable={false}
           style={estilos.caja}
-          onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
+          onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}
+        >
           <Animated.View style={[estilos.foto, { width: ancho, height: alto }, estilo]}>
             <Image
               source={fuente}
@@ -149,6 +126,13 @@ const estilos = StyleSheet.create({
   zona: { flex: 1 },
   // Los gestos los recibe la caja; así el navegador no intenta arrastrar la foto.
   foto: { pointerEvents: 'none' },
-  caja: { flex: 1, overflow: 'hidden', cursor: 'auto', alignItems: 'center', justifyContent: 'center', backgroundColor: '#070d18' },
+  caja: {
+    flex: 1,
+    overflow: 'hidden',
+    ...(Platform.OS === 'web' ? ({ touchAction: 'none', overscrollBehavior: 'contain' } as ViewStyle) : null),
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#070d18',
+  },
   botones: { position: 'absolute', right: 10, bottom: 10, gap: 8 },
 });

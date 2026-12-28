@@ -144,7 +144,11 @@ function useAvisoDelNavegador(lista: AnimatedRef<Animated.ScrollView>, total: nu
     const caja = (lista.current as unknown as { getScrollableNode?: () => HTMLElement } | null)?.getScrollableNode?.();
     const huecos = [...(caja?.firstElementChild?.children ?? [])];
     const vigia = new IntersectionObserver(
-      (cambios) => cambios.forEach((c) => c.isIntersecting && c.intersectionRatio > 0.5 && ultimo.current(huecos.indexOf(c.target))),
+      (cambios) => {
+        // Al girar el móvil, la lista se ensancha un instante antes que las obras y se ven dos a la vez: ese aviso no cuenta.
+        if (!caja || Math.abs(caja.clientWidth - vista) > 1) return;
+        cambios.forEach((c) => c.isIntersecting && c.intersectionRatio > 0.5 && ultimo.current(huecos.indexOf(c.target)));
+      },
       { root: caja, threshold: [0.51] },
     );
     huecos.forEach((h) => vigia.observe(h));

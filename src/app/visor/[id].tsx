@@ -59,7 +59,6 @@ export default function Visor() {
               <EsculturaGirable modelo={modelo} descripcion={`${vista.pieza.titulo}, ${vista.autor}`} />
             ) : (
               <ImagenAmpliable
-                alCerrar={cerrar}
                 fuente={vista.pieza.fuente}
                 miniatura={vista.pieza.miniatura}
                 proporcion={vista.pieza.proporcion}

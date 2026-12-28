@@ -227,21 +227,39 @@ const FIGURA_F = /* glsl */ `
   }
 `;
 
+let compilado = false;
 let guardado: { cuerpo: BufferGeometry; tapa: BufferGeometry } | null = null;
 const cargador = new TextureLoader();
-async function cargar(uri: string) {
+async function pedir(uri: string) {
   const t: Texture = await cargador.loadAsync(uri);
   t.colorSpace = SRGBColorSpace;
   t.anisotropy = 8;
   return t;
 }
 
-interface Dibujos {
+/** Cada dibujo se carga una vez y lo comparten todas las obras que lo usan. La última en irse lo suelta. */
+const enUso = new Map<string, { textura: Promise<Texture>; usos: number }>();
+function cargar(uri: string) {
+  const u = enUso.get(uri) ?? { textura: pedir(uri), usos: 0 };
+  u.usos++;
+  enUso.set(uri, u);
+  u.textura.catch(() => enUso.delete(uri));
+  return u.textura;
+}
+function descargar(uri: string) {
+  const u = enUso.get(uri);
+  if (!u || --u.usos > 0) return;
+  enUso.delete(uri);
+  u.textura.then((t) => t.dispose()).catch(() => {});
+}
+
+export interface Dibujos {
   figura: string;
   madera: string;
   piedra: string;
   base: Bulto['base'];
   vista: Bulto['vista'];
+  corrida: number;
   /** Para sacar la imagen fija del pedestal. */
   sinFigura?: boolean;
 }
@@ -311,12 +329,14 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
     sala.add(m);
   });
   talla.material.depthTest = false;
-  let suelta = 1;
+  let medida = { ancho: 1, alto: 1 };
   const camara = new PerspectiveCamera();
   camara.matrixAutoUpdate = false;
-  if (dibujos.sinFigura) pared.visible = talla.visible = false;
+  if (dibujos.sinFigura) talla.visible = false;
   let r: Reparto = { ancho: 1, alto: 1, pie: 0, pedestal: W, escultura: 1 };
-  await motor.compileAsync(sala, camara);
+  // La primera vez se preparan los programas; luego ya están hechos y esperar solo retrasaría.
+  if (!compilado) await motor.compileAsync(sala, camara);
+  compilado = true;
 
   return {
     medir(nuevo) {
@@ -325,12 +345,8 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
       const k = r.pedestal / W;
       const alto = ((r.escultura / k - SUBE) * (OJO + APOYO)) / OJO;
       const ancho = (alto * hoja.width) / hoja.height;
-      comun.sitio.value = [0, -APOYO, ancho, alto];
-      bulto.value = ancho * 0.16;
-      // Lo abombado queda más cerca y se vería mayor: se compensa.
-      const menos = 1 - (bulto.value * 0.3) / (OJO + APOYO);
-      talla.scale.set(ancho * menos, alto * menos, 1);
-      suelta = alto * menos;
+      comun.sitio.value = [ancho * dibujos.corrida, -APOYO, ancho, alto];
+      medida = { ancho, alto };
       hornear();
     },
     pintar(giro, vista, alPasar = false) {
@@ -352,7 +368,11 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
       camara.matrixWorldAutoUpdate = false;
       // La figura mira casi del todo a quien pasa: así no se ve plana, y lo que le falta por girar le da relieve.
       const mira = Math.atan2(ex, ez + APOYO) * 0.8;
-      talla.position.set(0, suelta / 2, -APOYO);
+      // De frente es la foto tal cual, idéntica a la imagen fija. Al girar se abomba un poco; lo abombado queda más cerca y se compensa.
+      bulto.value = medida.ancho * 0.16 * Math.min(1, Math.abs(giro) * 5);
+      const menos = 1 - (bulto.value * 0.3) / (OJO + APOYO);
+      talla.scale.set(medida.ancho * menos, medida.alto * menos, 1);
+      talla.position.set(medida.ancho * dibujos.corrida, (medida.alto * menos) / 2, -APOYO);
       talla.rotation.y = mira;
       pintar(lienzo, sala, camara, {
         alPasar,
@@ -362,7 +382,8 @@ export async function montarPeana(lienzo: HTMLCanvasElement, dibujos: Dibujos): 
       });
     },
     soltar() {
-      for (const t of [figura, madera, piedra, enPared, enMesa]) t.dispose();
+      for (const uri of [dibujos.figura, dibujos.madera, dibujos.piedra]) descargar(uri);
+      for (const t of [enPared, enMesa]) t.dispose();
       for (const m of [pared, suelo, talla, horno]) m.geometry.dispose();
       for (const m of [pared, suelo, caja, mesa, talla, horno]) m.material.dispose();
       salir();

@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useRef, useState } from 'react';
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /** La lista de la sala en la que está una obra. */
 export const listaDe = (zona: HTMLElement | null) => zona?.closest<HTMLElement>('[style*="scroll-timeline"]') ?? null;
@@ -30,7 +30,8 @@ export function useDesvio(caja: RefObject<HTMLElement | null>, activo: boolean, 
     };
     const medir = new ResizeObserver(() => {
       vista = lista.clientWidth || vista;
-      mover();
+      // En su sitio ya está dibujada: repetirlo ahora solo retrasaría la entrada.
+      if (Math.abs(lista.scrollLeft / vista - pagina) > 0.001) mover();
     });
     medir.observe(lista);
     lista.addEventListener('scroll', mover, { passive: true });
@@ -49,13 +50,18 @@ interface Encargo<E> {
   repintar: (escena: E) => void;
   /** Espera a que la sala esté quieta. */
   sinPrisa: boolean;
+  /** Si ya se había preparado antes de entrar, sale en 3D desde el primer instante. */
+  hayPreparada?: () => boolean;
+  tomarPreparada?: () => { tela: HTMLCanvasElement; escena: E; dibujada: boolean } | null;
+  /** Cambia la imagen fija por el 3D de golpe, porque son idénticos. Sin esto, se funden. */
+  alCambiar?: (en3D: boolean) => void;
 }
 
 /** Enciende el 3D de una obra cuando está cerca y lo suelta al alejarse. */
 export function useLienzo<E extends { soltar: () => void }>(caja: RefObject<HTMLElement | null>, encargo: Encargo<E>) {
   const escena = useRef<E | null>(null);
   const ultimo = useRef(encargo);
-  const [cerca, setCerca] = useState(false);
+  const [cerca, setCerca] = useState(() => !!encargo.hayPreparada?.());
   const [lista, setLista] = useState(false);
   const { sinPrisa } = encargo;
   useEffect(() => {
@@ -70,26 +76,39 @@ export function useLienzo<E extends { soltar: () => void }>(caja: RefObject<HTML
     return () => vigia.disconnect();
   }, [caja]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const zona = caja.current;
     if (!cerca || !zona) return;
+    const preparada = ultimo.current.tomarPreparada?.();
     let vale = true;
     let encendida = false;
     let espera: ReturnType<typeof setTimeout>;
-    const tela = document.createElement('canvas');
-    Object.assign(tela.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '0', transition: 'opacity .25s' });
+    const tela = preparada?.tela ?? document.createElement('canvas');
+    const { alCambiar } = ultimo.current;
+    Object.assign(tela.style, {
+      position: 'absolute',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      opacity: '0',
+      transition: alCambiar ? 'none' : 'opacity .25s',
+    });
     zona.append(tela);
     const sala = listaDe(zona);
+    const mostrar = (e: E, dibujada = false) => {
+      escena.current = e;
+      if (!dibujada) ultimo.current.repintar(e);
+      tela.style.opacity = '1';
+      alCambiar?.(true);
+      setLista(true);
+    };
     const encender = async () => {
       encendida = true;
       quitar();
       try {
         const e = await ultimo.current.encender(tela);
         if (!vale) return e.soltar();
-        escena.current = e;
-        ultimo.current.repintar(e);
-        tela.style.opacity = '1';
-        setLista(true);
+        mostrar(e);
       } catch {
         // Sin gráfica 3D o sin conexión se queda la imagen fija.
       }
@@ -103,8 +122,11 @@ export function useLienzo<E extends { soltar: () => void }>(caja: RefObject<HTML
     // Al volver a la app, algunos móviles han borrado el dibujo.
     const repintar = () => escena.current && ultimo.current.repintar(escena.current);
     document.addEventListener('visibilitychange', repintar);
-    aplazar();
-    if (sinPrisa) sala?.addEventListener('scroll', aplazar, { passive: true });
+    if (preparada) mostrar(preparada.escena, preparada.dibujada);
+    else {
+      aplazar();
+      if (sinPrisa) sala?.addEventListener('scroll', aplazar, { passive: true });
+    }
     return () => {
       vale = false;
       clearTimeout(espera);
@@ -113,6 +135,7 @@ export function useLienzo<E extends { soltar: () => void }>(caja: RefObject<HTML
       escena.current?.soltar();
       escena.current = null;
       tela.remove();
+      alCambiar?.(false);
       setLista(false);
     };
   }, [caja, cerca, sinPrisa]);

@@ -3,7 +3,9 @@
 Usa la misma talla y el mismo oro que `scripts/marcos.py`, y pone las velas donde están de verdad para que la madera se
 encienda a su alrededor. Medidas en puntos de pantalla. Uso, desde la carpeta del proyecto: python3 scripts/sala.py"""
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter
+from scipy.spatial import cKDTree
 from PIL import Image
 from marcos import EBANO, ORO, RAMPA, bloque, flor, hoja, perfil, perla, rosca, ruido, suave, voluta
 
@@ -153,45 +155,96 @@ def tubo(x, y, puntos, g0, g1):
     return h
 
 
-def aplique(detalle=6):
-    x, y = lienzo(AW, AH, detalle); x = x - AW / 2; y = y - PLATO; ax = np.abs(x)     # y = 0 en el platillo.
-    H = np.zeros_like(x)
-    H = np.maximum(H, tubo(ax, y, [(3, 40), (12, 62), (39, 58), (42, 12)], 3.1, 2.3) + .30 * (tubo(ax, y, [(3, 40), (12, 62), (39, 58), (42, 12)], 3.1, 2.3) > 0))
-    H = np.maximum(H, voluta(ax / U, y / U, 20 / U, 41.5 / U, 8.6 / U, np.pi * .55, 1.55, 2.0 / U, -1) * .15 + .26 * (voluta(ax / U, y / U, 20 / U, 41.5 / U, 8.6 / U, np.pi * .55, 1.55, 2.0 / U, -1) > .02))
-    # Hoja que abraza el codo y otra bajo el platillo.
-    c, s = np.cos(-.62), np.sin(-.62); u, v = (ax - 25) * c + (y - 57.5) * s, -(ax - 25) * s + (y - 57.5) * c
-    h = hoja(u / U, v / U, 21 / U, 5.6 / U, 4, .18) * .20; H = np.where(h > .01, np.maximum(H, h + .40), H)
-    h = hoja((25 - y) / U, (ax - 42.6) / U, 15 / U, 4.6 / U, 3) * .16; H = np.where(h > .01, np.maximum(H, h + .36), H)
-    # Escudo del centro: cartela con hoja arriba, hoja abajo y botón.
-    r = np.hypot(x / 11.5, (y - 36) / 21); esc = np.sqrt(np.clip(1 - r ** 2.6, 0, 1)); H = np.where(r < 1, np.maximum(H, .34 + esc * .20), H)
-    aro = np.sqrt(np.clip(1 - ((r - .80) / .13) ** 2, 0, 1)); H = np.where((r > .66) & (r < .94), np.maximum(H, .50 + aro * .09), H)
-    for sentido, y0, largo in ((-1, 25, 27), (1, 47, 29)):
-        h = hoja((y - y0) * sentido / U, x / U, largo / U, 8.4 / U, 4) * .30; H = np.where(h > .01, np.maximum(H, h + .44), H)
-    H = np.where(np.hypot(x, y - 36) < 6.4, .62 + perla(x, y - 36, 6.4) * .20, H)
-    fl = flor(x / U, (y - 36) / U, 6.0 / U, 8, .34); H = np.where(fl > .04, np.maximum(H, .62 + fl * .22), H)
-    # Platillo y casquillo, torneados.
-    w = ax - BRAZO; ay = y
-    torno = perfil(ay, [(-1.5, 12.8), (.4, 13.3), (1.2, 12.8), (2.6, 9.4), (4.0, 5.6), (5.0, 3.6), (6.0, 3.4), (7.2, 5.0), (8.6, 5.0), (9.8, 3.2), (12, 2.6), (13.5, 0)])
-    m = (ay >= -.2) & (ay < 13.4) & (np.abs(w) < torno); H = np.where(m, np.sqrt(np.clip(torno ** 2 - w * w, 0, None)) / U + .30, H)
-    luz, chispa, _ = luz_de(H, 1 / detalle / U, [((-.12, -.72, .68), .80), ((-.7, -.1, .6), .22), ((.7, -.1, .6), .22)], 1.0, 1.25)
-    cerca = np.exp(-(np.hypot(w, (y + 20) * .8) / 34) ** 2)                              # Más oro cuanto más cerca de la llama.
-    v = np.clip((luz + chispa) * (1.22 + .55 * cerca) * (1 + .03 * ruido(H.shape, 1.6 * detalle, 6)), 0, 1)
-    rgb = RAMPA(v, ORO); a = gaussian_filter((H > .012).astype(float), .8)
+class Bronce:
+    """Piezas de metal con volumen de verdad: guarda, en cada punto, la más cercana y hacia dónde mira su superficie."""
+    def __init__(self, x, y):
+        self.x, self.y = x, y; self.z = np.full(x.shape, -99.0); self.n = np.zeros(x.shape + (3,)); self.n[..., 2] = 1
+
+    def pon(self, donde, z, nx, ny, nz):
+        m = donde & (z > self.z); self.z[m] = z[m]; q = np.sqrt(nx ** 2 + ny ** 2 + nz ** 2) + 1e-9
+        for k, v in enumerate((nx, ny, nz)): self.n[..., k][m] = (v / q)[m]
+
+    def torno(self, cx, nodos, z0=0.0, gajos=0, hondo=0.0, tramo=(0, 0)):
+        """Pieza torneada de eje vertical. Con `gajos`, lleva estrías en ese tramo."""
+        ys, rs = np.array(nodos, float).T; f = PchipInterpolator(ys, rs); y = np.clip(self.y, ys[0], ys[-1]); r = np.maximum(f(y), 0); dr = f.derivative()(y)
+        dx = self.x - cx; m = (self.y >= ys[0]) & (self.y <= ys[-1]) & (np.abs(dx) < r); z = np.sqrt(np.clip(r * r - dx * dx, 0, None)); t = np.arcsin(np.clip(dx / np.maximum(r, 1e-6), -1, 1)); giro = 0
+        if gajos: giro = hondo * np.sin(gajos * t) * suave(tramo[0], tramo[0] + 3, self.y) * (1 - suave(tramo[1] - 3, tramo[1], self.y))
+        self.pon(m, z + z0, np.sin(t) + giro * np.cos(t), -np.clip(dr, -4, 4), np.cos(t) - giro * np.sin(t))
+
+    def tubo(self, puntos, radios, z0=0.0, sube=0.0):
+        """Tubo que sigue una curva y se afina. `sube`: cuánto se separa de la pared hasta el final."""
+        q = np.asarray(puntos); d, i = cKDTree(q).query(np.stack([self.x.ravel(), self.y.ravel()], 1), distance_upper_bound=radios.max() + 1); d, i = d.reshape(self.x.shape), i.reshape(self.x.shape)
+        ok = np.isfinite(d); i = np.where(ok, i, 0); r = radios[i]; m = ok & (d < r); z = np.sqrt(np.clip(r * r - np.where(ok, d, 0) ** 2, 0, None))
+        self.pon(m, z + z0 + sube * i / len(q), self.x - q[i, 0], self.y - q[i, 1], z)
+
+
+def bezier(p, n=2400):
+    t = np.linspace(0, 1, n)[:, None]; p = np.array(p, float); return (1 - t) ** 3 * p[0] + 3 * (1 - t) ** 2 * t * p[1] + 3 * (1 - t) * t * t * p[2] + t ** 3 * p[3]
+
+
+def pulir(n, llamas=None, x=None, y=None, fuerza=1.0):
+    """Oro pulido: lo que se ve en él es la sala reflejada. `n`: normales con la y hacia abajo. Devuelve color de pantalla."""
+    R = np.dstack([2 * n[..., 2] * n[..., 0], -2 * n[..., 2] * n[..., 1], 2 * n[..., 2] ** 2 - 1]); alto = R[..., 1]
+    foco = np.array([-.16, .80, .58]); foco /= np.linalg.norm(foco); c = R @ foco
+    sala = .10 + .52 * suave(-.05, .95, alto) + .16 * suave(.1, 1, -alto); sala = sala * (1 - .50 * np.exp(-((alto + .06) / .18) ** 2))
+    luz = sala + 1.55 * np.exp((c - 1) / .055) + .42 * np.exp((c - 1) / .30) + .16 * suave(.2, 1, R[..., 2])
+    color = np.array([1.0, .555, .115]) * (luz * fuerza * 1.2)[..., None] + np.array([.55, .50, .36]) * (np.exp((c - 1) / .035) * fuerza)[..., None]
+    for lx, ly in llamas or ():
+        d = np.dstack([lx - x, -(ly - y), np.full_like(x, 9.0)]); lejos = np.linalg.norm(d, axis=2); c = (R * d).sum(2) / lejos
+        color = color + np.array([1.0, .47, .10]) * ((.95 * np.exp((c - 1) / .10) + .30 * np.clip(c, 0, 1)) * np.exp(-lejos / 46))[..., None]
+    borde = (1 - np.clip(n[..., 2], 0, 1)) ** 4; color = color + borde[..., None] * np.array([.10, .085, .06])
+    color = color / (1 + .30 * color); return np.clip(color, 0, 1) ** (1 / 2.05)
+
+
+def aplique(detalle=8):
+    """Aplique de bronce dorado: un balaustre torneado, dos brazos en curva con su voluta y los platillos de las velas."""
+    x, y = lienzo(AW, AH, detalle); x = x - AW / 2; y = y - PLATO; ax = np.abs(x); b = Bronce(ax, y)      # y = 0 en el platillo; se talla media pieza.
+    # Rosetón que lo sujeta a la columna.
+    for r0, r1, h in ((0, 14.6, 1.0), (11.2, 13.6, 2.6), (0, 9.6, 2.2)):
+        d = np.hypot(ax, y - 55); medio, w = (r0 + r1) / 2, (r1 - r0) / 2
+        if r0: q = np.clip(1 - ((d - medio) / w) ** 2, 0, 1); b.pon(np.abs(d - medio) < w, h + w * np.sqrt(q), ax / d * (d - medio), (y - 55) / d * (d - medio), w * np.sqrt(q))
+        else: k = suave(.72, 1, d / r1) * 1.2; b.pon(d < r1, np.full_like(ax, h), ax / np.maximum(d, 1e-6) * k, (y - 55) / np.maximum(d, 1e-6) * k, np.ones_like(ax))
+    a = np.arctan2(y - 55, ax); paso = np.pi / 15; q = (np.round(a / paso)) * paso; px, py = 12.4 * np.cos(q), 55 + 12.4 * np.sin(q); d = np.hypot(ax - px, y - py); z = np.sqrt(np.clip(1.25 ** 2 - d * d, 0, None)); b.pon(d < 1.25, z + 4.2, ax - px, y - py, z)
+    # Brazos: bajan, se abren y suben hasta el platillo; la voluta nace de ellos sin que se note la unión.
+    brazo = np.concatenate([bezier([(4, 60), (12, 79), (31, 82), (38.5, 61)]), bezier([(38.5, 61), (42.6, 49), (43.2, 34), (BRAZO, 15)])[1:]]); u = np.linspace(0, 1, len(brazo))
+    t = np.linspace(0, 1, 5000); ang = np.pi * .70 - t * 1.72 * 2 * np.pi; rad = 14.6 * (1 - t) ** 1.55 + .6; rizo = np.stack([21.8 + rad * np.cos(ang), 60.2 + rad * np.sin(ang)], 1)
+    b.tubo(rizo, 2.3 - 1.25 * t, 5, 1.0); d = np.hypot(ax - 21.8, y - 60.2); z = np.sqrt(np.clip(2.3 ** 2 - d * d, 0, None)); b.pon(d < 2.3, z + 6.6, ax - 21.8, y - 60.2, z)
+    zarcillo = bezier([(35.5, 68), (42, 74), (50, 71), (49.5, 64.5)]); b.tubo(zarcillo, np.linspace(1.9, .75, 2400), 7); d = np.hypot(ax - 49.3, y - 63.4); z = np.sqrt(np.clip(1.75 ** 2 - d * d, 0, None)); b.pon(d < 1.75, z + 8, ax - 49.3, y - 63.4, z)
+    b.tubo(brazo, 3.0 - .95 * suave(0, .9, u), 6, 6)
+    # Nudos del brazo y balaustre del centro.
+    b.torno(BRAZO + .75, [(26.4, 1.9), (27.4, 3.0), (28.4, 3.5), (29.4, 3.0), (30.4, 1.9)], 12)
+    b.torno(0, [(-1, 0), (.2, 1.5), (2, 2.3), (3.8, 1.5), (5, 1.0), (6.6, 1.5), (10, 4.0), (14.5, 5.7), (19, 4.9), (22, 2.9), (23, 2.7), (24, 4.3), (25.2, 4.9), (26.4, 4.3), (27.4, 2.8), (30, 2.9), (35, 6.6), (40, 8.7), (44, 8.2), (47, 6.0),
+                (48.4, 5.6), (49.4, 7.6), (50.8, 8.5), (52.2, 8.0), (54, 7.4), (57, 7.6), (60, 7.2), (62, 7.8), (63.4, 8.4), (64.8, 7.4), (66, 5.6), (68, 6.3), (72, 6.6), (80, 4.6), (87, 2.5), (89, 2.2), (90, 3.3), (91.2, 3.8), (92.4, 3.2), (93.4, 1.7),
+                (94.4, 1.6), (96.6, 3.0), (98.8, 3.1), (101, 1.8), (103.4, .5), (104.4, 0)], 9, 0)
+    for tramo, k, h in (((7, 22), 9, .42), ((29, 47), 11, .50), ((67, 88), 9, .55)):                       # Gallones y estrías.
+        m = (y > tramo[0]) & (y < tramo[1]) & (b.z > 9) & (ax < 9.2); r = np.maximum(np.hypot(ax, b.z - 9), 1e-3); t2 = np.arctan2(ax, b.z - 9); g = h * np.sin(2 * k * t2) * suave(tramo[0], tramo[0] + 4, y) * (1 - suave(tramo[1] - 4, tramo[1], y)) * m
+        b.n[..., 0] += g * np.cos(t2); b.n[..., 2] -= g * np.sin(t2) * .6
+    # Portavelas y platillo, torneados.
+    b.torno(BRAZO, [(2.6, 9.8), (3.6, 6.4), (4.6, 3.6), (5.4, 3.0), (6.2, 4.4), (7.2, 5.0), (8.2, 4.4), (9.0, 3.0), (10.2, 3.2), (12.2, 4.3), (14.4, 4.0), (16.4, 2.6), (17.4, 2.2), (18.0, 3.0), (18.8, 3.3), (19.6, 2.9), (20.4, 1.9)], 13)
+    b.torno(BRAZO, [(-1.0, 12.9), (-.3, 14.0), (.5, 14.1), (1.2, 13.2), (2.2, 11.0), (3.0, 8.8)], 13)
+    n = b.n / np.linalg.norm(b.n, axis=2, keepdims=True); n[..., 0] *= np.where(x < 0, -1, 1); z = b.z; hay = z > -50
+    rgb = pulir(n, [(-BRAZO, -26), (BRAZO, -26)], x, y)
+    # Unas piezas se hacen sombra a otras.
+    base = np.where(hay, z, 0); tapa = sum(k * np.clip(gaussian_filter(base, s * detalle) - base, 0, None) for s, k in ((.7, .20), (2.0, .10), (4.5, .035))); lado = np.clip(gaussian_filter(np.roll(base, int(2.4 * detalle), 0), 1.2 * detalle) - base - 1.5, 0, None) * .045
+    rgb = rgb * np.exp(-(tapa + lado) * .62)[..., None]; a = gaussian_filter(hay.astype(float), .9)
+    lleno = np.stack([gaussian_filter(rgb[..., k] * hay, 2.5) for k in range(3)], -1) / np.maximum(gaussian_filter(hay.astype(float), 2.5), 1e-3)[..., None]; rgb = np.where(hay[..., None], rgb, lleno)
     # Boca del platillo, vista un poco desde arriba, con la luz de la llama dentro.
-    e = np.hypot(w / 13.0, (y + .2) / 2.7); boca = np.clip((1 - e) * 9, 0, 1); dentro = np.hypot(w / 11.4, (y + .1) / 1.9)
-    tono = np.where(dentro[..., None] < 1, np.array([.98, .74, .36]) * (.60 + .40 * np.clip(1 - np.abs(w) / 12, 0, 1))[..., None], np.array([1, .90, .62]))
-    rgb = rgb * (1 - boca[..., None]) + tono * boca[..., None]; a = np.maximum(a, boca)
-    # Sombra sobre la madera.
-    desplazada = np.roll(a, (int(3.6 * detalle), 0), (0, 1)); sombra = gaussian_filter(desplazada, 1.7 * detalle) * .62 * np.clip((34 - ax) / 4, 0, 1)
+    w = ax - BRAZO; e = np.hypot(w / 13.9, (y + .7) / 2.6); boca = np.clip((1 - e) * 12, 0, 1); d = np.hypot(w / 12.2, (y + .55) / 1.75)
+    dentro = np.array([1.0, .80, .43]) * (.55 + .42 * np.exp(-(w / 7.5) ** 2) + .10 * suave(.4, 1, d) * (y > -.55))[..., None]; filo = np.array([1.0, .93, .70]) * (.80 + .20 * (y < -.7))[..., None]
+    tono = np.where(d[..., None] < 1, dentro, filo); rgb = rgb * (1 - boca[..., None]) + tono * boca[..., None]; a = np.maximum(a, boca)
+    # Sombra sobre la madera: una pegada al metal y otra más ancha.
+    cae = lambda dy, s: gaussian_filter(np.roll(a, int(dy * detalle), 0), s * detalle); sombra = np.clip(cae(2.2, 1.1) * .50 + cae(6.0, 3.6) * .46, 0, .82) * np.clip((33 - ax) / 6, 0, 1)
+    # Se desvanece antes de que acabe la imagen: si no, se ve el corte sobre la columna.
+    fila = np.arange(a.shape[0])[:, None] / detalle; sombra = sombra * np.clip((a.shape[0] / detalle - 1 - fila) / 11, 0, 1) * np.clip((fila - 1) / 8, 0, 1)
     al = np.maximum(a, sombra * (1 - a)); rgb = rgb * (a / np.maximum(al, 1e-3))[..., None]
     # Las dos velas, una reflejada, apoyadas en el platillo.
     cera = Image.open(D + 'cera.webp').convert('RGBA').resize((round(19 * detalle), round(48 * detalle)), Image.LANCZOS)
     for s in (-1, 1):
         c = np.asarray(cera if s < 0 else cera.transpose(Image.FLIP_LEFT_RIGHT)).astype(float) / 255; ch, cw = c.shape[:2]
-        x0 = round((AW / 2 + s * BRAZO - 9.5) * detalle); y0 = round((PLATO + .9 - 48) * detalle)
+        x0 = round((AW / 2 + s * BRAZO - 9.5) * detalle); y0 = round((PLATO + .5 - 48) * detalle)
         ca = c[..., 3:]; zona = (slice(y0, y0 + ch), slice(x0, x0 + cw))
         nuevo = ca[..., 0] + al[zona] * (1 - ca[..., 0]); rgb[zona] = (c[..., :3] * ca + rgb[zona] * (al[zona] * (1 - ca[..., 0]))[..., None]) / np.maximum(nuevo, 1e-3)[..., None]; al[zona] = nuevo
-    guardar('aplique.webp', rgb, al, detalle, 3, 92)
+    guardar('aplique.webp', rgb, al, detalle, 4, 92)
 
 
 # ---- Cornisa y rodapié: van con la pared, así que se repiten cada 160 puntos como ella
@@ -252,14 +305,27 @@ def parque(detalle=4, final=2):
     rgb = RAMPA(np.clip(luz * 1.12, 0, 1), NOGAL); guardar('suelo.webp', rgb, np.ones(luz.shape), detalle, final, 82)
 
 
-def casetones(detalle=4, final=2):
-    W, A, P, Q = 720, 132, 120, 66; x, y = lienzo(W, A, detalle); u, v = rosca(x - P / 2, P), rosca(y - Q / 2, Q)
-    d = np.minimum(P / 2 - np.abs(u), Q / 2 - np.abs(v)); h = perfil(d, [(0, .9), (7.5, .9), (8.5, .98), (10, .98), (10.8, .62), (13, .40), (13.6, .46), (15, .46), (15.6, .30), (19, .20)])
-    fl = flor(u / U, v / U, 13 / U, 8, .28); h = h + fl * .35; oro = ((d > 8.2) & (d < 10.3)) | ((d > 13.3) & (d < 15.2)) | (fl > .05)
-    luz, chispa, _ = luz_de(h, 1 / detalle / U, [((-.1, .62, .74), 1.0)]); k = np.clip(gaussian_filter(oro.astype(float), .8), 0, 1)[..., None]
-    veta = gaussian_filter(np.random.default_rng(30).standard_normal(h.shape), (.4 * detalle, 24 * detalle), mode='wrap'); veta /= veta.std()
-    rgb = RAMPA(np.clip(luz * .92 * (1 + .10 * np.clip(veta, -2, 2)) + chispa * .4, 0, 1), NOGAL) * (1 - k) + RAMPA(np.clip((luz + chispa) * 1.1, 0, 1), ORO) * k
-    guardar('techo.webp', rgb, np.ones(h.shape), detalle, final, 82)
+def casetones(detalle=6, final=3):
+    """Techo de nogal con casetones hondos: molduras finas, fondo lacado en el azul de la pared y rosetón dorado."""
+    W, A, P, Q = 720, 144, 90, 72; x, y = lienzo(W, A, detalle); u, v = rosca(x - P / 2, P), rosca(y - Q / 2, Q); d = np.minimum(P / 2 - np.abs(u), Q / 2 - np.abs(v))
+    h = perfil(d, [(0, 9), (4.6, 9), (5.2, 9.5), (6.4, 9.5), (7.0, 8.8), (8.4, 8.2), (10.4, 6.2), (12.0, 5.2), (12.6, 5.5), (13.6, 5.5), (14.2, 4.6), (15.6, 3.6), (17.0, 3.2), (17.6, 1.2), (19, 1.0)])
+    r, t = np.hypot(u, v), np.arctan2(v, u)
+    # Rosetón de dos vueltas de pétalos, y un botón en cada cruce de vigas.
+    def corona(R, k, giro, alto): borde = R * (.80 + .20 * np.abs(np.cos((t + giro) * k / 2)) ** .8); q = np.clip(1 - (r / borde) ** 3, 0, 1); return np.sqrt(q) * alto * (.55 + .45 * np.abs(np.cos((t + giro) * k / 2)) ** .7) * (r < borde)
+    flor2 = np.maximum(np.maximum(corona(12.6, 10, 0, 2.4), corona(8.0, 10, np.pi / 10, 3.7)), np.sqrt(np.clip(3.1 ** 2 - r * r, 0, None)) * 1.0 + 3.0 * (r < 3.1)); h = h + flor2
+    cu, cv = rosca(x, P), rosca(y, Q); rc = np.hypot(cu, cv); boton = np.sqrt(np.clip(1 - (rc / 3.4) ** 2, 0, 1)) * 2.6; h = h + boton
+    h = gaussian_filter(h, .22 * detalle, mode='wrap'); gx, gy = np.gradient(h, 1 / detalle, axis=1), np.gradient(h, 1 / detalle, axis=0); n = np.dstack([-gx, -gy, np.ones_like(h)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
+    # La luz llega de la pared del fondo, que es el borde de abajo del dibujo.
+    luces = (((-.10, .74, .66), .74), ((.45, .35, .8), .16), ((0, -.6, .7), .10)); difusa = sum(k * np.clip(n @ (np.array(l) / np.linalg.norm(l)), 0, 1) for l, k in luces)
+    ao = np.exp(-sum(k * np.clip(gaussian_filter(h, s * detalle, mode='wrap') - h, 0, None) for s, k in ((1.0, .26), (3.0, .16), (8.0, .07))))
+    azar = np.random.default_rng(30).standard_normal(h.shape); a1 = gaussian_filter(azar, (.5 * detalle, 34 * detalle), mode='wrap'); a2 = gaussian_filter(azar, (34 * detalle, .5 * detalle), mode='wrap'); veta = np.where(P / 2 - np.abs(u) < Q / 2 - np.abs(v), a2 / a2.std(), a1 / a1.std())
+    madera = RAMPA(np.clip((.07 + .60 * difusa) * ao * (1 + .055 * np.clip(veta, -2, 2)), 0, 1), NOGAL)
+    laca = np.array([.052, .118, .225]) * ((.45 + 1.0 * difusa) * ao * (1.10 - .30 * suave(6, 34, r)))[..., None]
+    m = n.copy(); m[..., 1] *= -1; metal = pulir(m, fuerza=.80) * (ao ** .7)[..., None]
+    capa = lambda c: np.clip(gaussian_filter(c.astype(float), .10 * detalle, mode='wrap'), 0, 1)[..., None]
+    k = capa(d > 17.4); rgb = madera * (1 - k) + laca * k
+    k = capa(((d > 5.0) & (d < 6.7)) | ((d > 12.3) & (d < 13.9)) | (flor2 > .15) | (boton > .15)); rgb = rgb * (1 - k) + metal * k
+    guardar('techo.webp', rgb, np.ones(h.shape), detalle, final, 86)
 
 
 if __name__ == '__main__':
