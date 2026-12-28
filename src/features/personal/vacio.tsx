@@ -10,7 +10,7 @@ import { color, letra } from '@/ui/tema';
 export function Vacio({ ancho, titulo, texto, children }: { ancho: number; titulo: string; texto: string; children: ReactNode }) {
   const w = Math.min(ancho * 0.62, 260);
   const h = Math.round(w * 0.78);
-  const y = 48;
+  const y = 66;
   return (
     <View style={{ alignItems: 'center' }}>
       <Foco x={ancho / 2} alto={h + 190} centroY={y + 18 + h / 2} anchoObra={w + 36} altoObra={h + 36} />
@@ -32,7 +32,7 @@ export function Vacio({ ancho, titulo, texto, children }: { ancho: number; titul
 
 const estilos = StyleSheet.create({
   lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.hoja },
-  titulo: { alignSelf: 'stretch', fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, letterSpacing: -0.6, color: color.cal, marginTop: 34 },
-  texto: { alignSelf: 'stretch', fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.bruma, marginTop: 6 },
-  botones: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', gap: 24, marginTop: 20 },
+  titulo: { alignSelf: 'stretch', fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, letterSpacing: -0.6, color: color.cal, marginTop: 34, textAlign: 'center' },
+  texto: { alignSelf: 'stretch', fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.bruma, marginTop: 6, textAlign: 'center' },
+  botones: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 24, marginTop: 20 },
 });

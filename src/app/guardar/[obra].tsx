@@ -67,7 +67,7 @@ const estilos = StyleSheet.create({
   sala: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56 },
   casilla: { width: 26, height: 26, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: color.bruma },
   puesta: { backgroundColor: color.luz, borderColor: color.luz },
-  nombre: { flex: 1, fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
-  cuenta: { fontFamily: letra.texto, fontSize: 16, color: color.bruma },
-  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.bruma },
+  nombre: { flex: 1, fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, color: color.bruma, textAlign: 'center' },
+  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.bruma, textAlign: 'center' },
 });

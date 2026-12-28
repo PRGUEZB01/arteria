@@ -26,7 +26,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
   };
   const detalle = `${obra.artista.nombre}${obra.fecha ? `, ${obra.fecha}` : ''}`;
   const etiqueta = `Ver de cerca: ${obra.titulo}, de ${obra.artista.nombre}`;
-  const leer = `${obra.titulo}. ${detalle}. Leer la ficha`;
+  const leer = `${obra.titulo}. ${detalle}. Leer ficha`;
   const ficha = { pathname: '/obra/[id]', params: { id: obra.id } } as const;
   const imagen = <Foto pieza={piezaDeObra(obra)} ancho={foto.ancho} alto={foto.alto} grande />;
 
@@ -52,7 +52,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
           </Pressable>
         </Link>
       ) : alLado ? null : (
-        <View style={[estilos.pie, { width: foto.ancho + GROSOR_MARCO * 2 }]}>
+        <View style={estilos.pie}>
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
               <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
@@ -75,8 +75,8 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
 
 const estilos = StyleSheet.create({
   centrado: { alignItems: 'center' },
-  pie: { alignItems: 'flex-start', marginTop: 16 },
-  lado: { position: 'absolute', left: '50%', alignItems: 'flex-start' },
+  pie: { marginTop: 14 },
+  lado: { position: 'absolute', left: '50%', alignItems: 'center' },
   vitrina: {
     borderWidth: 2,
     borderBottomWidth: 0,

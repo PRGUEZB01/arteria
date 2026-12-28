@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
@@ -21,6 +21,8 @@ const PILASTRA = 7;
 const AIRE = 5;
 const ANGULO = 58;
 const LEJANIA = 460;
+const SENO = Math.sin((ANGULO * Math.PI) / 180);
+const COSENO = Math.cos((ANGULO * Math.PI) / 180);
 
 export interface MedidasVentana {
   /** Espacio entre el borde de la sala y la obra más ancha. */
@@ -35,7 +37,6 @@ export interface MedidasVentana {
 /** Todas las ventanas de una sala son iguales, así que se miden con la obra que menos sitio deja. */
 export function medirVentanas(sitios: Colocacion[], vista: number, altoPared: number): MedidasVentana {
   const lado = Math.floor(Math.min(...sitios.map((s) => vista / 2 - s.ocupa)));
-  const rad = (ANGULO * Math.PI) / 180;
   if (lado >= DE_FRENTE) {
     const alto = Math.round(Math.min(altoPared * 0.7, lado * 0.62 * 2.3, 640));
     return { lado, ancho: Math.round(Math.min(lado * 0.62, alto / 2)), alto, arriba: Math.round(altoPared * 0.47 - alto / 2), pared: null };
@@ -43,14 +44,14 @@ export function medirVentanas(sitios: Colocacion[], vista: number, altoPared: nu
   // Se mete un poco bajo la pilastra para que no quede ninguna rendija.
   const visto = lado - AIRE - PILASTRA + 2;
   // Lo que tiene que medir la pared para que, girada, ocupe justo el hueco.
-  const ancho = (visto * LEJANIA) / (LEJANIA * Math.cos(rad) + visto * Math.sin(rad));
+  const ancho = (visto * LEJANIA) / (LEJANIA * COSENO + visto * SENO);
   const alto = Math.round(altoPared * (altoPared < 330 ? 0.74 : 0.62));
   return {
     lado: lado - AIRE,
     ancho: Math.round(ancho * 0.9),
     alto,
     arriba: Math.round((altoPared - alto) * 0.44),
-    pared: { ancho, escala: LEJANIA / (LEJANIA - ancho * Math.sin(rad)) },
+    pared: { ancho, escala: LEJANIA / (LEJANIA - ancho * SENO) },
   };
 }
 
@@ -71,18 +72,27 @@ const rayas = (ancho: number, veces: number, cada: number, semilla: number, larg
     ).join('');
   }).join('');
 
-function Cortina({ ancho, alto, cerca }: { ancho: number; alto: number; cerca?: boolean }) {
-  const cae = useAmbiental(cerca ? 'lluviaCerca' : 'lluviaLejos');
+type Lluvia = 'lejos' | 'cerca' | 'junta';
+
+function Cortina({ ancho, alto, lluvia }: { ancho: number; alto: number; lluvia: Lluvia }) {
+  const cae = useAmbiental(lluvia === 'lejos' ? 'lluviaLejos' : lluvia === 'cerca' ? 'lluviaCerca' : 'lluviaJunta');
   const veces = Math.ceil(alto / LLUVIA.trozo) + 1;
   const w = ancho + LLUVIA.viento * veces;
-  const [fina, gruesa] = cerca
-    ? [rayas(w, veces, 26, 21, 40), rayas(w, veces, 48, 34, 58)]
-    : [rayas(w, veces, 11, 3, 17), rayas(w, veces, 15, 8, 24)];
   return (
     <Animated.View style={[estilos.cortina, cae]}>
       <Svg width={w} height={LLUVIA.trozo * veces}>
-        <Path d={fina} stroke="#cfe0f7" strokeWidth={cerca ? 0.9 : 0.6} strokeOpacity={cerca ? 0.34 : 0.3} strokeLinecap="round" />
-        <Path d={gruesa} stroke="#e6f0ff" strokeWidth={cerca ? 1.3 : 0.8} strokeOpacity={cerca ? 0.4 : 0.36} strokeLinecap="round" />
+        {lluvia !== 'cerca' && (
+          <>
+            <Path d={rayas(w, veces, 11, 3, 17)} stroke="#cfe0f7" strokeWidth={0.6} strokeOpacity={0.32} />
+            <Path d={rayas(w, veces, 15, 8, 24)} stroke="#e6f0ff" strokeWidth={0.8} strokeOpacity={0.38} />
+          </>
+        )}
+        {lluvia !== 'lejos' && (
+          <>
+            <Path d={rayas(w, veces, 26, 21, 40)} stroke="#cfe0f7" strokeWidth={0.9} strokeOpacity={0.34} />
+            <Path d={rayas(w, veces, 48, 34, 58)} stroke="#e6f0ff" strokeWidth={1.3} strokeOpacity={0.4} />
+          </>
+        )}
       </Svg>
     </Animated.View>
   );
@@ -125,15 +135,13 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
   const w = ancho - g * 2;
   const h = alto - g * 2;
   const r = w / 2;
-  // Vista en ángulo es muy estrecha: sin el barrote del centro se ve mucha más lluvia.
-  const estrecha = ancho < 110;
-  const filas = estrecha ? 3 : Math.max(2, Math.round((h - r) / (w * 0.72)));
+  const filas = Math.max(2, Math.round((h - r) / (w * 0.72)));
   const paso = (h - r) / filas;
   const hueco = `M${g} ${g + h}V${g + r}A${r} ${r} 0 0 1 ${g + w} ${g + r}V${g + h}Z`;
   const barra = Math.max(2.4, g * 0.34);
   const travesanos = Array.from({ length: filas }, (_, i) => `M${g} ${g + r + i * paso}H${g + w}`).join('');
   const rayo = (a: number) => `M${ancho / 2} ${g + r}L${ancho / 2 + Math.cos(a) * r} ${g + r - Math.sin(a) * r}`;
-  const palillos = travesanos + (estrecha ? '' : `M${ancho / 2} ${g}V${g + h}${rayo(Math.PI / 4)}${rayo((Math.PI * 3) / 4)}`);
+  const palillos = `${travesanos}M${ancho / 2} ${g}V${g + h}${rayo(Math.PI / 4)}${rayo((Math.PI * 3) / 4)}`;
   return (
     <View style={{ width: ancho, height: alto }}>
       <View style={{ position: 'absolute', left: g, top: g, width: w, height: h, overflow: 'hidden', backgroundColor: '#24354d' }}>
@@ -143,8 +151,8 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
           style={[estilos.cristal, espejo && { transform: [{ scaleX: -1 }] }]}
           accessible={false}
         />
-        <Cortina ancho={w} alto={h} />
-        <Cortina ancho={w} alto={h} cerca />
+        <Cortina ancho={w} alto={h} lluvia="lejos" />
+        <Cortina ancho={w} alto={h} lluvia="cerca" />
         {REGUEROS.map((q) => (
           <Reguero key={q.x} dura={q.dura} espera={q.espera + (espejo ? 5200 : 0)} x={espejo ? 0.92 - q.x : q.x} ancho={w} alto={h} />
         ))}
@@ -169,8 +177,6 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
         <Path d={hueco} stroke="#120804" strokeWidth={2.6} fill="none" />
         <Path d={hueco} stroke={color.oro} strokeWidth={1.1} fill="none" />
         <Rect x={0.6} y={0.6} width={ancho - 1.2} height={alto - 1.2} stroke={color.oroOscuro} strokeWidth={1.2} fill="none" />
-        {!estrecha && (
-          <>
             <Rect x={g * 0.42} y={g * 0.42} width={ancho - g * 0.84} height={alto - g * 0.84} stroke="#1c0f07" strokeOpacity={0.6} strokeWidth={1} fill="none" />
             {/* Clave del arco y rosetas de las esquinas. */}
             <Path
@@ -188,8 +194,6 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
                 strokeWidth={1}
               />
             ))}
-          </>
-        )}
         <Path d={`M0 ${alto - 4}H${ancho}V${alto + 8}H0Z`} fill="#6d4427" />
         <Rect x={0} y={alto - 4} width={ancho} height={1.6} fill={color.oro} />
         <Rect x={0} y={alto + 5} width={ancho} height={3} fill="#1c0f07" />
@@ -198,63 +202,94 @@ function Ventana({ ancho, alto, espejo }: { ancho: number; alto: number; espejo?
   );
 }
 
-/** Pared lateral con su cornisa y su rodapié, vista en ángulo. */
+/**
+ * Pared lateral con su ventana, vista en ángulo. La perspectiva se calcula y se dibuja plana: girarla de verdad obligaba
+ * al móvil a pintar la sala tres veces por fotograma, y al pasar deprisa se quedaba atrás.
+ */
 function ParedLateral({ m, altoPared, derecha }: { m: MedidasVentana; altoPared: number; derecha?: boolean }) {
   const id = useIdentificador();
-  const { ancho } = m.pared!;
+  const { ancho, escala } = m.pared!;
+  const H = Math.ceil(altoPared * escala) + 4;
+  const medio = altoPared / 2;
+  /** La pared derecha es la misma, reflejada. */
+  const reflejo = (x: number) => (derecha ? m.lado - x : x);
+  /** Un punto de la pared (`u` desde el rincón, `v` desde el centro) allí donde se ve. */
+  const ver = (u: number, v: number) => {
+    const s = LEJANIA / (LEJANIA - u * SENO);
+    return [reflejo(m.lado - u * COSENO * s), H / 2 + v * s] as const;
+  };
+  const punto = (u: number, v: number) => ver(u, v).map((n) => n.toFixed(1)).join(' ');
+  const panel = (u0: number, u1: number, v0: number, v1: number) =>
+    `M${punto(u0, v0)}L${punto(u1, v0)}L${punto(u1, v1)}L${punto(u0, v1)}Z`;
+  const raya = (v: number, u0 = 0, u1 = ancho) => `M${punto(u0, v)}L${punto(u1, v)}`;
+
+  const g = Math.max(6, m.ancho * 0.075);
+  const [u0, v0] = [(ancho - m.ancho) / 2, m.arriba - medio];
+  const [u1, v1] = [u0 + m.ancho, v0 + m.alto];
+  const r = (m.ancho - g * 2) / 2;
+  const cu = (u0 + u1) / 2;
+  const [arranque, pie] = [v0 + g + r, v1 - g];
+  const arco = Array.from({ length: 15 }, (_, i) => punto(cu + Math.cos((i * Math.PI) / 14) * r, arranque - Math.sin((i * Math.PI) / 14) * r));
+  const hueco = `M${punto(cu + r, pie)}L${arco.join('L')}L${punto(cu - r, pie)}Z`;
+  const travesanos = [0, 1, 2].map((i) => raya(arranque + ((pie - arranque) * i) / 3, cu - r, cu + r)).join('');
+  const [fuera, arriba] = ver(cu + r, arranque - r);
+  const [dentro] = ver(cu - r, 0);
+  const abajo = ver(cu + r, pie)[1];
+  const caja = {
+    left: Math.floor(Math.min(fuera, dentro)),
+    top: Math.floor(arriba),
+    width: Math.ceil(Math.abs(dentro - fuera)) + 1,
+    height: Math.ceil(abajo - arriba) + 1,
+  };
   return (
-    <View
-      style={{
-        position: 'absolute',
-        [derecha ? 'right' : 'left']: m.lado - ancho,
-        top: 0,
-        width: ancho,
-        height: altoPared,
-        backgroundColor: '#0d1a2e',
-        transformOrigin: derecha ? 'left center' : 'right center',
-        transform: [{ perspective: LEJANIA }, { rotateY: `${derecha ? -ANGULO : ANGULO}deg` }],
-      }}>
-      <Svg width={ancho} height={altoPared} style={StyleSheet.absoluteFill}>
+    <View style={[estilos.suelta, { position: 'absolute', [derecha ? 'right' : 'left']: 0, top: (altoPared - H) / 2, width: m.lado, height: H }]}>
+      <View style={[estilos.cielo, caja]}>
+        <Image source={require('@/assets/ambiente/cristal.jpg')} resizeMode="cover" style={estilos.cristal} accessible={false} />
+        <Cortina ancho={caja.width} alto={caja.height} lluvia="junta" />
+      </View>
+      <Svg width={m.lado} height={H} style={StyleSheet.absoluteFill}>
         <Defs>
-          <LinearGradient id={id} x1={derecha ? '0' : '1'} y1="0" x2={derecha ? '1' : '0'} y2="0">
-            <Stop offset="0" stopColor="#040912" stopOpacity={0.9} />
-            <Stop offset="0.2" stopColor="#1b3152" stopOpacity={0.75} />
-            <Stop offset="1" stopColor="#0a1424" stopOpacity={0.9} />
+          <LinearGradient id={`${id}p`} x1={derecha ? '0' : '1'} y1="0" x2={derecha ? '1' : '0'} y2="0">
+            <Stop offset="0" stopColor="#060c17" />
+            <Stop offset="0.22" stopColor="#182b48" />
+            <Stop offset="1" stopColor="#0b1628" />
+          </LinearGradient>
+          <LinearGradient id={`${id}m`} x1="0" y1="0" x2="1" y2="0">
+            <Stop offset="0" stopColor="#6d4427" />
+            <Stop offset="0.2" stopColor="#4a2b17" />
+            <Stop offset="1" stopColor="#3a2112" />
+          </LinearGradient>
+          <LinearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#050a13" stopOpacity={0.7} />
+            <Stop offset="0.3" stopColor="#050a13" stopOpacity={0} />
+          </LinearGradient>
+          <LinearGradient id={`${id}l`} x1={derecha ? '1' : '0'} y1="0" x2={derecha ? '0' : '1'} y2="0">
+            <Stop offset="0" stopColor="#1c0f07" />
+            <Stop offset="0.22" stopColor="#6d4427" />
+            <Stop offset="1" stopColor="#1c0f07" />
           </LinearGradient>
         </Defs>
-        <Rect width={ancho} height={altoPared} fill={`url(#${id})`} />
-        <Rect width={ancho} height={7} fill="#4a2b17" />
-        <Rect width={ancho} height={1} fill={color.oro} />
-        <Rect y={altoPared - 7} width={ancho} height={7} fill={color.nogal} />
-        <Rect y={altoPared - 8} width={ancho} height={1.6} fill="#8a5c36" />
+        <Path d={hueco} fill={`url(#${id}s)`} />
+        <Path d={travesanos} stroke="#1c0f07" strokeWidth={3.6} />
+        <Path d={travesanos} stroke="#5d3920" strokeWidth={2} />
+        <Path d={panel(0, ancho, -medio, medio) + hueco} fillRule="evenodd" fill={`url(#${id}p)`} />
+        <Path d={panel(0, ancho, -medio, 7 - medio)} fill="#4a2b17" />
+        <Path d={raya(0.5 - medio)} stroke={color.oro} strokeWidth={1.2} />
+        <Path d={panel(0, ancho, medio - 7, medio)} fill={color.nogal} />
+        <Path d={raya(medio - 7)} stroke="#8a5c36" strokeWidth={1.6} />
+        <Path d={panel(u0, u1, v0, v1) + hueco} fillRule="evenodd" fill={`url(#${id}m)`} />
+        <Path d={hueco} stroke="#120804" strokeWidth={2.4} fill="none" />
+        <Path d={hueco} stroke={color.oro} strokeWidth={1.1} fill="none" />
+        <Path d={panel(u0, u1, v0, v1)} stroke={color.oroOscuro} strokeWidth={1.1} fill="none" />
+        <Path d={panel(u0 - 1, u1 + 1, v1 - 4, v1 + 8)} fill="#6d4427" />
+        <Path d={raya(v1 - 4, u0 - 1, u1 + 1)} stroke={color.oro} strokeWidth={1.4} />
+        <Path d={raya(v1 + 7, u0 - 1, u1 + 1)} stroke="#1c0f07" strokeWidth={2.4} />
+        {/* Media pilastra: la otra media la pone la pared de la obra de al lado. */}
+        <Rect x={derecha ? m.lado - PILASTRA : 0} width={PILASTRA} height={H} fill={`url(#${id}l)`} />
+        <Rect x={derecha ? m.lado - PILASTRA : 0} y={9} width={PILASTRA} height={2} fill={color.oro} />
+        <Rect x={derecha ? m.lado - PILASTRA : 0} y={H - 14} width={PILASTRA} height={2} fill={color.oro} />
       </Svg>
-      <View style={{ position: 'absolute', left: (ancho - m.ancho) / 2, top: m.arriba }}>
-        <Ventana ancho={m.ancho} alto={m.alto} espejo={derecha} />
-      </View>
     </View>
-  );
-}
-
-/** Pilastra entre dos obras, en la arista donde se juntan dos paredes laterales. */
-function Pilastra({ x, altoPared, escala }: { x: number; altoPared: number; escala: number }) {
-  const id = useIdentificador();
-  const h = Math.ceil(altoPared * escala) + 4;
-  const w = PILASTRA * 2;
-  return (
-    <Svg width={w} height={h} style={{ position: 'absolute', left: x - PILASTRA, top: (altoPared - h) / 2 }}>
-      <Defs>
-        <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0" stopColor="#1c0f07" />
-          <Stop offset="0.3" stopColor="#6d4427" />
-          <Stop offset="0.7" stopColor="#5d3920" />
-          <Stop offset="1" stopColor="#1c0f07" />
-        </LinearGradient>
-      </Defs>
-      <Rect width={w} height={h} fill={`url(#${id})`} />
-      <Rect x={PILASTRA - 0.9} width={1.8} height={h} fill="#120804" fillOpacity={0.55} />
-      <Rect y={9} width={w} height={2} fill={color.oro} />
-      <Rect y={h - 14} width={w} height={2} fill={color.oro} />
-    </Svg>
   );
 }
 
@@ -323,7 +358,6 @@ export function Ventanas({ x, m, vista, altoPared, altoSala, arriba, paradas }: 
           )}
         </View>
       ))}
-      {m.pared && [0, 1, 2].map((k) => <Pilastra key={k} x={k * vista} altoPared={altoPared} escala={m.pared!.escala} />)}
     </Capa>
   );
 }
@@ -331,5 +365,8 @@ export function Ventanas({ x, m, vista, altoPared, altoSala, arriba, paradas }: 
 const estilos = StyleSheet.create({
   arriba: { position: 'absolute', left: 0, top: 0 },
   cristal: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
+  // Cada pared en su propia capa, del tamaño justo: juntas formaban una tan grande como la pantalla.
+  suelta: Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : {},
+  cielo: { position: 'absolute', overflow: 'hidden', backgroundColor: '#24354d' },
   cortina: { position: 'absolute', left: 0, top: 0 },
 });

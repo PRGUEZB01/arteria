@@ -65,10 +65,10 @@ export default function Compartir() {
 }
 
 const estilos = StyleSheet.create({
-  muestra: { flexDirection: 'row', alignItems: 'center', gap: 18 },
-  texto: { flex: 1, minWidth: 0, fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.cal },
-  aviso: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.luz },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 24, rowGap: 6, marginTop: 6 },
+  muestra: { alignItems: 'center', gap: 14 },
+  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.cal, textAlign: 'center' },
+  aviso: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.luz, textAlign: 'center' },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 24, rowGap: 6, marginTop: 6 },
   principal: {
     minHeight: 48,
     paddingVertical: 14,
@@ -79,5 +79,6 @@ const estilos = StyleSheet.create({
     color: color.tinta,
     backgroundColor: color.cal,
     textDecorationLine: 'none',
+    textAlign: 'center',
   },
 });

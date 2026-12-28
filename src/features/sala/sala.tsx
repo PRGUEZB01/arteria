@@ -25,12 +25,12 @@ import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
 
 /** Obras a cada lado que se ven dibujadas: la de al lado con su luz y la siguiente ya sin ella. */
 const CERCA = 2;
-/** Obras a cada lado que se dejan preparadas y ocultas mientras la sala está quieta. */
-const LISTAS = 4;
 /** Lo que se deja libre a cada lado de la obra en las salas con ventanas. */
 const PARA_VENTANA = 62;
 /** En la web, lo ya cargado no se borra: así las fotos no se vuelven a pedir al volver atrás. */
 const GUARDA = Platform.OS === 'web';
+/** Cada obra en su propia capa, para que al pasar solo haya que moverla. */
+const SUELTA = Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : null;
 
 export interface Estancia {
   id: string;
@@ -103,7 +103,8 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
         style={[StyleSheet.absoluteFill, { pointerEvents: 'box-none' }]}>
         {obra && sitio ? (
           // La capa que respira mide lo que la obra, no lo que la pantalla.
-          <Animated.View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, respira]}>
+          <Animated.View
+            style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, SUELTA, conLuz && respira]}>
             <ObraExpuesta obra={obra} sitio={sitio} alAbrir={alAbrir} />
           </Animated.View>
         ) : (
@@ -158,10 +159,10 @@ export function Sala({ estancias, sala }: { estancias: Estancia[]; sala: string 
   useEffect(() => {
     if (!GUARDA || !vista) return;
     const falta = [...estancias.keys()]
-      .filter((k) => !montadas.includes(k) && Math.abs(k - actual) > CERCA && Math.abs(k - actual) <= LISTAS)
+      .filter((k) => !montadas.includes(k) && Math.abs(k - actual) > CERCA)
       .sort((a, b) => Math.abs(a - actual) - Math.abs(b - actual))[0];
     if (falta === undefined) return;
-    const t = setTimeout(() => startTransition(() => setMontadas((m) => [...m, falta])), 700);
+    const t = setTimeout(() => startTransition(() => setMontadas((m) => [...m, falta])), 220);
     return () => clearTimeout(t);
   }, [actual, montadas, vista, estancias]);
   const ir = (i: number) => lista.current?.scrollTo({ x: Math.max(0, Math.min(ultimo, i)) * vista, animated: true });

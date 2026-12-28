@@ -14,8 +14,8 @@ const vaiven = (animationName: Pasos, animationDuration: number) => ({
 });
 
 const giro = (g: number, e: number) => ({ transform: [{ perspective: 900 }, { rotateY: `${g}deg` }, { scale: e }] });
-const llama = (f: number) => ({ transform: [{ scaleY: 0.86 + f * 0.26 }, { rotateZ: `${(f - 0.5) * 9}deg` }] });
-const halo = (f: number) => ({ opacity: 0.45 + f * 0.5 });
+const llama = (f: number) => ({ transform: [{ scaleY: 0.88 + f * 0.2 }, { scaleX: 1.06 - f * 0.12 }, { rotateZ: `${(f - 0.5) * 6}deg` }] });
+const halo = (f: number) => ({ opacity: 0.62 + f * 0.38 });
 const parpadeo = (de: (f: number) => object): Pasos => ({
   '0%': de(0.6),
   '16%': de(1),
@@ -47,6 +47,7 @@ const lluvia = (animationDuration: number) => ({
 const MOVIMIENTOS = {
   lluviaLejos: lluvia(480),
   lluviaCerca: lluvia(320),
+  lluviaJunta: lluvia(390),
   obra: vaiven({ from: giro(-1.6, 0.994), to: giro(1.6, 1.006) }, 5200),
   luz: vaiven({ from: { transform: [{ rotateZ: '-0.9deg' }] }, to: { transform: [{ rotateZ: '0.9deg' }] } }, 5200),
   columna: vaiven({ from: { transform: [{ translateX: 6 }] }, to: { transform: [{ translateX: -6 }] } }, 5200),

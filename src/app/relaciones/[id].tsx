@@ -34,17 +34,19 @@ function Lazo({ relacion, de, alCerrar }: { relacion: Relacion; de: Artista; alC
   return (
     <Animated.View key={relacion.nombre} entering={FadeInDown.duration(240)} style={[estilos.lazo, { paddingBottom: bottom + 16 }]}>
       <View style={estilos.lazoDentro}>
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <View style={{ flex: 1 }} accessibilityLiveRegion="polite">
+        <View>
+          <View style={{ paddingHorizontal: 44 }} accessibilityLiveRegion="polite">
             <Text style={estilos.lazoTipo}>
               {TIPO[relacion.tipo]} {de.nombre}
             </Text>
             <Text style={estilos.lazoNombre}>{relacion.nombre}</Text>
             <Text style={estilos.lazoTexto}>{relacion.texto}</Text>
           </View>
-          <BotonRedondo etiqueta="Cerrar" alPulsar={alCerrar}>
-            <IconoCerrar tinta={color.cal} medida={20} />
-          </BotonRedondo>
+          <View style={estilos.cerrar}>
+            <BotonRedondo etiqueta="Cerrar" alPulsar={alCerrar}>
+              <IconoCerrar tinta={color.cal} medida={20} />
+            </BotonRedondo>
+          </View>
         </View>
         {(relacion.artista || retrato || otros.length > 0) && (
           <View style={personalEstilos.botones}>
@@ -130,7 +132,7 @@ export default function Relaciones() {
 
             <View>
               <Text style={personalEstilos.nota}>Cada relación sale de las fuentes que se citan en la ficha de {artista.nombre}.</Text>
-              <Link href={{ pathname: '/artista/[id]', params: { id } }} style={[ficha.fuente, { alignSelf: 'flex-start' }]}>
+              <Link href={{ pathname: '/artista/[id]', params: { id } }} style={[ficha.fuente, { alignSelf: 'center' }]}>
                 Ver la ficha y sus fuentes
               </Link>
             </View>
@@ -143,14 +145,15 @@ export default function Relaciones() {
 }
 
 const estilos = StyleSheet.create({
-  pista: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.bruma, marginBottom: 18 },
-  leyenda: { maxWidth: 480, fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, marginTop: 14 },
-  cercanos: { gap: 16, paddingTop: 14 },
-  cercano: { width: 96 },
-  cercanoNombre: { fontFamily: letra.texto, fontSize: 15, lineHeight: 18, color: color.cal, marginTop: 8 },
+  pista: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.bruma, marginBottom: 18, textAlign: 'center' },
+  leyenda: { maxWidth: 480, alignSelf: 'center', fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, marginTop: 14, textAlign: 'center' },
+  cercanos: { flexGrow: 1, justifyContent: 'center', gap: 16, paddingTop: 14 },
+  cercano: { width: 96, alignItems: 'center' },
+  cercanoNombre: { fontFamily: letra.texto, fontSize: 15, lineHeight: 18, color: color.cal, marginTop: 8, textAlign: 'center' },
   lazo: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 18, paddingHorizontal: 20, backgroundColor: color.hoja },
+  cerrar: { position: 'absolute', right: -8, top: -8 },
   lazoDentro: { width: '100%', maxWidth: 640, alignSelf: 'center', gap: 10 },
-  lazoTipo: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
-  lazoNombre: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, letterSpacing: -0.6, color: color.cal },
-  lazoTexto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.cal, marginTop: 5 },
+  lazoTipo: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma, textAlign: 'center' },
+  lazoNombre: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, letterSpacing: -0.6, color: color.cal, textAlign: 'center' },
+  lazoTexto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 25, color: color.cal, marginTop: 5, textAlign: 'center' },
 });

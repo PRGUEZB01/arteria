@@ -35,6 +35,6 @@ const estilos = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 7 },
   enlace: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68 },
   foto: { width: 62, alignItems: 'center' },
-  titulo: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 21, letterSpacing: -0.2, color: color.cal },
-  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, marginTop: 1 },
+  titulo: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 21, letterSpacing: -0.2, color: color.cal, textAlign: 'center' },
+  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, marginTop: 1, textAlign: 'center' },
 });

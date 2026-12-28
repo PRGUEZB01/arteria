@@ -25,7 +25,7 @@ export interface Colocacion {
 }
 
 export const GROSOR_MARCO = 20;
-const HUECO_CARTELA = 122;
+const HUECO_CARTELA = 138;
 /** Entre la obra y la cartela, cuando va al lado. */
 export const SEPARACION = 26;
 
@@ -40,12 +40,12 @@ export function colocar(obra: ObraCompleta, { ancho, alto, altoPared, lateral = 
   const alLado = altoPared < 330;
   /** Con la cartela al lado, se estrecha si hace falta sitio para la ventana. */
   const contar = (luz: number) => {
-    const anchoCartela = alLado ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - lateral)) : Math.min(340, luz);
+    const anchoCartela = alLado ? Math.min(210, Math.max(150, ancho / 2 - luz / 2 - SEPARACION - Math.max(12, lateral))) : Math.min(300, Math.max(200, luz - 20));
     return { anchoCartela, ocupa: luz / 2 + (alLado ? SEPARACION + anchoCartela + 6 : 0) };
   };
 
   if (obra.categoria === 'esculturas') {
-    const altoPedestal = alLado ? 46 : Math.round(Math.min(150, Math.max(112, alto * 0.21)));
+    const altoPedestal = alLado ? 46 : Math.round(Math.min(164, Math.max(150, alto * 0.21)));
     const pie = altoPared + (alto - altoPared) * 0.42;
     const foto = encajar(
       proporcion,

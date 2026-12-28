@@ -1,5 +1,5 @@
-import { type ReactNode, type RefObject, useEffect } from 'react';
-import { type NativeScrollEvent, type NativeSyntheticEvent, Platform, type StyleProp, View, type ViewStyle } from 'react-native';
+import { type ReactNode, type RefObject, useEffect, useRef } from 'react';
+import { Platform, type StyleProp, View, type ViewStyle } from 'react-native';
 import Animated, {
   type AnimatedRef,
   type SharedValue,
@@ -130,6 +130,28 @@ function useUnaCadaVez(lista: AnimatedRef<Animated.ScrollView>, vista: number) {
   }, [lista, vista]);
 }
 
+/**
+ * En la web, el propio navegador avisa cuando una obra pasa de media pantalla. Mirar dónde va la lista en cada movimiento
+ * obligaba a recalcular el diseño de toda la sala mientras se deslizaba.
+ */
+function useAvisoDelNavegador(lista: AnimatedRef<Animated.ScrollView>, total: number, vista: number, avisar: (i: number) => void) {
+  const ultimo = useRef(avisar);
+  useEffect(() => {
+    ultimo.current = avisar;
+  });
+  useEffect(() => {
+    if (!POR_CSS) return;
+    const caja = (lista.current as unknown as { getScrollableNode?: () => HTMLElement } | null)?.getScrollableNode?.();
+    const huecos = [...(caja?.firstElementChild?.children ?? [])];
+    const vigia = new IntersectionObserver(
+      (cambios) => cambios.forEach((c) => c.isIntersecting && c.intersectionRatio > 0.5 && ultimo.current(huecos.indexOf(c.target))),
+      { root: caja, threshold: [0.51] },
+    );
+    huecos.forEach((h) => vigia.observe(h));
+    return () => vigia.disconnect();
+  }, [lista, total, vista]);
+}
+
 interface RecorridoProps {
   lista: AnimatedRef<Animated.ScrollView>;
   x: SharedValue<number>;
@@ -161,14 +183,14 @@ export function Recorrido({ lista, x, total, vista, alto, actual, tapado, alCamb
       if (antes !== null && i !== antes) scheduleOnRN(avisar, i);
     },
   );
-  const porCss = (e: NativeSyntheticEvent<NativeScrollEvent>) => avisar(Math.round(e.nativeEvent.contentOffset.x / vista));
+  useAvisoDelNavegador(lista, total, vista, avisar);
   return (
     <Animated.ScrollView
       ref={lista}
       horizontal
       pagingEnabled={Platform.OS !== 'web'}
       showsHorizontalScrollIndicator={false}
-      onScroll={POR_CSS ? porCss : calculado}
+      onScroll={POR_CSS ? undefined : calculado}
       scrollEventThrottle={16}
       contentContainerStyle={RECORTE}
       style={[style, LINEA]}>

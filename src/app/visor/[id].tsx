@@ -11,6 +11,7 @@ import { Boton } from '@/ui/boton';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { useDialogo } from '@/ui/dialogo';
 import { IconoCerrar } from '@/ui/iconos';
+import { Placa } from '@/ui/placa';
 import { color, letra } from '@/ui/tema';
 
 /** Ventana flotante para ver una obra de cerca. */
@@ -58,23 +59,25 @@ export default function Visor() {
             <ScrollView
               style={[estilos.datos, lateral && estilos.datosLateral, lateral && bajo && { width: 300 }]}
               contentContainerStyle={lateral ? estilos.contenidoLateral : estilos.contenido}>
-              <Text style={estilos.titulo} accessibilityRole="header">
-                {vista.pieza.titulo}
-              </Text>
-              <Text style={estilos.artista}>{vista.autor}</Text>
-              {vista.lineas.filter(Boolean).map((l) => (
-                <Text key={l} style={estilos.linea}>
-                  {l}
+              <Placa dentro={estilos.placa}>
+                <Text style={estilos.titulo} accessibilityRole="header">
+                  {vista.pieza.titulo}
                 </Text>
-              ))}
-              <View style={estilos.enlaces}>
-                <Boton texto="Leer la ficha completa" principal alPulsar={() => router.dismissTo(vista.ficha)} />
-                {vista.fichaMuseo && (
-                  <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={estilos.enlace}>
-                    Ver la página del museo
-                  </Link>
-                )}
-              </View>
+                <Text style={estilos.artista}>{vista.autor}</Text>
+                {vista.lineas.filter(Boolean).map((l) => (
+                  <Text key={l} style={estilos.linea}>
+                    {l}
+                  </Text>
+                ))}
+                <View style={estilos.enlaces}>
+                  <Boton texto="Leer ficha" principal alPulsar={() => router.dismissTo(vista.ficha)} />
+                  {vista.fichaMuseo && (
+                    <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={estilos.enlace}>
+                      Ver la página del museo
+                    </Link>
+                  )}
+                </View>
+              </Placa>
               {vista.derechos.autor_fotografia && <Text style={estilos.credito}>Fotografía: {vista.derechos.autor_fotografia}</Text>}
             </ScrollView>
           </>
@@ -99,13 +102,14 @@ const estilos = StyleSheet.create({
   ventanaLateral: { flexDirection: 'row' },
   datos: { flexGrow: 0, flexShrink: 0, maxHeight: '55%' },
   datosLateral: { width: 360, maxHeight: '100%' },
-  contenido: { padding: 20, paddingBottom: 14 },
-  contenidoLateral: { padding: 28, paddingTop: 70 },
-  titulo: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 34, letterSpacing: -0.8, color: color.cal },
-  artista: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 25, letterSpacing: -0.2, color: color.cal, marginTop: 6 },
-  linea: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma },
-  enlaces: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 24, rowGap: 4, marginTop: 16 },
-  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 12, color: color.cal, textDecorationLine: 'underline' },
-  credito: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: color.bruma, marginTop: 8 },
+  contenido: { padding: 14 },
+  contenidoLateral: { flexGrow: 1, justifyContent: 'center', padding: 22, paddingVertical: 66 },
+  placa: { padding: 14, paddingBottom: 12 },
+  titulo: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 30, letterSpacing: -0.7, color: color.cal, textAlign: 'center' },
+  artista: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 25, letterSpacing: -0.2, color: color.cal, marginTop: 6, textAlign: 'center' },
+  linea: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma, textAlign: 'center' },
+  enlaces: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 24, rowGap: 4, marginTop: 16 },
+  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 12, color: color.cal, textDecorationLine: 'underline', textAlign: 'center' },
+  credito: { fontFamily: letra.texto, fontSize: 14, lineHeight: 19, color: color.bruma, marginTop: 8, textAlign: 'center' },
   cerrar: { position: 'absolute', top: 10, right: 10 },
 });

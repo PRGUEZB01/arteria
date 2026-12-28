@@ -186,5 +186,6 @@ const estilos = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.82)',
     paddingHorizontal: 14,
     paddingVertical: 5,
+    textAlign: 'center',
   },
 });

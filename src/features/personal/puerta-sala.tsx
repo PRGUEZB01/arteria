@@ -48,8 +48,8 @@ export function PuertaSala({ sala, ancho }: { sala: SalaPropia; ancho: number })
 
 const estilos = StyleSheet.create({
   colgados: { height: 142, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
-  rotulo: { gap: 1, marginTop: 4 },
-  nombre: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal },
-  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
-  vacia: { fontFamily: letra.texto, fontSize: 16, color: color.bruma },
+  rotulo: { alignItems: 'center', gap: 1, marginTop: 4 },
+  nombre: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma, textAlign: 'center' },
+  vacia: { fontFamily: letra.texto, fontSize: 16, color: color.bruma, textAlign: 'center' },
 });

@@ -35,7 +35,7 @@ export function Portada({ ancho, alto }: Hueco) {
                       <Cuadro pieza={{ ...piezaDeObra(obra), escultura: false }} ancho={w} alto={h} grosor={GROSOR} />
                     </View>
                   )}
-                  <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.categoria}>
+                  <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.categoria, w < 156 && { fontSize: 19 }]}>
                     {c.nombre}
                   </Text>
                   <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
@@ -74,10 +74,10 @@ export function SeccionMusica({ ancho, alto }: Hueco) {
 const estilos = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 96 },
   rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 14 },
-  puerta: { alignItems: 'flex-start' },
-  categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10 },
-  texto: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4' },
-  lienzo: { flex: 1, justifyContent: 'flex-end', gap: 2, padding: 18, backgroundColor: color.hoja },
-  seccion: { fontFamily: letra.titulo, fontSize: 38, lineHeight: 39, letterSpacing: -1, color: color.cal },
-  pronto: { fontFamily: letra.texto, fontSize: 19, lineHeight: 26, color: color.bruma },
+  puerta: { alignItems: 'center' },
+  categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10, textAlign: 'center' },
+  texto: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center' },
+  lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 18, backgroundColor: color.hoja },
+  seccion: { fontFamily: letra.titulo, fontSize: 38, lineHeight: 39, letterSpacing: -1, color: color.cal, textAlign: 'center' },
+  pronto: { fontFamily: letra.texto, fontSize: 19, lineHeight: 26, color: color.bruma, textAlign: 'center' },
 });

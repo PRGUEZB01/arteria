@@ -92,7 +92,9 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
 
               {!pocas && (
                 <View style={[estilos.caja, escribiendo && { borderBottomColor: color.cal }]}>
-                  <IconoExplorar tinta={color.bruma} medida={20} />
+                  <View style={estilos.lupa}>
+                    <IconoExplorar tinta={color.bruma} medida={20} />
+                  </View>
                   <TextInput
                     value={texto}
                     onChangeText={escribir}
@@ -178,15 +180,16 @@ const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche },
   barra: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginRight: -10 },
   volver: { marginLeft: -12 },
-  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6 },
-  detalle: { fontFamily: letra.texto, fontSize: 17, lineHeight: 23, color: color.bruma, marginTop: 4 },
-  caja: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 54, marginTop: 14, borderBottomWidth: 2, borderBottomColor: color.bruma },
-  entrada: { flex: 1, height: 50, minWidth: 0, fontFamily: letra.titulo, fontSize: 21, letterSpacing: -0.3, color: color.cal },
-  borrar: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  resumen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 22, marginTop: 10, marginBottom: 10 },
-  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline' },
-  cuenta: { flexGrow: 1, fontFamily: letra.texto, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.bruma },
-  nota: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.cal, marginBottom: 16 },
-  vacio: { alignItems: 'flex-start', gap: 18, paddingTop: 30 },
-  vacioTexto: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, letterSpacing: -0.6, color: color.cal },
+  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6, textAlign: 'center' },
+  detalle: { fontFamily: letra.texto, fontSize: 17, lineHeight: 23, color: color.bruma, marginTop: 4, textAlign: 'center' },
+  caja: { justifyContent: 'center', minHeight: 54, marginTop: 14, borderBottomWidth: 2, borderBottomColor: color.bruma },
+  lupa: { position: 'absolute', left: 0 },
+  entrada: { height: 50, paddingHorizontal: 44, minWidth: 0, fontFamily: letra.titulo, fontSize: 21, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
+  borrar: { position: 'absolute', right: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  resumen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 22, marginTop: 10, marginBottom: 10 },
+  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline', textAlign: 'center' },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.bruma, textAlign: 'center' },
+  nota: { fontFamily: letra.texto, fontSize: 17, lineHeight: 24, color: color.cal, marginBottom: 16, textAlign: 'center' },
+  vacio: { alignItems: 'center', gap: 18, paddingTop: 30 },
+  vacioTexto: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 32, letterSpacing: -0.6, color: color.cal, textAlign: 'center' },
 });

@@ -6,6 +6,7 @@ import { recorridoCompleto } from '@/data/catalogo';
 import { crearSala, usePersonal } from '@/data/guardado';
 import { obrasPorId } from '@/data/salas';
 import { ObrasEnFila } from '@/features/ficha/obras-en-fila';
+import { ficha } from '@/features/ficha/partes';
 import { NombreSala } from '@/features/personal/nombre-sala';
 import { Pagina, personalEstilos } from '@/features/personal/pagina';
 import { PuertaSala } from '@/features/personal/puerta-sala';
@@ -34,7 +35,7 @@ export default function Coleccion() {
             <View style={{ gap: 16 }}>
               {salas.length > 0 ? (
                 <>
-                  <View style={[personalEstilos.botones, { justifyContent: 'space-between' }]}>
+                  <View style={personalEstilos.botones}>
                     <Text style={personalEstilos.subtitulo} accessibilityRole="header">
                       Mis salas
                     </Text>
@@ -61,7 +62,7 @@ export default function Coleccion() {
             </View>
 
             <View>
-              <View style={[personalEstilos.botones, { justifyContent: 'space-between' }]}>
+              <View style={personalEstilos.botones}>
                 <Text style={personalEstilos.subtitulo} accessibilityRole="header">
                   Visitadas
                 </Text>
@@ -77,7 +78,7 @@ export default function Coleccion() {
                   : 'Aquí aparecerán las obras cuya ficha abras o amplíes.'}
               </Text>
               {visitadas.length > 0 && (
-                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={ficha.seguidas}>
                   <ObrasEnFila obras={visitadas.slice(0, 8)} seguidas />
                 </ScrollView>
               )}
@@ -85,7 +86,7 @@ export default function Coleccion() {
 
             <View>
               <Text style={personalEstilos.nota}>Tus favoritos y tus salas son solo tuyos: nadie más los ve ni pasan a otro móvil.</Text>
-              <Link href="/creditos" style={[estilos.enlace, { alignSelf: 'flex-start' }]}>
+              <Link href="/creditos" style={[estilos.enlace, { alignSelf: 'center' }]}>
                 Créditos
               </Link>
             </View>
@@ -97,8 +98,8 @@ export default function Coleccion() {
 }
 
 const estilos = StyleSheet.create({
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: 26 },
-  primera: { gap: 10, maxWidth: 560 },
-  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.bruma },
-  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 12, color: color.cal, textDecorationLine: 'underline' },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 26 },
+  primera: { gap: 10, width: '100%', maxWidth: 560, alignSelf: 'center' },
+  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.bruma, textAlign: 'center' },
+  enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 12, color: color.cal, textDecorationLine: 'underline', textAlign: 'center' },
 });

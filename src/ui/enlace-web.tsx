@@ -13,6 +13,6 @@ export function EnlaceWeb({ url, texto, boton }: { url: string; texto: string; b
 }
 
 const estilos = StyleSheet.create({
-  enlace: { fontFamily: letra.texto, fontSize: 16, lineHeight: 27, color: color.cal, textDecorationLine: 'underline' },
-  boton: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline' },
+  enlace: { fontFamily: letra.texto, fontSize: 16, lineHeight: 27, color: color.cal, textDecorationLine: 'underline', textAlign: 'center' },
+  boton: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline', textAlign: 'center' },
 });

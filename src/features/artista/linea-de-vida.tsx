@@ -36,7 +36,7 @@ function Momento({ hito, i, x }: { hito: Hito; i: number; x: SharedValue<number>
     transform: [{ scale: interpolate(Math.abs(x.get() / PASO - i), [0, 0.8], [1.6, 1], Extrapolation.CLAMP) }],
   }));
   return (
-    <View style={[estilos.momento, web({ scrollSnapAlign: 'start' })]}>
+    <View style={[estilos.momento, web({ scrollSnapAlign: 'center' })]}>
       <Animated.View style={cuerpo}>
         <Text style={[estilos.anio, hito.destacado && { color: color.luz }]}>
           {hito.aprox && <Text style={estilos.hacia}>hacia </Text>}
@@ -71,18 +71,20 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
       if (i !== antes) scheduleOnRN(setActual, i);
     },
   );
-  const recorrido = useAnimatedStyle(() => ({ width: Math.max(0, x.get()) + 8 }));
+  const recorrido = useAnimatedStyle(() => ({ width: Math.max(0, x.get()) }));
+  // Hueco a los lados para que el primer y el último momento también lleguen al centro.
+  const margen = Math.max(0, (ancho - PASO) / 2);
   const ir = (i: number) => lista.current?.scrollTo({ x: i * PASO, animated: true });
 
   return (
     <View style={estilos.todo} onLayout={(e) => e.nativeEvent.layout.width && setAncho(e.nativeEvent.layout.width)}>
       <View style={estilos.cabecera}>
-        <Text style={estilos.titulo} accessibilityRole="header">
-          Cronología
-        </Text>
         <BotonRedondo etiqueta="Momento anterior" alPulsar={() => ir(actual - 1)} desactivado={actual <= 0}>
           <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
+        <Text style={estilos.titulo} accessibilityRole="header">
+          Cronología
+        </Text>
         <BotonRedondo etiqueta="Momento siguiente" alPulsar={() => ir(actual + 1)} desactivado={actual >= hitos.length - 1}>
           <IconoSiguiente tinta={color.cal} />
         </BotonRedondo>
@@ -96,9 +98,9 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
         decelerationRate="fast"
         onScroll={alDesplazar}
         scrollEventThrottle={16}
-        contentContainerStyle={{ paddingRight: Math.max(0, ancho - PASO) }}>
-        <View style={[estilos.linea, { width: PASO * (hitos.length - 1) + 8 }]} />
-        <Animated.View style={[estilos.linea, estilos.lineaVivida, recorrido]} />
+        contentContainerStyle={{ paddingHorizontal: margen }}>
+        <View style={[estilos.linea, { left: margen + PASO / 2, width: PASO * (hitos.length - 1) }]} />
+        <Animated.View style={[estilos.linea, estilos.lineaVivida, { left: margen + PASO / 2 }, recorrido]} />
         {hitos.map((h, i) => (
           <Momento key={`${h.anio}-${i}`} hito={h} i={i} x={x} />
         ))}
@@ -110,12 +112,12 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
 const estilos = StyleSheet.create({
   todo: { marginTop: 34 },
   cabecera: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
-  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal },
-  momento: { width: PASO, paddingRight: 20, paddingLeft: 4 },
-  anio: { height: 40, fontFamily: letra.titulo, fontSize: 32, lineHeight: 40, letterSpacing: -0.8, color: color.cal },
-  hacia: { fontFamily: letra.texto, fontSize: 15 },
-  linea: { position: 'absolute', left: 8, top: 52, height: 2, backgroundColor: color.linea },
-  lineaVivida: { left: 0, backgroundColor: color.cal },
+  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
+  momento: { width: PASO, alignItems: 'center', paddingHorizontal: 12 },
+  anio: { height: 40, fontFamily: letra.titulo, fontSize: 32, lineHeight: 40, letterSpacing: -0.8, color: color.cal, textAlign: 'center' },
+  hacia: { fontFamily: letra.texto, fontSize: 15, textAlign: 'center' },
+  linea: { position: 'absolute', top: 52, height: 2, backgroundColor: color.linea },
+  lineaVivida: { backgroundColor: color.cal },
   punto: {
     width: 11,
     height: 11,
@@ -127,7 +129,7 @@ const estilos = StyleSheet.create({
     borderColor: color.hoja,
   },
   puntoDestacado: { backgroundColor: color.luz },
-  texto: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.cal },
+  texto: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.cal, textAlign: 'center' },
   enlace: {
     fontFamily: letra.textoFuerte,
     fontSize: 15,
@@ -135,5 +137,6 @@ const estilos = StyleSheet.create({
     paddingVertical: 10,
     color: color.cal,
     textDecorationLine: 'underline',
+    textAlign: 'center',
   },
 });

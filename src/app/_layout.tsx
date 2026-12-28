@@ -15,10 +15,11 @@ import { color } from '@/ui/tema';
 
 SplashScreen.preventAutoHideAsync();
 
-// En el navegador, el recuadro que marca dónde está el teclado se ve bien sobre el azul y sobre la madera.
+// En el navegador: el recuadro que marca dónde está el teclado, visible sobre el azul y la madera, y las líneas de cada
+// texto centrado repartidas por igual, para que no quede una palabra suelta abajo.
 if (Platform.OS === 'web') {
   const hoja = document.createElement('style');
-  hoja.textContent = ':focus-visible{outline:2px solid #f4f3ef;outline-offset:3px}[role=dialog]:focus{outline:none}';
+  hoja.textContent = ':focus-visible{outline:2px solid #f4f3ef;outline-offset:3px}[role=dialog]:focus{outline:none}[dir=auto]{text-wrap-style:balance}';
   document.head.appendChild(hoja);
 }
 

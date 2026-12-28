@@ -19,6 +19,7 @@ import { HojaFicha } from '@/features/ficha/hoja';
 import { ObrasEnFila } from '@/features/ficha/obras-en-fila';
 import { Apartado, Dato, ficha, Fuentes, SaberMas } from '@/features/ficha/partes';
 import { Desplegable } from '@/ui/desplegable';
+import { Placa } from '@/ui/placa';
 import { color, letra } from '@/ui/tema';
 
 const GRUPOS: Record<TipoRelacion, string> = {
@@ -38,10 +39,9 @@ function Creencias({ creencias }: { creencias: Biografia['creencias'] }) {
         <>
           <Text style={estilos.rotulo}>En qué se basa</Text>
           {evidencias.map((e) => (
-            <View key={e} style={estilos.prueba}>
-              <View style={estilos.punto} />
-              <Text style={[ficha.texto, { flex: 1 }]}>{e}</Text>
-            </View>
+            <Text key={e} style={ficha.texto}>
+              {e}
+            </Text>
           ))}
         </>
       ) : (
@@ -103,11 +103,13 @@ function Contenido({ artista }: { artista: Artista }) {
   const movimiento = movimientoDeTexto(artista.movimiento);
   return (
     <>
-      <Text style={ficha.titulo} accessibilityRole="header">
-        {artista.nombre}
-      </Text>
-      <Text style={[ficha.autor, { color: color.bruma }]}>{aniosDe(artista)}</Text>
-      <Text style={[ficha.texto, { marginTop: 14 }]}>{artista.resumen}</Text>
+      <Placa style={ficha.placa} dentro={ficha.placaDentro}>
+        <Text style={ficha.titulo} accessibilityRole="header">
+          {artista.nombre}
+        </Text>
+        <Text style={[ficha.autor, { color: color.bruma }]}>{aniosDe(artista)}</Text>
+      </Placa>
+      <Text style={[ficha.texto, { marginTop: 24 }]}>{artista.resumen}</Text>
 
       <View style={ficha.datos}>
         {artista.nombre_completo !== artista.nombre && <Dato nombre="Nombre completo" valor={artista.nombre_completo ?? null} />}
@@ -206,12 +208,10 @@ export default function FichaArtista() {
 
 const estilos = StyleSheet.create({
   bloques: { marginTop: 30, borderTopWidth: 1, borderTopColor: color.linea },
-  rotulo: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 22, color: color.bruma, marginTop: 6 },
-  prueba: { flexDirection: 'row', gap: 12 },
-  punto: { width: 5, height: 5, borderRadius: 3, marginTop: 12, backgroundColor: color.bruma },
+  rotulo: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 22, color: color.bruma, marginTop: 6, textAlign: 'center' },
   grupo: { marginBottom: 22 },
   relacion: { paddingVertical: 10 },
-  nombre: { alignSelf: 'flex-start', fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
+  nombre: { alignSelf: 'center', fontFamily: letra.titulo, fontSize: 21, lineHeight: 26, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
   enlazado: { color: color.cal, textDecorationLine: 'underline' },
-  detalle: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma, marginTop: 2 },
+  detalle: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma, marginTop: 2, textAlign: 'center' },
 });

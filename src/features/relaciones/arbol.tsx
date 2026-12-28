@@ -147,7 +147,7 @@ const estilos = StyleSheet.create({
   nombrePlaca: { fontFamily: letra.texto, fontSize: 14, lineHeight: 16, color: color.cal, textAlign: 'center' },
   centro: { position: 'absolute', width: CENTRO.ancho },
   nombreCentro: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 21, letterSpacing: -0.3, color: color.cal, textAlign: 'center', marginTop: 7 },
-  anios: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma },
+  anios: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma, textAlign: 'center' },
   rotulo: {
     position: 'absolute',
     width: 220,

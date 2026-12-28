@@ -14,8 +14,8 @@ interface Props {
   grande?: boolean;
 }
 
-/** Medidas de las fotos medianas (`scripts/miniaturas.py`). Solo una pantalla grande necesita la original. */
-const MEDIANA = { ancho: 1100, alto: 1500 };
+/** Medidas de las fotos reducidas (`scripts/miniaturas.py`). Se usa la más pequeña que se vea nítida. */
+const MEDIDAS = { deSala: [760, 1040], mediana: [1100, 1500] } as const;
 const DENSIDAD = Math.min(2, PixelRatio.get());
 
 /** Fotografía entera de una pieza. Las pinturas ovaladas llevan su paspartú. */
@@ -23,8 +23,8 @@ export function Foto({ pieza, ancho: w, alto: h, grande }: Props) {
   const [cx, cy, rx, ry] = (Array.isArray(pieza.ovalo) ? pieza.ovalo : [0.5, 0.5, 0.5, 0.5]).map(
     (v, i) => v * (i % 2 ? h : w) - (i > 1 ? 1 : 0),
   );
-  const cabe = w * DENSIDAD <= MEDIANA.ancho && h * DENSIDAD <= MEDIANA.alto;
-  const detallada = cabe ? pieza.mediana : pieza.fuente;
+  const cabe = ([ancho, alto]: readonly [number, number]) => w * DENSIDAD <= ancho && h * DENSIDAD <= alto;
+  const detallada = cabe(MEDIDAS.deSala) ? pieza.deSala : cabe(MEDIDAS.mediana) ? pieza.mediana : pieza.fuente;
   return (
     <>
       <Image

@@ -25,6 +25,7 @@ import { Apartado, ficha, SaberMas } from '@/features/ficha/partes';
 import { Corazon } from '@/features/personal/corazon';
 import { Boton } from '@/ui/boton';
 import { IconoColeccion, IconoCompartir, IconoHecho } from '@/ui/iconos';
+import { Placa } from '@/ui/placa';
 import { color, mayuscula } from '@/ui/tema';
 
 const DATO = { fecha: 'fecha', tecnica: 'técnica' } as const;
@@ -64,33 +65,35 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
   const irAlArtista = { pathname: '/artista/[id]', params: { id: artista.id } } as const;
   return (
     <>
-      <Text style={ficha.titulo} accessibilityRole="header">
-        {obra.titulo}
-      </Text>
-      <Link href={irAlArtista} style={[ficha.autor, estilos.autor]}>
-        {autor}
-      </Link>
-      <View style={{ marginTop: 14 }}>
-        {obra.fecha && (
-          <Text style={ficha.linea}>
-            {mayuscula(obra.fecha)}
-            {sin.includes('fecha') && ' *'}
-          </Text>
-        )}
-        {obra.tecnica && (
-          <Text style={ficha.linea}>
-            {obra.tecnica}
-            {sin.includes('tecnica') && ' *'}
-          </Text>
-        )}
-        {museo ? (
-          <Link href={grupo('museo', museo.id)} style={[ficha.linea, estilos.enlace]}>
-            {obra.museo}
-          </Link>
-        ) : (
-          <Text style={ficha.linea}>{obra.museo}</Text>
-        )}
-      </View>
+      <Placa style={ficha.placa} dentro={ficha.placaDentro}>
+        <Text style={ficha.titulo} accessibilityRole="header">
+          {obra.titulo}
+        </Text>
+        <Link href={irAlArtista} style={[ficha.autor, estilos.autor]}>
+          {autor}
+        </Link>
+        <View style={{ marginTop: 10 }}>
+          {obra.fecha && (
+            <Text style={ficha.linea}>
+              {mayuscula(obra.fecha)}
+              {sin.includes('fecha') && ' *'}
+            </Text>
+          )}
+          {obra.tecnica && (
+            <Text style={ficha.linea}>
+              {obra.tecnica}
+              {sin.includes('tecnica') && ' *'}
+            </Text>
+          )}
+          {museo ? (
+            <Link href={grupo('museo', museo.id)} style={[ficha.linea, estilos.enlace]}>
+              {obra.museo}
+            </Link>
+          ) : (
+            <Text style={ficha.linea}>{obra.museo}</Text>
+          )}
+        </View>
+      </Placa>
       <Acciones obra={obra} />
       {sin.length > 0 && (
         <Text style={ficha.nota}>* Dato de Wikidata, sin comprobar todavía en el museo: {enumerar(sin.map((s) => DATO[s]))}.</Text>
@@ -142,7 +145,7 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
         {otras.length > 0 && <ObrasEnFila obras={otras} />}
       </Apartado>
       <Apartado titulo="Sigue por aquí">
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={ficha.seguidas}>
           <ObrasEnFila obras={cercanas.map((c) => c.obra)} motivos={cercanas.map((c) => c.motivo)} seguidas />
         </ScrollView>
       </Apartado>
@@ -176,6 +179,6 @@ export default function FichaObra() {
 }
 
 const estilos = StyleSheet.create({
-  autor: { alignSelf: 'flex-start', textDecorationLine: 'underline', textDecorationColor: color.bruma },
-  enlace: { alignSelf: 'flex-start', textDecorationLine: 'underline' },
+  autor: { alignSelf: 'center', textDecorationLine: 'underline', textDecorationColor: color.bruma },
+  enlace: { alignSelf: 'center', textDecorationLine: 'underline' },
 });

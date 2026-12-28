@@ -44,6 +44,6 @@ export default function SalaCategoria() {
 }
 
 const estilos = StyleSheet.create({
-  cabecera: { position: 'absolute', left: 6, right: 52, flexDirection: 'row', alignItems: 'center', gap: 2, pointerEvents: 'box-none' },
-  titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal },
+  cabecera: { position: 'absolute', left: 6, right: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', pointerEvents: 'box-none' },
+  titulo: { position: 'absolute', left: 92, right: 46, fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
 });

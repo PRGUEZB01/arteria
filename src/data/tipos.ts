@@ -100,6 +100,9 @@ export interface Pieza {
   /** La misma foto en pequeño, para listas y para mostrar algo mientras llega la grande. */
   miniatura: number;
   /** Tamaño de salas y fichas. */
+  /** Para el móvil. */
+  deSala: number;
+  /** Para pantallas grandes. */
   mediana: number;
   proporcion: number;
   escultura?: boolean;

@@ -20,7 +20,7 @@ import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
 
 const GROSOR = 11;
 const PEANA = 14;
-const PIE = 112;
+const PIE = 146;
 const HUECO = 20;
 /** Cada cuánto desplazamiento se revisa qué tarjetas están cerca. */
 const PASO = 300;
@@ -99,7 +99,7 @@ function Tarjeta({
           </Text>
         </Pressable>
       </Link>
-      <View style={[estilos.corazon, { top: alto + 42 }]}>
+      <View style={[estilos.corazon, { top: alto + PIE - 58 }]}>
         <Corazon obra={obra} />
       </View>
     </Animated.View>
@@ -156,8 +156,8 @@ const estilos = StyleSheet.create({
     borderBottomWidth: 4,
     borderBottomColor: '#341d10',
   },
-  titulo: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 20, letterSpacing: -0.3, color: color.cal, marginTop: 12 },
-  artista: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, marginTop: 3, paddingRight: 34 },
-  fecha: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, paddingRight: 34 },
-  corazon: { position: 'absolute', right: -11 },
+  titulo: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 20, letterSpacing: -0.3, color: color.cal, marginTop: 12, textAlign: 'center' },
+  artista: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, marginTop: 3, textAlign: 'center' },
+  fecha: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, textAlign: 'center' },
+  corazon: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
 });

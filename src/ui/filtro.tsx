@@ -16,8 +16,8 @@ export function Filtro({ texto, activo, alPulsar }: { texto: string; activo: boo
 }
 
 const estilos = StyleSheet.create({
-  filtro: { minHeight: 44, justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
+  filtro: { minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
   activo: { borderBottomColor: color.luz },
-  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 22, color: color.bruma },
-  textoActivo: { fontFamily: letra.textoFuerte, color: color.cal },
+  texto: { fontFamily: letra.texto, fontSize: 17, lineHeight: 22, color: color.bruma, textAlign: 'center' },
+  textoActivo: { fontFamily: letra.textoFuerte, color: color.cal, textAlign: 'center' },
 });

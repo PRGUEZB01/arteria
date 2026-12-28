@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { Cartela } from './cartela';
 import { useIdentificador } from './identificador';
-import { color, letra, TOPE_LETRA } from './tema';
+import { color } from './tema';
 
 interface Props {
   ancho: number;
@@ -12,7 +13,7 @@ interface Props {
   detalle: string;
 }
 
-/** Pedestal de nogal para las esculturas, con su texto puesto en la madera. */
+/** Pedestal de nogal para las esculturas, con su cartela enmarcada en el frente. */
 export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
   const id = useIdentificador();
   const vuelo = 12;
@@ -35,18 +36,9 @@ export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
         <Rect x={3} y={h - base} width={w - 6} height={base} fill="#4a2b17" />
         <Rect x={3} y={h - base} width={w - 6} height={2} fill="#8a5c36" />
       </Svg>
-      {/* En el móvil, el altavoz se apoya junto al pedestal: el texto empieza un poco más adentro. */}
       {titulo && (
-        <View style={[estilos.zona, { top: tapa + 6, bottom: base, left: vuelo + (w < 420 ? 34 : 18), right: vuelo + 8 }]}>
-            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.titulo} numberOfLines={2}>
-              {titulo}
-            </Text>
-            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.detalle}>
-              {detalle}
-            </Text>
-            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.leer}>
-              Leer la ficha
-            </Text>
+        <View style={[estilos.zona, { top: tapa, bottom: base }]}>
+          <Cartela titulo={titulo} detalle={detalle} ancho={Math.min(300, w - (w < 420 ? 84 : 60))} />
         </View>
       )}
     </View>
@@ -54,8 +46,5 @@ export function Pedestal({ ancho: w, alto: h, titulo, detalle }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  zona: { position: 'absolute', justifyContent: 'center' },
-  titulo: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 21, letterSpacing: -0.2, color: color.cal },
-  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#e2d3bf', marginTop: 2 },
-  leer: { fontFamily: letra.textoFuerte, fontSize: 15, lineHeight: 20, color: color.cal, textDecorationLine: 'underline', marginTop: 3 },
+  zona: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'center' },
 });

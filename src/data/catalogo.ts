@@ -8,7 +8,7 @@ import movimientosJson from '../../content/movimientos.json';
 import museosJson from '../../content/museos.json';
 
 import { buscar, type Entrada, type Hallazgo, preparar } from './busqueda';
-import { IMAGENES, MEDIANAS, MINIATURAS } from './imagenes';
+import { IMAGENES, DE_SALA, MEDIANAS, MINIATURAS } from './imagenes';
 import type {
   Artista,
   Biografia,
@@ -71,6 +71,7 @@ export const piezaDeObra = (o: ObraCompleta): Pieza => ({
   titulo: o.titulo,
   fuente: o.fuente,
   miniatura: MINIATURAS[o.derechos.id],
+  deSala: DE_SALA[o.derechos.id],
   mediana: MEDIANAS[o.derechos.id],
   proporcion: o.derechos.ancho / o.derechos.alto,
   escultura: o.categoria === 'esculturas',
@@ -101,6 +102,7 @@ export function retratoDe(artista: Artista) {
     titulo: retrato.titulo,
     fuente,
     miniatura: MINIATURAS[retrato.imagen],
+    deSala: DE_SALA[retrato.imagen],
     mediana: MEDIANAS[retrato.imagen],
     proporcion: derechos.ancho / derechos.alto,
     ovalo: retrato.ovalo,

@@ -131,7 +131,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
             pantallaCompleta(true);
             router.push({ pathname: '/contemplar/[obra]', params: { obra: recorridoCompleto()[0].id, sala: 'todas' } });
           }}
-          style={({ pressed }) => [estilos.solo, enFila && { alignSelf: 'center' }, pressed && { opacity: 0.55 }]}>
+          style={({ pressed }) => [estilos.solo, pressed && { opacity: 0.55 }]}>
           <IconoContemplar tinta={color.bruma} medida={22} />
           <Text style={estilos.soloTexto}>Ver solo las obras</Text>
         </Pressable>
@@ -159,10 +159,10 @@ const estilos = StyleSheet.create({
   panel: { position: 'absolute', left: 0, right: 0, backgroundColor: color.hoja },
   opciones: { paddingTop: 26, paddingHorizontal: 24 },
   enFila: { flexDirection: 'row', justifyContent: 'center', gap: 48 },
-  pulsable: { minHeight: 58, justifyContent: 'center' },
-  nombre: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 48, letterSpacing: -1.2, color: color.cal },
-  solo: { flexDirection: 'row', alignSelf: 'flex-start', alignItems: 'center', gap: 10, minHeight: 48, marginTop: 6, marginHorizontal: 24 },
-  soloTexto: { fontFamily: letra.textoFuerte, fontSize: 17, lineHeight: 22, color: color.bruma },
+  pulsable: { minHeight: 58, alignItems: 'center', justifyContent: 'center' },
+  nombre: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 48, letterSpacing: -1.2, color: color.cal, textAlign: 'center' },
+  solo: { flexDirection: 'row', alignSelf: 'center', alignItems: 'center', gap: 10, minHeight: 48, marginTop: 6, marginHorizontal: 24 },
+  soloTexto: { fontFamily: letra.textoFuerte, fontSize: 17, lineHeight: 22, color: color.bruma, textAlign: 'center' },
   medallon: { position: 'absolute', alignSelf: 'center', width: 58, height: 58 },
   // Un pomo de latón: lo único dorado que se toca.
   cara: {
@@ -174,5 +174,5 @@ const estilos = StyleSheet.create({
     backgroundColor: color.oro,
     boxShadow: '0px 6px 16px rgba(0, 0, 0, 0.55)',
   },
-  inicial: { fontFamily: letra.textoFuerte, fontSize: 28, lineHeight: 33, color: color.tinta },
+  inicial: { fontFamily: letra.textoFuerte, fontSize: 28, lineHeight: 33, color: color.tinta, textAlign: 'center' },
 });

@@ -78,13 +78,13 @@ const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche },
   barra: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginRight: -10 },
   volver: { marginLeft: -12 },
-  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6 },
+  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6, textAlign: 'center' },
 });
 
 /** Textos comunes de estas páginas. */
 export const personalEstilos = StyleSheet.create({
-  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma },
-  subtitulo: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 24, rowGap: 6 },
-  nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma },
+  cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma, textAlign: 'center' },
+  subtitulo: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 24, rowGap: 6 },
+  nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, textAlign: 'center' },
 });

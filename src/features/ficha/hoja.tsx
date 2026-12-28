@@ -89,7 +89,7 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
         </Animated.ScrollView>
       </View>
       <Animated.View
-        style={[estilos.barra, { height: margen.top + 58, left: lateral ? anchoEscena : 0, paddingLeft: lateral ? 32 : 56 }, barra]}
+        style={[estilos.barra, { height: margen.top + 58, left: lateral ? anchoEscena : 0 }, barra]}
         aria-hidden>
         <Animated.Text style={[estilos.barraTitulo, rotulo]} numberOfLines={1}>
           {titulo}
@@ -113,12 +113,12 @@ const estilos = StyleSheet.create({
     top: 0,
     right: 0,
     justifyContent: 'flex-end',
-    paddingRight: 104,
+    paddingHorizontal: 104,
     paddingBottom: 15,
     backgroundColor: color.hoja,
     pointerEvents: 'none',
   },
-  barraTitulo: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 26, letterSpacing: -0.3, color: color.cal },
+  barraTitulo: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 26, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
   // La pared se va oscureciendo hasta el texto: así no hay ninguna línea entre la obra y lo que se cuenta de ella.
   fundido: { height: 90, marginTop: -90, pointerEvents: 'none' },
   fundidoLado: { position: 'absolute', right: 0, top: 0, bottom: 0, width: 120, pointerEvents: 'none' },

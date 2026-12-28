@@ -25,6 +25,6 @@ export function Confirmar({ texto, boton, alAceptar, alCancelar }: Props) {
 
 const estilos = StyleSheet.create({
   caja: { gap: 14, paddingVertical: 6 },
-  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.cal },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 24 },
+  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.cal, textAlign: 'center' },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 24 },
 });

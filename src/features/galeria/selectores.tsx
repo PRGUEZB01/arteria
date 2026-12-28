@@ -32,13 +32,13 @@ export function Selectores({ galeria, filtros, fijos, contenido }: Props) {
             accessibilityLabel={`${CAMPOS[c].nombre} ${valor}. Cambiar el filtro`}
             onPress={() => abrir(c)}
             style={[estilos.boton, { width: ancho }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={estilos.nombre}>{CAMPOS[c].nombre}</Text>
+            <Text style={estilos.nombre}>{CAMPOS[c].nombre}</Text>
+            <View style={estilos.elegido}>
               <Text style={[estilos.valor, elegido && { color: color.luz }]} numberOfLines={1}>
                 {valor}
               </Text>
+              <IconoBajar tinta={elegido ? color.luz : color.bruma} medida={16} />
             </View>
-            <IconoBajar tinta={elegido ? color.luz : color.bruma} medida={16} />
           </Pressable>
         );
       })}
@@ -48,7 +48,8 @@ export function Selectores({ galeria, filtros, fijos, contenido }: Props) {
 
 const estilos = StyleSheet.create({
   fila: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 22, rowGap: 4, marginTop: 12 },
-  boton: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 54, borderBottomWidth: 1, borderBottomColor: color.linea },
-  nombre: { fontFamily: letra.texto, fontSize: 14, lineHeight: 17, color: color.bruma },
-  valor: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 23, letterSpacing: -0.2, color: color.cal },
+  boton: { alignItems: 'center', justifyContent: 'center', minHeight: 54, borderBottomWidth: 1, borderBottomColor: color.linea },
+  elegido: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 5 },
+  nombre: { fontFamily: letra.texto, fontSize: 14, lineHeight: 17, color: color.bruma, textAlign: 'center' },
+  valor: { flexShrink: 1, fontFamily: letra.titulo, fontSize: 18, lineHeight: 23, letterSpacing: -0.2, color: color.cal, textAlign: 'center' },
 });

@@ -38,5 +38,5 @@ export function ObrasEnFila({ obras, seguidas, motivos }: Props) {
 
 const estilos = StyleSheet.create({
   hueco: { height: 132, justifyContent: 'flex-end' },
-  motivo: { fontFamily: letra.texto, fontSize: 13, lineHeight: 17, color: color.bruma, marginTop: 3 },
+  motivo: { fontFamily: letra.texto, fontSize: 13, lineHeight: 17, color: color.bruma, marginTop: 3, textAlign: 'center' },
 });

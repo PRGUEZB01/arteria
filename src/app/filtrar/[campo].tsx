@@ -53,7 +53,7 @@ export default function Filtrar() {
 const estilos = StyleSheet.create({
   opcion: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 5 },
   marca: { width: 24 },
-  nombre: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 24, letterSpacing: -0.3, color: color.cal },
-  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma },
-  cuantas: { fontFamily: letra.texto, fontSize: 16, color: color.bruma },
+  nombre: { fontFamily: letra.titulo, fontSize: 20, lineHeight: 24, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
+  detalle: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, textAlign: 'center' },
+  cuantas: { fontFamily: letra.texto, fontSize: 16, color: color.bruma, textAlign: 'center' },
 });

@@ -1,4 +1,4 @@
-"""Dibuja las luces de los focos: halo en la pared, cono y reflejo en el suelo. Son manchas suaves, así que basta un
+"""Dibuja las luces: halo del foco en la pared, haz, reflejo en el suelo, lente y velas. Son manchas suaves, así que basta un
 dibujo pequeño que se estira: en el móvil ocupan cien veces menos memoria que pintarlas a tamaño real."""
 import numpy as np
 from PIL import Image
@@ -10,11 +10,14 @@ def radial(n,w,h,pasos):
     rgb=np.dstack([np.interp(r,p,[c(q[1])[k] for q in pasos]) for k in range(3)]);guardar(n,rgb,np.interp(r,p,[q[2] for q in pasos],right=0))
 radial('luz-halo.png',192,192,[(0,'#ffdf9f',.8),(.45,'#c9c7b6',.6),(.7,'#5f8bc0',.32),(1,'#5f8bc0',0)])
 radial('luz-suelo.png',96,96,[(0,'#ffdf9f',.3),(1,'#ffdf9f',0)])
-# Cono: tres haces, uno dentro de otro
-W,H,S=192,192,4;y,x=np.mgrid[0:H*S,0:W*S];t=(y+.5)/(H*S);u=np.abs((x+.5)/(W*S)*2-1);a=np.zeros_like(t)
-for k in (1,.56/.66,.45/.66):
-    b=np.interp(t,[0,.5,1],[.2,.09,.02])*(u<.04+(k-.04)*t);a=a+b*(1-a)
-a=a.reshape(H,S,W,S).mean((1,3));guardar('luz-cono.png',np.broadcast_to(c('#ffdf9f'),(H,W,3)),a)
+# Haz del foco: nace en la lente, se abre y se deshace. Sin bordes duros, como la luz con un poco de polvo.
+W,H=192,256;y,x=np.mgrid[0:H,0:W];t=(y+.5)/H;u=np.abs((x+.5)/W*2-1);ancho=.075+.80*t**.92
+haz=np.exp(-(u/ancho)**2.7*1.5);nucleo=np.exp(-(u/(ancho*.42))**2)
+a=(haz*(.40*(1-t)**1.25+.07)+nucleo*.16*(1-t)**1.6)*np.clip((1-t)/.22,0,1)*np.clip(t/.012,0,1)*np.clip((1-u)/.12,0,1)
+k=np.clip(1-t*1.6,0,1)[...,None];guardar('luz-cono.png',c('#ffdf9f')*(1-k)+c('#fff4d8')*k,a)
+# Resplandor de la lente y de las velas
+radial('luz-lente.png',96,96,[(0,'#fff6de',.95),(.18,'#ffe9b8',.62),(.5,'#ffd58a',.2),(1,'#ffc766',0)])
+radial('luz-vela.png',128,128,[(0,'#ffe2a0',.72),(.12,'#ffcf78',.5),(.36,'#ffab4a',.2),(.68,'#ff9a38',.06),(1,'#ff8a28',0)])
 # Sombras de la pared, el suelo y el techo
 radial('sombra-pared.png',96,96,[(0,'#050b16',.22),(1.5,'#030710',.86)])
 im=lambda n,p: guardar(n,np.broadcast_to(c('#060302'),(64,4,3)),np.repeat(np.interp((np.arange(64)+.5)/64,[0,.45,1],p)[:,None],4,1))

@@ -32,7 +32,7 @@ export default function Elegir() {
             <Text style={[personalEstilos.cuenta, { marginTop: 6 }]}>
               A la sala «{sala.nombre}». Toca una obra para ponerla o quitarla.
             </Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 22, paddingTop: 10 }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: 22, paddingTop: 10 }}>
               {favoritas.length > 0 && <Filtro texto="Favoritos" activo={grupo === 'favoritas'} alPulsar={() => setGrupo('favoritas')} />}
               <Filtro texto="Todas" activo={grupo === 'todas'} alPulsar={() => setGrupo('todas')} />
               {CATEGORIAS.map((c) => (
@@ -92,7 +92,7 @@ export default function Elegir() {
 }
 
 const estilos = StyleSheet.create({
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 16 },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 10, rowGap: 16 },
   casilla: { alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'transparent', backgroundColor: 'rgba(9, 15, 26, 0.6)' },
   puesta: { borderColor: color.luz },
   marca: {
@@ -105,6 +105,6 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: color.luz,
   },
-  titulo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 17, color: color.cal, marginTop: 6 },
+  titulo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 17, color: color.cal, marginTop: 6, textAlign: 'center' },
   pie: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', padding: 14, pointerEvents: 'box-none' },
 });

@@ -107,7 +107,7 @@ export default function MiSala() {
         ) : obras.length > 0 ? (
           <Muro obras={obras} contenido={contenido} scroll={scroll} arriba={arriba} vista={alto} />
         ) : (
-          <View style={{ alignItems: 'flex-start', gap: 12, marginTop: 16 }}>
+          <View style={{ alignItems: 'center', gap: 12, marginTop: 16 }}>
             <Text style={personalEstilos.cuenta}>
               También puedes añadir obras desde cualquier sala o ficha, con el botón del cuadro colgado.
             </Text>
@@ -124,4 +124,4 @@ export default function MiSala() {
   );
 }
 
-const estilos = StyleSheet.create({ columna: { width: '100%', maxWidth: 640 } });
+const estilos = StyleSheet.create({ columna: { width: '100%', maxWidth: 640, alignSelf: 'center' } });

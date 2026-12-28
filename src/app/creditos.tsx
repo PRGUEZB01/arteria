@@ -78,7 +78,7 @@ export default function Creditos() {
 }
 
 const estilos = StyleSheet.create({
-  columna: { width: '100%', maxWidth: 680, gap: 34 },
-  credito: { paddingVertical: 7 },
-  quien: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma },
+  columna: { width: '100%', maxWidth: 680, alignSelf: 'center', gap: 34 },
+  credito: { alignItems: 'center', paddingVertical: 7 },
+  quien: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma, textAlign: 'center' },
 });

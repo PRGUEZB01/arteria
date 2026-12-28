@@ -102,7 +102,7 @@ export default function Musica() {
         ))}
       </View>
       {compositor.enlace && (
-        <View style={{ gap: 8 }}>
+        <View style={{ alignItems: 'center', gap: 8 }}>
           <EnlaceWeb url={compositor.enlace.url} texto={compositor.enlace.texto} boton />
           <Text style={estilos.credito}>{compositor.enlace.detalle}</Text>
         </View>
@@ -113,17 +113,17 @@ export default function Musica() {
 
 const estilos = StyleSheet.create({
   sonando: { gap: 10, marginBottom: 14 },
-  autor: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
-  obra: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, letterSpacing: -0.6, color: color.cal, marginTop: 2 },
-  parte: { fontFamily: letra.texto, fontSize: 18, lineHeight: 25, color: color.cal, marginTop: 2 },
-  interprete: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma },
+  autor: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma, textAlign: 'center' },
+  obra: { fontFamily: letra.titulo, fontSize: 28, lineHeight: 31, letterSpacing: -0.6, color: color.cal, marginTop: 2, textAlign: 'center' },
+  parte: { fontFamily: letra.texto, fontSize: 18, lineHeight: 25, color: color.cal, marginTop: 2, textAlign: 'center' },
+  interprete: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, textAlign: 'center' },
   mandos: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 26 },
   principal: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', backgroundColor: color.cal },
-  fila: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 22, rowGap: 2 },
-  compositor: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal },
-  pieza: { flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 58, paddingVertical: 9 },
-  filaObra: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 22, letterSpacing: -0.2, color: color.cal },
-  filaParte: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma },
-  duracion: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma },
-  credito: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma },
+  fila: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 22, rowGap: 2 },
+  compositor: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
+  pieza: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 58, paddingVertical: 9 },
+  filaObra: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 22, letterSpacing: -0.2, color: color.cal, textAlign: 'center' },
+  filaParte: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, color: color.bruma, textAlign: 'center' },
+  duracion: { minWidth: 34, fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, textAlign: 'center' },
+  credito: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, textAlign: 'center' },
 });

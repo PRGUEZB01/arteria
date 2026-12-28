@@ -6,13 +6,13 @@ import { IconoMovil } from '@/ui/iconos';
 
 import { instalar, useInstalar } from './instalar';
 
-/** Invita a poner la app en el móvil, desde el techo de la entrada, enfrente del ojo. Desaparece cuando ya está puesta. */
+/** Invita a poner la app en el móvil, desde el techo de la entrada. Desaparece cuando ya está puesta. */
 export function BotonInstalar({ arriba }: { arriba: number }) {
   const router = useRouter();
   const modo = useInstalar();
   if (modo === 'no') return null;
   return (
-    <View style={{ position: 'absolute', left: 12, top: arriba + 7 }}>
+    <View style={{ position: 'absolute', left: 0, right: 0, top: arriba + 7, alignItems: 'center', pointerEvents: 'box-none' }}>
       <Boton
         compacto
         texto="Llévala en tu móvil"

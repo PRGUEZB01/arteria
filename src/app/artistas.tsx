@@ -67,9 +67,9 @@ export default function Artistas() {
 const estilos = StyleSheet.create({
   pagina: { flex: 1, backgroundColor: color.noche },
   volver: { marginLeft: -12 },
-  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6 },
+  titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6, textAlign: 'center' },
   relaciones: {
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     fontFamily: letra.textoFuerte,
     fontSize: 16,
     lineHeight: 21,
@@ -77,10 +77,11 @@ const estilos = StyleSheet.create({
     marginBottom: 14,
     color: color.cal,
     textDecorationLine: 'underline',
+    textAlign: 'center',
   },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20, rowGap: 28 },
-  tarjeta: { alignItems: 'flex-start' },
-  nombre: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, letterSpacing: -0.4, color: color.cal, marginTop: 12 },
-  anios: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, marginTop: 2 },
-  pie: { alignSelf: 'stretch', fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 20, rowGap: 28 },
+  tarjeta: { alignItems: 'center' },
+  nombre: { fontFamily: letra.titulo, fontSize: 21, lineHeight: 23, letterSpacing: -0.4, color: color.cal, marginTop: 12, textAlign: 'center' },
+  anios: { fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, marginTop: 2, textAlign: 'center' },
+  pie: { alignSelf: 'stretch', fontFamily: letra.texto, fontSize: 15, lineHeight: 20, color: color.bruma, textAlign: 'center' },
 });

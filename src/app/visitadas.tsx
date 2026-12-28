@@ -68,6 +68,6 @@ export default function Visitadas() {
 }
 
 const estilos = StyleSheet.create({
-  columna: { width: '100%', maxWidth: 640 },
-  dia: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.4, color: color.cal, marginTop: 30, marginBottom: 4 },
+  columna: { width: '100%', maxWidth: 640, alignSelf: 'center' },
+  dia: { fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.4, color: color.cal, marginTop: 30, marginBottom: 4, textAlign: 'center' },
 });

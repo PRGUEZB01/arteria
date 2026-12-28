@@ -26,7 +26,7 @@ export function Ventana({ titulo, detalle, children }: { titulo: string; detalle
       <Pressable style={StyleSheet.absoluteFill} onPress={cerrar} aria-hidden tabIndex={-1} />
       <Animated.View {...dialogo} entering={FadeInDown.duration(260)} style={[estilos.hoja, ancha && estilos.centrada]}>
         <View style={estilos.cabecera}>
-          <View style={{ flex: 1 }}>
+          <View>
             <Text style={estilos.titulo} accessibilityRole="header">
               {titulo}
             </Text>
@@ -36,9 +36,11 @@ export function Ventana({ titulo, detalle, children }: { titulo: string; detalle
               </Text>
             )}
           </View>
-          <BotonRedondo etiqueta="Cerrar" alPulsar={cerrar}>
-            <IconoCerrar tinta={color.cal} />
-          </BotonRedondo>
+          <View style={estilos.cerrar}>
+            <BotonRedondo etiqueta="Cerrar" alPulsar={cerrar}>
+              <IconoCerrar tinta={color.cal} />
+            </BotonRedondo>
+          </View>
         </View>
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -55,7 +57,8 @@ const estilos = StyleSheet.create({
   fondo: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(5, 10, 19, 0.78)' },
   hoja: { maxHeight: '100%', flexShrink: 1, backgroundColor: color.hoja },
   centrada: { width: '100%', maxWidth: 540, alignSelf: 'center' },
-  cabecera: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingLeft: 22, paddingRight: 12, paddingTop: 20, paddingBottom: 12 },
-  titulo: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 35, letterSpacing: -0.7, color: color.cal },
-  detalle: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma, marginTop: 5 },
+  cabecera: { paddingHorizontal: 54, paddingTop: 20, paddingBottom: 12 },
+  cerrar: { position: 'absolute', top: 14, right: 10 },
+  titulo: { fontFamily: letra.titulo, fontSize: 32, lineHeight: 35, letterSpacing: -0.7, color: color.cal, textAlign: 'center' },
+  detalle: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.bruma, marginTop: 5, textAlign: 'center' },
 });

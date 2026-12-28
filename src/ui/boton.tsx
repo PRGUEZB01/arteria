@@ -36,8 +36,8 @@ export function Boton({ texto, alPulsar, icono: Icono, principal, desactivado, c
 }
 
 const estilos = StyleSheet.create({
-  boton: { flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 44, paddingVertical: 8 },
-  principal: { justifyContent: 'center', minHeight: 48, paddingHorizontal: 20, backgroundColor: color.cal },
-  texto: { flexShrink: 1, fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21 },
+  boton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, minHeight: 44, paddingVertical: 8 },
+  principal: { minHeight: 48, paddingHorizontal: 20, backgroundColor: color.cal },
+  texto: { flexShrink: 1, fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, textAlign: 'center' },
   subrayado: { textDecorationLine: 'underline' },
 });

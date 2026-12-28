@@ -16,8 +16,9 @@ const artistas = new Set(listaArtistas.map((a) => a.id));
 
 const miniatura = (id) => `assets/miniaturas/${id}.jpg`;
 const mediana = (id) => `assets/medianas/${id}.jpg`;
+const deSala = (id) => `assets/salas/${id}.jpg`;
 /** Archivos de una imagen que no están en la carpeta. */
-const faltan = (i) => [i.archivo, miniatura(i.id), mediana(i.id)].filter((a) => !existsSync(raiz + a)).map((a) => `no existe ${a}`);
+const faltan = (i) => [i.archivo, miniatura(i.id), deSala(i.id), mediana(i.id)].filter((a) => !existsSync(raiz + a)).map((a) => `no existe ${a}`);
 
 let fallos = 0;
 const vistos = new Set();
@@ -82,7 +83,7 @@ const fotos = [...listas.map((o) => o.imagen), ...conFicha.flatMap((a) => a.retr
 const lista = (ruta) => fotos.map((id) => `  '${id}': require('@/${ruta(id)}'),`).join('\n');
 writeFileSync(
   `${raiz}src/data/imagenes.ts`,
-  `// Archivo generado por «npm run validar». No lo edites a mano.\nexport const IMAGENES: Record<string, number> = {\n${lista((id) => imagenes.get(id).archivo)}\n};\n\n// Versiones pequeñas para la galería y las listas.\nexport const MINIATURAS: Record<string, number> = {\n${lista(miniatura)}\n};\n\n// Tamaño intermedio, para salas y fichas.\nexport const MEDIANAS: Record<string, number> = {\n${lista(mediana)}\n};\n`,
+  `// Archivo generado por «npm run validar». No lo edites a mano.\nexport const IMAGENES: Record<string, number> = {\n${lista((id) => imagenes.get(id).archivo)}\n};\n\n// Versiones pequeñas para la galería y las listas.\nexport const MINIATURAS: Record<string, number> = {\n${lista(miniatura)}\n};\n\n// Para salas y fichas en el móvil.\nexport const DE_SALA: Record<string, number> = {\n${lista(deSala)}\n};\n\n// Para salas y fichas en pantallas grandes.\nexport const MEDIANAS: Record<string, number> = {\n${lista(mediana)}\n};\n`,
 );
 writeFileSync(
   `${raiz}src/data/musica-archivos.ts`,

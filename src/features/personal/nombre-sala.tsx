@@ -58,7 +58,7 @@ export function NombreSala({ sala, boton, alAceptar, alCancelar }: Props) {
 
 const estilos = StyleSheet.create({
   caja: { height: 52, borderBottomWidth: 2, borderBottomColor: color.bruma },
-  entrada: { flex: 1, minWidth: 0, fontFamily: letra.titulo, fontSize: 24, letterSpacing: -0.4, color: color.cal },
-  problema: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.luz },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 24, marginTop: 6 },
+  entrada: { flex: 1, minWidth: 0, fontFamily: letra.titulo, fontSize: 24, letterSpacing: -0.4, color: color.cal, textAlign: 'center' },
+  problema: { fontFamily: letra.texto, fontSize: 16, lineHeight: 22, color: color.luz, textAlign: 'center' },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 24, marginTop: 6 },
 });

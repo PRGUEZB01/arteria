@@ -20,7 +20,7 @@ export function Sugerencias({ lista }: { lista: Sugerencia[] }) {
       horizontal
       showsHorizontalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ gap: 26, paddingTop: 12 }}>
+      contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: 26, paddingTop: 12 }}>
       {lista.slice(0, 12).map((s) => {
         const artista = s.clase === 'artista' && artistaPorId(s.id);
         const clase = s.clase === 'artista' ? 'Artista' : CAMPOS[s.clase].nombre;
@@ -44,6 +44,6 @@ export function Sugerencias({ lista }: { lista: Sugerencia[] }) {
 
 const estilos = StyleSheet.create({
   tarjeta: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 5 },
-  clase: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma },
-  nombre: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 23, letterSpacing: -0.3, color: color.cal },
+  clase: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma, textAlign: 'center' },
+  nombre: { fontFamily: letra.titulo, fontSize: 19, lineHeight: 23, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
 });

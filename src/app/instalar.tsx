@@ -45,8 +45,8 @@ export default function Instalar() {
 }
 
 const estilos = StyleSheet.create({
-  paso: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
-  numero: { width: 22, fontFamily: letra.titulo, fontSize: 22, lineHeight: 27, color: color.bruma },
-  texto: { flex: 1, fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.cal },
-  nota: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma },
+  paso: { alignItems: 'center', gap: 2 },
+  numero: { fontFamily: letra.titulo, fontSize: 22, lineHeight: 27, color: color.bruma, textAlign: 'center' },
+  texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 26, color: color.cal, textAlign: 'center' },
+  nota: { fontFamily: letra.texto, fontSize: 16, lineHeight: 23, color: color.bruma, textAlign: 'center' },
 });

@@ -76,5 +76,5 @@ const estilos = StyleSheet.create({
     pointerEvents: 'none',
   },
   tiempos: { flexDirection: 'row', justifyContent: 'space-between' },
-  tiempo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma },
+  tiempo: { fontFamily: letra.texto, fontSize: 14, lineHeight: 18, color: color.bruma, textAlign: 'center' },
 });
