@@ -44,3 +44,4 @@ example
 
 # Imágenes de referencia: no son de la app ni se sabe si se pueden compartir
 IMAGEN_*
+__pycache__/
