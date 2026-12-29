@@ -14,6 +14,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { piezaDeObra } from '@/data/catalogo';
 import type { ObraCompleta } from '@/data/tipos';
 import { Corazon } from '@/features/personal/corazon';
+import { enCartela } from '@/features/sala/medidas';
 import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
@@ -78,7 +79,7 @@ function Tarjeta({
             <Foto pieza={pieza} ancho={w} alto={h} />
           </Marco>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.titulo} numberOfLines={2}>
-            {obra.titulo}
+            {enCartela(obra)}
           </Text>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.artista} numberOfLines={1}>
             {obra.artista.nombre}

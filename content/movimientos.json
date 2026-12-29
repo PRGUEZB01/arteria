@@ -34,6 +34,16 @@
     ]
   },
   {
+    "id": "rococo",
+    "nombre": "Rococó y siglo XVIII",
+    "en_catalogo": [
+      "Rococó",
+      "Vedutismo",
+      "Pintura de género del siglo XVIII",
+      "Bodegón español del siglo XVIII"
+    ]
+  },
+  {
     "id": "neoclasicismo",
     "nombre": "Neoclasicismo",
     "en_catalogo": [

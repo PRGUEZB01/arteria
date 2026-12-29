@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (96)
+## Fotos (118)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -98,6 +98,28 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - San Hugo en el refectorio de los cartujos, de Francisco de Zurbarán. [Original](https://commons.wikimedia.org/wiki/File:San_Hugo_en_el_Refectorio.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Las hilanderas, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_La_F%C3%A1bula_de_Aracne_o_Las_Hilanderas_(Museo_del_Prado,_1657-58).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - In ictu oculi, de Juan de Valdés Leal. [Original](https://commons.wikimedia.org/wiki/File:Valdes_Leal_-_In_Ictu_Oculi.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- David vencedor de Goliat, de Caravaggio. [Original](https://commons.wikimedia.org/wiki/File:David_con_la_cabeza_de_Goliat_(Caravaggio).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Bodegón con flores, copa de plata dorada, frutos secos y dulces, de Clara Peeters. [Original](https://commons.wikimedia.org/wiki/File:Clara_Peeters_-_Mesa_(Prado)_01.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Vista, de Jan Brueghel el Viejo. [Original](https://commons.wikimedia.org/wiki/File:Jan_Brueghel_I_%26_Peter_Paul_Rubens_-_Sight_(Museo_del_Prado).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Hipómenes y Atalanta, de Guido Reni. [Original](https://commons.wikimedia.org/wiki/File:Hip%C3%B3menes_y_Atalanta_(Reni).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Judit decapitando a Holofernes, de Artemisia Gentileschi. [Original](https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Giuditta_decapita_Oloferne_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El caballero sonriente, de Frans Hals. [Original](https://commons.wikimedia.org/wiki/File:Cavalier_soldier_Hals-1624x.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El Parnaso, de Nicolas Poussin. [Original](https://commons.wikimedia.org/wiki/File:El_Parnaso_(Poussin).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El embarque de santa Paula Romana, de Claudio de Lorena. [Original](https://commons.wikimedia.org/wiki/File:Paisaje_con_el_embarco_en_Ostia_de_Santa_Paula_Romana_(Gell%C3%A9e).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La ronda de noche, de Rembrandt. [Original](https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El recién nacido, de Georges de La Tour. [Original](https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El jilguero, de Carel Fabritius. [Original](https://commons.wikimedia.org/wiki/File:Carel_Fabritius_-_The_Goldfinch_-_605_-_Mauritshuis.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La joven de la perla, de Johannes Vermeer. [Original](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Peregrinación a la isla de Citera, de Antoine Watteau. [Original](https://commons.wikimedia.org/wiki/File:L%27Embarquement_pour_Cythere,_by_Antoine_Watteau,_from_C2RMF.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La plaza de San Marcos en Venecia, de Canaletto. [Original](https://commons.wikimedia.org/wiki/File:Canaletto_-_The_Piazza_San_Marco_in_Venice_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El niño de la peonza, de Jean Siméon Chardin. [Original](https://commons.wikimedia.org/wiki/File:L%27Enfant_au_toton_-_Jean_Baptiste_Sim%C3%A9on_Chardin_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1705.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El señor y la señora Andrews, de Thomas Gainsborough. [Original](https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_-_Mr_and_Mrs_Andrews.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El columpio, de Jean-Honoré Fragonard. [Original](https://commons.wikimedia.org/wiki/File:Fragonard,_The_Swing.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Inmaculada Concepción, de Giambattista Tiepolo. [Original](https://commons.wikimedia.org/wiki/File:The_Immaculate_Conception,_by_Giovanni_Battista_Tiepolo,_from_Prado_in_Google_Earth.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Bodegón con salmón, limón y tres vasijas, de Luis Meléndez. [Original](https://commons.wikimedia.org/wiki/File:Luis_Melendez,_Still_Life_with_Salmon,Lemon_and_three_Vessels,1772_Museo_del_Prado_Madrid.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Carlos III comiendo ante su corte, de Luis Paret. [Original](https://commons.wikimedia.org/wiki/File:Carlos_III_comiendo_ante_su_corte.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con sombrero de paja, de Élisabeth Vigée Le Brun. [Original](https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La muerte de Marat, de Jacques-Louis David. [Original](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_Marat_assassinated_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

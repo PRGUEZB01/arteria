@@ -358,7 +358,8 @@
       {
         "tipo": "contemporaneo",
         "nombre": "Jacques-Louis David",
-        "texto": "Pintor francés que inició con él el neoclasicismo, según el Metropolitan."
+        "texto": "Pintor francés que inició con él el neoclasicismo, según el Metropolitan.",
+        "artista": "jacques-louis-david"
       },
       {
         "tipo": "contemporaneo",
@@ -1192,7 +1193,8 @@
       {
         "tipo": "influencia",
         "nombre": "Claudio de Lorena",
-        "texto": "Sus paisajes italianos le sirvieron de modelo."
+        "texto": "Sus paisajes italianos le sirvieron de modelo.",
+        "artista": "claudio-de-lorena"
       },
       {
         "tipo": "influencia",
@@ -1550,7 +1552,8 @@
       {
         "tipo": "influencia",
         "nombre": "Caravaggio",
-        "texto": "Su naturalismo está detrás de las obras sevillanas."
+        "texto": "Su naturalismo está detrás de las obras sevillanas.",
+        "artista": "caravaggio"
       },
       {
         "tipo": "influencia",
@@ -1786,7 +1789,8 @@
       {
         "anio": 1642,
         "texto": "Termina La ronda de noche. Muere Saskia.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-101"
       },
       {
         "anio": 1656,
@@ -1841,7 +1845,8 @@
       {
         "tipo": "discipulo",
         "nombre": "Carel Fabritius",
-        "texto": "Uno de sus alumnos."
+        "texto": "Uno de sus alumnos.",
+        "artista": "carel-fabritius"
       },
       {
         "tipo": "discipulo",
@@ -1962,7 +1967,8 @@
       {
         "tipo": "influyo",
         "nombre": "Thomas Gainsborough",
-        "texto": "Retratista inglés del siglo XVIII que lo admiraba."
+        "texto": "Retratista inglés del siglo XVIII que lo admiraba.",
+        "artista": "thomas-gainsborough"
       }
     ]
   },
@@ -2258,7 +2264,8 @@
       {
         "tipo": "influencia",
         "nombre": "Caravaggio",
-        "texto": "Tomó de él el realismo y los contrastes de luz."
+        "texto": "Tomó de él el realismo y los contrastes de luz.",
+        "artista": "caravaggio"
       },
       {
         "tipo": "contemporaneo",
@@ -2325,6 +2332,12 @@
       {
         "anio": 1616,
         "texto": "Van Dyck entra en su taller."
+      },
+      {
+        "anio": 1617,
+        "texto": "Pinta con Jan Brueghel La Vista, de la serie Los cinco sentidos.",
+        "destacado": true,
+        "obra": "obra-095"
       },
       {
         "anio": 1628,
@@ -3629,6 +3642,405 @@
         "tipo": "discipulo",
         "nombre": "Lucas Valdés",
         "texto": "Su hijo, que se ocupó de sus encargos cuando enfermó."
+      }
+    ]
+  },
+  {
+    "artista": "caravaggio",
+    "vida": [
+      "Nació en Milán. Su padre trabajaba para un noble de la familia Sforza y murió en la peste de 1577, cuando él era un niño.",
+      "Hacia 1592 se fue a Roma y empezó desde abajo, pintando flores y frutas en talleres ajenos. El cardenal Del Monte lo acogió en su palacio y le consiguió su primer gran encargo, la capilla Contarelli.",
+      "Era pendenciero y tuvo problemas con la justicia. En 1606 mató a Ranuccio Tomassoni y huyó a Nápoles. Pasó por Malta, donde lo hicieron caballero y luego lo expulsaron, y por Sicilia. Murió de fiebres en 1610, cuando intentaba volver a Roma."
+    ],
+    "formacion": "A los doce años entró en Milán en el taller de Simone Peterzano. En Roma trabajó con varios pintores, entre ellos el Cavaliere d’Arpino.",
+    "evolucion": "Empezó con jóvenes, flores y frutas. Con la capilla Contarelli, entre 1599 y 1600, pasó a las grandes escenas religiosas, de sombras cada vez más oscuras. En sus últimos años todo se vuelve más desnudo y más triste.",
+    "epoca": "La Iglesia católica quería imágenes que emocionaran a la gente, como respuesta al protestantismo. Roma estaba llena de obras, de encargos y de pintores que competían por ellos.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Casi toda su obra de madurez es religiosa. Pintó a los santos como gente humilde, y por eso le rechazaron varios cuadros. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "Tuvo seguidores en media Europa, los caravaggistas. Después se le tuvo en poco, hasta que la exposición de Roberto Longhi en Milán, en 1951, lo devolvió a su sitio.",
+    "donde": "Sus grandes lienzos siguen en iglesias de Roma, como San Luis de los Franceses y Santa María del Popolo. En España, el Prado tiene David vencedor de Goliat.",
+    "reconocimientos": "Trabajó para los principales coleccionistas de Roma, como Vincenzo Giustiniani y el cardenal Scipione Borghese.",
+    "hitos": [
+      {
+        "anio": 1571,
+        "texto": "Nace en Milán."
+      },
+      {
+        "anio": 1584,
+        "texto": "Entra en el taller de Simone Peterzano."
+      },
+      {
+        "anio": 1592,
+        "texto": "Se marcha a Roma.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1599,
+        "texto": "Empieza la capilla Contarelli.",
+        "destacado": true
+      },
+      {
+        "anio": 1600,
+        "texto": "Pinta por estos años David vencedor de Goliat.",
+        "aprox": true,
+        "destacado": true,
+        "obra": "obra-093"
+      },
+      {
+        "anio": 1606,
+        "texto": "Mata a Ranuccio Tomassoni y huye de Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1608,
+        "texto": "Es caballero de Malta. Lo expulsan ese mismo año."
+      },
+      {
+        "anio": 1609,
+        "texto": "Vuelve a Nápoles, donde lo atacan y le hieren en la cara."
+      },
+      {
+        "anio": 1610,
+        "texto": "Muere en Porto Ercole."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Simone Peterzano",
+        "texto": "Pintor de Milán, en cuyo taller aprendió."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "José de Ribera",
+        "texto": "Tomó de él el realismo y los contrastes de luz.",
+        "artista": "ribera"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Diego Velázquez",
+        "texto": "Su naturalismo está detrás de las obras sevillanas.",
+        "artista": "velazquez"
+      }
+    ]
+  },
+  {
+    "artista": "claudio-de-lorena",
+    "vida": [
+      "Se llamaba Claude Gellée. Nació en un pueblo de Lorena y se quedó huérfano de niño. Primero vivió con su hermano mayor en Alemania.",
+      "Llegó a Italia muy joven. Se ha dicho que antes aprendió para pastelero, aunque no es seguro. Estudió pintura en Nápoles y en Roma, volvió a Lorena en 1625 y dos años más tarde ya estaba otra vez en Roma, donde se quedó para siempre.",
+      "En los años treinta le compraban el papa Urbano VIII y Felipe IV. Murió en Roma en 1682, con casi ochenta años."
+    ],
+    "formacion": "Pasó unos dos años en Nápoles con Goffredo Wals, pintor de paisajes. En Roma entró en el taller de Agostino Tassi, que le enseñó la tradición del paisaje.",
+    "evolucion": "Dibujaba en el campo, a todas horas, para entender cómo cambia la luz. Con eso componía después puertos y paisajes imaginarios. Le importaba menos el lugar exacto que el ambiente: la hora del día y la calma.",
+    "epoca": "Roma atraía a artistas de toda Europa. Los reyes, los papas y los nobles empezaban a coleccionar paisajes, un género que hasta entonces valía menos que la pintura de historias.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó temas de la Biblia, santos y mitos, casi siempre pequeños dentro de un gran paisaje. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "Para llevar la cuenta de lo que vendía copió sus cuadros en un cuaderno, el Liber Veritatis, con unos doscientos dibujos. Hoy está en el Museo Británico.",
+    "donde": "El Prado tiene los cuatro grandes paisajes que pintó para el Buen Retiro, entre ellos El embarque de santa Paula Romana.",
+    "reconocimientos": "Antes de los cuarenta años ya pintaba para el papa y para el rey de España.",
+    "hitos": [
+      {
+        "anio": 1604,
+        "texto": "Nace en Chamagne, en Lorena.",
+        "aprox": true
+      },
+      {
+        "anio": 1625,
+        "texto": "Vuelve a Lorena y trabaja con Claude Déruet."
+      },
+      {
+        "anio": 1627,
+        "texto": "Se instala en Roma para siempre.",
+        "destacado": true
+      },
+      {
+        "anio": 1629,
+        "texto": "Firma su primer cuadro con fecha."
+      },
+      {
+        "anio": 1636,
+        "texto": "Empieza el Liber Veritatis.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1639,
+        "texto": "Pinta por estos años El embarque de santa Paula Romana.",
+        "aprox": true,
+        "destacado": true,
+        "obra": "obra-100"
+      },
+      {
+        "anio": 1682,
+        "texto": "Muere en Roma."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Agostino Tassi",
+        "texto": "Pintor de vistas de Roma, en cuyo taller trabajó."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Goffredo Wals",
+        "texto": "Pintor de paisajes. Estudió con él en Nápoles."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "J. M. W. Turner",
+        "texto": "Sus paisajes italianos le sirvieron de modelo.",
+        "artista": "turner"
+      }
+    ]
+  },
+  {
+    "artista": "carel-fabritius",
+    "vida": [
+      "Nació en Middenbeemster, un pueblo al norte de Ámsterdam. Su padre era maestro y sacristán, y pintaba a ratos. Dos de sus hermanos también fueron pintores.",
+      "En 1641 se casó con Aeltge Velthuys y se fue a Ámsterdam, al taller de Rembrandt. En poco tiempo perdió a su mujer y a tres hijos, y volvió a casa de sus padres.",
+      "En 1650 se casó otra vez y se instaló en Delft. El 12 de octubre de 1654 estalló el polvorín de la ciudad. Lo sacaron vivo de entre las ruinas de su casa, pero murió poco después. Tenía 32 años."
+    ],
+    "formacion": "Pasó en el taller de Rembrandt como mucho veinte meses, hacia 1641-1643. Allí coincidió con Samuel van Hoogstraten.",
+    "evolucion": "Sus primeras obras son oscuras y dramáticas, muy de Rembrandt. Poco a poco pasó a los fondos claros y a la luz de día. En Delft hizo pruebas con la perspectiva y con el engaño al ojo.",
+    "epoca": "Holanda era rica y compraba mucha pintura. Delft, donde vivía, era una ciudad pequeña con pintores muy buenos. Vermeer, diez años más joven, vivía en la misma ciudad.",
+    "creencias": {
+      "consta": "Era miembro de la Iglesia Reformada holandesa.",
+      "evidencias": [
+        "Entró en ella en 1641, según la documentación que recoge la Leiden Collection."
+      ],
+      "obra": "Pintó algunas escenas de la Biblia al principio, como La resurrección de Lázaro. Después prefirió retratos, vistas y animales."
+    },
+    "legado": "Quedan entre doce y trece cuadros suyos. En el siglo XIX muchos se vendían como si fueran de Rembrandt, hasta que el crítico Théophile Thoré lo sacó del olvido.",
+    "donde": "El jilguero está en el Mauritshuis de La Haya, y la Vista de Delft, en la National Gallery de Londres.",
+    "reconocimientos": "En 1652 entró en el gremio de pintores de Delft.",
+    "hitos": [
+      {
+        "anio": 1622,
+        "texto": "Nace en Middenbeemster."
+      },
+      {
+        "anio": 1641,
+        "texto": "Se casa y entra en el taller de Rembrandt.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1643,
+        "texto": "Pinta La resurrección de Lázaro, su primera obra conocida.",
+        "aprox": true
+      },
+      {
+        "anio": 1650,
+        "texto": "Se instala en Delft.",
+        "destacado": true
+      },
+      {
+        "anio": 1652,
+        "texto": "Entra en el gremio. Pinta Vista de Delft."
+      },
+      {
+        "anio": 1654,
+        "texto": "Pinta El jilguero.",
+        "destacado": true,
+        "obra": "obra-103"
+      },
+      {
+        "anio": 1654,
+        "texto": "Muere en Delft, en la explosión del polvorín."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Rembrandt",
+        "texto": "Fue su maestro en Ámsterdam.",
+        "artista": "rembrandt"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Samuel van Hoogstraten",
+        "texto": "Compañero de taller, que lo recordó en sus escritos."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Barent Fabritius",
+        "texto": "Su hermano, también pintor."
+      }
+    ]
+  },
+  {
+    "artista": "thomas-gainsborough",
+    "vida": [
+      "Nació en Sudbury, un pueblo del este de Inglaterra, el menor de nueve hermanos. Dibujaba paisajes desde niño, y a los trece o catorce años lo mandaron a Londres a aprender.",
+      "Volvió a Sudbury y se casó con Margaret Burr. Vivió de los retratos en Ipswich y después en Bath, una ciudad de balneario llena de gente rica. Tuvieron dos hijas, que salen en varios cuadros.",
+      "En 1774 se instaló en Londres y pintó a los reyes. Se peleó con la Royal Academy por la forma de colgar sus cuadros, y desde 1784 no volvió a exponer allí. Murió en 1788."
+    ],
+    "formacion": "En Londres estudió con el grabador francés Hubert Gravelot, que había aprendido con Watteau, y después con Francis Hayman. Miró mucho a los paisajistas holandeses y a Van Dyck.",
+    "evolucion": "Empezó con retratos pequeños metidos en el campo, como el de los Andrews. Después, con Van Dyck como modelo, pintó figuras de cuerpo entero, más altas y elegantes. Y nunca dejó de pintar paisajes.",
+    "epoca": "Los terratenientes ingleses se hacían ricos y querían retratos para sus casas. La Royal Academy, fundada en 1768, dio a los artistas un sitio donde exponer y vender.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Lo bautizaron en una iglesia protestante independiente de Sudbury. Pintó sobre todo retratos y paisajes, y las fuentes consultadas no hablan de su fe de adulto."
+    },
+    "legado": "Dejó unas quinientas obras, más de doscientas de ellas retratos. Joshua Reynolds, su gran rival, le reconoció después de muerto el mérito de haber abierto camino al paisaje inglés.",
+    "donde": "El señor y la señora Andrews está en la National Gallery de Londres. El niño azul, su retrato más famoso, está en la Huntington Library de California.",
+    "reconocimientos": "Fue miembro fundador de la Royal Academy en 1768 y el pintor preferido de la familia real.",
+    "hitos": [
+      {
+        "anio": 1727,
+        "texto": "Nace en Sudbury."
+      },
+      {
+        "anio": 1740,
+        "texto": "Se va a Londres a aprender.",
+        "aprox": true
+      },
+      {
+        "anio": 1750,
+        "texto": "Pinta El señor y la señora Andrews.",
+        "aprox": true,
+        "destacado": true,
+        "obra": "obra-108"
+      },
+      {
+        "anio": 1752,
+        "texto": "Se instala en Ipswich como retratista."
+      },
+      {
+        "anio": 1760,
+        "texto": "Se traslada a Bath.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1768,
+        "texto": "Funda con otros artistas la Royal Academy.",
+        "destacado": true
+      },
+      {
+        "anio": 1774,
+        "texto": "Se instala en Londres.",
+        "destacado": true
+      },
+      {
+        "anio": 1784,
+        "texto": "Deja de exponer en la Royal Academy."
+      },
+      {
+        "anio": 1788,
+        "texto": "Muere en Londres."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Anton van Dyck",
+        "texto": "El retratista al que más admiraba. Se cuenta que lo nombró en sus últimas palabras.",
+        "artista": "van-dyck"
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Hubert Gravelot",
+        "texto": "Grabador francés que le enseñó en Londres."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Joshua Reynolds",
+        "texto": "Presidente de la Royal Academy y su gran rival."
+      }
+    ]
+  },
+  {
+    "artista": "jacques-louis-david",
+    "vida": [
+      "Nació en París. Su padre murió en una riña en 1757, y lo crió un tío. El pintor François Boucher, pariente suyo, lo envió a estudiar con Joseph-Marie Vien.",
+      "Ganó el Premio de Roma en 1774, después de varios intentos, y pasó cinco años en Italia. Con El juramento de los Horacios, de 1785, se convirtió en el pintor más admirado de Francia.",
+      "Apoyó la Revolución, fue diputado y organizó sus grandes fiestas. Tras la caída de Robespierre estuvo preso. Después pintó a Napoleón, que lo nombró su primer pintor. En 1816 se exilió en Bruselas, donde murió en 1825."
+    ],
+    "formacion": "Estudió con Vien, que prefería los temas antiguos y las formas sencillas. En Roma dibujó estatuas y conoció de cerca a los maestros italianos.",
+    "evolucion": "En los años ochenta pintó historias de la antigua Roma, con pocas figuras y mucha firmeza. En la Revolución llevó ese lenguaje a la actualidad, con Marat. Con Napoleón hizo cuadros enormes, llenos de gente y de color.",
+    "epoca": "Vivió el final de la monarquía, la Revolución, el Terror, el Imperio de Napoleón y la vuelta de los reyes. Pocos pintores han estado tan metidos en la política de su tiempo.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Sus ideas políticas sí constan: fue jacobino y diputado. De su fe personal no hablan las fuentes consultadas. En La muerte de Marat usó la forma de un cuadro religioso para un tema político."
+    },
+    "legado": "Él y su taller marcaron el arte francés desde la Revolución hasta la caída de Napoleón. Tuvo muchísimos alumnos, también en Bruselas.",
+    "donde": "El juramento de los Horacios y La coronación de Napoleón están en el Louvre. La muerte de Marat está en los Museos Reales de Bellas Artes de Bruselas.",
+    "reconocimientos": "Fue primer pintor de Napoleón y caballero del Imperio desde 1808.",
+    "hitos": [
+      {
+        "anio": 1748,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1774,
+        "texto": "Gana el Premio de Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1775,
+        "texto": "Se marcha a Roma, donde pasa cinco años."
+      },
+      {
+        "anio": 1785,
+        "texto": "Presenta El juramento de los Horacios.",
+        "destacado": true
+      },
+      {
+        "anio": 1792,
+        "texto": "Es elegido diputado de la Convención."
+      },
+      {
+        "anio": 1793,
+        "texto": "Pinta La muerte de Marat.",
+        "destacado": true,
+        "obra": "obra-114"
+      },
+      {
+        "anio": 1794,
+        "texto": "Entra en prisión tras la caída de Robespierre."
+      },
+      {
+        "anio": 1804,
+        "texto": "Napoleón se corona emperador. David pintará la ceremonia.",
+        "destacado": true
+      },
+      {
+        "anio": 1816,
+        "texto": "Se exilia en Bruselas."
+      },
+      {
+        "anio": 1825,
+        "texto": "Muere en Bruselas."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Joseph-Marie Vien",
+        "texto": "Pintor que lo formó en París y dirigía la Academia de Francia en Roma."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Antonio Canova",
+        "texto": "Escultor que inició con él el Neoclasicismo, según el Metropolitan.",
+        "artista": "canova"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Antoine-Jean Gros",
+        "texto": "Alumno suyo. Escondió La muerte de Marat durante su exilio."
       }
     ]
   }

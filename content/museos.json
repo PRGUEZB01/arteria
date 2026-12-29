@@ -268,5 +268,80 @@
       "Santa Caridad",
       "San Jorge"
     ]
+  },
+  {
+    "id": "wallace",
+    "nombre": "Colección Wallace",
+    "ciudad": "Londres",
+    "pais": "Reino Unido",
+    "en_catalogo": [
+      "Colección Wallace, Londres"
+    ],
+    "otros_nombres": [
+      "Wallace Collection"
+    ]
+  },
+  {
+    "id": "rijksmuseum",
+    "nombre": "Rijksmuseum",
+    "ciudad": "Ámsterdam",
+    "pais": "Países Bajos",
+    "en_catalogo": [
+      "Rijksmuseum, Ámsterdam"
+    ],
+    "otros_nombres": [
+      "Amsterdam",
+      "Holanda"
+    ]
+  },
+  {
+    "id": "bellas-artes-rennes",
+    "nombre": "Museo de Bellas Artes",
+    "ciudad": "Rennes",
+    "pais": "Francia",
+    "en_catalogo": [
+      "Museo de Bellas Artes de Rennes"
+    ],
+    "otros_nombres": [
+      "Musée des Beaux-Arts"
+    ]
+  },
+  {
+    "id": "mauritshuis",
+    "nombre": "Mauritshuis",
+    "ciudad": "La Haya",
+    "pais": "Países Bajos",
+    "en_catalogo": [
+      "Mauritshuis, La Haya"
+    ],
+    "otros_nombres": [
+      "Den Haag",
+      "Holanda"
+    ]
+  },
+  {
+    "id": "thyssen",
+    "nombre": "Museo Thyssen-Bornemisza",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "en_catalogo": [
+      "Museo Thyssen-Bornemisza, Madrid"
+    ],
+    "otros_nombres": [
+      "Thyssen"
+    ]
+  },
+  {
+    "id": "bruselas",
+    "nombre": "Museos Reales de Bellas Artes de Bélgica",
+    "ciudad": "Bruselas",
+    "pais": "Bélgica",
+    "en_catalogo": [
+      "Museos Reales de Bellas Artes de Bélgica, Bruselas"
+    ],
+    "otros_nombres": [
+      "Musées royaux des Beaux-Arts",
+      "Bruxelles"
+    ]
   }
 ]

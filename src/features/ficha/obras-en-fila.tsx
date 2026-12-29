@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { piezaDeObra } from '@/data/catalogo';
 import type { ObraCompleta } from '@/data/tipos';
+import { enCartela } from '@/features/sala/medidas';
 import { Cuadro } from '@/ui/cuadro';
 import { color, letra } from '@/ui/tema';
 
@@ -26,7 +27,7 @@ export function ObrasEnFila({ obras, seguidas, motivos }: Props) {
               <Cuadro pieza={piezaDeObra(o)} ancho={132} alto={132} grosor={11} />
             </View>
             <Text style={ficha.obraTitulo} numberOfLines={2}>
-              {o.titulo}
+              {enCartela(o)}
             </Text>
             {motivos && <Text style={estilos.motivo}>{motivos[i]}</Text>}
           </Pressable>

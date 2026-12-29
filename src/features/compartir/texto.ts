@@ -8,7 +8,8 @@ export function textoDe(
   },
 ) {
   const { atribucion: a } = obra;
-  const autor = a ? a.charAt(0).toLowerCase() + a.slice(1) : `de ${obra.artista.nombre}`;
+  // «taller de…», «atribuida a…»; si son dos nombres, «de Jan Brueghel el Viejo y Rubens».
+  const autor = a && /^(Taller|Atribuida)/.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : `de ${a ?? obra.artista.nombre}`;
   return [
     `«${obra.titulo}», ${autor}${obra.fecha ? ` (${obra.fecha})` : ''}.`,
     `Está en: ${obra.museo}.`,

@@ -70,6 +70,8 @@ export const MOVIMIENTOS_EN_SALA: (DatosPuerta & { id: SalaMovimiento })[] = [
   { id: 'primitivos-flamencos', nombre: 'Primitivos flamencos', texto: 'Siglos XV y XVI', portada: 'obra-063' },
   { id: 'renacimiento-manierismo', nombre: 'Renacimiento y Manierismo', texto: 'Siglos XV y XVI', portada: 'obra-076' },
   { id: 'siglo-de-oro', nombre: 'Siglo de Oro español', texto: 'Siglo XVII', portada: 'obra-089' },
+  { id: 'barroco-europeo', nombre: 'Barroco europeo', texto: 'Siglo XVII', portada: 'obra-104' },
+  { id: 'rococo-neoclasicismo', nombre: 'Rococó y Neoclasicismo', texto: 'Siglo XVIII', portada: 'obra-109' },
 ];
 /** Las cuatro primeras salas de la colección. */
 export const CATEGORIAS: DatosPuerta[] = [
@@ -137,7 +139,7 @@ export function retratoDe(artista: Artista) {
 
 /** Años de vida. Si el nacimiento es aproximado, se dice. */
 export const aniosDe = ({ nacimiento: n, fallecimiento: m }: Artista) =>
-  `${n.fecha?.startsWith('hacia') ? 'Hacia ' : ''}${n.anio}-${m.anio}`;
+  `${n.fecha?.startsWith('hacia') ? 'Hacia ' : ''}${n.anio}-${m.fecha?.startsWith('después') ? 'después de ' : ''}${m.anio}`;
 
 /** Lo que representa a un artista: su retrato o, si no hay, la primera de sus obras. */
 export const caraDe = (artista: Artista) =>
@@ -245,6 +247,8 @@ const SINONIMOS: Record<Categoria, string> = {
   'primitivos-flamencos': 'pintura cuadro tabla óleo flamenco',
   'renacimiento-manierismo': 'pintura cuadro renacentista manierista',
   'siglo-de-oro': 'pintura cuadro barroco bodegón España',
+  'barroco-europeo': 'pintura cuadro barroco Italia Flandes Holanda Francia',
+  'rococo-neoclasicismo': 'pintura cuadro rococó neoclásico galante',
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 

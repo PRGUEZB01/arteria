@@ -2386,5 +2386,713 @@
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Juan_de_Vald%C3%A9s_Leal",
     "artista": "valdes-leal"
+  },
+  {
+    "id": "obra-093-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/david-with-the-head-of-goliath/c3895900-73d4-4257-97fb-240e3aaf0402",
+    "obra": "obra-093",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-093-2",
+    "nombre": "Museo Thyssen, Caravaggio",
+    "url": "https://www.museothyssen.org/en/node/14437",
+    "obra": "obra-093",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-094-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/still-life-with-flowers-a-silver-gilt-goblet/97a18fea-112a-417a-9a8a-6665a44cc331",
+    "obra": "obra-094",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-094-2",
+    "nombre": "Museo del Prado, exposición El arte de Clara Peeters",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/the-art-of-clara-peeters/e4628dea-9ffd-4632-85c9-449367e86959",
+    "obra": "obra-094",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-095-1",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/whats-on/multimedia/the-sense-of-sight-from-the-series-the-five/0e035ee8-a20b-27fc-cd6e-747e6ab88528",
+    "obra": "obra-095",
+    "respalda": ["fecha", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-095-2",
+    "nombre": "CODART",
+    "url": "https://canon.codart.nl/artwork/the-five-senses/",
+    "obra": "obra-095",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-095-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Five_Senses_(series)",
+    "obra": "obra-095",
+    "respalda": ["tecnica", "inventario", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-096-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/hippomenes-and-atalanta/b136eb8b-c3f1-4787-935b-0003ed114220",
+    "obra": "obra-096",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-096-2",
+    "nombre": "National Gallery, Guido Reni",
+    "url": "https://nationalgallery.org.uk/artists/guido-reni",
+    "obra": "obra-096",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-097-1",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+    "obra": "obra-097",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-097-2",
+    "nombre": "Finestre sull’Arte",
+    "url": "https://www.finestresullarte.info/es/obras-y-artistas/judith-decapitando-a-holofernes-obra-maestra-de-artemisia-gentileschi",
+    "obra": "obra-097",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-097-3",
+    "nombre": "National Gallery, Artemisia Gentileschi",
+    "url": "https://nationalgallery.org.uk/artists/artemisia-gentileschi",
+    "obra": "obra-097",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-098-1",
+    "nombre": "Colección Wallace",
+    "url": "https://www.wallacecollection.org/art/collection/collection-highlights/laughing-cavalier/",
+    "obra": "obra-098",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable"]
+  },
+  {
+    "id": "obra-098-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/frans-hals-158283-1666",
+    "obra": "obra-098",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-098-3",
+    "nombre": "Wikipedia, que cita a Pieter Biesboer",
+    "url": "https://en.wikipedia.org/wiki/Laughing_Cavalier",
+    "obra": "obra-098",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-099-1",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/whats-on/multimedia/parnassus-poussin/e3062eb9-6c29-79aa-a4eb-7ef397b49d26",
+    "obra": "obra-099",
+    "respalda": ["fecha", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-099-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/en/essays/nicolas-poussin-1594-1665",
+    "obra": "obra-099",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-099-3",
+    "nombre": "Wikipedia, que cita a Erwin Panofsky",
+    "url": "https://en.wikipedia.org/wiki/Parnassus_(Poussin)",
+    "obra": "obra-099",
+    "respalda": ["fecha", "tecnica", "dimensiones", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-100-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-embarkation-of-saint-paula/1104a62a-edeb-4449-ab0b-7f8c57edee3a",
+    "obra": "obra-100",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-100-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/en/essays/claude-lorrain-16045-1682",
+    "obra": "obra-100",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-100-3",
+    "nombre": "Museo Thyssen, Claudio de Lorena",
+    "url": "https://www.museothyssen.org/en/node/14696",
+    "obra": "obra-100",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-101-1",
+    "nombre": "Rijksmuseum",
+    "url": "https://www.rijksmuseum.nl/en/collection/SK-C-5",
+    "obra": "obra-101",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-101-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+    "obra": "obra-101",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-102-1",
+    "nombre": "Museo de Bellas Artes de Rennes",
+    "url": "https://mba.rennes.fr/files/ffbb3dbd/rennes_visiteauto_chefsdoeuvre_scolaires_pres5_8f_.pdf",
+    "obra": "obra-102",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-102-2",
+    "nombre": "Encyclopædia Universalis",
+    "url": "https://www.universalis.fr/encyclopedie/georges-de-la-tour/",
+    "obra": "obra-102",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-102-3",
+    "nombre": "EBSCO",
+    "url": "https://ebsco.com/research-starters/history/georges-de-la-tour",
+    "obra": "obra-102",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-103-1",
+    "nombre": "Mauritshuis",
+    "url": "https://www.mauritshuis.nl/es/descubrir-la-coleccion/obras/605-el-jilguero",
+    "obra": "obra-103",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-103-2",
+    "nombre": "Mauritshuis, Carel Fabritius",
+    "url": "https://www.mauritshuis.nl/en/our-collection/our-masters/carel-fabritius",
+    "obra": "obra-103",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-103-3",
+    "nombre": "Wikipedia, El jilguero",
+    "url": "https://en.wikipedia.org/wiki/The_Goldfinch_(painting)",
+    "obra": "obra-103",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-103-4",
+    "nombre": "Wikipedia, Carel Fabritius",
+    "url": "https://en.wikipedia.org/wiki/Carel_Fabritius",
+    "obra": "obra-103",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-104-1",
+    "nombre": "Mauritshuis",
+    "url": "https://www.mauritshuis.nl/es/descubrir-la-coleccion/obras/670-la-joven-de-la-perla",
+    "obra": "obra-104",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-104-2",
+    "nombre": "Mauritshuis, Johannes Vermeer",
+    "url": "https://www.mauritshuis.nl/en/our-collection/our-masters/johannes-vermeer/",
+    "obra": "obra-104",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-105-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010061995",
+    "obra": "obra-105",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "obra-105-2",
+    "nombre": "Musée du Louvre, vídeo sobre el cuadro",
+    "url": "https://www.louvre.fr/louvreplus/video-au-louvre-pelerinage-a-i-ile-de-cythere",
+    "obra": "obra-105",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-105-3",
+    "nombre": "Larousse",
+    "url": "https://www.larousse.fr/encyclopedie/peinture/Antoine_Watteau/154901",
+    "obra": "obra-105",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-105-4",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera",
+    "obra": "obra-105",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-106-1",
+    "nombre": "Museo Thyssen",
+    "url": "https://www.museothyssen.org/en/collection/artists/canaletto/piazza-san-marco-venice",
+    "obra": "obra-106",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-106-2",
+    "nombre": "Museo Thyssen, Canaletto",
+    "url": "https://www.museothyssen.org/en/node/14434",
+    "obra": "obra-106",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-107-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010066602",
+    "obra": "obra-107",
+    "respalda": ["tecnica", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "obra-107-2",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://pop.culture.gouv.fr/notice/joconde/000PE000392",
+    "obra": "obra-107",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "obra-107-3",
+    "nombre": "Museo de Arte de São Paulo",
+    "url": "https://masp.org.br/en/collections/works/portrait-of-auguste-gabriel-godefroy-jeune-ecolier-qui-joue-au-toton",
+    "obra": "obra-107",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-107-4",
+    "nombre": "Museo del Prado, exposición Chardin",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/chardin-16991779/d3d98bfc-9379-4026-8e7c-61a596b4d156",
+    "obra": "obra-107",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-108-1",
+    "nombre": "National Gallery",
+    "url": "https://www.nationalgallery.org.uk/paintings/thomas-gainsborough-mr-and-mrs-andrews",
+    "obra": "obra-108",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-108-2",
+    "nombre": "National Gallery, catálogo de Judy Egerton",
+    "url": "https://nationalgallery.org.uk/paintings/catalogues/egerton-2000/mr-and-mrs-andrews",
+    "obra": "obra-108",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-109-1",
+    "nombre": "Colección Wallace",
+    "url": "https://wallacelive.wallacecollection.org/eMP/eMuseumPlus?module=collection&objectId=65364&service=ExternalInterface",
+    "obra": "obra-109",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-109-2",
+    "nombre": "Colección Wallace, restauración de 2021",
+    "url": "https://www.wallacecollection.org/explore/explore-in-depth/fragonards-the-swing/conserving-the-swing/",
+    "obra": "obra-109",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-109-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Swing_(Fragonard)",
+    "obra": "obra-109",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-110-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/8da40987-dd6b-4bb3-ab0e-4210ecb6495e",
+    "obra": "obra-110",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-110-2",
+    "nombre": "Museo del Prado, Tiepolo",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/bd9f7dfa-2508-4fd3-bda5-e53e2ec6406d",
+    "obra": "obra-110",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-110-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Immaculate_Conception_(Tiepolo)",
+    "obra": "obra-110",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "obra-111-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/still-life-with-salmon-lemon-and-three-vessels/e863a4ca-e61f-419c-9e1c-024fc1b83c7f",
+    "obra": "obra-111",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-111-2",
+    "nombre": "Museo del Prado, Luis Meléndez",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/luis-egidio-melendez/9bcadfb7-1f31-41e1-acac-479afdfa496b",
+    "obra": "obra-111",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-112-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/charles-iii-dining-before-the-court/65e40f49-bc90-4d3b-b5f2-69f6285fd9c3",
+    "obra": "obra-112",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-112-2",
+    "nombre": "Museo del Prado, Luis Paret",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/paret-y-alcazar-luis/71f47305-8b59-4677-9c46-03f24750532d",
+    "obra": "obra-112",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-113-1",
+    "nombre": "National Gallery",
+    "url": "https://www.nationalgallery.org.uk/paintings/elisabeth-louise-vigee-le-brun-self-portrait-in-a-straw-hat",
+    "obra": "obra-113",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-113-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/elisabeth-louise-vigee-le-brun-1755-1842",
+    "obra": "obra-113",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-114-1",
+    "nombre": "Instituto Real del Patrimonio Artístico de Bélgica",
+    "url": "https://balat.kikirpa.be/object/20017161",
+    "obra": "obra-114",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-114-2",
+    "nombre": "Museos Reales de Bellas Artes de Bélgica",
+    "url": "https://fine-arts-museum.be/en/exhibitions/the-death-of-marat",
+    "obra": "obra-114",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "obra-114-3",
+    "nombre": "Musée du Louvre",
+    "url": "https://www.louvre.fr/agenda/expositions/jacques-louis-david/oeuvres-en-lumiere/une-icone-de-la-revolution",
+    "obra": "obra-114",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-114-4",
+    "nombre": "Wikiwand",
+    "url": "https://wikiwand.com/en/articles/The_Death_of_Marat",
+    "obra": "obra-114",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "artista-caravaggio-1",
+    "nombre": "Museo Thyssen, Caravaggio",
+    "url": "https://www.museothyssen.org/en/node/14437",
+    "artista": "caravaggio"
+  },
+  {
+    "id": "artista-caravaggio-2",
+    "nombre": "The Art Story",
+    "url": "https://www.theartstory.org/artist/caravaggio/life-and-legacy/",
+    "artista": "caravaggio"
+  },
+  {
+    "id": "artista-caravaggio-3",
+    "nombre": "Museo del Prado, David vencedor de Goliat",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/david-with-the-head-of-goliath/c3895900-73d4-4257-97fb-240e3aaf0402",
+    "artista": "caravaggio"
+  },
+  {
+    "id": "artista-clara-peeters-1",
+    "nombre": "Museo del Prado, exposición El arte de Clara Peeters",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/the-art-of-clara-peeters/e4628dea-9ffd-4632-85c9-449367e86959",
+    "artista": "clara-peeters"
+  },
+  {
+    "id": "artista-clara-peeters-2",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/still-life-with-flowers-a-silver-gilt-goblet/97a18fea-112a-417a-9a8a-6665a44cc331",
+    "artista": "clara-peeters"
+  },
+  {
+    "id": "artista-jan-brueghel-1",
+    "nombre": "Museo del Prado, Jan Brueghel el Viejo",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/98d5ac80-c7b2-464d-97c8-bc6bf51c15d0",
+    "artista": "jan-brueghel"
+  },
+  {
+    "id": "artista-jan-brueghel-2",
+    "nombre": "CODART",
+    "url": "https://canon.codart.nl/artwork/the-five-senses/",
+    "artista": "jan-brueghel"
+  },
+  {
+    "id": "artista-guido-reni-1",
+    "nombre": "National Gallery, Guido Reni",
+    "url": "https://nationalgallery.org.uk/artists/guido-reni",
+    "artista": "guido-reni"
+  },
+  {
+    "id": "artista-guido-reni-2",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/hippomenes-and-atalanta/b136eb8b-c3f1-4787-935b-0003ed114220",
+    "artista": "guido-reni"
+  },
+  {
+    "id": "artista-artemisia-gentileschi-1",
+    "nombre": "National Gallery, Artemisia Gentileschi",
+    "url": "https://nationalgallery.org.uk/artists/artemisia-gentileschi",
+    "artista": "artemisia-gentileschi"
+  },
+  {
+    "id": "artista-artemisia-gentileschi-2",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+    "artista": "artemisia-gentileschi"
+  },
+  {
+    "id": "artista-frans-hals-1",
+    "nombre": "Museo Thyssen, Frans Hals",
+    "url": "https://www.museothyssen.org/en/node/14594",
+    "artista": "frans-hals"
+  },
+  {
+    "id": "artista-frans-hals-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/frans-hals-158283-1666",
+    "artista": "frans-hals"
+  },
+  {
+    "id": "artista-nicolas-poussin-1",
+    "nombre": "National Gallery, Nicolas Poussin",
+    "url": "https://nationalgallery.org.uk/artists/nicolas-poussin",
+    "artista": "nicolas-poussin"
+  },
+  {
+    "id": "artista-nicolas-poussin-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/en/essays/nicolas-poussin-1594-1665",
+    "artista": "nicolas-poussin"
+  },
+  {
+    "id": "artista-claudio-de-lorena-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/en/essays/claude-lorrain-16045-1682",
+    "artista": "claudio-de-lorena"
+  },
+  {
+    "id": "artista-claudio-de-lorena-2",
+    "nombre": "Museo Thyssen, Claudio de Lorena",
+    "url": "https://www.museothyssen.org/en/node/14696",
+    "artista": "claudio-de-lorena"
+  },
+  {
+    "id": "artista-claudio-de-lorena-3",
+    "nombre": "Museo del Prado, Claudio de Lorena",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/lorrain-claude/afcd8d69-cbaa-413f-b028-8b34bf06d1f3",
+    "artista": "claudio-de-lorena"
+  },
+  {
+    "id": "artista-georges-de-la-tour-1",
+    "nombre": "Encyclopædia Universalis",
+    "url": "https://www.universalis.fr/encyclopedie/georges-de-la-tour/",
+    "artista": "georges-de-la-tour"
+  },
+  {
+    "id": "artista-georges-de-la-tour-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Georges_de_La_Tour",
+    "artista": "georges-de-la-tour"
+  },
+  {
+    "id": "artista-carel-fabritius-1",
+    "nombre": "The Leiden Collection",
+    "url": "https://www.theleidencollection.com/artists/carel-fabritius/",
+    "artista": "carel-fabritius"
+  },
+  {
+    "id": "artista-carel-fabritius-2",
+    "nombre": "Mauritshuis, Carel Fabritius",
+    "url": "https://www.mauritshuis.nl/en/our-collection/our-masters/carel-fabritius",
+    "artista": "carel-fabritius"
+  },
+  {
+    "id": "artista-carel-fabritius-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Carel_Fabritius",
+    "artista": "carel-fabritius"
+  },
+  {
+    "id": "artista-johannes-vermeer-1",
+    "nombre": "Mauritshuis, Johannes Vermeer",
+    "url": "https://www.mauritshuis.nl/en/our-collection/our-masters/johannes-vermeer/",
+    "artista": "johannes-vermeer"
+  },
+  {
+    "id": "artista-johannes-vermeer-2",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/artists/1951-johannes-vermeer",
+    "artista": "johannes-vermeer"
+  },
+  {
+    "id": "artista-antoine-watteau-1",
+    "nombre": "Larousse, Antoine Watteau",
+    "url": "https://www.larousse.fr/encyclopedie/peinture/Antoine_Watteau/154901",
+    "artista": "antoine-watteau"
+  },
+  {
+    "id": "artista-antoine-watteau-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera",
+    "artista": "antoine-watteau"
+  },
+  {
+    "id": "artista-canaletto-1",
+    "nombre": "Museo Thyssen, Canaletto",
+    "url": "https://www.museothyssen.org/en/node/14434",
+    "artista": "canaletto"
+  },
+  {
+    "id": "artista-canaletto-2",
+    "nombre": "Museo Thyssen, La plaza de San Marcos",
+    "url": "https://www.museothyssen.org/en/collection/artists/canaletto/piazza-san-marco-venice",
+    "artista": "canaletto"
+  },
+  {
+    "id": "artista-chardin-1",
+    "nombre": "Museo del Prado, exposición Chardin",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/chardin-16991779/d3d98bfc-9379-4026-8e7c-61a596b4d156",
+    "artista": "chardin"
+  },
+  {
+    "id": "artista-chardin-2",
+    "nombre": "Larousse, Jean Siméon Chardin",
+    "url": "https://www.larousse.fr/encyclopedie/personnage/Jean_Sim%C3%A9on_Chardin/112775",
+    "artista": "chardin"
+  },
+  {
+    "id": "artista-thomas-gainsborough-1",
+    "nombre": "Museo Thyssen, Thomas Gainsborough",
+    "url": "https://www.museothyssen.org/en/node/14553",
+    "artista": "thomas-gainsborough"
+  },
+  {
+    "id": "artista-thomas-gainsborough-2",
+    "nombre": "Encyclopedia.com",
+    "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/gainsborough-thomas",
+    "artista": "thomas-gainsborough"
+  },
+  {
+    "id": "artista-thomas-gainsborough-3",
+    "nombre": "Dictionary of National Biography",
+    "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Gainsborough,_Thomas",
+    "artista": "thomas-gainsborough"
+  },
+  {
+    "id": "artista-thomas-gainsborough-4",
+    "nombre": "National Gallery, catálogo de Judy Egerton",
+    "url": "https://nationalgallery.org.uk/paintings/catalogues/egerton-2000/mr-and-mrs-andrews",
+    "artista": "thomas-gainsborough"
+  },
+  {
+    "id": "artista-fragonard-1",
+    "nombre": "Museo Thyssen, Jean-Honoré Fragonard",
+    "url": "https://www.museothyssen.org/en/node/14543",
+    "artista": "fragonard"
+  },
+  {
+    "id": "artista-fragonard-2",
+    "nombre": "National Gallery, Jean-Honoré Fragonard",
+    "url": "https://nationalgallery.org.uk/artists/jean-honore-fragonard",
+    "artista": "fragonard"
+  },
+  {
+    "id": "artista-tiepolo-1",
+    "nombre": "Museo Thyssen, Giambattista Tiepolo",
+    "url": "https://www.museothyssen.org/en/node/14932",
+    "artista": "tiepolo"
+  },
+  {
+    "id": "artista-tiepolo-2",
+    "nombre": "Museo del Prado, Tiepolo",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/bd9f7dfa-2508-4fd3-bda5-e53e2ec6406d",
+    "artista": "tiepolo"
+  },
+  {
+    "id": "artista-luis-melendez-1",
+    "nombre": "Museo del Prado, Luis Meléndez",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/luis-egidio-melendez/9bcadfb7-1f31-41e1-acac-479afdfa496b",
+    "artista": "luis-melendez"
+  },
+  {
+    "id": "artista-luis-melendez-2",
+    "nombre": "Museo del Prado, Bodegón con salmón",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/still-life-with-salmon-lemon-and-three-vessels/e863a4ca-e61f-419c-9e1c-024fc1b83c7f",
+    "artista": "luis-melendez"
+  },
+  {
+    "id": "artista-luis-paret-1",
+    "nombre": "Museo del Prado, Luis Paret",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/paret-y-alcazar-luis/71f47305-8b59-4677-9c46-03f24750532d",
+    "artista": "luis-paret"
+  },
+  {
+    "id": "artista-luis-paret-2",
+    "nombre": "Museo del Prado, Carlos III comiendo ante su corte",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/charles-iii-dining-before-the-court/65e40f49-bc90-4d3b-b5f2-69f6285fd9c3",
+    "artista": "luis-paret"
+  },
+  {
+    "id": "artista-vigee-le-brun-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/elisabeth-louise-vigee-le-brun-1755-1842",
+    "artista": "vigee-le-brun"
+  },
+  {
+    "id": "artista-vigee-le-brun-2",
+    "nombre": "National Gallery",
+    "url": "https://www.nationalgallery.org.uk/paintings/elisabeth-louise-vigee-le-brun-self-portrait-in-a-straw-hat",
+    "artista": "vigee-le-brun"
+  },
+  {
+    "id": "artista-jacques-louis-david-1",
+    "nombre": "National Gallery, Jacques-Louis David",
+    "url": "https://nationalgallery.org.uk/artists/jacques-louis-david",
+    "artista": "jacques-louis-david"
+  },
+  {
+    "id": "artista-jacques-louis-david-2",
+    "nombre": "Fundación Napoleón",
+    "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/david-jacques-louis-1748-1825-peintre/",
+    "artista": "jacques-louis-david"
+  },
+  {
+    "id": "artista-jacques-louis-david-3",
+    "nombre": "Musée du Louvre, exposición de David",
+    "url": "https://www.louvre.fr/agenda/expositions/jacques-louis-david/oeuvres-en-lumiere/une-icone-de-la-revolution",
+    "artista": "jacques-louis-david"
   }
 ]

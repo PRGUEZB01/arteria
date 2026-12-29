@@ -13,6 +13,12 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   'sanchez-cotan': 'flamenco',
   'van-der-hamen': 'flamenco',
   'valdes-leal': 'flamenco',
+  'clara-peeters': 'flamenco',
+  'jan-brueghel': 'flamenco',
+  'frans-hals': 'flamenco',
+  'carel-fabritius': 'flamenco',
+  'johannes-vermeer': 'flamenco',
+  'luis-melendez': 'flamenco',
   // Follaje dorado de las casas inglesas.
   constable: 'acanto',
   turner: 'acanto',
@@ -21,7 +27,7 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
 };
 const POR_EPOCA: [RegExp, ModeloMarco][] = [
   [/renacimiento|manierismo/i, 'rosetas'],
-  [/barroco/i, 'acanto'],
+  [/barroco|rococó|siglo XVIII|vedutismo/i, 'acanto'],
   [/neoclasicismo/i, 'laurel'],
   [/realismo|siglo XIX|aire libre/i, 'estrias'],
 ];

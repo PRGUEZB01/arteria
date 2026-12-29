@@ -1196,5 +1196,446 @@
     "resumen": "Trabajó en Córdoba y desde 1656 en Sevilla, donde fue el gran rival de Murillo. Con él fundó en 1660 la academia de dibujo de la ciudad.",
     "importancia": "Su pintura es dramática y rápida, lo contrario de la calma de Murillo. Sus dos cuadros sobre la muerte del Hospital de la Caridad son de los más impresionantes del Barroco español.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "caravaggio",
+    "nombre": "Caravaggio",
+    "nacimiento": {
+      "anio": 1571,
+      "lugar": "Milán",
+      "fecha": "29 de septiembre de 1571"
+    },
+    "fallecimiento": {
+      "anio": 1610,
+      "lugar": "Porto Ercole, Italia",
+      "fecha": "18 de julio de 1610"
+    },
+    "nombre_completo": "Michelangelo Merisi",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Se hizo famoso en Roma con cuadros religiosos llenos de gente corriente. En 1606 mató a un hombre en una pelea y pasó el resto de su vida huyendo. Murió a los 38 años.",
+    "importancia": "Pintó a los santos como personas de la calle y los iluminó con una luz fuerte en medio de la oscuridad. Le siguieron pintores de toda Europa, y se nota en Ribera y en Velázquez.",
+    "nota": "Caravaggio es el pueblo de su familia. Algunas fuentes lo dan también como lugar de nacimiento.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "clara-peeters",
+    "nombre": "Clara Peeters",
+    "nacimiento": {
+      "anio": 1588,
+      "lugar": "Probablemente Amberes",
+      "fecha": "hacia 1588-1590"
+    },
+    "fallecimiento": {
+      "anio": 1621,
+      "lugar": "Se desconoce",
+      "fecha": "después de 1621"
+    },
+    "nombre_completo": "Clara Peeters",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintora",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Casi todo lo que se sabe de ella está en sus cuadros. Sus primeras obras con fecha son de 1607 y 1608, y no hay nada seguro después de 1621. Se conservan unas cuarenta.",
+    "importancia": "Fue de las primeras personas en dedicarse al bodegón y la primera en hacer del pescado el protagonista. En al menos ocho cuadros se pintó a sí misma, diminuta, en los reflejos.",
+    "nota": "No se conocen las fechas de su nacimiento ni de su muerte. No consta que pintara después de 1621.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "jan-brueghel",
+    "nombre": "Jan Brueghel el Viejo",
+    "nacimiento": {
+      "anio": 1568,
+      "lugar": "Bruselas"
+    },
+    "fallecimiento": {
+      "anio": 1625,
+      "lugar": "Amberes"
+    },
+    "nombre_completo": "Jan Brueghel",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Hijo de Pieter Bruegel el Viejo, aprendió con su abuela, que también pintaba. Pasó unos años en Italia, y desde 1606 fue pintor de los archiduques que gobernaban Flandes.",
+    "importancia": "Pintaba flores, paisajes y objetos con un detalle asombroso, y lo apodaban «de Terciopelo». Trabajó muchas veces a medias con otros pintores, sobre todo con Rubens.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "guido-reni",
+    "nombre": "Guido Reni",
+    "nacimiento": {
+      "anio": 1575,
+      "lugar": "Bolonia"
+    },
+    "fallecimiento": {
+      "anio": 1642,
+      "lugar": "Bolonia"
+    },
+    "nombre_completo": "Guido Reni",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Aprendió en Bolonia, primero con Denys Calvaert y después en el círculo de los Carracci. Pasó unos diez años en Roma y volvió a su ciudad, donde dirigió un taller muy activo.",
+    "importancia": "Defendió una pintura serena y elegante cuando triunfaba la crudeza de Caravaggio, con quien se dice que llegó a discutir. Su fresco de La Aurora, en Roma, es de lo más conocido de su obra.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "artemisia-gentileschi",
+    "nombre": "Artemisia Gentileschi",
+    "nacimiento": {
+      "anio": 1593,
+      "lugar": "Roma"
+    },
+    "fallecimiento": {
+      "anio": 1654,
+      "lugar": "Probablemente Nápoles",
+      "fecha": "después de agosto de 1654"
+    },
+    "nombre_completo": "Artemisia Gentileschi",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintora",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Aprendió con su padre, el pintor Orazio Gentileschi. Trabajó en Roma, Florencia, Venecia, Nápoles y Londres, y entre sus clientes estuvieron los Médici y Felipe IV.",
+    "importancia": "En 1616 fue una de las primeras mujeres en entrar en la Academia del Dibujo de Florencia. Pintó heroínas fuertes y creíbles, y se ganó la vida con ello en un oficio de hombres.",
+    "nota": "Se desconoce la fecha de su muerte. La última noticia es de agosto de 1654, cuando seguía en Nápoles.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "frans-hals",
+    "nombre": "Frans Hals",
+    "nacimiento": {
+      "anio": 1582,
+      "lugar": "Amberes",
+      "fecha": "1582 o 1583"
+    },
+    "fallecimiento": {
+      "anio": 1666,
+      "lugar": "Haarlem"
+    },
+    "nombre_completo": "Frans Hals",
+    "nacionalidad": "Holandesa",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Su familia dejó Amberes cuando era niño y se instaló en Haarlem. Allí retrató durante más de cincuenta años a comerciantes, familias y compañías de la milicia.",
+    "importancia": "Sus pinceladas sueltas hacían que los retratados parecieran moverse. En el siglo XIX pintores como Manet y Van Gogh viajaron para ver sus cuadros y aprender de él.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "nicolas-poussin",
+    "nombre": "Nicolas Poussin",
+    "nacimiento": {
+      "anio": 1594,
+      "lugar": "Les Andelys, Normandía"
+    },
+    "fallecimiento": {
+      "anio": 1665,
+      "lugar": "Roma"
+    },
+    "nombre_completo": "Nicolas Poussin",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Llegó a Roma en 1624 y allí se quedó, salvo dos años en París al servicio de Luis XIII. Pintó mitos, historias antiguas, escenas religiosas y, al final, grandes paisajes.",
+    "importancia": "Quiso una pintura clara, ordenada y pensada, inspirada en la Antigüedad y en Rafael. Es el gran modelo del clasicismo francés.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "claudio-de-lorena",
+    "nombre": "Claudio de Lorena",
+    "nacimiento": {
+      "anio": 1604,
+      "lugar": "Chamagne, Lorena",
+      "fecha": "hacia 1604 o 1605"
+    },
+    "fallecimiento": {
+      "anio": 1682,
+      "lugar": "Roma"
+    },
+    "nombre_completo": "Claude Gellée",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Nació en Lorena, que entonces era un ducado independiente, y se quedó huérfano pronto. Se formó en Italia y vivió en Roma casi toda su vida.",
+    "importancia": "Hizo del paisaje un tema por sí mismo y de la luz del sol, su protagonista. Su huella llega hasta Turner y Monet.",
+    "nota": "La fecha de nacimiento no es segura: el Prado la sitúa hacia 1600 y el Metropolitan, en 1604 o 1605.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "georges-de-la-tour",
+    "nombre": "Georges de La Tour",
+    "nacimiento": {
+      "anio": 1593,
+      "lugar": "Vic-sur-Seille, Lorena",
+      "fecha": "marzo de 1593"
+    },
+    "fallecimiento": {
+      "anio": 1652,
+      "lugar": "Lunéville, Lorena",
+      "fecha": "30 de enero de 1652"
+    },
+    "nombre_completo": "Georges de La Tour",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Hijo de un panadero, trabajó casi siempre en Lunéville. Pintó para el duque de Lorena y llegó a ser pintor del rey de Francia, en plena guerra de los Treinta Años.",
+    "importancia": "Sus escenas de noche, iluminadas por una vela, son de las más silenciosas de la pintura. Estuvo olvidado hasta 1915, y hoy es uno de los nombres del siglo XVII francés.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "carel-fabritius",
+    "nombre": "Carel Fabritius",
+    "nacimiento": {
+      "anio": 1622,
+      "lugar": "Middenbeemster, Holanda",
+      "fecha": "bautizado el 27 de febrero de 1622"
+    },
+    "fallecimiento": {
+      "anio": 1654,
+      "lugar": "Delft",
+      "fecha": "12 de octubre de 1654"
+    },
+    "nombre_completo": "Carel Pietersz Fabritius",
+    "nacionalidad": "Holandesa",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Aprendió con Rembrandt en Ámsterdam y desde 1650 vivió en Delft. Murió allí a los 32 años, cuando estalló el polvorín de la ciudad.",
+    "importancia": "Dejó los fondos oscuros de su maestro por paredes claras y luz de día. Quedan una docena de cuadros suyos, y durante años algunos se vendieron como si fueran de Rembrandt.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "johannes-vermeer",
+    "nombre": "Johannes Vermeer",
+    "nacimiento": {
+      "anio": 1632,
+      "lugar": "Delft",
+      "fecha": "bautizado el 31 de octubre de 1632"
+    },
+    "fallecimiento": {
+      "anio": 1675,
+      "lugar": "Delft"
+    },
+    "nombre_completo": "Johannes Vermeer",
+    "nacionalidad": "Holandesa",
+    "profesion": "Pintor y marchante",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Vivió siempre en Delft. Vendía también cuadros de otros, y el gremio de pintores lo eligió dos veces como jefe. Tuvo catorce hijos y murió lleno de deudas.",
+    "importancia": "Pintó escenas de casa con una luz y una calma muy suyas. Solo se conocen 36 cuadros. Casi olvidado, lo recuperó en el siglo XIX el crítico Théophile Thoré.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "antoine-watteau",
+    "nombre": "Antoine Watteau",
+    "nacimiento": {
+      "anio": 1684,
+      "lugar": "Valenciennes, Francia"
+    },
+    "fallecimiento": {
+      "anio": 1721,
+      "lugar": "Nogent-sur-Marne, Francia"
+    },
+    "nombre_completo": "Jean-Antoine Watteau",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Rococó",
+    "periodo": "Siglos XVII y XVIII",
+    "resumen": "Llegó a París muy joven y trabajó con Claude Gillot, que pintaba escenas de teatro. Estudió a Rubens en el palacio del Luxemburgo. Murió a los 36 años.",
+    "importancia": "Inventó la «fiesta galante», escenas de gente elegante al aire libre con un punto de melancolía. Con él empieza el Rococó en la pintura francesa.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "canaletto",
+    "nombre": "Canaletto",
+    "nacimiento": {
+      "anio": 1697,
+      "lugar": "Venecia"
+    },
+    "fallecimiento": {
+      "anio": 1768,
+      "lugar": "Venecia"
+    },
+    "nombre_completo": "Giovanni Antonio Canal",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Vedutismo",
+    "periodo": "Siglos XVII y XVIII",
+    "resumen": "Empezó pintando decorados de teatro con su padre. Desde los años veinte se dedicó a las vistas de Venecia, y entre 1746 y 1756 vivió en Inglaterra, donde tenía sus mejores clientes.",
+    "importancia": "Es el pintor más conocido de «vedute», las vistas de ciudades. Sus cuadros fijaron la imagen de Venecia que Europa entera tiene en la cabeza.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "chardin",
+    "nombre": "Jean Siméon Chardin",
+    "nacimiento": {
+      "anio": 1699,
+      "lugar": "París"
+    },
+    "fallecimiento": {
+      "anio": 1779,
+      "lugar": "París"
+    },
+    "nombre_completo": "Jean Siméon Chardin",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Pintura de género del siglo XVIII",
+    "periodo": "Siglo XVIII",
+    "resumen": "Hijo de un ebanista de París. La Academia lo admitió en 1728 como pintor de animales y frutas. Después pintó escenas de casa y, cuando le falló la vista, retratos al pastel.",
+    "importancia": "Dio a una cocina o a un niño jugando la importancia que otros reservaban a los dioses. Cézanne, Matisse y Picasso aprendieron de sus bodegones.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "thomas-gainsborough",
+    "nombre": "Thomas Gainsborough",
+    "nacimiento": {
+      "anio": 1727,
+      "lugar": "Sudbury, Inglaterra",
+      "fecha": "bautizado el 14 de mayo de 1727"
+    },
+    "fallecimiento": {
+      "anio": 1788,
+      "lugar": "Londres",
+      "fecha": "2 de agosto de 1788"
+    },
+    "nombre_completo": "Thomas Gainsborough",
+    "nacionalidad": "Británica",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Rococó",
+    "periodo": "Siglo XVIII",
+    "resumen": "El menor de nueve hermanos, se formó en Londres y trabajó en Ipswich y en Bath. En 1774 se instaló en Londres, donde fue el pintor preferido de la familia real.",
+    "importancia": "Fue uno de los grandes retratistas ingleses y a la vez un paisajista de verdad. En 1768 estuvo entre los fundadores de la Royal Academy.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "fragonard",
+    "nombre": "Jean-Honoré Fragonard",
+    "nacimiento": {
+      "anio": 1732,
+      "lugar": "Grasse, Francia"
+    },
+    "fallecimiento": {
+      "anio": 1806,
+      "lugar": "París"
+    },
+    "nombre_completo": "Jean-Honoré Fragonard",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Rococó",
+    "periodo": "Siglo XVIII",
+    "resumen": "Aprendió con Chardin y con Boucher, y en 1752 ganó el Premio de Roma. Pintó para nobles y coleccionistas, casi siempre por encargo privado. La Revolución lo dejó sin clientes.",
+    "importancia": "Es el pintor más alegre y más suelto del Rococó. Sus cuadros parecen hechos de una vez, con pinceladas rápidas y colores claros.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "tiepolo",
+    "nombre": "Giambattista Tiepolo",
+    "nacimiento": {
+      "anio": 1696,
+      "lugar": "Venecia"
+    },
+    "fallecimiento": {
+      "anio": 1770,
+      "lugar": "Madrid",
+      "fecha": "marzo de 1770"
+    },
+    "nombre_completo": "Giovanni Battista Tiepolo",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Rococó",
+    "periodo": "Siglo XVIII",
+    "resumen": "Trabajó en Venecia y en otras ciudades de Italia, y entre 1750 y 1753 en Würzburg, Alemania. Carlos III lo llamó a Madrid, donde pasó sus últimos ocho años con dos de sus hijos.",
+    "importancia": "Fue el gran pintor de techos de su siglo: cielos enormes, llenos de luz, por los que las figuras parecen volar. Pintó los del Palacio Real de Madrid.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "luis-melendez",
+    "nombre": "Luis Meléndez",
+    "nacimiento": {
+      "anio": 1716,
+      "lugar": "Nápoles"
+    },
+    "fallecimiento": {
+      "anio": 1780,
+      "lugar": "Madrid"
+    },
+    "nombre_completo": "Luis Egidio Meléndez",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Bodegón español del siglo XVIII",
+    "periodo": "Siglo XVIII",
+    "resumen": "De familia asturiana, nació en Nápoles y se formó en Madrid. Aprendió con su padre, pintor de miniaturas, y dejó la Academia tras un conflicto. Después se dedicó al bodegón.",
+    "importancia": "Pintó la despensa española con una exactitud enorme: panes, frutas, barro y cobre vistos de muy cerca. Su gran serie, para el futuro Carlos IV, está en el Prado.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "luis-paret",
+    "nombre": "Luis Paret",
+    "nacimiento": {
+      "anio": 1746,
+      "lugar": "Madrid"
+    },
+    "fallecimiento": {
+      "anio": 1799,
+      "lugar": "Madrid"
+    },
+    "nombre_completo": "Luis Paret y Alcázar",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Rococó",
+    "periodo": "Siglo XVIII",
+    "resumen": "De padre francés, estudió en la Academia de San Fernando y pasó tres años en Roma. En 1775 lo desterraron a Puerto Rico por encubrir las aventuras del infante don Luis. Volvió en 1778.",
+    "importancia": "Pintó la vida elegante de su tiempo en cuadros pequeños, llenos de figuras y de color. Tenía la misma edad que Goya, y es difícil imaginar dos pintores más distintos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "vigee-le-brun",
+    "nombre": "Élisabeth Vigée Le Brun",
+    "nacimiento": {
+      "anio": 1755,
+      "lugar": "París"
+    },
+    "fallecimiento": {
+      "anio": 1842,
+      "lugar": "París"
+    },
+    "nombre_completo": "Élisabeth Louise Vigée Le Brun",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintora",
+    "movimiento": "Rococó",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Hija de un pintor de pasteles, de adolescente ya vivía de sus retratos. Desde 1778 pintó a María Antonieta. Huyó de la Revolución y trabajó en Roma, Nápoles, Viena y San Petersburgo.",
+    "importancia": "Fue una de las retratistas más buscadas de Europa, dentro y fuera de Francia. De mayor contó su vida en unas memorias, los Souvenirs.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "jacques-louis-david",
+    "nombre": "Jacques-Louis David",
+    "nacimiento": {
+      "anio": 1748,
+      "lugar": "París",
+      "fecha": "31 de agosto de 1748"
+    },
+    "fallecimiento": {
+      "anio": 1825,
+      "lugar": "Bruselas",
+      "fecha": "29 de diciembre de 1825"
+    },
+    "nombre_completo": "Jacques-Louis David",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Neoclasicismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Se formó en París y en Roma. Fue diputado durante la Revolución y después primer pintor de Napoleón. Al volver los reyes tuvo que exiliarse en Bruselas.",
+    "importancia": "Es el gran pintor del Neoclasicismo: figuras firmes, pocas cosas y una idea clara. Usó la pintura para hablar de política, y su taller marcó el arte francés durante décadas.",
+    "estado": "contrastado con el museo"
   }
 ]

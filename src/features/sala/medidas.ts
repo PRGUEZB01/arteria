@@ -35,10 +35,11 @@ const grosorDe = (ancho: number, alto: number) => (alto < 420 ? 20 : Math.min(an
 /** Lo que ocupan por arriba la cornisa y el foco, y por abajo el rodapié, sin contar el aire. */
 const TECHO = 62;
 const RODAPIE = 28;
-/** El título que lleva la cartela: el corto, si lo tiene y el entero no cabría. */
-export const enCartela = (obra: ObraCompleta, anchoCartela: number) => (anchoCartela < 240 && obra.titulo_corto) || obra.titulo;
-/** Lo mismo con el autor: si el museo dice que es obra de su taller, la cartela también. */
-export const autorEnCartela = ({ atribucion: a, artista }: ObraCompleta) => (a?.startsWith('Taller') ? a : artista.nombre);
+/** El título que lleva la cartela: el corto, si lo tiene y el entero no cabría en dos líneas. */
+export const enCartela = ({ titulo, titulo_corto }: ObraCompleta, anchoCartela = 240) =>
+  ((anchoCartela < 240 || titulo.length > 55) && titulo_corto) || titulo;
+/** Lo mismo con el autor: si es obra de su taller o de dos pintores, la cartela también lo dice. */
+export const autorEnCartela = ({ atribucion: a, artista }: ObraCompleta) => (a && !a.startsWith('Atribuida') ? a : artista.nombre);
 /** De la obra al suelo: la separación, la cartela con las líneas que vaya a tener y el rodapié, que siempre se ve. */
 function huecoCartela(obra: ObraCompleta, ancho: number) {
   const cartela = Math.min(300, Math.max(200, ancho - 20));
