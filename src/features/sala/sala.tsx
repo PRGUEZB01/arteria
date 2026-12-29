@@ -33,11 +33,24 @@ const GUARDA = Platform.OS === 'web';
 /** Cada obra en su propia capa, para que al pasar solo haya que moverla. */
 const SUELTA = Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : null;
 
+export interface HuecoSala {
+  ancho: number;
+  alto: number;
+  /** Desde el techo hasta el suelo. */
+  altoPared: number;
+  /** Lo que se le dé gira al pasar de lado, como las obras. */
+  girar: (contenido: ReactNode, style?: ViewStyle) => ReactNode;
+}
 export interface Estancia {
   id: string;
   obra?: ObraCompleta;
   /** Contenido propio, como la portada. Recibe el hueco disponible. */
-  contenido?: (hueco: { ancho: number; alto: number }) => ReactNode;
+  contenido?: (hueco: HuecoSala) => ReactNode;
+  /**
+   * El contenido se recorre hacia abajo y gira él mismo lo de dentro. Si lo que gira contiene una lista que baja, el
+   * navegador no deja pasar de lado cuando el dedo empieza sobre ella.
+   */
+  baja?: boolean;
 }
 
 type Abrir = (que: 'visor' | 'obra') => void;
@@ -76,41 +89,51 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
       {luz}
     </Capa>
   );
+  const girar = (contenido: ReactNode, style?: ViewStyle) => (
+    <Capa
+      x={x}
+      mueve="giro"
+      segun="parada"
+      calcular={(v) => {
+        'worklet';
+        const d = v / vista - indice;
+        return {
+          transform: [
+            { perspective: Math.max(900, vista * 2.3) },
+            { translateX: d * vista * 0.2 },
+            { rotateY: `${d * -48}deg` },
+            { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 },
+          ],
+        };
+      }}
+      style={style}
+    >
+      {contenido}
+    </Capa>
+  );
   const zona = sitio
     ? { centroY: sitio.luz.centroY, anchoObra: sitio.luz.ancho, altoObra: sitio.luz.alto }
     : { centroY: alto * 0.42, anchoObra: Math.min(vista * 0.9, 900), altoObra: alto * 0.56 };
+  const toques = activa ? estilos.libre : estilos.quieta;
+  const propio = <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared, girar })}</View>;
   return (
     <>
       <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
         <Foco x={vista / 2} alto={alto} {...zona} sueloY={sitio ? altoPared : undefined} capa={encendida} />
       </View>
-      <Capa
-        x={x}
-        mueve="giro"
-        segun="parada"
-        calcular={(v) => {
-          'worklet';
-          const d = v / vista - indice;
-          return {
-            transform: [
-              { perspective: Math.max(900, vista * 2.3) },
-              { translateX: d * vista * 0.2 },
-              { rotateY: `${d * -48}deg` },
-              { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 },
-            ],
-          };
-        }}
-        style={activa ? estilos.libre : estilos.quieta}
-      >
-        {obra && sitio ? (
-          // Su capa mide lo que la obra, no lo que la pantalla.
-          <View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, SUELTA]}>
-            <ObraExpuesta obra={obra} sitio={sitio} alAbrir={alAbrir} />
-          </View>
-        ) : (
-          <View style={activa ? estilos.libre : estilos.quieta}>{estancia.contenido?.({ ancho: vista, alto })}</View>
-        )}
-      </Capa>
+      {estancia.baja
+        ? propio
+        : girar(
+            obra && sitio ? (
+              // Su capa mide lo que la obra, no lo que la pantalla.
+              <View style={[{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho }, SUELTA]}>
+                <ObraExpuesta obra={obra} sitio={sitio} activa={activa} alAbrir={alAbrir} />
+              </View>
+            ) : (
+              propio
+            ),
+            toques,
+          )}
       {/* De pie en el suelo, a la derecha, donde no llega ninguna obra. No gira con ella: está más cerca que la pared. */}
       {ordenador && nombre && (
         <View style={[estilos.quieta, SUELTA]}>
@@ -126,7 +149,7 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
   const lista = useAnimatedRef<Animated.ScrollView>();
   const router = useRouter();
   const margen = useSafeAreaInsets();
-  const [hueco, medir] = useHueco();
+  const [hueco, medir] = useHueco(true);
   const buscar = (id?: string) => estancias.findIndex((e) => e.id === id);
   const [actual, setActual] = useState(() => Math.max(0, buscar(consultar(sala))));
   const indice = useRef(actual);

@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { PixelRatio, StyleSheet } from 'react-native';
+import { PixelRatio, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Ellipse, Path } from 'react-native-svg';
 
 import type { Pieza } from '@/data/tipos';
@@ -10,8 +10,10 @@ interface Props {
   pieza: Pieza;
   ancho: number;
   alto: number;
-  /** Foto con detalle para verla en su sala o en su ficha. Mientras llega se ve la pequeña: nunca hay un hueco vacío. */
+  /** Foto con detalle para verla en su sala o en su ficha. */
   grande?: boolean;
+  /** En una sala, si es la que se está mirando: se pide antes que las de al lado. */
+  primero?: boolean;
 }
 
 /** Medidas de las fotos reducidas (`scripts/miniaturas.py`). Se usa la más pequeña que se vea nítida. */
@@ -30,18 +32,31 @@ export function Arco({ medidas: [izquierda, arranque, derecha, abajo, radio], an
   );
 }
 
+const cabe = ([ancho, alto]: readonly [number, number], w: number, h: number) => w * DENSIDAD <= ancho && h * DENSIDAD <= alto;
+/** La foto más pequeña que se ve nítida a ese tamaño. */
+export const fotoPara = (pieza: Pieza, w: number, h: number) =>
+  cabe(MEDIDAS.deSala, w, h) ? pieza.deSala : cabe(MEDIDAS.mediana, w, h) ? pieza.mediana : pieza.fuente;
+
+/** Miniaturas que ya han llegado: solo ellas se aprovechan mientras se espera la grande. Pedirlas a propósito la retrasaría. */
+const llegadas = new Set<number>();
+/** La obra borrosa, dibujada con los datos que ya trae la app: así el marco nunca se ve negro. */
+const borrosa = (previa?: string) =>
+  Platform.OS === 'web' && previa ? ({ backgroundImage: `url(data:image/webp;base64,${previa})`, backgroundSize: '100% 100%' } as ViewStyle) : null;
+
 /** Fotografía entera de una pieza. Las pinturas ovaladas o acabadas en arco llevan su paspartú. */
-export function Foto({ pieza, ancho: w, alto: h, grande }: Props) {
+export function Foto({ pieza, ancho: w, alto: h, grande, primero }: Props) {
   const [cx, cy, rx, ry] = (Array.isArray(pieza.ovalo) ? pieza.ovalo : [0.5, 0.5, 0.5, 0.5]).map(
     (v, i) => v * (i % 2 ? h : w) - (i > 1 ? 1 : 0),
   );
-  const cabe = ([ancho, alto]: readonly [number, number]) => w * DENSIDAD <= ancho && h * DENSIDAD <= alto;
-  const detallada = cabe(MEDIDAS.deSala) ? pieza.deSala : cabe(MEDIDAS.mediana) ? pieza.mediana : pieza.fuente;
+  const conMiniatura = grande && (Platform.OS !== 'web' || llegadas.has(pieza.miniatura));
   return (
     <>
+      <View style={[StyleSheet.absoluteFill, borrosa(pieza.previa)]} />
       <Image
-        source={grande ? detallada : pieza.miniatura}
-        placeholder={grande ? pieza.miniatura : undefined}
+        source={grande ? fotoPara(pieza, w, h) : pieza.miniatura}
+        placeholder={conMiniatura ? pieza.miniatura : undefined}
+        priority={primero === undefined ? 'normal' : primero ? 'high' : 'low'}
+        onLoad={grande ? undefined : () => llegadas.add(pieza.miniatura)}
         placeholderContentFit="contain"
         style={StyleSheet.absoluteFill}
         contentFit="contain"

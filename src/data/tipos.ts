@@ -104,6 +104,8 @@ export interface Pieza {
   fuente: number;
   /** La misma foto en pequeño, para listas y para mostrar algo mientras llega la grande. */
   miniatura: number;
+  /** La misma foto en 24 puntos, dentro de la app: se ve al instante, borrosa, mientras llega la buena. */
+  previa?: string;
   /** Tamaño de salas y fichas, para el móvil. */
   deSala: number;
   /** Para pantallas grandes. */

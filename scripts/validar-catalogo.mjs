@@ -10,6 +10,7 @@ const obras = [...leer('catalogo_60_obras'), ...leer('catalogo_movimientos')];
 const imagenes = new Map(leer('imagenes').map((i) => [i.id, i]));
 const fichas = new Map(leer('fichas').map((f) => [f.obra, f]));
 const fuentes = leer('fuentes');
+const previas = leer('previas');
 const listaArtistas = leer('artistas');
 const biografias = new Map(leer('biografias').map((b) => [b.artista, b]));
 const artistas = new Set(listaArtistas.map((a) => a.id));
@@ -18,7 +19,10 @@ const miniatura = (id) => `assets/miniaturas/${id}.jpg`;
 const mediana = (id) => `assets/medianas/${id}.jpg`;
 const deSala = (id) => `assets/salas/${id}.jpg`;
 /** Archivos de una imagen que no están en la carpeta. */
-const faltan = (i) => [i.archivo, miniatura(i.id), deSala(i.id), mediana(i.id)].filter((a) => !existsSync(raiz + a)).map((a) => `no existe ${a}`);
+const faltan = (i) => [
+  ...[i.archivo, miniatura(i.id), deSala(i.id), mediana(i.id)].filter((a) => !existsSync(raiz + a)).map((a) => `no existe ${a}`),
+  ...(previas[i.id] ? [] : ['no está en previas.json: ejecuta scripts/miniaturas.py']),
+];
 
 let fallos = 0;
 const vistos = new Set();

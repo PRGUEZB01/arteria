@@ -7,6 +7,7 @@ import fuentesJson from '../../content/fuentes.json';
 import imagenesJson from '../../content/imagenes.json';
 import movimientosJson from '../../content/movimientos.json';
 import museosJson from '../../content/museos.json';
+import previasJson from '../../content/previas.json';
 
 import { buscar, type Entrada, type Hallazgo, preparar } from './busqueda';
 import { IMAGENES, DE_SALA, MEDIANAS, MINIATURAS } from './imagenes';
@@ -84,11 +85,14 @@ export const obrasDe = (categoria: string) => obras.filter((o) => o.categoria ==
 
 export const obrasDeArtista = (artista: string) => obras.filter((o) => o.artista.id === artista);
 
+const PREVIAS: Record<string, string> = previasJson;
+
 export const piezaDeObra = (o: ObraCompleta): Pieza => ({
   id: o.id,
   titulo: o.titulo,
   fuente: o.fuente,
   miniatura: MINIATURAS[o.derechos.id],
+  previa: PREVIAS[o.derechos.id],
   deSala: DE_SALA[o.derechos.id],
   mediana: MEDIANAS[o.derechos.id],
   proporcion: o.derechos.ancho / o.derechos.alto,
@@ -121,6 +125,7 @@ export function retratoDe(artista: Artista) {
     titulo: retrato.titulo,
     fuente,
     miniatura: MINIATURAS[retrato.imagen],
+    previa: PREVIAS[retrato.imagen],
     deSala: DE_SALA[retrato.imagen],
     mediana: MEDIANAS[retrato.imagen],
     proporcion: derechos.ancho / derechos.alto,

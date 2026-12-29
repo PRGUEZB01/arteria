@@ -12,12 +12,14 @@ import { autorEnCartela, type Colocacion, enCartela, SEPARACION } from './medida
 interface Props {
   obra: ObraCompleta;
   sitio: Colocacion;
+  /** Si es la que se está mirando. */
+  activa: boolean;
   /** La sala decide qué obra se abre: siempre la que está en el centro. */
   alAbrir: (que: 'visor' | 'obra') => void;
 }
 
 /** Una obra en su sitio, con su marco y su cartela. Al pulsarla se abre el visor. */
-export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
+export function ObraExpuesta({ obra, sitio, activa, alAbrir }: Props) {
   const { foto, alLado } = sitio;
   const abrir = (que: 'visor' | 'obra') => (e: { preventDefault: () => void }) => {
     e.preventDefault();
@@ -35,7 +37,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
       <Link href={{ pathname: '/visor/[id]', params: { id: obra.id } }} asChild onPress={abrir('visor')}>
         <Pressable accessibilityLabel={etiqueta}>
           <Marco ancho={foto.ancho} alto={foto.alto} grosor={sitio.grosor} modelo={pieza.marco}>
-            <Foto pieza={pieza} ancho={foto.ancho} alto={foto.alto} grande />
+            <Foto pieza={pieza} ancho={foto.ancho} alto={foto.alto} grande primero={activa} />
           </Marco>
         </Pressable>
       </Link>
