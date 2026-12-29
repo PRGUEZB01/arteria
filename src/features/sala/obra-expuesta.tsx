@@ -7,7 +7,7 @@ import { Cartela } from '@/ui/cartela';
 import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 
-import { type Colocacion, enCartela, SEPARACION } from './medidas';
+import { autorEnCartela, type Colocacion, enCartela, SEPARACION } from './medidas';
 
 interface Props {
   obra: ObraCompleta;
@@ -23,7 +23,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
     e.preventDefault();
     alAbrir(que);
   };
-  const detalle = `${obra.artista.nombre}${obra.fecha ? `, ${obra.fecha}` : ''}`;
+  const detalle = `${autorEnCartela(obra)}${obra.fecha ? `, ${obra.fecha}` : ''}`;
   const etiqueta = `Ver de cerca: ${obra.titulo}, de ${obra.artista.nombre}`;
   const leer = `${obra.titulo}. ${detalle}. Leer ficha`;
   const ficha = { pathname: '/obra/[id]', params: { id: obra.id } } as const;

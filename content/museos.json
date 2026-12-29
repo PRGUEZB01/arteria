@@ -181,5 +181,92 @@
       "Staatliche Museen zu Berlin",
       "Pinacoteca de Berlín"
     ]
+  },
+  {
+    "id": "uffizi",
+    "nombre": "Galería Uffizi",
+    "ciudad": "Florencia",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Galería Uffizi, Florencia"
+    ],
+    "otros_nombres": [
+      "Uffizi",
+      "Galería de los Uffizi",
+      "Firenze"
+    ]
+  },
+  {
+    "id": "sixtina",
+    "nombre": "Capilla Sixtina",
+    "ciudad": "Ciudad del Vaticano",
+    "pais": "Vaticano",
+    "en_catalogo": [
+      "Capilla Sixtina, Ciudad del Vaticano"
+    ],
+    "otros_nombres": [
+      "Museos Vaticanos",
+      "Roma",
+      "Cappella Sistina"
+    ]
+  },
+  {
+    "id": "san-fernando",
+    "nombre": "Real Academia de Bellas Artes de San Fernando",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "en_catalogo": [
+      "Real Academia de Bellas Artes de San Fernando, Madrid"
+    ],
+    "otros_nombres": [
+      "RABASF"
+    ]
+  },
+  {
+    "id": "santo-tome",
+    "nombre": "Iglesia de Santo Tomé",
+    "ciudad": "Toledo",
+    "pais": "España",
+    "en_catalogo": [
+      "Iglesia de Santo Tomé, Toledo"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "pinakothek",
+    "nombre": "Alte Pinakothek",
+    "ciudad": "Múnich",
+    "pais": "Alemania",
+    "en_catalogo": [
+      "Alte Pinakothek, Múnich"
+    ],
+    "otros_nombres": [
+      "Pinacoteca Antigua",
+      "Munich",
+      "München"
+    ]
+  },
+  {
+    "id": "bellas-artes-sevilla",
+    "nombre": "Museo de Bellas Artes",
+    "ciudad": "Sevilla",
+    "pais": "España",
+    "en_catalogo": [
+      "Museo de Bellas Artes de Sevilla"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "caridad",
+    "nombre": "Hospital de la Caridad",
+    "ciudad": "Sevilla",
+    "pais": "España",
+    "en_catalogo": [
+      "Hospital de la Caridad, Sevilla"
+    ],
+    "otros_nombres": [
+      "Santa Caridad",
+      "San Jorge"
+    ]
   }
 ]

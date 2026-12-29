@@ -67,6 +67,8 @@ export interface DatosPuerta {
 /** Salas por movimientos, por orden de época. Las primeras que se ven al entrar. */
 export const MOVIMIENTOS_EN_SALA: (DatosPuerta & { id: SalaMovimiento })[] = [
   { id: 'primitivos-flamencos', nombre: 'Primitivos flamencos', texto: 'Siglos XV y XVI', portada: 'obra-063' },
+  { id: 'renacimiento-manierismo', nombre: 'Renacimiento y Manierismo', texto: 'Siglos XV y XVI', portada: 'obra-076' },
+  { id: 'siglo-de-oro', nombre: 'Siglo de Oro español', texto: 'Siglo XVII', portada: 'obra-089' },
 ];
 /** Las cuatro primeras salas de la colección. */
 export const CATEGORIAS: DatosPuerta[] = [
@@ -236,6 +238,8 @@ const SINONIMOS: Record<Categoria, string> = {
   esculturas: 'escultura estatua talla',
   'pintura-clasica': 'pintura cuadro',
   'primitivos-flamencos': 'pintura cuadro tabla óleo flamenco',
+  'renacimiento-manierismo': 'pintura cuadro renacentista manierista',
+  'siglo-de-oro': 'pintura cuadro barroco bodegón España',
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 

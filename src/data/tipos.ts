@@ -1,5 +1,5 @@
 /** Salas que reúnen a varios artistas de un mismo movimiento. */
-export type SalaMovimiento = 'primitivos-flamencos';
+export type SalaMovimiento = 'primitivos-flamencos' | 'renacimiento-manierismo' | 'siglo-de-oro';
 export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica' | SalaMovimiento;
 
 /** Pintura ovalada: `true` si llena la foto o [centro x, centro y, radio x, radio y] en tanto por uno. */

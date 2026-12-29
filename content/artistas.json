@@ -898,5 +898,303 @@
     "importancia": "Pintó la vida de la gente corriente y convirtió el paisaje en su gran novedad, según el Metropolitan. Fundó una familia de pintores: sus hijos Pieter y Jan siguieron su oficio.",
     "nota": "No se sabe con seguridad cuándo ni dónde nació. Las fuentes consultadas dan entre 1525 y 1530.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "fra-angelico",
+    "nombre": "Fra Angelico",
+    "nacimiento": {
+      "anio": 1395,
+      "lugar": "El Mugello, cerca de Florencia",
+      "fecha": "hacia 1395"
+    },
+    "fallecimiento": {
+      "anio": 1455,
+      "lugar": "Probablemente Roma"
+    },
+    "nombre_completo": "Guido di Pietro",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor y fraile dominico",
+    "movimiento": "Primer Renacimiento",
+    "periodo": "Siglos XIV y XV",
+    "resumen": "Ya era pintor cuando entró en el convento de Santo Domingo de Fiesole, del que llegó a ser prior. Pintó los frescos del convento de San Marco, en Florencia, su obra más conocida.",
+    "importancia": "Fue uno de los principales pintores del primer Renacimiento en Florencia. Usó la perspectiva y el volumen, que eran lo más nuevo, para hacer imágenes serenas y pensadas para rezar.",
+    "nota": "No se sabe la fecha exacta de su nacimiento. La primera noticia suya como pintor es de 1417.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "mantegna",
+    "nombre": "Andrea Mantegna",
+    "nacimiento": {
+      "anio": 1431,
+      "lugar": "Cerca de Padua",
+      "fecha": "hacia 1431"
+    },
+    "fallecimiento": {
+      "anio": 1506,
+      "lugar": "Mantua"
+    },
+    "nombre_completo": "Andrea Mantegna",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Primer Renacimiento",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Aprendió en Padua con Squarcione y se casó con una hija de la familia Bellini, pintores de Venecia. En 1460 se instaló en Mantua como pintor de corte de los Gonzaga, y allí se quedó.",
+    "importancia": "Le apasionaba la Antigüedad, y sus figuras parecen a veces esculturas romanas. Sus grabados llevaron su estilo fuera de Italia; Durero fue uno de los que aprendieron de él.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "antonello",
+    "nombre": "Antonello da Messina",
+    "nacimiento": {
+      "anio": 1430,
+      "lugar": "Mesina, Sicilia",
+      "fecha": "hacia 1430"
+    },
+    "fallecimiento": {
+      "anio": 1479,
+      "lugar": "Mesina",
+      "fecha": "febrero de 1479"
+    },
+    "nombre_completo": "Antonello da Messina",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Primer Renacimiento",
+    "periodo": "Siglo XV",
+    "resumen": "Se formó en Nápoles, donde conoció la pintura flamenca. Tuvo taller en Mesina y pasó por Venecia entre 1475 y 1476, los años de sus obras más conocidas.",
+    "importancia": "Se le considera uno de los pioneros de la pintura al óleo en Italia. Unió el detalle de los flamencos con el volumen italiano, y su paso por Venecia dejó mucha huella en los retratos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "botticelli",
+    "nombre": "Sandro Botticelli",
+    "nacimiento": {
+      "anio": 1445,
+      "lugar": "Florencia",
+      "fecha": "hacia 1445"
+    },
+    "fallecimiento": {
+      "anio": 1510,
+      "lugar": "Florencia"
+    },
+    "nombre_completo": "Alessandro di Mariano Filipepi",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Primer Renacimiento",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Hijo de un curtidor, aprendió con Filippo Lippi y en 1470 ya tenía taller propio. Trabajó para los Médici y en 1481 pintó en Roma, en las paredes de la Capilla Sixtina.",
+    "importancia": "Fue de los pintores más estimados de Italia, con un estilo de líneas elegantes. Después quedó casi olvidado y no volvió a admirarse hasta finales del siglo XIX.",
+    "nota": "Botticelli es un apodo. Viene de «botticello», que significa tonelito.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "durero",
+    "nombre": "Alberto Durero",
+    "nacimiento": {
+      "anio": 1471,
+      "lugar": "Núremberg",
+      "fecha": "21 de mayo de 1471"
+    },
+    "fallecimiento": {
+      "anio": 1528,
+      "lugar": "Núremberg"
+    },
+    "nombre_completo": "Albrecht Dürer",
+    "nacionalidad": "Alemana",
+    "profesion": "Pintor, grabador y teórico",
+    "movimiento": "Renacimiento alemán",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Hijo de un orfebre, aprendió pintura y grabado en su ciudad. Viajó a Italia dos veces, entre 1494 y 1495 y entre 1505 y 1507, y trabajó para los emperadores Maximiliano I y Carlos V.",
+    "importancia": "Convirtió el grabado en un arte por derecho propio, y sus estampas influyeron en toda Europa, también en Italia. Escribió además libros sobre la proporción y la perspectiva.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "leonardo",
+    "nombre": "Leonardo da Vinci",
+    "nacimiento": {
+      "anio": 1452,
+      "lugar": "Cerca de Vinci, en la Toscana"
+    },
+    "fallecimiento": {
+      "anio": 1519,
+      "lugar": "Cloux, junto a Amboise, Francia"
+    },
+    "nombre_completo": "Leonardo da Vinci",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor, escultor, arquitecto, ingeniero y científico",
+    "movimiento": "Alto Renacimiento",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Se formó en Florencia con Verrocchio. Vivió en Florencia, Milán y Roma, y pasó sus últimos años en Francia, invitado por el rey.",
+    "importancia": "Quiso entender todo lo que veía: el cuerpo, el agua, los pájaros, las máquinas. Pintó muy poco, pero cambió la pintura. La National Gallery lo llama todavía «genio universal».",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "tintoretto",
+    "nombre": "Tintoretto",
+    "nacimiento": {
+      "anio": 1518,
+      "lugar": "Venecia",
+      "fecha": "1518 o 1519"
+    },
+    "fallecimiento": {
+      "anio": 1594,
+      "lugar": "Venecia"
+    },
+    "nombre_completo": "Jacopo Robusti",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Renacimiento veneciano",
+    "periodo": "Siglo XVI",
+    "resumen": "Hijo de un tintorero, y de ahí su apodo. Trabajó casi siempre en Venecia: solo consta un viaje fuera, a Mantua, en 1580. Tuvo un taller muy grande, con tres de sus hijos.",
+    "importancia": "Quiso juntar el color de Tiziano con la fuerza de los cuerpos de Miguel Ángel. Sus cuadros enormes tienen luces de teatro y gestos rápidos, y todo está al servicio de la historia que cuentan.",
+    "nota": "El Museo Thyssen da 1519 como año de nacimiento y la National Gallery, hacia 1518. Algunas fuentes le dan el apellido Comin.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "bronzino",
+    "nombre": "Bronzino",
+    "nacimiento": {
+      "anio": 1503,
+      "lugar": "Cerca de Florencia"
+    },
+    "fallecimiento": {
+      "anio": 1572,
+      "lugar": "Florencia"
+    },
+    "nombre_completo": "Agnolo di Cosimo",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor y poeta",
+    "movimiento": "Manierismo",
+    "periodo": "Siglo XVI",
+    "resumen": "Aprendió con Pontormo, que lo retrató de niño en uno de sus cuadros. Fue el pintor de la corte de Cosme I de Médici, en Florencia, y también escribió poemas.",
+    "importancia": "Fijó el modelo del retrato de corte: distante, impecable y lujoso. Sus retratos de los Médici son lo más conocido de su obra.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "arcimboldo",
+    "nombre": "Giuseppe Arcimboldo",
+    "nacimiento": {
+      "anio": 1526,
+      "lugar": "Milán",
+      "fecha": "hacia 1526"
+    },
+    "fallecimiento": {
+      "anio": 1593,
+      "lugar": "Milán",
+      "fecha": "11 de julio de 1593"
+    },
+    "nombre_completo": "Giuseppe Arcimboldo",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Manierismo",
+    "periodo": "Siglo XVI",
+    "resumen": "Empezó con su padre en la catedral de Milán. En 1562 entró en la corte de los Habsburgo, primero en Viena y después en Praga. Volvió a Milán en 1587.",
+    "importancia": "Inventó las cabezas hechas de frutas, flores, animales o libros. Los surrealistas lo recuperaron en el siglo XX como uno de los suyos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "anguissola",
+    "nombre": "Sofonisba Anguissola",
+    "nacimiento": {
+      "anio": 1535,
+      "lugar": "Cremona, Italia",
+      "fecha": "hacia 1535"
+    },
+    "fallecimiento": {
+      "anio": 1625,
+      "lugar": "Palermo"
+    },
+    "nombre_completo": "Sofonisba Anguissola",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintora",
+    "movimiento": "Renacimiento",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "De familia noble, su padre quiso que ella y sus hermanas estudiaran pintura. En 1559 vino a Madrid como dama de Isabel de Valois. Después vivió en Sicilia y en Génova.",
+    "importancia": "Fue una de las primeras pintoras con fama internacional. Miguel Ángel conoció sus dibujos, y Van Dyck la visitó en 1624 y la dibujó en su cuaderno, ya muy anciana.",
+    "nota": "Las fuentes consultadas sitúan su nacimiento hacia 1532 o hacia 1535.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "sanchez-cotan",
+    "nombre": "Juan Sánchez Cotán",
+    "nacimiento": {
+      "anio": 1560,
+      "lugar": "Orgaz, Toledo",
+      "fecha": "bautizado el 25 de junio de 1560"
+    },
+    "fallecimiento": {
+      "anio": 1627,
+      "lugar": "Granada",
+      "fecha": "8 de septiembre de 1627"
+    },
+    "nombre_completo": "Juan Sánchez Cotán",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y monje cartujo",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Tuvo taller en Toledo, donde pintó sobre todo cuadros religiosos. A los 43 años lo dejó para hacerse cartujo, y pasó el resto de su vida en la cartuja de Granada.",
+    "importancia": "Es el primer pintor español del que se conservan bodegones, casi todos anteriores a 1603. Con él, el bodegón se convirtió en un género propio de la pintura española.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "maino",
+    "nombre": "Juan Bautista Maíno",
+    "nacimiento": {
+      "anio": 1581,
+      "lugar": "Pastrana, Guadalajara"
+    },
+    "fallecimiento": {
+      "anio": 1649,
+      "lugar": "Madrid"
+    },
+    "nombre_completo": "Fray Juan Bautista Maíno",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y fraile dominico",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Hijo de un comerciante de telas de Milán y de una portuguesa, pasó unos años en Roma. En 1613 se hizo dominico, y después enseñó a dibujar al futuro Felipe IV.",
+    "importancia": "Trajo a España lo que había aprendido de Caravaggio, pero con mucho más color. En 1627 formó parte del jurado que dio a Velázquez su primer gran premio en la corte.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "van-der-hamen",
+    "nombre": "Juan van der Hamen",
+    "nacimiento": {
+      "anio": 1596,
+      "lugar": "Madrid"
+    },
+    "fallecimiento": {
+      "anio": 1631,
+      "lugar": "Madrid"
+    },
+    "nombre_completo": "Juan van der Hamen y León",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "De familia flamenca al servicio del rey, trabajó para la corte desde 1619. Pintó retratos y cuadros religiosos, pero su fama vino de los bodegones y las flores. Murió con unos 35 años.",
+    "importancia": "Puso de moda el bodegón en el Madrid de los años veinte del siglo XVII. Lope de Vega y Góngora elogiaron su habilidad para imitar la realidad.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "valdes-leal",
+    "nombre": "Juan de Valdés Leal",
+    "nacimiento": {
+      "anio": 1622,
+      "lugar": "Sevilla",
+      "fecha": "4 de mayo de 1622"
+    },
+    "fallecimiento": {
+      "anio": 1690,
+      "lugar": "Sevilla",
+      "fecha": "15 de octubre de 1690"
+    },
+    "nombre_completo": "Juan de Nisa Valdés Leal",
+    "nacionalidad": "Española",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Trabajó en Córdoba y desde 1656 en Sevilla, donde fue el gran rival de Murillo. Con él fundó en 1660 la academia de dibujo de la ciudad.",
+    "importancia": "Su pintura es dramática y rápida, lo contrario de la calma de Murillo. Sus dos cuadros sobre la muerte del Hospital de la Caridad son de los más impresionantes del Barroco español.",
+    "estado": "contrastado con el museo"
   }
 ]

@@ -10,6 +10,9 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   rubens: 'flamenco',
   'van-dyck': 'flamenco',
   zurbaran: 'flamenco',
+  'sanchez-cotan': 'flamenco',
+  'van-der-hamen': 'flamenco',
+  'valdes-leal': 'flamenco',
   // Follaje dorado de las casas inglesas.
   constable: 'acanto',
   turner: 'acanto',

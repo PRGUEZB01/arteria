@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (74)
+## Fotos (96)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -76,6 +76,28 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - El carro de heno, de El Bosco. [Original](https://commons.wikimedia.org/wiki/File:Bosch_-_Haywain_Triptych_(1512-1515).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El paso de la laguna Estigia, de Joachim Patinir. [Original](https://commons.wikimedia.org/wiki/File:Crossing_the_River_Styx.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El triunfo de la Muerte, de Pieter Bruegel el Viejo. [Original](https://commons.wikimedia.org/wiki/File:The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Anunciación, de Fra Angelico. [Original](https://commons.wikimedia.org/wiki/File:La_Anunciaci%C3%B3n_(Fra_Angelico-Prado).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El tránsito de la Virgen, de Andrea Mantegna. [Original](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_047.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Cristo muerto sostenido por un ángel, de Antonello da Messina. [Original](https://commons.wikimedia.org/wiki/File:Cristo_muerto,_sostenido_por_un_%C3%A1ngel_(Antonello_da_Messina).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El nacimiento de Venus, de Sandro Botticelli. [Original](https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato, de Alberto Durero. [Original](https://commons.wikimedia.org/wiki/File:Durer_self-portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Gioconda, de Leonardo da Vinci. [Original](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_natural_color.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La creación de Adán, de Miguel Ángel. [Original](https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El lavatorio, de Tintoretto. [Original](https://commons.wikimedia.org/wiki/File:El_Lavatorio_(Tintoretto).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Don García de Médicis, de Bronzino. [Original](https://commons.wikimedia.org/wiki/File:Garcia_de%27_Medici_by_Angelo_Bronzino.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La primavera, de Giuseppe Arcimboldo. [Original](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo_-_La_Primavera_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Felipe II, de Sofonisba Anguissola. [Original](https://commons.wikimedia.org/wiki/File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El entierro del conde de Orgaz, de El Greco. [Original](https://commons.wikimedia.org/wiki/File:El_entierro_del_se%C3%B1or_de_Orgaz_-_El_Greco.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Bodegón de caza, hortalizas y frutas, de Juan Sánchez Cotán. [Original](https://commons.wikimedia.org/wiki/File:Still_Life_with_Game_Fowl,Vegetables_and_Fruits,_Prado,_Museum,Madrid,1602,HernaniCollection.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Adoración de los Magos, de Juan Bautista Maíno. [Original](https://commons.wikimedia.org/wiki/File:Maino-adoracion_reyes.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Bodegón con dulces y recipientes de cristal, de Juan van der Hamen. [Original](https://commons.wikimedia.org/wiki/File:Hamen-bodegon_dulces.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El triunfo de Baco, o Los borrachos, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:P01170a01nf2006Vela.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La fragua de Vulcano, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_La_Fragua_de_Vulcano_(Museo_del_Prado,_1630).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El patizambo, de José de Ribera. [Original](https://commons.wikimedia.org/wiki/File:El_patizambo,_por_Jos%C3%A9_de_Ribera.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Niños comiendo uvas y melón, de Bartolomé Esteban Murillo. [Original](https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_-_Grape_and_Melon_Eaters.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- San Hugo en el refectorio de los cartujos, de Francisco de Zurbarán. [Original](https://commons.wikimedia.org/wiki/File:San_Hugo_en_el_Refectorio.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Las hilanderas, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_La_F%C3%A1bula_de_Aracne_o_Las_Hilanderas_(Museo_del_Prado,_1657-58).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- In ictu oculi, de Juan de Valdés Leal. [Original](https://commons.wikimedia.org/wiki/File:Valdes_Leal_-_In_Ictu_Oculi.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

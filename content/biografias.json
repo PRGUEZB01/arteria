@@ -440,7 +440,8 @@
       {
         "anio": 1586,
         "texto": "Empieza El entierro del conde de Orgaz.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-082"
       },
       {
         "anio": 1596,
@@ -479,7 +480,8 @@
       {
         "tipo": "influencia",
         "nombre": "Tintoretto",
-        "texto": "El Metropolitan lo cita entre los pintores que estudió en Venecia."
+        "texto": "El Metropolitan lo cita entre los pintores que estudió en Venecia.",
+        "artista": "tintoretto"
       },
       {
         "tipo": "contemporaneo",
@@ -1466,9 +1468,22 @@
         "destacado": true
       },
       {
+        "anio": 1628,
+        "texto": "Pinta Los borrachos.",
+        "destacado": true,
+        "obra": "obra-086",
+        "aprox": true
+      },
+      {
         "anio": 1629,
         "texto": "Primer viaje a Italia.",
         "destacado": true
+      },
+      {
+        "anio": 1630,
+        "texto": "Pinta en Italia La fragua de Vulcano.",
+        "destacado": true,
+        "obra": "obra-087"
       },
       {
         "anio": 1635,
@@ -1496,6 +1511,13 @@
       {
         "anio": 1652,
         "texto": "Es nombrado aposentador mayor de palacio."
+      },
+      {
+        "anio": 1655,
+        "texto": "Pinta Las hilanderas en estos años.",
+        "destacado": true,
+        "obra": "obra-091",
+        "aprox": true
       },
       {
         "anio": 1656,
@@ -1981,6 +2003,13 @@
         "destacado": true
       },
       {
+        "anio": 1645,
+        "texto": "Pinta por estos años Niños comiendo uvas y melón.",
+        "destacado": true,
+        "obra": "obra-089",
+        "aprox": true
+      },
+      {
         "anio": 1658,
         "texto": "Viaja a Madrid."
       },
@@ -2035,7 +2064,8 @@
       {
         "tipo": "contemporaneo",
         "nombre": "Juan de Valdés Leal",
-        "texto": "Dirigió la academia junto a él."
+        "texto": "Dirigió la academia junto a él.",
+        "artista": "valdes-leal"
       },
       {
         "tipo": "contemporaneo",
@@ -2111,6 +2141,13 @@
         "texto": "Pinta Bodegón con cacharros.",
         "destacado": true,
         "obra": "obra-051",
+        "aprox": true
+      },
+      {
+        "anio": 1655,
+        "texto": "Pinta San Hugo en el refectorio de los cartujos.",
+        "destacado": true,
+        "obra": "obra-090",
         "aprox": true
       },
       {
@@ -2200,6 +2237,12 @@
         "texto": "Pinta El martirio de san Felipe.",
         "destacado": true,
         "obra": "obra-053"
+      },
+      {
+        "anio": 1642,
+        "texto": "Pinta El patizambo.",
+        "destacado": true,
+        "obra": "obra-088"
       },
       {
         "anio": 1652,
@@ -2453,7 +2496,8 @@
       {
         "tipo": "influencia",
         "nombre": "Leonardo da Vinci",
-        "texto": "Lo estudió en Florencia."
+        "texto": "Lo estudió en Florencia.",
+        "artista": "leonardo"
       },
       {
         "tipo": "influencia",
@@ -2546,6 +2590,12 @@
         "anio": 1508,
         "texto": "Empieza a pintar la bóveda de la Capilla Sixtina.",
         "destacado": true
+      },
+      {
+        "anio": 1512,
+        "texto": "Termina el techo de la Capilla Sixtina, con La creación de Adán.",
+        "destacado": true,
+        "obra": "obra-077"
       },
       {
         "anio": 1513,
@@ -3318,6 +3368,267 @@
         "nombre": "Alonso Berruguete",
         "texto": "Su hijo, que empezó a aprender con él.",
         "artista": "berruguete"
+      }
+    ]
+  },
+  {
+    "artista": "leonardo",
+    "vida": [
+      "Nació cerca de Vinci, un pueblo de la Toscana. Era hijo de una pareja sin casar y lo crió su abuelo paterno.",
+      "Hacia 1482 se marchó a Milán y ofreció al duque Ludovico Sforza sus conocimientos de ingeniería militar. Allí pintó La Última Cena. Se fue tras la invasión francesa de 1499 y volvió a Florencia, donde empezó La Gioconda.",
+      "Vivió otra vez en Milán y después en Roma. En 1517 se instaló en Francia como primer pintor e ingeniero del rey. Un ataque le había paralizado el lado derecho. Murió en 1519 y lo enterraron en Amboise."
+    ],
+    "formacion": "Aprendió pintura y escultura en Florencia, en el taller de Andrea del Verrocchio. En 1472 ya pertenecía a la hermandad de pintores de la ciudad.",
+    "evolucion": "Buscó siempre lo mismo: que la pintura imitara el aire, la luz y lo que siente la gente. Lo consiguió difuminando los bordes, el «sfumato». Trabajaba despacio, probaba técnicas nuevas y dejó muchas obras sin acabar.",
+    "epoca": "Italia estaba dividida en ciudades y pequeñas cortes que competían entre sí, también con el arte. Leonardo trabajó para los Sforza en Milán, en la Roma del papa y para el rey de Francia.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó varios temas religiosos por encargo, como La Última Cena o La Virgen de las rocas. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "Se conservan muy pocas pinturas suyas y casi 2.500 dibujos, la mayoría en cuadernos, con estudios de anatomía, animales, plantas, agua y máquinas. Sigue siendo el ejemplo de la persona que se interesa por todo.",
+    "donde": "La Gioconda está en el Louvre. La Última Cena sigue en el comedor del convento de Santa Maria delle Grazie, en Milán. La National Gallery de Londres tiene una Virgen de las rocas.",
+    "reconocimientos": "Fue famoso en vida: el rey de Francia lo invitó a su corte y le dio casa.",
+    "hitos": [
+      {
+        "anio": 1452,
+        "texto": "Nace cerca de Vinci, en la Toscana."
+      },
+      {
+        "anio": 1472,
+        "texto": "Está ya en la hermandad de pintores de Florencia."
+      },
+      {
+        "anio": 1482,
+        "texto": "Se instala en Milán.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1498,
+        "texto": "Termina La Última Cena.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1503,
+        "texto": "Empieza La Gioconda en Florencia.",
+        "aprox": true,
+        "destacado": true,
+        "obra": "obra-076"
+      },
+      {
+        "anio": 1508,
+        "texto": "Vuelve a Milán."
+      },
+      {
+        "anio": 1513,
+        "texto": "Se traslada a Roma."
+      },
+      {
+        "anio": 1517,
+        "texto": "Entra al servicio del rey de Francia.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1519,
+        "texto": "Muere cerca de Amboise."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Andrea del Verrocchio",
+        "texto": "Pintor y escultor de Florencia, en cuyo taller se formó."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Giovanni Antonio Boltraffio",
+        "texto": "Pintor de Milán, seguidor suyo."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Rafael",
+        "texto": "Estudió su obra en Florencia.",
+        "artista": "rafael"
+      }
+    ]
+  },
+  {
+    "artista": "tintoretto",
+    "vida": [
+      "Se llamaba Jacopo Robusti. Su padre teñía telas, y de «tintore», tintorero en italiano, viene el apodo.",
+      "En 1539 ya trabajaba como maestro. Se hizo famoso en 1548 con San Marcos liberando al esclavo, para la Scuola Grande di San Marco.",
+      "Pasó más de veinte años pintando en la Scuola di San Rocco. Tuvo ocho hijos, y tres trabajaron con él: Domenico, Marco y Marietta. Casi nunca salió de Venecia, donde murió en 1594."
+    ],
+    "formacion": "Se sabe poco. Algunas fuentes dicen que pasó un tiempo corto en el taller de Tiziano. En sus primeros cuadros se nota la huella de otros pintores venecianos, como Bonifacio de’ Pitati y Schiavone.",
+    "evolucion": "Usó la luz y la perspectiva como en el teatro. Sus últimos veinte años fueron los de más trabajo. Suele contarse entre los manieristas, aunque en él los efectos sirven para narrar.",
+    "epoca": "Venecia era una república rica, llena de hermandades que encargaban pintura para sus salas. Tras la muerte de Tiziano, en 1576, Tintoretto y Veronés fueron los principales pintores de la ciudad.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "La mayor parte de su obra es religiosa, casi siempre para iglesias y hermandades de Venecia. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "El Museo Thyssen lo presenta como el pintor veneciano más importante del siglo XVI después de Tiziano. Recibió encargos de Praga, de Mantua y de El Escorial.",
+    "donde": "Lo mejor sigue en Venecia: el ciclo de la Scuola di San Rocco está en el lugar para el que se pintó. El Prado tiene El lavatorio.",
+    "reconocimientos": "Trabajó junto a Veronés en la decoración del Palacio Ducal entre 1574 y 1577.",
+    "hitos": [
+      {
+        "anio": 1518,
+        "texto": "Nace en Venecia.",
+        "aprox": true
+      },
+      {
+        "anio": 1539,
+        "texto": "Trabaja ya como maestro."
+      },
+      {
+        "anio": 1548,
+        "texto": "Pinta San Marcos liberando al esclavo.",
+        "destacado": true
+      },
+      {
+        "anio": 1548,
+        "texto": "Empieza El lavatorio.",
+        "destacado": true,
+        "obra": "obra-078",
+        "aprox": true
+      },
+      {
+        "anio": 1565,
+        "texto": "Empieza a pintar en la Scuola di San Rocco.",
+        "destacado": true
+      },
+      {
+        "anio": 1574,
+        "texto": "Trabaja en el Palacio Ducal."
+      },
+      {
+        "anio": 1580,
+        "texto": "Viaja a Mantua, su única salida conocida."
+      },
+      {
+        "anio": 1588,
+        "texto": "Termina el ciclo de San Rocco.",
+        "destacado": true
+      },
+      {
+        "anio": 1594,
+        "texto": "Muere en Venecia."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Paolo Veronese",
+        "texto": "Con él fue el pintor principal de Venecia tras la muerte de Tiziano."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Domenico Tintoretto",
+        "texto": "Su hijo, que trabajó en el taller."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Marietta Robusti",
+        "texto": "Su hija, también pintora del taller."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "El Greco",
+        "texto": "Estudió su pintura en Venecia, según el Metropolitan.",
+        "artista": "el-greco"
+      }
+    ]
+  },
+  {
+    "artista": "valdes-leal",
+    "vida": [
+      "Nació en Sevilla, en una familia de origen portugués. De joven se trasladó a Córdoba, y en 1647 se casó con la pintora Isabel de Carrasquilla.",
+      "En 1656 se instaló en Sevilla. Ayudó a fundar la academia de dibujo en 1660 y fue su presidente desde 1663. En 1667 entró en la Hermandad de la Caridad.",
+      "Enfermó al final de su vida y pasó sus encargos a su hijo, que era pintor en el taller. Murió en Sevilla en 1690."
+    ],
+    "formacion": "Empezó en Sevilla y siguió en Córdoba, donde suele decirse que aprendió con Antonio del Castillo.",
+    "evolucion": "Su estilo es dramático y sombrío, al contrario que el de Murillo. Pintó batallas, santos y grandes escenas de altar, y también hizo grabados y decoraciones para fiestas.",
+    "epoca": "Sevilla se recuperaba de la peste y de la crisis. Las hermandades y los conventos encargaban obras que hablaban de la muerte, del arrepentimiento y de la ayuda a los pobres.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Casi toda su obra es religiosa y de encargo. Desde 1667 fue miembro de la Hermandad de la Caridad, dedicada a los pobres."
+    },
+    "legado": "Se le conoce sobre todo por sus cuadros sobre la muerte. La Universidad de Sevilla lo cuenta entre los pintores sevillanos más importantes del siglo XVII.",
+    "donde": "In ictu oculi y Finis gloriae mundi se pintaron para la iglesia del Hospital de la Caridad, en Sevilla. La National Gallery de Londres tiene dos obras suyas.",
+    "reconocimientos": "En 1671 diseñó los adornos de la catedral de Sevilla para celebrar la canonización de san Fernando.",
+    "hitos": [
+      {
+        "anio": 1622,
+        "texto": "Nace en Sevilla."
+      },
+      {
+        "anio": 1647,
+        "texto": "Firma en Córdoba su primera obra conocida, un San Andrés.",
+        "destacado": true
+      },
+      {
+        "anio": 1656,
+        "texto": "Se instala en Sevilla."
+      },
+      {
+        "anio": 1660,
+        "texto": "Ayuda a fundar la academia de dibujo.",
+        "destacado": true
+      },
+      {
+        "anio": 1663,
+        "texto": "Es nombrado presidente de la academia."
+      },
+      {
+        "anio": 1667,
+        "texto": "Entra en la Hermandad de la Caridad."
+      },
+      {
+        "anio": 1672,
+        "texto": "Entrega los dos cuadros de la muerte para la Caridad.",
+        "destacado": true,
+        "obra": "obra-092",
+        "aprox": true
+      },
+      {
+        "anio": 1684,
+        "texto": "Empieza La exaltación de la Cruz.",
+        "destacado": true
+      },
+      {
+        "anio": 1686,
+        "texto": "Firma su última obra conocida."
+      },
+      {
+        "anio": 1690,
+        "texto": "Muere en Sevilla."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Antonio del Castillo",
+        "texto": "Pintor de Córdoba. Suele citarse como su maestro."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Bartolomé Esteban Murillo",
+        "texto": "Su gran rival en Sevilla. Fundaron juntos la academia.",
+        "artista": "murillo"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Pedro Roldán",
+        "texto": "Escultor. Valdés Leal pintó su grupo del altar mayor de la Caridad."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Lucas Valdés",
+        "texto": "Su hijo, que se ocupó de sus encargos cuando enfermó."
       }
     ]
   }

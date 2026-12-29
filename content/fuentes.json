@@ -1678,5 +1678,713 @@
     "nombre": "Kunsthistorisches Museum, Viena",
     "url": "https://www.khm.at/en/digital/artists/pieter-bruegel-the-elder",
     "artista": "bruegel"
+  },
+  {
+    "id": "obra-071-1",
+    "nombre": "Museo del Prado, restauración de La Anunciación",
+    "url": "https://www.museodelprado.es/en/whats-on/multimedia/the-restoration-of-the-annunciation-by-fra/f978f00c-86a6-ea39-61a3-15bdfcc6386b",
+    "obra": "obra-071",
+    "respalda": ["fecha", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-071-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/fra-angelico-the-annunciation-and-life-of-the-virgin-c-1426",
+    "obra": "obra-071",
+    "respalda": ["tecnica", "dimensiones", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-071-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Annunciation_(Fra_Angelico,_Madrid)",
+    "obra": "obra-071",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-072-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-death-of-the-virgin/6ebfe544-41dd-44ac-a217-d7ba24fc0d48",
+    "obra": "obra-072",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-072-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/andrea-mantegna-dormition-or-death-of-the-virgin/",
+    "obra": "obra-072",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-073-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-dead-christ-supported-by-an-angel/72db315d-b70e-42ed-86e0-42c86b665634",
+    "obra": "obra-073",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-073-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-dead-christ-supported-by-an-angel-antonello/ab3159e4-db81-2858-ad98-6211b440c164",
+    "obra": "obra-073",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-073-3",
+    "nombre": "Museo Thyssen, Antonello da Messina",
+    "url": "https://www.museothyssen.org/en/node/14350",
+    "obra": "obra-073",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-074-1",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/birth-of-venus",
+    "obra": "obra-074",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-074-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=19731",
+    "obra": "obra-074",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-074-3",
+    "nombre": "National Gallery, Sandro Botticelli",
+    "url": "https://www.nationalgallery.org.uk/artists/sandro-botticelli",
+    "obra": "obra-074",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-075-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/self-portrait/8417d190-eb9d-4c52-9c89-dcdcd0109b5b",
+    "obra": "obra-075",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-075-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/essays/albrecht-durer-1471-1528",
+    "obra": "obra-075",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-076-1",
+    "nombre": "Musée du Louvre, dossier de La Gioconda",
+    "url": "https://api-www.louvre.fr/sites/default/files/2024-09/Dossier%20p%C3%A9dagogique%20Joconde.pdf",
+    "obra": "obra-076",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-076-2",
+    "nombre": "Musée du Louvre, recorrido por las obras maestras",
+    "url": "https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/a-superstar-and-a-wedding-crowd",
+    "obra": "obra-076",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-076-3",
+    "nombre": "Musée du Louvre, estudio de La Gioconda",
+    "url": "https://focus.louvre.fr/en/la-joconde/information",
+    "obra": "obra-076",
+    "respalda": ["fecha", "curiosidad"]
+  },
+  {
+    "id": "obra-077-1",
+    "nombre": "Museos Vaticanos",
+    "url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta/storie-centrali/creazione-di-adamo.html",
+    "obra": "obra-077",
+    "respalda": ["tecnica", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-077-2",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/article/1607/michelangelos-sistine-chapel-ceiling/",
+    "obra": "obra-077",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-077-3",
+    "nombre": "National Geographic",
+    "url": "https://www.nationalgeographic.com/history/history-magazine/article/michelangelo-renaissance-art-sistine-chapel",
+    "obra": "obra-077",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-077-4",
+    "nombre": "Wikipedia, que cita a Meshberger",
+    "url": "https://en.wikipedia.org/wiki/The_Creation_of_Adam",
+    "obra": "obra-077",
+    "respalda": ["fecha", "dimensiones", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-078-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-washing-of-the-feet/77d1fd63-1918-40b7-a79e-6d427e19bed8",
+    "obra": "obra-078",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-078-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-washing-of-the-feet-tintoretto/9456a687-f455-923a-6f93-8fc887f04053",
+    "obra": "obra-078",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-079-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/garcia-de-medici/6f8d435b-e9f4-4caf-bfed-58129b5de124",
+    "obra": "obra-079",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-079-2",
+    "nombre": "Museo Thyssen, Bronzino y Cosme I de Médicis",
+    "url": "https://www.museothyssen.org/sites/default/files/document/2023-03/Ventanas2_cast_Alonso_Bronzino.pdf",
+    "obra": "obra-079",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-080-1",
+    "nombre": "Real Academia de San Fernando, en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/iwHATomxJenU4w",
+    "obra": "obra-080",
+    "respalda": ["fecha"]
+  },
+  {
+    "id": "obra-080-2",
+    "nombre": "Real Academia de San Fernando, guía del museo",
+    "url": "https://www.realacademiabellasartessanfernando.com/assets/docs/guia_museo/guia_museo.pdf",
+    "obra": "obra-080",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-080-3",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/sites/default/files/2025-07/arcimboldo_brochure.pdf",
+    "obra": "obra-080",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-080-4",
+    "nombre": "Universidad de Aix-Marsella",
+    "url": "https://utpictura18.univ-amu.fr/en/notice/7189-spring-madrid-version-arcimboldo",
+    "obra": "obra-080",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-081-1",
+    "nombre": "Elena Paulino, Centro Virtual Cervantes",
+    "url": "https://cvc.cervantes.es/el_rinconete/anteriores/junio_10/22062010_02.htm",
+    "obra": "obra-081",
+    "respalda": ["tecnica", "dimensiones", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-081-2",
+    "nombre": "Museo del Prado, Sofonisba Anguissola",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/d3c474ef-a960-4f9e-b9af-4ace52588da2",
+    "obra": "obra-081",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-081-3",
+    "nombre": "Museo del Prado, retrato de Ana de Austria",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/portrait-of-queen-anne-of-austria/d6a90a80-a67b-49ad-bb65-08e676c4fe0d",
+    "obra": "obra-081",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-081-4",
+    "nombre": "Universidad de Alabama",
+    "url": "https://adhc.lib.ua.edu/makers/s/makers/item/159",
+    "obra": "obra-081",
+    "respalda": ["fecha", "dimensiones", "contexto"]
+  },
+  {
+    "id": "obra-081-5",
+    "nombre": "Wikipedia, que cita a Maria Kusche",
+    "url": "https://es.wikipedia.org/wiki/Retrato_de_Felipe_II_(Sofonisba_Anguissola)",
+    "obra": "obra-081",
+    "respalda": ["fecha", "inventario", "destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-082-1",
+    "nombre": "Toledo Monumental, iglesia de Santo Tomé",
+    "url": "https://toledomonumental.com/en/santo-tome/",
+    "obra": "obra-082",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-082-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/el-greco-burial-of-the-count-orgaz/",
+    "obra": "obra-082",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-082-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz",
+    "obra": "obra-082",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-083-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/still-life-with-game-vegetables-and-fruit/91dfc698-786f-4680-ad73-3841988e7f4d",
+    "obra": "obra-083",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-083-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/still-life-with-game-vegetables-and-fruit-juan/ca876c70-7492-d5d4-dc12-93cdc4ab68d0",
+    "obra": "obra-083",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-083-3",
+    "nombre": "Museo del Prado, Juan Sánchez Cotán",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/2b21c89b-3779-45fb-9edb-e08da8e80e59",
+    "obra": "obra-083",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-084-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-magi/3f1f4d63-0476-4ac0-904f-776713defe78",
+    "obra": "obra-084",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-084-2",
+    "nombre": "National Gallery, biografía de Maíno",
+    "url": "https://www.nationalgallery.org.uk/exhibitions/past/ma%C3%ADnos-adorations-heaven-on-earth/biography-fray-juan-bautista-ma%C3%ADno-1581-1649",
+    "obra": "obra-084",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-084-3",
+    "nombre": "National Gallery, exposición de 2016",
+    "url": "https://nationalgallery.org.uk/about-us/press-and-media/press-releases/ma%C3%ADno-s-adorations-heaven-on-earth",
+    "obra": "obra-084",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-085-1",
+    "nombre": "Museo Thyssen, Van der Hamen",
+    "url": "https://museothyssen.org/en/node/16697",
+    "obra": "obra-085",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-085-2",
+    "nombre": "Museo del Prado, Van der Hamen",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/b2d4f6e4-fcc7-4645-a417-1b72b301fa9a",
+    "obra": "obra-085",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-085-3",
+    "nombre": "Banco de España",
+    "url": "https://coleccion.bde.es/wca/en/secciones/coleccion/obras/bodegon-de-frutas-y-dulces-p_69.html",
+    "obra": "obra-085",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-085-4",
+    "nombre": "Wikipedia, que cita a William B. Jordan",
+    "url": "https://en.wikipedia.org/wiki/Juan_van_der_Hamen",
+    "obra": "obra-085",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-085-5",
+    "nombre": "Archivo Album",
+    "url": "https://www.album-online.com/detail/en/MzhkMDYxMA/juan-van-hamen-1596-1631-bodegon-con-dulces-recipientes-cristal-alb6162351",
+    "obra": "obra-085",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-086-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-feast-of-bacchus/4a23d5e2-9fd4-496b-806b-0f8ba913b3d8",
+    "obra": "obra-086",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-086-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=2499",
+    "obra": "obra-086",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-086-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus",
+    "obra": "obra-086",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-087-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/vulcans-forge/84a0240d-b41a-404d-8433-6e4e2efd21ab",
+    "obra": "obra-087",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-087-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/vulcans-forge-velazquez/1cecae33-d325-111d-d7f3-0c89ecff4364",
+    "obra": "obra-087",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-087-3",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/velazquez-vulcans-forge/",
+    "obra": "obra-087",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-088-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010059547",
+    "obra": "obra-088",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-088-2",
+    "nombre": "Wikipedia, que cita a Ellis Waterhouse",
+    "url": "https://en.wikipedia.org/wiki/The_Clubfoot",
+    "obra": "obra-088",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-088-3",
+    "nombre": "Luis Gerardo Domínguez, Acta Médica",
+    "url": "https://www.medigraphic.com/pdfs/actmed/am-2021/am213q.pdf",
+    "obra": "obra-088",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-089-1",
+    "nombre": "Alte Pinakothek, Múnich",
+    "url": "https://www.sammlung.pinakothek.de/en/artwork/y7GEQgvGPV/bartolome-esteban-murillo/trauben-und-melonenesser",
+    "obra": "obra-089",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-089-2",
+    "nombre": "Alte Pinakothek, en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/story/ZQXRjNWgSOvQJg",
+    "obra": "obra-089",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-089-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Children_Eating_Grapes_and_a_Melon",
+    "obra": "obra-089",
+    "respalda": ["fecha", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-090-1",
+    "nombre": "Museo de Bellas Artes de Sevilla, en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/saint-hugo-in-the-refectory/vwGFvHBxwhzmGw",
+    "obra": "obra-090",
+    "respalda": ["fecha", "tecnica"]
+  },
+  {
+    "id": "obra-090-2",
+    "nombre": "Universidad Pablo de Olavide",
+    "url": "https://upo.es/cms1/export/sites/upo/aula-mayores/documentos/2013-14/actividades_extension/salteras_gastronomia_museo.pdf",
+    "obra": "obra-090",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-090-3",
+    "nombre": "History Lab",
+    "url": "https://historylab.es/saint-hugo-in-the-refectory/",
+    "obra": "obra-090",
+    "respalda": ["inventario", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-090-4",
+    "nombre": "The History of Art",
+    "url": "https://www.thehistoryofart.org/francisco-de-zurbaran/saint-hugh-in-the-refectory/",
+    "obra": "obra-090",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-090-5",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saint_Hugh_in_the_Carthusian_Refectory",
+    "obra": "obra-090",
+    "respalda": ["dimensiones", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-091-1",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-spinners-or-the-fable-of-arachne-velazquez/bcfdd8b9-34e7-5b4a-eb4f-ede688342dde",
+    "obra": "obra-091",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-091-2",
+    "nombre": "Wikipedia, que cita a Jonathan Brown",
+    "url": "https://en.wikipedia.org/wiki/Las_Hilanderas",
+    "obra": "obra-091",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-092-1",
+    "nombre": "Hermandad de la Santa Caridad",
+    "url": "https://www.santa-caridad.es/?p=856",
+    "obra": "obra-092",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-092-2",
+    "nombre": "Exposición Arte y Misericordia, Madrid",
+    "url": "https://www.madrid.es/UnidadesDescentralizadas/MuseosMunicipales/DepartamentoExposiciones/Actividades/Arte%20y%20Misericordia/Guia%20Arte%20y%20Misericordia.pdf",
+    "obra": "obra-092",
+    "respalda": ["fecha", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-092-3",
+    "nombre": "Ángel Gómez Moreno, Universidad Complutense",
+    "url": "https://ddd.uab.cat/pub/medievalia/medievalia_a2015v18n2/medievalia_a2015v18n2p369.pdf",
+    "obra": "obra-092",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-092-4",
+    "nombre": "El Cultural, 2026",
+    "url": "https://www.elespanol.com/el-cultural/arte/20260630/dream-team-barroco-espanol-llega-madrid-murillo-valdes-leal-pedro-roldan-viajan-primera-vez/1003744301133_0.html",
+    "obra": "obra-092",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-092-5",
+    "nombre": "Universidad de Columbia",
+    "url": "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/arte_valdesleal.html",
+    "obra": "obra-092",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-092-6",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/In_Ictu_Oculi",
+    "obra": "obra-092",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto"]
+  },
+  {
+    "id": "artista-fra-angelico-1",
+    "nombre": "National Gallery, Fra Angelico",
+    "url": "https://www.nationalgallery.org.uk/artists/fra-angelico",
+    "artista": "fra-angelico"
+  },
+  {
+    "id": "artista-fra-angelico-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/essays/fra-angelico-guido-di-pietro-ca-1395-1455",
+    "artista": "fra-angelico"
+  },
+  {
+    "id": "artista-mantegna-1",
+    "nombre": "National Gallery, Andrea Mantegna",
+    "url": "https://www.nationalgallery.org.uk/artists/andrea-mantegna",
+    "artista": "mantegna"
+  },
+  {
+    "id": "artista-mantegna-2",
+    "nombre": "National Gallery, Alberto Durero",
+    "url": "https://www.nationalgallery.org.uk/artists/albrecht-durer",
+    "artista": "mantegna"
+  },
+  {
+    "id": "artista-antonello-1",
+    "nombre": "Museo Thyssen, Antonello da Messina",
+    "url": "https://www.museothyssen.org/en/node/14350",
+    "artista": "antonello"
+  },
+  {
+    "id": "artista-antonello-2",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-dead-christ-supported-by-an-angel/72db315d-b70e-42ed-86e0-42c86b665634",
+    "artista": "antonello"
+  },
+  {
+    "id": "artista-botticelli-1",
+    "nombre": "National Gallery, Sandro Botticelli",
+    "url": "https://www.nationalgallery.org.uk/artists/sandro-botticelli",
+    "artista": "botticelli"
+  },
+  {
+    "id": "artista-botticelli-2",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/birth-of-venus",
+    "artista": "botticelli"
+  },
+  {
+    "id": "artista-durero-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/essays/albrecht-durer-1471-1528",
+    "artista": "durero"
+  },
+  {
+    "id": "artista-durero-2",
+    "nombre": "National Gallery, Alberto Durero",
+    "url": "https://www.nationalgallery.org.uk/artists/albrecht-durer",
+    "artista": "durero"
+  },
+  {
+    "id": "artista-durero-3",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=35067",
+    "artista": "durero"
+  },
+  {
+    "id": "artista-leonardo-1",
+    "nombre": "National Gallery, Leonardo da Vinci",
+    "url": "https://www.nationalgallery.org.uk/artists/leonardo-da-vinci",
+    "artista": "leonardo"
+  },
+  {
+    "id": "artista-leonardo-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/toah/hd/leon/hd_leon.htm",
+    "artista": "leonardo"
+  },
+  {
+    "id": "artista-leonardo-3",
+    "nombre": "Musée du Louvre, dossier de La Gioconda",
+    "url": "https://api-www.louvre.fr/sites/default/files/2024-09/Dossier%20p%C3%A9dagogique%20Joconde.pdf",
+    "artista": "leonardo"
+  },
+  {
+    "id": "artista-tintoretto-1",
+    "nombre": "National Gallery, Jacopo Tintoretto",
+    "url": "https://www.nationalgallery.org.uk/artists/jacopo-tintoretto",
+    "artista": "tintoretto"
+  },
+  {
+    "id": "artista-tintoretto-2",
+    "nombre": "Museo Thyssen, Tintoretto",
+    "url": "https://www.museothyssen.org/en/node/14935",
+    "artista": "tintoretto"
+  },
+  {
+    "id": "artista-tintoretto-3",
+    "nombre": "Museo del Prado, El lavatorio",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-washing-of-the-feet/77d1fd63-1918-40b7-a79e-6d427e19bed8",
+    "artista": "tintoretto"
+  },
+  {
+    "id": "artista-bronzino-1",
+    "nombre": "National Gallery, Bronzino",
+    "url": "https://www.nationalgallery.org.uk/artists/bronzino",
+    "artista": "bronzino"
+  },
+  {
+    "id": "artista-bronzino-2",
+    "nombre": "Museo Thyssen, Bronzino y Cosme I de Médicis",
+    "url": "https://www.museothyssen.org/sites/default/files/document/2023-03/Ventanas2_cast_Alonso_Bronzino.pdf",
+    "artista": "bronzino"
+  },
+  {
+    "id": "artista-arcimboldo-1",
+    "nombre": "Kunsthistorisches Museum, Viena",
+    "url": "https://www.khm.at/en/digital/artists/giuseppe-arcimboldo",
+    "artista": "arcimboldo"
+  },
+  {
+    "id": "artista-arcimboldo-2",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/sites/default/files/2025-07/arcimboldo_brochure.pdf",
+    "artista": "arcimboldo"
+  },
+  {
+    "id": "artista-anguissola-1",
+    "nombre": "Museo del Prado, Sofonisba Anguissola",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/d3c474ef-a960-4f9e-b9af-4ace52588da2",
+    "artista": "anguissola"
+  },
+  {
+    "id": "artista-anguissola-2",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/trans/es/1-25222/sofonisba-anguissola/",
+    "artista": "anguissola"
+  },
+  {
+    "id": "artista-sanchez-cotan-1",
+    "nombre": "Museo del Prado, Juan Sánchez Cotán",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/2b21c89b-3779-45fb-9edb-e08da8e80e59",
+    "artista": "sanchez-cotan"
+  },
+  {
+    "id": "artista-sanchez-cotan-2",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/still-life-with-game-vegetables-and-fruit/91dfc698-786f-4680-ad73-3841988e7f4d",
+    "artista": "sanchez-cotan"
+  },
+  {
+    "id": "artista-maino-1",
+    "nombre": "National Gallery, biografía de Maíno",
+    "url": "https://www.nationalgallery.org.uk/exhibitions/past/ma%C3%ADnos-adorations-heaven-on-earth/biography-fray-juan-bautista-ma%C3%ADno-1581-1649",
+    "artista": "maino"
+  },
+  {
+    "id": "artista-maino-2",
+    "nombre": "National Gallery, exposición de 2016",
+    "url": "https://nationalgallery.org.uk/about-us/press-and-media/press-releases/ma%C3%ADno-s-adorations-heaven-on-earth",
+    "artista": "maino"
+  },
+  {
+    "id": "artista-van-der-hamen-1",
+    "nombre": "Museo Thyssen, Juan van der Hamen",
+    "url": "https://museothyssen.org/en/node/14596",
+    "artista": "van-der-hamen"
+  },
+  {
+    "id": "artista-van-der-hamen-2",
+    "nombre": "Museo del Prado, Van der Hamen",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/b2d4f6e4-fcc7-4645-a417-1b72b301fa9a",
+    "artista": "van-der-hamen"
+  },
+  {
+    "id": "artista-valdes-leal-1",
+    "nombre": "Museo del Prado, Juan de Valdés Leal",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/c2510312-0eb1-4bd7-ba1c-52272904d89e",
+    "artista": "valdes-leal"
+  },
+  {
+    "id": "artista-valdes-leal-2",
+    "nombre": "National Gallery, Juan de Valdés Leal",
+    "url": "https://nationalgallery.org.uk/artists/juan-de-valdes-leal",
+    "artista": "valdes-leal"
+  },
+  {
+    "id": "artista-valdes-leal-3",
+    "nombre": "Exposición Arte y Misericordia, Madrid",
+    "url": "https://www.madrid.es/UnidadesDescentralizadas/MuseosMunicipales/DepartamentoExposiciones/Actividades/Arte%20y%20Misericordia/Guia%20Arte%20y%20Misericordia.pdf",
+    "artista": "valdes-leal"
+  },
+  {
+    "id": "artista-valdes-leal-4",
+    "nombre": "Universidad de Sevilla",
+    "url": "https://patrimoniocultural.us.es/pdf-ficha/894",
+    "artista": "valdes-leal"
+  },
+  {
+    "id": "artista-valdes-leal-5",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Juan_de_Vald%C3%A9s_Leal",
+    "artista": "valdes-leal"
   }
 ]

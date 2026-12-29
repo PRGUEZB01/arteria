@@ -15,8 +15,10 @@ export const idDeGrupo = (campo: Campo, valor: string) => (campo === 'sala' ? va
 
 /** Filtros a los que equivale el identificador de un conjunto. Vacíos si no lo es. */
 export function filtrosDe(id: string): Filtros {
-  const [, campo = 'sala', valor = id] = /^(museo|siglo|movimiento)-(.+)$/.exec(id) ?? [];
-  return CAMPOS[campo as Campo].opciones.some((o) => o.id === valor) ? { [campo]: valor } : {};
+  // Primero las salas: la del Siglo de Oro también empieza por «siglo-».
+  if (CAMPOS.sala.opciones.some((o) => o.id === id)) return { sala: id };
+  const [, campo, valor] = /^(museo|siglo|movimiento)-(.+)$/.exec(id) ?? [];
+  return campo && CAMPOS[campo as Campo].opciones.some((o) => o.id === valor) ? { [campo]: valor } : {};
 }
 const opcionDe = (f: Filtros) => {
   const [campo, valor] = Object.entries(f)[0] ?? [];
