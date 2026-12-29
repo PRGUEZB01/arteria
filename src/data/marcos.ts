@@ -12,24 +12,31 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   zurbaran: 'flamenco',
   'sanchez-cotan': 'flamenco',
   'van-der-hamen': 'flamenco',
-  'valdes-leal': 'flamenco',
   'clara-peeters': 'flamenco',
   'jan-brueghel': 'flamenco',
   'frans-hals': 'flamenco',
   'carel-fabritius': 'flamenco',
   'johannes-vermeer': 'flamenco',
-  'luis-melendez': 'flamenco',
+  // Siglo de Oro: calle negra con cantoneras y placas doradas.
+  velazquez: 'placas',
+  murillo: 'placas',
+  ribera: 'placas',
+  maino: 'placas',
+  'valdes-leal': 'placas',
   // Follaje dorado de las casas inglesas.
   constable: 'acanto',
   turner: 'acanto',
   goya: 'laurel',
-  friedrich: 'laurel',
 };
 const POR_EPOCA: [RegExp, ModeloMarco][] = [
-  [/renacimiento|manierismo/i, 'rosetas'],
-  [/barroco|rococó|siglo XVIII|vedutismo/i, 'acanto'],
+  [/primitivos|hispanoflamenca/i, 'gotico'],
+  [/manierismo|veneciano/i, 'cueros'],
+  [/renacimiento/i, 'rosetas'],
+  [/barroco/i, 'acanto'],
+  [/rococó|siglo XVIII|vedutismo/i, 'rocalla'],
   [/neoclasicismo/i, 'laurel'],
-  [/realismo|siglo XIX|aire libre/i, 'estrias'],
+  [/romanticismo/i, 'palmetas'],
+  [/realismo|siglo XIX|aire libre|prerrafael/i, 'estrias'],
 ];
 
 export const marcoDe = (artista: string, movimiento = ''): ModeloMarco =>

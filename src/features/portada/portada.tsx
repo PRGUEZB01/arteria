@@ -3,7 +3,7 @@ import { type ComponentRef, useEffect, useLayoutEffect, useRef, useState } from 
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { CATEGORIAS, type DatosPuerta, MOVIMIENTOS_EN_SALA, obraPorId, obrasDe, piezaDeObra } from '@/data/catalogo';
+import { CATEGORIAS, type DatosPuerta, epocaDe, MOVIMIENTOS_EN_SALA, obraPorId, obrasDe, piezaDeObra } from '@/data/catalogo';
 import type { Pieza } from '@/data/tipos';
 import type { HuecoSala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
@@ -17,6 +17,8 @@ import { color, letra, TOPE_LETRA } from '@/ui/tema';
 import { repartir } from './reparto';
 
 const GROSOR = 13;
+/** Lo que tapan el foco, por arriba, y el rodapié, por abajo, en una pantalla de pie. */
+const [FOCO, RODAPIE] = [62, 34];
 
 /** Las puertas de la casa llevan marco dorado, también la de esculturas. */
 const dorada = (p: Pieza): Pieza => (p.marco === 'moderno' ? { ...p, marco: 'gallones' } : p);
@@ -29,12 +31,14 @@ interface PuertaProps {
   orden: number;
   /** Ancho de la pantalla, para saber qué foto habrá que tener lista al entrar. */
   ancho: number;
-  conSiglos?: boolean;
+  /** Líneas de texto bajo el nombre: tres si hay sitio (siglo, años y obras), dos (años y obras) o solo los años. */
+  lineas?: number;
 }
 
-/** La puerta de una sala: una de sus obras, su nombre y cuántas tiene. */
-function Puerta({ sala, w, h, orden, ancho, conSiglos }: PuertaProps) {
+/** La puerta de una sala: una de sus obras, su nombre, las fechas que cubre y cuántas tiene. */
+function Puerta({ sala, w, h, orden, ancho, lineas = 3 }: PuertaProps) {
   const obra = obraPorId(sala.portada);
+  const { siglos, anios } = epocaDe(sala.id);
   return (
     <Animated.View entering={FadeInDown.delay(200 + Math.min(orden, 5) * 110).duration(600)} style={{ width: w }}>
       <Link href={{ pathname: '/sala/[categoria]', params: { categoria: sala.id } }} asChild>
@@ -47,14 +51,19 @@ function Puerta({ sala, w, h, orden, ancho, conSiglos }: PuertaProps) {
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.categoria, w < 156 && { fontSize: 19 }]}>
             {sala.nombre.replace('Siglo de Oro', 'Siglo\u00a0de\u00a0Oro')}
           </Text>
-          {conSiglos && (
-            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
-              {sala.texto}
+          {lineas > 2 && (
+            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.epoca}>
+              {siglos}
             </Text>
           )}
-          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
-            {obrasDe(sala.id).length} obras
+          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.epoca}>
+            {anios}
           </Text>
+          {lineas > 1 && (
+            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
+              {obrasDe(sala.id).length} obras
+            </Text>
+          )}
         </Pressable>
       </Link>
     </Animated.View>
@@ -134,7 +143,7 @@ export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala)
         {girar(
           <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
             {MOVIMIENTOS_EN_SALA.map((s, i) => (
-              <Puerta key={s.id} sala={s} orden={i} conSiglos {...{ w, h, ancho }} />
+              <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho }} />
             ))}
           </View>,
           { ...estilos.pared, minHeight: visto, paddingTop: arriba, paddingBottom: abajo, transformOrigin: `50% ${Math.round(parada + visto / 2)}px` },
@@ -157,18 +166,23 @@ export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala)
 }
 
 /** Al lado, las cuatro primeras salas. */
-export function Portada({ ancho, alto }: HuecoSala) {
+export function Portada({ ancho, alto, altoPared }: HuecoSala) {
   usePrecarga(CATEGORIAS, ancho);
   const apaisado = ancho > alto;
   const columnas = apaisado ? 4 : 2;
   const w = Math.min((ancho - 76) / columnas - 14, apaisado ? 210 : 190);
-  const altoUtil = alto - (apaisado ? 158 : 328);
-  const h = Math.max(70, Math.min(w * 1.25, altoUtil / Math.ceil(CATEGORIAS.length / columnas) - 62));
+  // De pie se cuelgan entre el foco y el rodapié, para aprovechar toda la pared.
+  const altoUtil = apaisado ? alto - 158 : altoPared - FOCO - RODAPIE - 22;
+  const hueco = altoUtil / Math.ceil(CATEGORIAS.length / columnas);
+  const texto = (n: number) => 43 + 19 * n;
+  // En pantallas bajas se quitan líneas antes que encoger las obras.
+  const lineas = [3, 2].find((n) => hueco - texto(n) >= Math.min(w * 1.05, 150)) ?? 1;
+  const h = Math.max(70, Math.min(w * 1.25, hueco - texto(lineas)));
   return (
-    <View style={estilos.centro}>
+    <View style={apaisado ? estilos.centro : [estilos.colgadas, { height: altoPared }]}>
       <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: 22 }]}>
         {CATEGORIAS.map((s, i) => (
-          <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho }} />
+          <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho, lineas }} />
         ))}
       </View>
     </View>
@@ -197,12 +211,14 @@ export function SeccionMusica({ ancho, alto }: HuecoSala) {
 
 const estilos = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 96, pointerEvents: 'box-none' },
+  colgadas: { alignItems: 'center', justifyContent: 'center', paddingTop: FOCO, paddingBottom: RODAPIE, pointerEvents: 'box-none' },
   pared: { alignItems: 'center', justifyContent: 'center' },
   rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14 },
   puerta: { alignItems: 'center' },
   bajar: { position: 'absolute', left: 0, right: 0, alignItems: 'center', pointerEvents: 'box-none' },
   categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10, textAlign: 'center' },
   aviso: { position: 'absolute', left: 0, right: 0, bottom: 114, fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center', pointerEvents: 'none' },
+  epoca: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.oroClaro, textAlign: 'center' },
   texto: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center' },
   lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 18, backgroundColor: color.hoja },
   seccion: { fontFamily: letra.titulo, fontSize: 38, lineHeight: 39, letterSpacing: -1, color: color.cal, textAlign: 'center' },

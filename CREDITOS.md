@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (118)
+## Fotos (128)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -120,6 +120,16 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - Carlos III comiendo ante su corte, de Luis Paret. [Original](https://commons.wikimedia.org/wiki/File:Carlos_III_comiendo_ante_su_corte.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato con sombrero de paja, de Élisabeth Vigée Le Brun. [Original](https://commons.wikimedia.org/wiki/File:Self-portrait_in_a_Straw_Hat_by_Elisabeth-Louise_Vig%C3%A9e-Lebrun.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - La muerte de Marat, de Jacques-Louis David. [Original](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_Marat_assassinated_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El quitasol, de Francisco de Goya. [Original](https://commons.wikimedia.org/wiki/File:El_Quitasol_(Goya).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El 3 de mayo en Madrid, o Los fusilamientos, de Francisco de Goya. [Original](https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_in_Google_Earth.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La gran odalisca, de Ingres. [Original](https://commons.wikimedia.org/wiki/File:La_grande_odalisque_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1158.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La balsa de la Medusa, de Théodore Géricault. [Original](https://commons.wikimedia.org/wiki/File:Le_Radeau_de_la_M%C3%A9duse_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4884_%3B_C_51.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Perro semihundido, de Francisco de Goya. [Original](https://commons.wikimedia.org/wiki/File:Goya_Dog.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El mar de hielo, de Caspar David Friedrich. [Original](https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Das_Eismeer_-_Hamburger_Kunsthalle_-_02.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Libertad guiando al pueblo, de Eugène Delacroix. [Original](https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Los poetas contemporáneos, de Antonio María Esquivel. [Original](https://commons.wikimedia.org/wiki/File:Los_poetas_contempor%C3%A1neos.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Ofelia, de John Everett Millais. [Original](https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El beso, de Francesco Hayez. [Original](https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

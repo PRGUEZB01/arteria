@@ -1,6 +1,6 @@
 // Reglas que debe cumplir una obra para poder aparecer en ARTÉRIA.
 export const LICENCIAS = ['Dominio público', 'CC0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'];
-export const SALAS_MOVIMIENTO = ['primitivos-flamencos', 'renacimiento-manierismo', 'siglo-de-oro', 'barroco-europeo', 'rococo-neoclasicismo'];
+export const SALAS_MOVIMIENTO = ['primitivos-flamencos', 'renacimiento-manierismo', 'siglo-de-oro', 'barroco-europeo', 'rococo-neoclasicismo', 'goya-romanticismo'];
 export const CATEGORIAS = ['retratos', 'paisajismo', 'esculturas', 'pintura-clasica', ...SALAS_MOVIMIENTO];
 const LADO_MINIMO = 700;
 

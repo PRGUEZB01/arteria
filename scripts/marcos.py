@@ -238,6 +238,168 @@ def estrias():
     return P, L, lado, esquina, None
 
 
+def abanico(x, y, r, nervios=7, abierto=1.25, punta=.30, hueco=.12):
+    """Venera o palmeta: lóbulos que salen de (0,0) y se abren hacia +x. `punta` afila los lóbulos y `hueco` los separa del centro."""
+    d, a = np.hypot(x, y), np.arctan2(y, x)
+    paso = 2 * abierto / nervios
+    n = np.clip(np.round(a / paso - (nervios % 2 == 0) * .5), -(nervios // 2), nervios // 2)
+    v = np.abs(a - n * paso) / (paso / 2)
+    largo = r * (1 - .20 * (np.abs(n) / (nervios / 2)) ** 1.6)
+    u = d / largo
+    ancho = np.where(u < 1 - punta, .90, .90 * np.sqrt(np.clip(1 - ((u - 1 + punta) / punta) ** 2, 0, 1)) + 1e-4)
+    m = np.sqrt(np.clip(1 - (v / ancho) ** 2, 0, 1)) * (u < 1) * (np.abs(a) < abierto + .02) * suave(hueco * .6, hueco * 1.6, u)
+    return m * (.45 + .55 * suave(.15, .85, u))
+
+
+def gotico():
+    """Flandes y España en el siglo XV: soga en el canto y arquillos calados, dorados sobre fondo azul."""
+    A = .36; P, L = 2 * A, .78 + 2 * A
+
+    def lado(s, d):
+        h = perfil(d, [(0, .02), (.02, .26), (.06, .28), (.075, .20), (.215, .20), (.23, .40), (.265, .40), (.28, .10), (.72, .10), (.735, .30), (.775, .32), (.79, .20), (.90, .20), (.912, .34), (.945, .34), (1, .02)])
+        soga = np.sqrt(np.clip(1 - ((d - .145) / .074) ** 2, 0, 1))
+        h = h + soga * (.10 + .13 * np.sqrt(np.clip(1 - (rosca(s - L + (d - .145) * .85, .12) / .056) ** 2, 0, 1)))
+        x, y = rosca(s - L - A / 2, A), .735 - d
+        filo = lambda q, t: np.sqrt(np.clip(1 - (q / t) ** 2, 0, 1))
+        pie = .135; ax = np.abs(x)
+        arco = filo(np.hypot(ax + A / 2, y - pie) - A, .030) * (y >= pie)
+        o = [filo(ax - A / 2, .034) * (y > 0), arco, filo(np.hypot(ax - .062, y - pie - .015) - .066, .020) * (y < .22), filo(np.hypot(x, y - pie - .125) - .062, .020)]
+        o.append(perla(ax - A / 2, y - .385, .046) * 1.1)
+        o.append(filo(y - .035, .030))
+        calado = np.maximum.reduce(o) * .17 * ((d > .27) & (d < .735))
+        return h + np.where(s < .765, 0, calado) + perla(rosca(s - L - .03, .06), d - .845, .026) * .12
+
+    def esquina(x, y, h):
+        cx, cy = x - .50, y - .50; m = np.maximum(np.abs(cx), np.abs(cy))
+        d = np.hypot(cx, cy); filo = lambda q, t: np.sqrt(np.clip(1 - (q / t) ** 2, 0, 1))
+        lob = np.minimum(np.hypot(np.abs(cx) - .098, cy), np.hypot(cx, np.abs(cy) - .098))
+        dado = .10 + np.maximum.reduce([filo(m - .236, .026) * .24, filo(lob - .098, .024) * (d > .11) * .20, flor(cx, cy, .085, 8, .30) * .20,
+                                        perla(np.abs(cx) - .172, np.abs(cy) - .172, .034) * .16])
+        return np.where(m < .262, dado, h)
+    return P, L, lado, esquina, (lambda D, H: 1 - ((D > .275) & (D < .73) & (H < .155)).astype(float), 'AZUL')
+
+
+def cueros():
+    """Manierismo: cintas recortadas y enrolladas, como de cuero, con óvalos y puntas de diamante. Nogal con toques de oro."""
+    P, L = 1.32, 1.72
+
+    def motivo(x, c, a, b, r):
+        q = (np.abs(x / a) ** r + np.abs(c / b) ** r) ** (1 / r)
+        return np.sqrt(np.clip(1 - ((q - 1.0) / .17) ** 2, 0, 1))
+
+    def lado(s, d):
+        t = np.clip((d - .42) / .30, -1, 1)
+        h = perfil(d, [(0, .02), (.02, .24), (.045, .30), (.08, .30), (.095, .18), (.74, .18), (.755, .32), (.79, .34), (.805, .22), (.895, .22), (.908, .34), (.945, .34), (1, .02)])
+        h = h + np.where(np.abs(t) < 1, .10 * np.sqrt(1 - t ** 2), 0)
+        x, c = rosca(s - L - P / 2, P), d - .42; ax = np.abs(x)
+        o = [motivo(x, c, .275, .205, 2.0) * .26, bloque(x, c, .205, .135, 2.0) * .30]
+        o.append(motivo(ax - .66, c, .175, .175, 5.0) * .24)
+        r = np.maximum(np.abs(rosca(s - L, P)), np.abs(c)); o.append(np.clip(1 - r / .125, 0, 1) ** .8 * .30)
+        for lado_c in (1, -1):
+            o.append(voluta(ax, c * lado_c, .405, .150, .090, np.pi * 1.05, 1.15, .040, 1) * .28)
+        o.append(bloque(ax - .405, c, .075, .036, 3) * .24)
+        return h + np.maximum.reduce(o) + perla(rosca(s - L - .055, .11), d - .85, .036) * .12
+
+    def esquina(x, y, h):
+        a, b = x - .42, y - .42; m = np.maximum(np.abs(a), np.abs(b))
+        r = np.hypot(a, b)
+        dado = .26 + np.maximum.reduce([motivo(a, b, .245, .245, 3.4) * .26, np.clip(1 - np.abs(a) / .15 - np.abs(b) / .15 + .0, 0, 1) ** .7 * .34,
+                                        perla(np.abs(a) - .165, np.abs(b) - .165, .036) * .20])
+        h = np.where((m < .30) & (r < .40), dado, h)
+        u, v = np.maximum(x, y), np.minimum(x, y)
+        for k in (1, -1):
+            m = voluta(u, (v - .42) * k, .800, .135, .115, np.pi * 1.05, 1.2, .044, 1) * (u > .66)
+            h = np.where(m > .02, np.maximum(h, .24 + m * .28), h)
+        return h
+    return P, L, lado, esquina, (lambda D, H: np.clip(np.maximum((H - .345) / .05, (D > .745) * 1.0), 0, 1) * ((D > .09) | (D < 0)) + ((D > .03) & (D < .088)), 'NOGAL')
+
+
+def placas():
+    """Siglo de Oro español: calle negra y lisa, con cantoneras y placas de hojarasca dorada."""
+    P, L = 1.90, 1.66
+
+    def lado(s, d):
+        t = np.clip((d - .40) / .29, -1, 1)
+        h = perfil(d, [(0, .02), (.02, .24), (.035, .32), (.085, .32), (.10, .20), (.70, .20), (.715, .32), (.745, .34), (.76, .20), (.90, .20), (.912, .34), (.945, .34), (1, .02)])
+        h = h + np.where(np.abs(t) < 1, .15 * np.sqrt(1 - t ** 2), 0)
+        x, c = rosca(s - L - P / 2, P), d - .40; ax = np.abs(x)
+        o = [hoja(ax - .10, c, .46, .150, 4) * .34, hoja(ax - .02, np.abs(c) - .05, .34, .110, 3, .42) * .32, bloque(x, c, .115, .155, 2.2) * .40, perla(x, c, .055) * .50]
+        m = np.maximum.reduce(o)
+        h = np.where(m > .02, h + .03 + m, h)
+        return h + hoja(.895 - d, rosca(s - L - .0475, .095), .125, .052, 1) * .17
+
+    def esquina(x, y, h):
+        p, q = (x + y) / np.sqrt(2), (y - x) / np.sqrt(2)
+        a, b = np.maximum(x, y), np.minimum(x, y)
+        o = [hoja(p - .16, q, .84, .260, 4) * .46, hoja(a - .40, b - .34, .92, .155, 5, .04) * .40, hoja(a - .46, b - .52, .60, .100, 4, .07) * .34, hoja(a - .46, b - .22, .52, .090, 4, -.05) * .32]
+        o.append(perla(p - .62, q, .070) * .56)
+        m = np.maximum.reduce(o) * (np.minimum(x, y) > .09) * (np.minimum(x, y) < .705)
+        return np.where(m > .02, np.maximum(h, .30 + m), h)
+    return P, L, lado, esquina, (lambda D, H: np.clip(np.maximum((H - .375) / .03, (D > .705) * 1.0), 0, 1) * (D > .09) + ((D > .025) & (D < .092)), 'NEGRO')
+
+
+def rocalla():
+    """Rococó: veneras en las esquinas, ces enlazadas y flores sobre un fondo de celosía."""
+    P, L = 1.76, 1.94
+
+    def lado(s, d):
+        h = perfil(d, [(0, .02), (.02, .20), (.04, .24), (.06, .20), (.09, .16), (.70, .13), (.735, .18), (.75, .34), (.785, .36), (.80, .22), (.885, .20), (.90, .33), (.94, .33), (1, .02)])
+        t = np.clip((d - .40) / .33, -1, 1); h = h + np.where(np.abs(t) < 1, .12 * np.sqrt(1 - t ** 2), 0)
+        # Celosía: rombos con un punto en cada cruce.
+        k = .11; u, v = rosca(s - L + d, k), rosca(s - L - d, k)
+        red = np.maximum(np.clip(1 - np.abs(u) / .017, 0, 1), np.clip(1 - np.abs(v) / .017, 0, 1)) * .055
+        h = h + np.where((d > .14) & (d < .68), red, 0)
+        x, c = rosca(s - L - P / 2, P), d - .40; ax = np.abs(x)
+        # Dos ces espalda con espalda a cada lado de la flor, con hojas que las prolongan.
+        o = [flor(x, c + .02, .155, 5, .30) * .40, voluta(ax, c, .335, -.075, .165, np.pi * .55, 1.05, .052, 1) * .32, voluta(ax, c, .620, .125, .150, -np.pi * .45, 1.05, .048, 1) * .30]
+        o.append(hoja(ax - .13, c - .13, .34, .085, 3, .25) * .30)
+        o.append(hoja(ax - .46, c + .16, .44, .090, 4, .30) * .30)
+        o.append(hoja(-c + .06, x, .30, .110, 3) * .30)
+        # El canto ondula como en los marcos Luis XV.
+        onda = .085 + .035 * np.cos(2 * np.pi * (s - L) / P)
+        o.append(np.sqrt(np.clip(1 - ((d - onda) / .055) ** 2, 0, 1)) * .26)
+        return h + np.maximum.reduce(o)
+
+    def esquina(x, y, h):
+        p, q = (x + y) / np.sqrt(2), (y - x) / np.sqrt(2)
+        a, b = np.maximum(x, y), np.minimum(x, y); c = b - .40
+        limpio = suave(1.52, 1.20, a) * ((b > .13) & (b < .70))
+        h = h * (1 - limpio) + np.minimum(h, .24) * limpio
+        o = [abanico(1.00 - p, q, .92, 9, 1.18, .20, .16) * .56, perla(p - .98, q, .085) * .50, flor(p - .98, q, .15, 6, .3) * .40]
+        o.append(voluta(a, b, .98, .215, .190, np.pi * .05, 1.15, .058, -1) * .40)
+        o.append(voluta(a, b, 1.30, .505, .165, np.pi * .95, 1.10, .052, -1) * .36)
+        o.append(hoja(a - .66, b - .60, .70, .110, 5, -.10) * .36)
+        o.append(hoja(a - 1.12, b - .20, .56, .100, 4, .20) * .34)
+        m = np.maximum.reduce(o) * (b > .02) * (b < .745)
+        return np.where(m > .02, np.maximum(h, .16 + m), h)
+    return P, L, lado, esquina, None
+
+
+def palmetas():
+    """Romanticismo: gran media caña lisa, como las de los salones de 1820, con una palmeta en cada esquina."""
+    P, L = .48, 1.80
+
+    def lado(s, d):
+        h = perfil(d, [(0, .02), (.015, .40), (.04, .46), (.055, .40), (.185, .40), (.20, .56), (.225, .58), (.245, .40)])
+        t = np.clip((d - .245) / .455, 0, 1)
+        cana = .22 + .17 * (1 - suave(0, 1.25, t) / suave(0, 1.25, 1))
+        h = np.where(d > .245, cana, h)
+        h = np.where(d > .70, perfil(d, [(.70, .12), (.712, .30), (.735, .32), (.75, .18), (.85, .18), (.865, .34), (.935, .34), (1, .02)]), h)
+        ova = bloque(rosca(s - L - .06, .12), d - .12, .050, .058, 2.4) * .15
+        return h + ova + perla(rosca(s - L - .04, .08), d - .80, .036) * .14
+
+    def esquina(x, y, h):
+        p, q = (x + y) / np.sqrt(2), (y - x) / np.sqrt(2)
+        a, b = np.maximum(x, y), np.minimum(x, y)
+        o = [abanico(1.00 - p, q, .70, 9, 1.40, .42, .20) * .46, perla(p - 1.00, q, .078) * .42]
+        o.append(voluta(a, b, .985, .515, .130, np.pi * 1.0, 1.35, .044, -1) * .34)
+        o.append(hoja(a - 1.03, b - .47, .54, .080, 4, -.08) * .30)
+        o.append(voluta(a, b, 1.22, .345, .095, np.pi * .4, 1.2, .034, 1) * .28)
+        m = np.maximum.reduce(o) * (b > .235) * (b < .70)
+        return np.where(m > .02, np.maximum(h, h * .55 + .16 + m), h)
+    return P, L, lado, esquina, None
+
+
 def filete():
     """Moldura fina y lisa, para cartelas y placas."""
     def lado(s, d):
@@ -247,13 +409,17 @@ def filete():
     return .5, 1.25, lado, lambda x, y, h: h, None
 
 
-MODELOS = {f.__name__: f for f in (rosetas, gallones, acanto, laurel, flamenco, estrias, filete)}
+MODELOS = {f.__name__: f for f in (rosetas, gallones, acanto, laurel, flamenco, estrias, gotico, cueros, placas, rocalla, palmetas, filete)}
 
 # ---- Luz y materiales
 
 RAMPA = lambda v, pasos: np.dstack([np.interp(v, [p[0] for p in pasos], [int(p[1][i:i + 2], 16) / 255 for p in pasos]) for i in (1, 3, 5)])
 ORO = [(0, '#120a03'), (.14, '#372107'), (.30, '#6f4a12'), (.46, '#a37423'), (.60, '#c9973d'), (.74, '#e3bb62'), (.88, '#f6dd9a'), (1, '#fff6da')]
 EBANO = [(0, '#080402'), (.18, '#1c0f08'), (.42, '#3b2213'), (.62, '#623c20'), (.80, '#a2744a'), (1, '#f0d8b2')]
+FONDOS = {'EBANO': EBANO,
+          'NEGRO': [(0, '#040303'), (.20, '#0d0a09'), (.45, '#1d1715'), (.64, '#3a302b'), (.82, '#83746a'), (1, '#efe4d8')],
+          'NOGAL': [(0, '#0d0603'), (.18, '#2a150a'), (.42, '#57321a'), (.62, '#85542e'), (.80, '#bd8a57'), (1, '#f6dfb9')],
+          'AZUL': [(0, '#050a18'), (.18, '#0c1a3c'), (.42, '#18336b'), (.62, '#2a549a'), (.80, '#6d95cc'), (1, '#e6f0ff')]}
 
 
 def iluminar(H, pixel):
@@ -299,11 +465,16 @@ def tallar(nombre):
     i, j = np.clip((D * T).astype(int), 0, T - 1), ((S - L) * T).astype(int) % n1.shape[1]
     grano = 1 + .030 * n1[i, j] + .022 * n2[i, j]
     v = np.clip((luz * grano + brillo) * 1.27, 0, 1)
+    if nombre == 'palmetas':
+        # La media caña lisa de abajo mira a la luz: se rebaja para que no parezca una franja blanca.
+        v = np.where((D > .24) & (D < .72) & (v > .54), .54 + (v - .54) * .36, v)
     rgb = RAMPA(v, ORO)
     if madera:
-        m = gaussian_filter(madera(D), 1)[..., None]
-        veta = 1 + .10 * np.clip(ruido((T, int(P * T)), (1.2, 40), 8), -2, 2)[i, j]
-        rgb = rgb * m + RAMPA(np.clip((luz * .98 * veta + brillo * 1.5), 0, 1), EBANO) * (1 - m)
+        # Dónde hay oro: según la distancia al borde o, en los modelos de dos colores, también según lo que sobresale la talla.
+        donde, fondo = madera if isinstance(madera, tuple) else (lambda D, H: madera(D), 'EBANO')
+        m = gaussian_filter(np.clip(donde(D, H), 0, 1), 1)[..., None]
+        veta = 1 + (.04 if fondo in ('AZUL', 'NEGRO') else .10) * np.clip(ruido((T, int(P * T)), (1.2, 40), 8), -2, 2)[i, j]
+        rgb = rgb * m + RAMPA(np.clip((luz * .98 * veta + brillo * 1.5), 0, 1), FONDOS[fondo]) * (1 - m)
     rgb[~dentro] = 0
     im = Image.fromarray((np.clip(rgb, 0, 1) * 255).round().astype('uint8')).resize((N // CALIDAD,) * 2, Image.LANCZOS)
     im.save(f'{SALIDA}{nombre}.webp', quality=90, method=6)

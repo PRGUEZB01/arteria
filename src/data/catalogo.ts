@@ -61,29 +61,40 @@ export const movimientoDeTexto = (texto?: string) => MOVIMIENTOS.find((m) => m.e
 export interface DatosPuerta {
   id: Categoria;
   nombre: string;
-  texto: string;
   /** Obra que se ve en la puerta. */
   portada: string;
 }
 /** Salas por movimientos, por orden de época. Las primeras que se ven al entrar. */
 export const MOVIMIENTOS_EN_SALA: (DatosPuerta & { id: SalaMovimiento })[] = [
-  { id: 'primitivos-flamencos', nombre: 'Primitivos flamencos', texto: 'Siglos XV y XVI', portada: 'obra-063' },
-  { id: 'renacimiento-manierismo', nombre: 'Renacimiento y Manierismo', texto: 'Siglos XV y XVI', portada: 'obra-076' },
-  { id: 'siglo-de-oro', nombre: 'Siglo de Oro español', texto: 'Siglo XVII', portada: 'obra-089' },
-  { id: 'barroco-europeo', nombre: 'Barroco europeo', texto: 'Siglo XVII', portada: 'obra-104' },
-  { id: 'rococo-neoclasicismo', nombre: 'Rococó y Neoclasicismo', texto: 'Siglo XVIII', portada: 'obra-109' },
+  { id: 'primitivos-flamencos', nombre: 'Primitivos flamencos', portada: 'obra-063' },
+  { id: 'renacimiento-manierismo', nombre: 'Renacimiento y Manierismo', portada: 'obra-076' },
+  { id: 'siglo-de-oro', nombre: 'Siglo de Oro español', portada: 'obra-089' },
+  { id: 'barroco-europeo', nombre: 'Barroco europeo', portada: 'obra-104' },
+  { id: 'rococo-neoclasicismo', nombre: 'Rococó y Neoclasicismo', portada: 'obra-109' },
+  { id: 'goya-romanticismo', nombre: 'Goya y el Romanticismo', portada: 'obra-121' },
 ];
 /** Las cuatro primeras salas de la colección. */
 export const CATEGORIAS: DatosPuerta[] = [
-  { id: 'retratos', nombre: 'Retratos', texto: 'Rostros que aún nos miran', portada: 'obra-024' },
-  { id: 'paisajismo', nombre: 'Paisajismo', texto: 'Montañas, ruinas y luz', portada: 'obra-005' },
-  { id: 'esculturas', nombre: 'Esculturas', texto: 'Mármol, bronce y madera', portada: 'obra-044' },
-  { id: 'pintura-clasica', nombre: 'Pintura clásica', texto: 'Los grandes maestros', portada: 'obra-046' },
+  { id: 'retratos', nombre: 'Retratos', portada: 'obra-024' },
+  { id: 'paisajismo', nombre: 'Paisajismo', portada: 'obra-005' },
+  { id: 'esculturas', nombre: 'Esculturas', portada: 'obra-044' },
+  { id: 'pintura-clasica', nombre: 'Pintura clásica', portada: 'obra-046' },
 ];
 /** Todas las salas, en el orden en que se recorren. */
 export const SALAS: DatosPuerta[] = [...MOVIMIENTOS_EN_SALA, ...CATEGORIAS];
 
 export const obrasDe = (categoria: string) => obras.filter((o) => o.categoria === categoria);
+
+/** Las fechas que cubre una sala, contadas con sus propias obras: «Siglo XVII» y «De 1600 a 1665». */
+export function epocaDe(categoria: string) {
+  const enOrden = obrasDe(categoria)
+    .filter((o) => o.anio)
+    .sort((a, b) => a.anio! - b.anio!);
+  const [primera, ultima] = [enOrden[0], enOrden.at(-1)!];
+  const [de, a] = [sigloDe(primera)!, sigloDe(ultima)!];
+  const seguidos = NUMERO[a] - NUMERO[de] === 1;
+  return { siglos: de === a ? `Siglo ${de}` : `Siglos ${de} ${seguidos ? 'y' : 'a'} ${a}`, anios: `De ${primera.anio} a ${ultima.anio}` };
+}
 
 export const obrasDeArtista = (artista: string) => obras.filter((o) => o.artista.id === artista);
 
@@ -249,6 +260,7 @@ const SINONIMOS: Record<Categoria, string> = {
   'siglo-de-oro': 'pintura cuadro barroco bodegón España',
   'barroco-europeo': 'pintura cuadro barroco Italia Flandes Holanda Francia',
   'rococo-neoclasicismo': 'pintura cuadro rococó neoclásico galante',
+  'goya-romanticismo': 'pintura cuadro romántico romántica prerrafaelita',
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 

@@ -343,5 +343,29 @@
       "Musées royaux des Beaux-Arts",
       "Bruxelles"
     ]
+  },
+  {
+    "id": "tate",
+    "nombre": "Tate Britain",
+    "ciudad": "Londres",
+    "pais": "Reino Unido",
+    "en_catalogo": [
+      "Tate Britain, Londres"
+    ],
+    "otros_nombres": [
+      "Tate Gallery"
+    ]
+  },
+  {
+    "id": "brera",
+    "nombre": "Pinacoteca de Brera",
+    "ciudad": "Milán",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Pinacoteca de Brera, Milán"
+    ],
+    "otros_nombres": [
+      "Milano"
+    ]
   }
 ]

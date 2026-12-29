@@ -170,6 +170,12 @@
         "destacado": true
       },
       {
+        "anio": 1777,
+        "texto": "Pinta El quitasol.",
+        "destacado": true,
+        "obra": "obra-115"
+      },
+      {
         "anio": 1780,
         "texto": "Es elegido académico de San Fernando."
       },
@@ -202,13 +208,15 @@
       {
         "anio": 1814,
         "texto": "Pinta el 2 y el 3 de mayo de 1808.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-116"
       },
       {
         "anio": 1820,
         "texto": "Empieza las Pinturas negras en la Quinta del Sordo.",
         "destacado": true,
-        "aprox": true
+        "aprox": true,
+        "obra": "obra-119"
       },
       {
         "anio": 1824,
@@ -375,7 +383,8 @@
       {
         "tipo": "discipulo",
         "nombre": "Francesco Hayez",
-        "texto": "Pintor premiado en 1813 en el concurso que financiaba Canova."
+        "texto": "Pintor premiado en 1813 en el concurso que financiaba Canova.",
+        "artista": "hayez"
       }
     ]
   },
@@ -964,6 +973,12 @@
         "texto": "Viaje de bodas a la isla de Rügen."
       },
       {
+        "anio": 1824,
+        "texto": "Termina El mar de hielo.",
+        "destacado": true,
+        "obra": "obra-120"
+      },
+      {
         "anio": 1825,
         "texto": "Pinta la tercera versión de Dos hombres contemplando la luna.",
         "destacado": true,
@@ -1110,7 +1125,8 @@
       {
         "tipo": "influyo",
         "nombre": "Eugène Delacroix",
-        "texto": "Le impresionó su forma de tratar la superficie del cuadro."
+        "texto": "Le impresionó su forma de tratar la superficie del cuadro.",
+        "artista": "delacroix"
       }
     ]
   },
@@ -1305,8 +1321,9 @@
       },
       {
         "tipo": "influencia",
-        "nombre": "Jean-Auguste-Dominique Ingres",
-        "texto": "Lo conoció en París. Su influencia fue decisiva."
+        "nombre": "Ingres",
+        "texto": "Lo conoció en París. Su influencia fue decisiva.",
+        "artista": "ingres"
       },
       {
         "tipo": "contemporaneo",
@@ -2420,7 +2437,8 @@
       {
         "tipo": "influyo",
         "nombre": "Eugène Delacroix",
-        "texto": "Uno de los muchos pintores franceses que lo siguieron."
+        "texto": "Uno de los muchos pintores franceses que lo siguieron.",
+        "artista": "delacroix"
       },
       {
         "tipo": "influyo",
@@ -2547,8 +2565,9 @@
       },
       {
         "tipo": "influyo",
-        "nombre": "Jean-Auguste-Dominique Ingres",
-        "texto": "Uno de sus grandes admiradores del siglo XIX."
+        "nombre": "Ingres",
+        "texto": "Uno de sus grandes admiradores del siglo XIX.",
+        "artista": "ingres"
       }
     ]
   },
@@ -4041,6 +4060,284 @@
         "tipo": "discipulo",
         "nombre": "Antoine-Jean Gros",
         "texto": "Alumno suyo. Escondió La muerte de Marat durante su exilio."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Ingres",
+        "texto": "Trabajó en su taller antes de ganar el Premio de Roma.",
+        "artista": "ingres"
+      }
+    ]
+  },
+  {
+    "artista": "ingres",
+    "vida": [
+      "Nació en Montauban, al sur de Francia. Su padre era pintor y le enseñó a dibujar y a tocar el violín. De joven se ganó algún dinero en la orquesta de Toulouse.",
+      "En París entró en el taller de David y en 1801 ganó el Premio de Roma. Tardó cinco años en poder irse, pero después se quedó en Italia hasta 1824, entre Roma y Florencia. Allí vivía de los retratos, porque en París la crítica lo trataba mal.",
+      "Todo cambió con El voto de Luis XIII, que triunfó en el Salón de 1824. Dirigió la Academia de Francia en Roma entre 1835 y 1841, y en 1862 lo hicieron senador. Murió en París en 1867, a los 86 años."
+    ],
+    "formacion": "Empezó con su padre y desde 1791 estudió en Toulouse con Joseph Roques, que le contagió la admiración por Rafael. Después trabajó con David en París.",
+    "evolucion": "Cambió poco, y presumía de ello. Desde joven buscó un contorno limpio y una superficie lisa, sin pinceladas a la vista. Pintó desnudos toda su vida, y volvió una y otra vez a los mismos temas.",
+    "epoca": "Vivió desde los últimos años de Luis XVI hasta el imperio de Napoleón III. En la pintura, los románticos ganaban terreno, y los que preferían la tradición lo eligieron a él como modelo.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó varios cuadros religiosos por encargo, como El voto de Luis XIII. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "Los críticos lo enfrentaron a Delacroix: él sería la línea y el otro, el color. Era una simplificación, pero duró décadas. En francés, a la afición que alguien cultiva aparte de su oficio todavía se la llama su «violín de Ingres».",
+    "donde": "La gran odalisca y El baño turco están en el Louvre. A su ciudad, Montauban, le dejó unos cuatro mil dibujos, que se guardan en el museo que lleva su nombre.",
+    "reconocimientos": "Ganó el Premio de Roma, dirigió la Academia de Francia en esa ciudad y fue senador desde 1862.",
+    "hitos": [
+      {
+        "anio": 1780,
+        "texto": "Nace en Montauban."
+      },
+      {
+        "anio": 1791,
+        "texto": "Empieza a estudiar en Toulouse."
+      },
+      {
+        "anio": 1801,
+        "texto": "Gana el Premio de Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1806,
+        "texto": "Se marcha a Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1813,
+        "texto": "Se casa con Madeleine Chapelle."
+      },
+      {
+        "anio": 1814,
+        "texto": "Pinta La gran odalisca para la reina de Nápoles.",
+        "destacado": true,
+        "obra": "obra-117"
+      },
+      {
+        "anio": 1824,
+        "texto": "Triunfa en París con El voto de Luis XIII.",
+        "destacado": true
+      },
+      {
+        "anio": 1835,
+        "texto": "Dirige la Academia de Francia en Roma."
+      },
+      {
+        "anio": 1862,
+        "texto": "Es nombrado senador."
+      },
+      {
+        "anio": 1867,
+        "texto": "Muere en París."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Joseph Roques",
+        "texto": "Su profesor en Toulouse."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Jacques-Louis David",
+        "texto": "Trabajó en su taller de París. De él aprendió la firmeza del dibujo.",
+        "artista": "jacques-louis-david"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Rafael",
+        "texto": "El pintor al que más admiró, desde que era estudiante.",
+        "artista": "rafael"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Eugène Delacroix",
+        "texto": "La crítica los presentó como rivales: la línea contra el color.",
+        "artista": "delacroix"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Federico de Madrazo",
+        "texto": "Lo conoció en París, y le influyó de forma decisiva.",
+        "artista": "madrazo"
+      }
+    ]
+  },
+  {
+    "artista": "delacroix",
+    "vida": [
+      "Nació en Charenton, junto a París. Su padre había sido ministro y murió hacia 1804; su madre, diez años más tarde. La familia quedó casi sin dinero.",
+      "Entró en el taller de Guérin, donde conoció a Géricault, y posó para La balsa de la Medusa. En 1822 presentó Dante y Virgilio en el infierno, y dos años después, La matanza de Quíos. La muerte de Sardanápalo, de 1827, fue un escándalo.",
+      "En 1832 viajó a Marruecos con una misión diplomática. Volvió con cuadernos llenos de apuntes que usó el resto de su vida. Pasó sus últimos años decorando grandes edificios de París y murió en su casa de la calle Furstemberg en 1863."
+    ],
+    "formacion": "Empezó en 1815 con Pierre-Narcisse Guérin. Aprendió sobre todo en el Louvre, copiando a Rafael, Tiziano, Veronés y Rubens.",
+    "evolucion": "Sus primeros grandes cuadros son violentos y están llenos de figuras. Tras el viaje a Marruecos, los colores se vuelven más claros y aparecen escenas de la vida diaria. Al final trabajó sobre todo en techos y murales, siempre con el color por delante.",
+    "epoca": "Francia cambió de gobierno varias veces durante su vida, con dos revoluciones, la de 1830 y la de 1848. Los románticos leían a Byron, a Walter Scott y a Shakespeare, y él sacó de ahí muchos temas.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó murales religiosos en la iglesia de San Sulpicio, en París, a los que dedicó doce años. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "Demostró que el color podía contar tanto como el dibujo. Los pintores de las generaciones siguientes estudiaron sus cuadros, y su última casa es hoy un museo.",
+    "donde": "La Libertad guiando al pueblo y La muerte de Sardanápalo están en el Louvre. También allí, en el techo de la galería de Apolo, hay una pintura suya.",
+    "reconocimientos": "En la Exposición Universal de 1855 mostró más de treinta obras. La Academia de Bellas Artes lo admitió en 1857, al séptimo intento.",
+    "hitos": [
+      {
+        "anio": 1798,
+        "texto": "Nace en Charenton."
+      },
+      {
+        "anio": 1815,
+        "texto": "Entra en el taller de Guérin."
+      },
+      {
+        "anio": 1822,
+        "texto": "Presenta Dante y Virgilio en el infierno.",
+        "destacado": true
+      },
+      {
+        "anio": 1824,
+        "texto": "Presenta La matanza de Quíos."
+      },
+      {
+        "anio": 1825,
+        "texto": "Viaja a Inglaterra."
+      },
+      {
+        "anio": 1830,
+        "texto": "Pinta La Libertad guiando al pueblo.",
+        "destacado": true,
+        "obra": "obra-121"
+      },
+      {
+        "anio": 1832,
+        "texto": "Viaja a Marruecos.",
+        "destacado": true
+      },
+      {
+        "anio": 1849,
+        "texto": "Empieza los murales de San Sulpicio."
+      },
+      {
+        "anio": 1857,
+        "texto": "Ingresa en la Academia de Bellas Artes, al séptimo intento.",
+        "destacado": true
+      },
+      {
+        "anio": 1863,
+        "texto": "Muere en París."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pierre-Narcisse Guérin",
+        "texto": "Pintor que lo admitió en su taller de París en 1815."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Copió sus cuadros en el Louvre.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "John Constable",
+        "texto": "Le impresionó su forma de tratar la superficie del cuadro.",
+        "artista": "constable"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Ingres",
+        "texto": "La crítica los presentó como rivales, aunque Delacroix lo admiraba.",
+        "artista": "ingres"
+      }
+    ]
+  },
+  {
+    "artista": "hayez",
+    "vida": [
+      "Nació en Venecia. Su padre era un pescador francés, y la familia era tan pobre que lo crió un tío, Giovanni Binasco, que vendía antigüedades y quería que aprendiera a restaurar cuadros.",
+      "En 1809 ganó una beca para estudiar en Roma, donde lo protegió Canova. El escultor lo ayudó mucho, aunque también se desesperó más de una vez con sus líos y sus retrasos.",
+      "Desde los años veinte vivió en Milán. Fue amigo del escritor Alessandro Manzoni, dio clases en la Academia de Brera y llegó a presidirla. Murió en esa ciudad en 1882."
+    ],
+    "formacion": "Aprendió en Venecia con Francesco Maggiotto y en la Academia, con Teodoro Matteini. En Roma estudió las esculturas antiguas y a Rafael.",
+    "evolucion": "Empezó como pintor neoclásico, con héroes antiguos. En Milán se pasó a la historia medieval, con pasiones, conspiraciones y destierros. Hizo también muchos retratos, sobrios y muy atentos a la persona.",
+    "epoca": "Italia estaba dividida, y Milán y Venecia dependían de Austria. La censura vigilaba, así que los artistas hablaban de política a través de historias antiguas. El país se unió en 1861, cuando él tenía setenta años.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó algunos temas de la Biblia, sobre todo como escenas de historia. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "El beso se ha copiado y versionado sin parar desde 1859. Formó a varias generaciones de pintores en Milán y dejó escritas unas memorias.",
+    "donde": "El beso y el retrato de Alessandro Manzoni están en la Pinacoteca de Brera, en Milán. Otras obras suyas están en Venecia, Brescia, Roma y Nápoles.",
+    "reconocimientos": "En 1812 ganó, empatado con otro pintor, el concurso de la Academia de Brera. Fue profesor de pintura desde 1850 y presidente de la Academia desde 1860.",
+    "hitos": [
+      {
+        "anio": 1791,
+        "texto": "Nace en Venecia."
+      },
+      {
+        "anio": 1809,
+        "texto": "Gana una beca para estudiar en Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1812,
+        "texto": "Recibe en Milán un premio por su Laocoonte."
+      },
+      {
+        "anio": 1817,
+        "texto": "Se casa con Vincenza Scaccia."
+      },
+      {
+        "anio": 1823,
+        "texto": "Empieza a trabajar en la Academia de Brera, en Milán.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1841,
+        "texto": "Retrata a su amigo Alessandro Manzoni."
+      },
+      {
+        "anio": 1850,
+        "texto": "Es nombrado profesor de pintura en Brera."
+      },
+      {
+        "anio": 1859,
+        "texto": "Pinta El beso.",
+        "destacado": true,
+        "obra": "obra-124"
+      },
+      {
+        "anio": 1860,
+        "texto": "Preside la Academia de Brera."
+      },
+      {
+        "anio": 1882,
+        "texto": "Muere en Milán."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Teodoro Matteini",
+        "texto": "Su profesor en la Academia de Venecia."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Antonio Canova",
+        "texto": "Escultor que lo protegió en Roma y le consiguió encargos.",
+        "artista": "canova"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Alessandro Manzoni",
+        "texto": "Escritor y amigo suyo. Los dos contaban la Italia de su tiempo con historias del pasado."
       }
     ]
   }

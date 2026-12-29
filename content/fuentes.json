@@ -3094,5 +3094,276 @@
     "nombre": "Musée du Louvre, exposición de David",
     "url": "https://www.louvre.fr/agenda/expositions/jacques-louis-david/oeuvres-en-lumiere/une-icone-de-la-revolution",
     "artista": "jacques-louis-david"
+  },
+  {
+    "id": "obra-115-1",
+    "nombre": "Fundación Goya en Aragón",
+    "url": "https://fundaciongoyaenaragon.es/obra/el-quitasol/17?print=1",
+    "obra": "obra-115",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-115-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Parasol",
+    "obra": "obra-115",
+    "respalda": ["fecha", "tecnica", "dimensiones", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-116-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-3rd-of-may-1808-in-madrid-or-the-executions/5e177409-2993-4240-97fb-847a02c6496c",
+    "obra": "obra-116",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-116-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-third-of-may-1808-or-the-executions-goya/9cd56487-45e7-5345-b265-f42ce572115a",
+    "obra": "obra-116",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-116-3",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=1344",
+    "obra": "obra-116",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-117-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010065566",
+    "obra": "obra-117",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "obra-117-2",
+    "nombre": "Journal of the Royal Society of Medicine, estudio de 2004",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1079534",
+    "obra": "obra-117",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-117-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Grande_Odalisque",
+    "obra": "obra-117",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-118-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010059199",
+    "obra": "obra-118",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-118-2",
+    "nombre": "EBSCO",
+    "url": "https://ebsco.com/research-starters/history/theodore-gericault",
+    "obra": "obra-118",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-118-3",
+    "nombre": "Wikipedia, Théodore Géricault",
+    "url": "https://en.wikipedia.org/wiki/Th%C3%A9odore_G%C3%A9ricault",
+    "obra": "obra-118",
+    "respalda": ["curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-119-1",
+    "nombre": "Fundación Goya en Aragón",
+    "url": "https://fundaciongoyaenaragon.es/obra/perro-semihundido/671?print=1",
+    "obra": "obra-119",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-119-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Dog_(Goya)",
+    "obra": "obra-119",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-120-1",
+    "nombre": "The History of Art",
+    "url": "https://www.thehistoryofart.org/de/caspar-david-friedrich/das-eismeer/",
+    "obra": "obra-120",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-120-2",
+    "nombre": "Wikiwand",
+    "url": "https://www.wikiwand.com/en/articles/The_Sea_of_Ice",
+    "obra": "obra-120",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-121-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010065872",
+    "obra": "obra-121",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "obra-121-2",
+    "nombre": "Musée du Louvre, restauración de 2024",
+    "url": "https://presse.louvre.fr/retour-en-salle-de-la-liberte-guidant-le-peuple-restauree/?lang=fr",
+    "obra": "obra-121",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-121-3",
+    "nombre": "Museo Nacional Eugène Delacroix, París",
+    "url": "https://musee-delacroix.fr/en/museum-studio/eugene-delacroix/biography",
+    "obra": "obra-121",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "obra-122-1",
+    "nombre": "Universidad Complutense, Anales de Historia del Arte",
+    "url": "https://revistas.ucm.es/index.php/ANHA/article/download/86088/4564456566875/4564456687038",
+    "obra": "obra-122",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-122-2",
+    "nombre": "Museo del Prado, retrato de José de Espronceda",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-writer-jose-de-espronceda/e97beaab-f0a3-4f73-8302-1c8185110410",
+    "obra": "obra-122",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-122-3",
+    "nombre": "Album",
+    "url": "https://www.album-online.com/detail/en/ZjRhZmRhMA/antonio-maria-esquivel-suarez-urbina-contemporary-poets-a-reading-zorilla-alb2069060",
+    "obra": "obra-122",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-123-1",
+    "nombre": "Tate, la historia de Ofelia",
+    "url": "https://www.tate.org.uk/art/artworks/millais-ophelia-n01506/story-ophelia",
+    "obra": "obra-123",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-123-2",
+    "nombre": "Art UK",
+    "url": "https://artuk.org/discover/artworks/ophelia-117686",
+    "obra": "obra-123",
+    "respalda": ["tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-124-1",
+    "nombre": "Pinacoteca de Brera",
+    "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+    "obra": "obra-124",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-124-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Kiss_(Hayez)",
+    "obra": "obra-124",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "artista-ingres-1",
+    "nombre": "Fundación Napoleón",
+    "url": "https://www.napoleon.org/histoire-des-2-empires/biographies/ingres-jean-auguste-dominique-1780-1867-peintre/",
+    "artista": "ingres"
+  },
+  {
+    "id": "artista-ingres-2",
+    "nombre": "The Frick Collection",
+    "url": "https://www.frick.org/art/artists/ingres",
+    "artista": "ingres"
+  },
+  {
+    "id": "artista-ingres-3",
+    "nombre": "Maison de Balzac, París",
+    "url": "https://accueilmaisondebalzac.paris.fr/en/?p=1330",
+    "artista": "ingres"
+  },
+  {
+    "id": "artista-gericault-1",
+    "nombre": "National Gallery, Théodore Géricault",
+    "url": "https://nationalgallery.org.uk/artists/jean-louis-andre-theodore-gericault",
+    "artista": "gericault"
+  },
+  {
+    "id": "artista-gericault-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Th%C3%A9odore_G%C3%A9ricault",
+    "artista": "gericault"
+  },
+  {
+    "id": "artista-gericault-3",
+    "nombre": "EBSCO",
+    "url": "https://ebsco.com/research-starters/history/theodore-gericault",
+    "artista": "gericault"
+  },
+  {
+    "id": "artista-delacroix-1",
+    "nombre": "Museo Nacional Eugène Delacroix, París",
+    "url": "https://musee-delacroix.fr/en/museum-studio/eugene-delacroix/biography",
+    "artista": "delacroix"
+  },
+  {
+    "id": "artista-delacroix-2",
+    "nombre": "Museo Thyssen, Eugène Delacroix",
+    "url": "https://www.museothyssen.org/en/node/14492",
+    "artista": "delacroix"
+  },
+  {
+    "id": "artista-delacroix-3",
+    "nombre": "Maison de Balzac, París",
+    "url": "https://accueilmaisondebalzac.paris.fr/en/?p=1330",
+    "artista": "delacroix"
+  },
+  {
+    "id": "artista-esquivel-1",
+    "nombre": "Biografías y Vidas",
+    "url": "https://www.biografiasyvidas.com/biografia/e/esquivel_antonio.htm",
+    "artista": "esquivel"
+  },
+  {
+    "id": "artista-esquivel-2",
+    "nombre": "Wikiwand",
+    "url": "https://www.wikiwand.com/en/articles/Antonio_Maria_Esquivel",
+    "artista": "esquivel"
+  },
+  {
+    "id": "artista-millais-1",
+    "nombre": "Tate, John Everett Millais",
+    "url": "https://www.tate.org.uk/art/artists/sir-john-everett-millais-bt-379",
+    "artista": "millais"
+  },
+  {
+    "id": "artista-millais-2",
+    "nombre": "Tate, la historia de Ofelia",
+    "url": "https://www.tate.org.uk/art/artworks/millais-ophelia-n01506/story-ophelia",
+    "artista": "millais"
+  },
+  {
+    "id": "artista-hayez-1",
+    "nombre": "Finestre sull’Arte",
+    "url": "https://www.finestresullarte.info/es/base-ab-art/francesco-hayez-vida-y-obra-del-gran-pintor-del-romanticismo-italiano",
+    "artista": "hayez"
+  },
+  {
+    "id": "artista-hayez-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Francesco_Hayez",
+    "artista": "hayez"
+  },
+  {
+    "id": "artista-hayez-3",
+    "nombre": "Pinacoteca de Brera",
+    "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+    "artista": "hayez"
   }
 ]

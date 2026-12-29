@@ -4,7 +4,8 @@ export type SalaMovimiento =
   | 'renacimiento-manierismo'
   | 'siglo-de-oro'
   | 'barroco-europeo'
-  | 'rococo-neoclasicismo';
+  | 'rococo-neoclasicismo'
+  | 'goya-romanticismo';
 export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica' | SalaMovimiento;
 
 /** Pintura ovalada: `true` si llena la foto o [centro x, centro y, radio x, radio y] en tanto por uno. */
@@ -100,7 +101,19 @@ export interface Biografia {
 }
 
 /** Los que talla `scripts/marcos.py` y el `moderno` de las esculturas, que es `src/ui/marco-moderno.tsx`. */
-export type ModeloMarco = 'rosetas' | 'gallones' | 'acanto' | 'laurel' | 'flamenco' | 'estrias' | 'moderno';
+export type ModeloMarco =
+  | 'gotico'
+  | 'rosetas'
+  | 'cueros'
+  | 'placas'
+  | 'flamenco'
+  | 'acanto'
+  | 'rocalla'
+  | 'laurel'
+  | 'palmetas'
+  | 'gallones'
+  | 'estrias'
+  | 'moderno';
 
 /** Lo mínimo para enseñar una imagen con su marco: sirve para obras y para retratos de artistas. */
 export interface Pieza {

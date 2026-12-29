@@ -1637,5 +1637,135 @@
     "resumen": "Se formó en París y en Roma. Fue diputado durante la Revolución y después primer pintor de Napoleón. Al volver los reyes tuvo que exiliarse en Bruselas.",
     "importancia": "Es el gran pintor del Neoclasicismo: figuras firmes, pocas cosas y una idea clara. Usó la pintura para hablar de política, y su taller marcó el arte francés durante décadas.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "ingres",
+    "nombre": "Ingres",
+    "nacimiento": {
+      "anio": 1780,
+      "lugar": "Montauban, Francia",
+      "fecha": "29 de agosto de 1780"
+    },
+    "fallecimiento": {
+      "anio": 1867,
+      "lugar": "París",
+      "fecha": "14 de enero de 1867"
+    },
+    "nombre_completo": "Jean-Auguste-Dominique Ingres",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Neoclasicismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Fue alumno de David y pasó dieciocho años en Italia, casi todos en Roma. Volvió a París en 1824, convertido en el gran defensor de la pintura clásica.",
+    "importancia": "Para él lo primero era el dibujo. Sus retratos son de una precisión casi increíble, y en los desnudos cambiaba el cuerpo a su gusto para que la línea fuera perfecta.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "gericault",
+    "nombre": "Théodore Géricault",
+    "nacimiento": {
+      "anio": 1791,
+      "lugar": "Ruán, Francia",
+      "fecha": "26 de septiembre de 1791"
+    },
+    "fallecimiento": {
+      "anio": 1824,
+      "lugar": "París",
+      "fecha": "26 de enero de 1824"
+    },
+    "nombre_completo": "Jean-Louis André Théodore Géricault",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Le apasionaban los caballos y aprendió con un pintor especializado en ellos, Carle Vernet. Viajó a Italia y a Inglaterra. Murió con 32 años, después de varias caídas a caballo.",
+    "importancia": "Con La balsa de la Medusa llevó una noticia de su tiempo al tamaño de los grandes cuadros de historia. Abrió el camino del Romanticismo francés y marcó a Delacroix.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "delacroix",
+    "nombre": "Eugène Delacroix",
+    "nacimiento": {
+      "anio": 1798,
+      "lugar": "Charenton, cerca de París",
+      "fecha": "26 de abril de 1798"
+    },
+    "fallecimiento": {
+      "anio": 1863,
+      "lugar": "París",
+      "fecha": "13 de agosto de 1863"
+    },
+    "nombre_completo": "Ferdinand-Victor-Eugène Delacroix",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Se quedó huérfano a los dieciséis años. Se dio a conocer en 1822 y pintó escenas de la historia, de los libros que leía y de un viaje a Marruecos que recordó toda su vida.",
+    "importancia": "Es el gran pintor del Romanticismo francés. Usó el color y la pincelada para transmitir emoción, y los impresionistas aprendieron mucho de él.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "esquivel",
+    "nombre": "Antonio María Esquivel",
+    "nacimiento": {
+      "anio": 1806,
+      "lugar": "Sevilla",
+      "fecha": "8 de marzo de 1806"
+    },
+    "fallecimiento": {
+      "anio": 1857,
+      "lugar": "Madrid",
+      "fecha": "9 de abril de 1857"
+    },
+    "nombre_completo": "Antonio María Esquivel y Suárez de Urbina",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Se formó en Sevilla y se instaló en Madrid en 1831. Seis años después ayudó a fundar el Liceo, donde se reunían los artistas y los escritores del momento.",
+    "importancia": "Retrató a la sociedad de su tiempo, de Isabel II a Espronceda, y pintó también cuadros religiosos. Fue profesor de anatomía y escribió un tratado para pintores.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "millais",
+    "nombre": "John Everett Millais",
+    "nacimiento": {
+      "anio": 1829,
+      "lugar": "Southampton, Inglaterra"
+    },
+    "fallecimiento": {
+      "anio": 1896,
+      "lugar": "Londres"
+    },
+    "nombre_completo": "Sir John Everett Millais",
+    "nacionalidad": "Británica",
+    "profesion": "Pintor",
+    "movimiento": "Prerrafaelismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Entró en la escuela de la Royal Academy en 1840, a los once años, y fue su alumno más joven. Terminó de presidente de esa misma academia, en 1896, y murió pocos meses después.",
+    "importancia": "En 1848 fundó con William Holman Hunt y Dante Gabriel Rossetti la Hermandad Prerrafaelita, que quería pintar con sinceridad y mirando la naturaleza.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "hayez",
+    "nombre": "Francesco Hayez",
+    "nacimiento": {
+      "anio": 1791,
+      "lugar": "Venecia",
+      "fecha": "10 de febrero de 1791"
+    },
+    "fallecimiento": {
+      "anio": 1882,
+      "lugar": "Milán"
+    },
+    "nombre_completo": "Francesco Hayez",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Romanticismo",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Lo crió en Venecia un tío que vendía antigüedades. Estudió en Roma con la ayuda de Canova y acabó en Milán, donde fue profesor muchos años. Murió con más de noventa.",
+    "importancia": "Es el gran pintor del Romanticismo italiano. Contaba historias de la Edad Media, pero su público entendía que hablaban de la Italia que quería unirse.",
+    "nota": "Murió en 1882. El día cambia de unas fuentes a otras: unas dan el 12 de febrero y otras, el 21 de diciembre.",
+    "estado": "contrastado con el museo"
   }
 ]
