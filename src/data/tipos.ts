@@ -5,7 +5,8 @@ export type SalaMovimiento =
   | 'siglo-de-oro'
   | 'barroco-europeo'
   | 'rococo-neoclasicismo'
-  | 'goya-romanticismo';
+  | 'goya-romanticismo'
+  | 'realismo-historia';
 export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica' | SalaMovimiento;
 
 /** Pintura ovalada: `true` si llena la foto o [centro x, centro y, radio x, radio y] en tanto por uno. */

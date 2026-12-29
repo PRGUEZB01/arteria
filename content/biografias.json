@@ -804,7 +804,8 @@
       {
         "tipo": "contemporaneo",
         "nombre": "Mariano Fortuny",
-        "texto": "Amigo y compañero en Granada y Venecia. Fue quien más influyó en su estilo."
+        "texto": "Amigo y compañero en Granada y Venecia. Fue quien más influyó en su estilo.",
+        "artista": "fortuny"
       },
       {
         "tipo": "contemporaneo",
@@ -1330,6 +1331,12 @@
         "nombre": "Carlos de Haes",
         "texto": "Le hizo un retrato en 1867 y se lo dedicó.",
         "artista": "haes"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Mariano Fortuny",
+        "texto": "Pintor casado con su hija Cecilia.",
+        "artista": "fortuny"
       }
     ]
   },
@@ -4338,6 +4345,165 @@
         "tipo": "influencia",
         "nombre": "Alessandro Manzoni",
         "texto": "Escritor y amigo suyo. Los dos contaban la Italia de su tiempo con historias del pasado."
+      }
+    ]
+  },
+  {
+    "artista": "courbet",
+    "vida": [
+      "Nació en Ornans, un pueblo del este de Francia. Su familia tenía tierras y vivía bien. Su padre quería que estudiara Derecho, pero él ya pintaba del natural desde la escuela.",
+      "Llegó a París en 1839. En el Salón de 1850 a 1851 enseñó Entierro en Ornans y armó un gran revuelo. En 1855 le rechazaron un cuadro para la Exposición Universal, y él montó al lado su propio pabellón, el Pabellón del Realismo.",
+      "En 1871 participó en la Comuna de París. Lo condenaron a seis meses de cárcel por el derribo de la columna Vendôme, y después le exigieron pagar una nueva. Se marchó a Suiza en 1873 y murió allí en 1877."
+    ],
+    "formacion": "Tuvo profesores de dibujo en Ornans y en Besanzón. En París no quiso entrar en la escuela oficial y aprendió en el Louvre, copiando a los maestros holandeses, venecianos y españoles.",
+    "evolucion": "Empezó con autorretratos. Entre 1849 y 1855 pintó la vida de su pueblo a un tamaño enorme. Después trabajó también paisajes, escenas de caza, desnudos y el mar de Normandía, con una pintura cada vez más espesa.",
+    "epoca": "Vivió la revolución de 1848, la Segunda República, el imperio de Napoleón III y la Comuna. Pintar a campesinos y obreros en grande se entendía entonces como una opinión política.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Sus ideas políticas sí constan: se declaraba socialista, demócrata y republicano. De su fe personal no hablan las fuentes consultadas."
+    },
+    "legado": "Abrió el camino a Manet, a Monet y a los impresionistas. Su idea de que un artista puede enseñar su obra por su cuenta, sin esperar permiso, también dejó huella.",
+    "donde": "Entierro en Ornans y El taller del pintor están en el Museo de Orsay, en París. El Metropolitan de Nueva York tiene otro grupo importante.",
+    "reconocimientos": "Ganó una medalla de oro en el Salón, que durante unos años le permitió exponer sin pasar por el jurado.",
+    "hitos": [
+      {
+        "anio": 1819,
+        "texto": "Nace en Ornans."
+      },
+      {
+        "anio": 1839,
+        "texto": "Llega a París.",
+        "destacado": true
+      },
+      {
+        "anio": 1849,
+        "texto": "Empieza Entierro en Ornans.",
+        "destacado": true,
+        "obra": "obra-125"
+      },
+      {
+        "anio": 1855,
+        "texto": "Abre su propio Pabellón del Realismo.",
+        "destacado": true
+      },
+      {
+        "anio": 1865,
+        "texto": "Conoce a Monet y a Whistler en Normandía."
+      },
+      {
+        "anio": 1871,
+        "texto": "Participa en la Comuna de París y va a la cárcel.",
+        "destacado": true
+      },
+      {
+        "anio": 1873,
+        "texto": "Se exilia en Suiza."
+      },
+      {
+        "anio": 1877,
+        "texto": "Muere en La Tour-de-Peilz."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Flajoulot",
+        "texto": "Profesor suyo en Besanzón. Le hizo pintar con modelos vivos."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Champfleury",
+        "texto": "Escritor que defendió Entierro en Ornans frente a los críticos."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "James McNeill Whistler",
+        "texto": "Pintor estadounidense al que conoció en Normandía en 1865."
+      }
+    ]
+  },
+  {
+    "artista": "fortuny",
+    "vida": [
+      "Nació en Reus. Su padre y su madre murieron pronto, y lo crió su abuelo, que hacía figuras de cera y le enseñó a modelar. A los catorce años se fueron los dos a Barcelona.",
+      "En 1857 ganó una beca para estudiar en Roma. La Diputación de Barcelona lo mandó a Marruecos para pintar la guerra, y allí descubrió una luz que le cambió la paleta. Más tarde se casó con Cecilia, hija de Federico de Madrazo.",
+      "La vicaría, de 1870, lo hizo famoso en toda Europa. Vivió dos años en Granada con su familia y sus amigos. En el verano de 1874 pintó en Portici y enfermó de malaria. Murió en Roma ese otoño, con 36 años."
+    ],
+    "formacion": "Estudió cuatro años en la escuela de la Llotja, en Barcelona, con Claudio Lorenzale. En Madrid copió en el Prado a Tiziano, Tintoretto, Velázquez y Goya.",
+    "evolucion": "Empezó con dibujos muy cuidados. Marruecos le dio color y sol. Después hizo cuadros pequeños de otras épocas, llenos de detalles, que el marchante Goupil vendía muy caros. Al final quiso pintar con más libertad, al aire libre y en familia.",
+    "epoca": "En París mandaban los marchantes y los coleccionistas ricos, que querían escenas elegantes y exóticas. A la vez, los impresionistas preparaban su primera exposición, que se abrió el año en que él murió.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "La vicaría cuenta una boda, y casi todo lo demás son escenas de la vida, paisajes y retratos. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "A su manera de pintar la llamaron fortunyismo, y tuvo seguidores en España, Italia y Francia. Su hijo Mariano fue un famoso diseñador de telas.",
+    "donde": "El Prado tiene un buen conjunto de su obra. La vicaría y La batalla de Tetuán están en el Museu Nacional d’Art de Catalunya, en Barcelona.",
+    "reconocimientos": "La Diputación de Barcelona lo becó y le encargó la guerra de Marruecos. Coleccionistas de Europa y de Estados Unidos se disputaban sus cuadros.",
+    "hitos": [
+      {
+        "anio": 1838,
+        "texto": "Nace en Reus."
+      },
+      {
+        "anio": 1852,
+        "texto": "Se instala en Barcelona con su abuelo.",
+        "aprox": true
+      },
+      {
+        "anio": 1857,
+        "texto": "Gana una beca para estudiar en Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1860,
+        "texto": "Viaja a Marruecos para pintar la guerra.",
+        "destacado": true
+      },
+      {
+        "anio": 1867,
+        "texto": "Se casa con Cecilia de Madrazo.",
+        "aprox": true
+      },
+      {
+        "anio": 1870,
+        "texto": "Triunfa con La vicaría. Se instala en Granada.",
+        "destacado": true
+      },
+      {
+        "anio": 1874,
+        "texto": "Pinta en Portici Los hijos del pintor en el salón japonés.",
+        "destacado": true,
+        "obra": "obra-130"
+      },
+      {
+        "anio": 1874,
+        "texto": "Muere en Roma, a los 36 años."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Claudio Lorenzale",
+        "texto": "Su profesor en la escuela de la Llotja, en Barcelona."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Domingo Talarn",
+        "texto": "Escultor de Barcelona que le consiguió ayuda para estudiar."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Martín Rico",
+        "texto": "Amigo suyo. Pintaron juntos en Granada.",
+        "artista": "rico"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Federico de Madrazo",
+        "texto": "Su suegro. Los hijos del pintor en el salón japonés era un regalo para él.",
+        "artista": "madrazo"
       }
     ]
   }

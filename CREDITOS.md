@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (128)
+## Fotos (138)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -130,6 +130,16 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - Los poetas contemporáneos, de Antonio María Esquivel. [Original](https://commons.wikimedia.org/wiki/File:Los_poetas_contempor%C3%A1neos.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Ofelia, de John Everett Millais. [Original](https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El beso, de Francesco Hayez. [Original](https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Entierro en Ornans, de Gustave Courbet. [Original](https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El ángelus, de Jean-François Millet. [Original](https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Angelus_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Recuerdo de Mortefontaine, de Camille Corot. [Original](https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Doña Isabel la Católica dictando su testamento, de Eduardo Rosales. [Original](https://commons.wikimedia.org/wiki/File:Rosales_-_Do%C3%B1a_Isabel_la_Cat%C3%B3lica_dictando_su_testamento.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Los sirgadores del Volga, de Iliá Repin. [Original](https://commons.wikimedia.org/wiki/File:Ilya_Repin_-_Barge_Haulers_on_the_Volga_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Los hijos del pintor en el salón japonés, de Mariano Fortuny. [Original](https://commons.wikimedia.org/wiki/File:Mariano_Fortuny_The_Artist%27s_Children_in_the_Japanese_Salon.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Doña Juana la Loca, de Francisco Pradilla. [Original](https://commons.wikimedia.org/wiki/File:Do%C3%B1a_Juana_%22la_Loca%22_(Pradilla).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El Cid, de Rosa Bonheur. [Original](https://commons.wikimedia.org/wiki/File:Rosa_Bonheur_-_Portrait_of_a_Lion_-_Prado.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Fusilamiento de Torrijos y sus compañeros en las playas de Málaga, de Antonio Gisbert. [Original](https://commons.wikimedia.org/wiki/File:Fusilamiento_de_Torrijos_(Gisbert).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Una sala del hospital durante la visita del médico en jefe, de Luis Jiménez Aranda. [Original](https://commons.wikimedia.org/wiki/File:La_visita_al_hospital_de_Luis_Jim%C3%A9nez_Aranda.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

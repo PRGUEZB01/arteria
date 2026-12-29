@@ -1767,5 +1767,227 @@
     "importancia": "Es el gran pintor del Romanticismo italiano. Contaba historias de la Edad Media, pero su público entendía que hablaban de la Italia que quería unirse.",
     "nota": "Murió en 1882. El día cambia de unas fuentes a otras: unas dan el 12 de febrero y otras, el 21 de diciembre.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "courbet",
+    "nombre": "Gustave Courbet",
+    "nacimiento": {
+      "anio": 1819,
+      "lugar": "Ornans, Francia",
+      "fecha": "10 de junio de 1819"
+    },
+    "fallecimiento": {
+      "anio": 1877,
+      "lugar": "La Tour-de-Peilz, Suiza",
+      "fecha": "31 de diciembre de 1877"
+    },
+    "nombre_completo": "Gustave Courbet",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Realismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Hijo de propietarios de tierras, llegó a París a los veinte años y aprendió copiando en el Louvre. Participó en la Comuna de 1871, estuvo en la cárcel y murió exiliado en Suiza.",
+    "importancia": "Defendió que la vida corriente era tan digna de un gran cuadro como la historia o los mitos. Con él el Realismo se convirtió en un movimiento, y Manet y Monet aprendieron de él.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "millet",
+    "nombre": "Jean-François Millet",
+    "nacimiento": {
+      "anio": 1814,
+      "lugar": "Gruchy, Normandía",
+      "fecha": "4 de octubre de 1814"
+    },
+    "fallecimiento": {
+      "anio": 1875,
+      "lugar": "Barbizon, Francia",
+      "fecha": "20 de enero de 1875"
+    },
+    "nombre_completo": "Jean-François Millet",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Realismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Nació en una familia de campesinos y se formó en Cherburgo y en París. A mediados de siglo se instaló en Barbizon, junto al bosque de Fontainebleau, con su mujer y sus nueve hijos.",
+    "importancia": "Dio a los trabajadores del campo la grandeza que antes tenían los héroes. Van Gogh lo admiró muchísimo y aprendió de sus temas y de sus figuras.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "corot",
+    "nombre": "Camille Corot",
+    "nacimiento": {
+      "anio": 1796,
+      "lugar": "París",
+      "fecha": "17 de julio de 1796"
+    },
+    "fallecimiento": {
+      "anio": 1875,
+      "lugar": "París",
+      "fecha": "22 de febrero de 1875"
+    },
+    "nombre_completo": "Jean-Baptiste-Camille Corot",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Realismo y pintura al aire libre",
+    "periodo": "Siglos XVIII y XIX",
+    "resumen": "Sus padres tenían una tienda de sombreros en París. Probó como comerciante de telas y hasta los 26 años no pudo dedicarse a pintar. Viajó tres veces a Italia y por media Europa.",
+    "importancia": "Empezó con paisajes ordenados, a la manera clásica, y acabó con otros suaves y grises, hechos de luz y de aire. Monet lo consideraba el maestro de todos ellos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "rosales",
+    "nombre": "Eduardo Rosales",
+    "nacimiento": {
+      "anio": 1836,
+      "lugar": "Madrid",
+      "fecha": "4 de noviembre de 1836"
+    },
+    "fallecimiento": {
+      "anio": 1873,
+      "lugar": "Madrid",
+      "fecha": "13 de septiembre de 1873"
+    },
+    "nombre_completo": "Eduardo Rosales Gallinas",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Pintura de historia",
+    "periodo": "Siglo XIX",
+    "resumen": "Estudió en la Academia de San Fernando, en Madrid, y pasó buena parte de su carrera en Italia. Pasó largas temporadas enfermo y murió a los 36 años.",
+    "importancia": "Cambió la pintura de historia en España: menos teatro y más verdad, con una pincelada ancha que venía de Velázquez. Muchos pintores jóvenes siguieron su camino.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "repin",
+    "nombre": "Iliá Repin",
+    "nacimiento": {
+      "anio": 1844,
+      "lugar": "Chuhúiv, hoy Ucrania",
+      "fecha": "24 de julio de 1844"
+    },
+    "fallecimiento": {
+      "anio": 1930,
+      "lugar": "Kuokkala, entonces Finlandia",
+      "fecha": "29 de septiembre de 1930"
+    },
+    "nombre_completo": "Iliá Yefímovich Repin",
+    "nacionalidad": "Rusa",
+    "profesion": "Pintor",
+    "movimiento": "Realismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Empezó pintando iconos y a los diecinueve años se marchó a San Petersburgo para entrar en la Academia. Pasó temporadas en Italia y en París, y sus últimos treinta años en Kuokkala.",
+    "importancia": "Es el pintor realista ruso más conocido. Retrató al pueblo y también a los grandes nombres de su época, como el escritor Tolstói.",
+    "nota": "Chuhúiv pertenecía entonces al Imperio ruso. Kuokkala está hoy en Rusia y se llama Répino en su honor.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "fortuny",
+    "nombre": "Mariano Fortuny",
+    "nacimiento": {
+      "anio": 1838,
+      "lugar": "Reus, Tarragona",
+      "fecha": "11 de junio de 1838"
+    },
+    "fallecimiento": {
+      "anio": 1874,
+      "lugar": "Roma",
+      "fecha": "21 de noviembre de 1874"
+    },
+    "nombre_completo": "Mariano Fortuny y Marsal",
+    "nacionalidad": "Española",
+    "profesion": "Pintor, dibujante y grabador",
+    "movimiento": "Realismo y círculo de Fortuny",
+    "periodo": "Siglo XIX",
+    "resumen": "Se quedó huérfano de niño y lo crió su abuelo, que era artesano. Una beca lo llevó a Roma y un encargo, a Marruecos. Murió a los 36 años, cuando era uno de los pintores mejor pagados.",
+    "importancia": "Pocos han pintado la luz con tanta habilidad. Se lo disputaban los coleccionistas de Europa y de Estados Unidos, y su manera de pintar tuvo imitadores por toda Europa.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "pradilla",
+    "nombre": "Francisco Pradilla",
+    "nacimiento": {
+      "anio": 1848,
+      "lugar": "Villanueva de Gállego, Zaragoza",
+      "fecha": "24 de julio de 1848"
+    },
+    "fallecimiento": {
+      "anio": 1921,
+      "lugar": "Madrid",
+      "fecha": "1 de noviembre de 1921"
+    },
+    "nombre_completo": "Francisco Pradilla Ortiz",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Pintura de historia",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Aprendió en Zaragoza y en Madrid, y fue uno de los primeros becados de la Academia de España en Roma, que después dirigió. En 1896 lo nombraron director del Museo del Prado.",
+    "importancia": "Con Doña Juana la Loca y La rendición de Granada creó dos de las imágenes más conocidas de la historia de España, que se han copiado y reproducido sin parar.",
+    "nota": "Hay fuentes que lo hacen nacer el 24 de junio de 1848 y no el 24 de julio.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "bonheur",
+    "nombre": "Rosa Bonheur",
+    "nacimiento": {
+      "anio": 1822,
+      "lugar": "Burdeos, Francia",
+      "fecha": "18 de marzo de 1822"
+    },
+    "fallecimiento": {
+      "anio": 1899,
+      "lugar": "Thomery, Francia",
+      "fecha": "25 de mayo de 1899"
+    },
+    "nombre_completo": "Marie-Rosalie Bonheur",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintora y escultora",
+    "movimiento": "Realismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Aprendió con su padre, que era pintor. El mercado de caballos, de 1853, la hizo famosa en Francia, Inglaterra y Estados Unidos. En 1859 se compró un castillo y vivió allí con sus animales.",
+    "importancia": "Se especializó en pintar animales y los trató con el mismo respeto que a las personas. En 1865 fue la primera mujer artista que recibió la Legión de Honor.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "gisbert",
+    "nombre": "Antonio Gisbert",
+    "nacimiento": {
+      "anio": 1834,
+      "lugar": "Alcoy, Alicante",
+      "fecha": "19 de diciembre de 1834"
+    },
+    "fallecimiento": {
+      "anio": 1901,
+      "lugar": "París",
+      "fecha": "27 de noviembre de 1901"
+    },
+    "nombre_completo": "Antonio Gisbert Pérez",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Pintura de historia",
+    "periodo": "Siglo XIX",
+    "resumen": "Estudió en Madrid, en la Academia de San Fernando. Dirigió el Museo del Prado entre 1868 y 1873. Dejó el cargo por la política y se marchó a París, donde vivió hasta su muerte.",
+    "importancia": "Fue el pintor de los liberales españoles. Contó la historia de España a través de quienes se enfrentaron al poder, como los comuneros de Castilla y Torrijos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "jimenez-aranda",
+    "nombre": "Luis Jiménez Aranda",
+    "nacimiento": {
+      "anio": 1845,
+      "lugar": "Sevilla",
+      "fecha": "21 de junio de 1845"
+    },
+    "fallecimiento": {
+      "anio": 1928,
+      "lugar": "Pontoise, Francia",
+      "fecha": "1 de marzo de 1928"
+    },
+    "nombre_completo": "Luis Jiménez Aranda",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Realismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Aprendió con su hermano José, también pintor, y vivió varios años en Roma, donde trató a Fortuny y a Rosales. Después se instaló en Francia, en Pontoise, y se hizo francés.",
+    "importancia": "Fue de los primeros españoles que pintaron la vida moderna tal como era, sin adornos. La visita al hospital abrió el camino a la pintura social de fin de siglo.",
+    "estado": "contrastado con el museo"
   }
 ]

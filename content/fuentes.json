@@ -3365,5 +3365,333 @@
     "nombre": "Pinacoteca de Brera",
     "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
     "artista": "hayez"
+  },
+  {
+    "id": "obra-125-1",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://pop.culture.gouv.fr/notice/joconde/000PE000701",
+    "obra": "obra-125",
+    "respalda": ["fecha", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "obra-125-2",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/a-burial-at-ornans/jwESwQ4qvb87oQ?hl=en-GB",
+    "obra": "obra-125",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-125-3",
+    "nombre": "Fundación Napoleón",
+    "url": "https://www.napoleon.org/enseignants/documents/un-enterrement-a-ornans-1849-1850-de-gustave-courbet/",
+    "obra": "obra-125",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-125-4",
+    "nombre": "The History of Art",
+    "url": "https://www.thehistoryofart.org/es/gustave-courbet/un-entierro-en-ornans/",
+    "obra": "obra-125",
+    "respalda": ["tecnica", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-126-1",
+    "nombre": "Musée d’Orsay",
+    "url": "https://www.musee-orsay.fr/fr/oeuvres/langelus-345",
+    "obra": "obra-126",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-126-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Angelus_(painting)",
+    "obra": "obra-126",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-127-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Souvenir_de_Mortefontaine",
+    "obra": "obra-127",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-127-2",
+    "nombre": "The Art Wolf",
+    "url": "https://theartwolf.com/masterworks/landscapes/corot-souvenir-mortefontaine/",
+    "obra": "obra-127",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable"]
+  },
+  {
+    "id": "obra-127-3",
+    "nombre": "The Frick Collection",
+    "url": "https://frick.org/exhibitions/landscape/corot_mortfontaine",
+    "obra": "obra-127",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "obra-128-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/queen-isabella-the-catholic-dictating-her-will/907d2c98-eb35-4f1b-a39d-65bff0322faa",
+    "obra": "obra-128",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-128-2",
+    "nombre": "Museo del Prado, Eduardo Rosales",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/29dffe55-c31e-4737-aca1-f538ebaea0fe",
+    "obra": "obra-128",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-129-1",
+    "nombre": "Museo Ruso, San Petersburgo",
+    "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4056/index.php?lang=en",
+    "obra": "obra-129",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-129-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Barge_Haulers_on_the_Volga",
+    "obra": "obra-129",
+    "respalda": ["fecha", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-129-3",
+    "nombre": "Museo Ruso en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/barge-haulers-on-the-volga/WAG9_bL0sypwYQ",
+    "obra": "obra-129",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-130-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-painters-children-in-the-japanese-room/d3dce4e3-08bb-4bff-bbdc-6a3c445cce46",
+    "obra": "obra-130",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-130-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-painters-children-in-the-japanese-room/c65d7ed0-8a0e-7a31-6ed6-ef2f819e6426",
+    "obra": "obra-130",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-131-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/juana-la-loca/74bffb8f-dfd0-431f-88a9-eed8cb2b578f",
+    "obra": "obra-131",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-131-2",
+    "nombre": "Universidad Complutense, Anales de Historia del Arte",
+    "url": "https://revistas.ucm.es/index.php/ANHA/article/download/91117/4564456570800/4564456727565",
+    "obra": "obra-131",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-131-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Do%C3%B1a_Joanna_the_Mad",
+    "obra": "obra-131",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-132-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/el-cid/19984271-9cb6-476d-8655-f012e1fec1bf",
+    "obra": "obra-132",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-132-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/el-cid-rosa-bonheur/a720f234-4859-aa6f-5d6b-a5e33f265226",
+    "obra": "obra-132",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-132-3",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://www.culture.gouv.fr/Thematiques/Musees/Les-musees-en-France/Les-collections-des-musees-de-France/Decouvrir-les-collections/Les-femmes-artistes-sortent-de-leur-reserve/Icones/Bonheur-Rosa",
+    "obra": "obra-132",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-132-4",
+    "nombre": "Ecoticias",
+    "url": "https://www.ecoticias.com/naturaleza/196801_caso-leon-oculto-madrid-100-anos",
+    "obra": "obra-132",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-133-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/execution-of-torrijos-and-his-companions-on-the/cc128630-425b-4752-a805-008d26556bbb",
+    "obra": "obra-133",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-133-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/execution-of-torrijos-and-his-companions-on-the/dfdfd5e6-c08e-b958-b2cc-a4121e7912e3",
+    "obra": "obra-133",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-133-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Execution_of_Torrijos_and_his_Companions_on_the_Beach_at_M%C3%A1laga",
+    "obra": "obra-133",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-134-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/a-hospital-ward-during-the-chief-physicians-round/318cc81b-77d6-4688-ad98-ffbe3dd7a4a5",
+    "obra": "obra-134",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-134-2",
+    "nombre": "Wikipedia, Luis Jiménez Aranda",
+    "url": "https://en.wikipedia.org/wiki/Luis_Jim%C3%A9nez_Aranda",
+    "obra": "obra-134",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "artista-courbet-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/en/essays/gustave-courbet-1819-1877",
+    "artista": "courbet"
+  },
+  {
+    "id": "artista-courbet-2",
+    "nombre": "The Art Story",
+    "url": "https://www.theartstory.org/artist/courbet-gustave/life-and-legacy/",
+    "artista": "courbet"
+  },
+  {
+    "id": "artista-courbet-3",
+    "nombre": "EBSCO",
+    "url": "https://ebsco.com/research-starters/history/gustave-courbet",
+    "artista": "courbet"
+  },
+  {
+    "id": "artista-millet-1",
+    "nombre": "The Art Story",
+    "url": "https://www.theartstory.org/artist/millet-jean-francois/life-and-legacy/",
+    "artista": "millet"
+  },
+  {
+    "id": "artista-millet-2",
+    "nombre": "Musée d’Orsay, El ángelus",
+    "url": "https://www.musee-orsay.fr/fr/oeuvres/langelus-345",
+    "artista": "millet"
+  },
+  {
+    "id": "artista-corot-1",
+    "nombre": "National Gallery, Camille Corot",
+    "url": "https://nationalgallery.org.uk/artists/jean-baptiste-camille-corot",
+    "artista": "corot"
+  },
+  {
+    "id": "artista-corot-2",
+    "nombre": "The Art Story",
+    "url": "https://www.theartstory.org/artist/corot-jean-baptiste-camille/life-and-legacy/",
+    "artista": "corot"
+  },
+  {
+    "id": "artista-rosales-1",
+    "nombre": "Museo del Prado, Eduardo Rosales",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/29dffe55-c31e-4737-aca1-f538ebaea0fe",
+    "artista": "rosales"
+  },
+  {
+    "id": "artista-rosales-2",
+    "nombre": "Museo del Prado, Doña Isabel la Católica dictando su testamento",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/queen-isabella-the-catholic-dictating-her-will/907d2c98-eb35-4f1b-a39d-65bff0322faa",
+    "artista": "rosales"
+  },
+  {
+    "id": "artista-repin-1",
+    "nombre": "The Art Story",
+    "url": "https://www.theartstory.org/artist/repin-ilya/life-and-legacy/",
+    "artista": "repin"
+  },
+  {
+    "id": "artista-repin-2",
+    "nombre": "Wikipedia, Los sirgadores del Volga",
+    "url": "https://en.wikipedia.org/wiki/Barge_Haulers_on_the_Volga",
+    "artista": "repin"
+  },
+  {
+    "id": "artista-fortuny-1",
+    "nombre": "Museo del Prado, Mariano Fortuny",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/76284fa1-6a26-43e0-830f-e18fefb6ec08",
+    "artista": "fortuny"
+  },
+  {
+    "id": "artista-fortuny-2",
+    "nombre": "Biografías y Vidas",
+    "url": "https://www.biografiasyvidas.com/biografia/f/fortuny.htm",
+    "artista": "fortuny"
+  },
+  {
+    "id": "artista-fortuny-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mariano_Fortuny_(painter)",
+    "artista": "fortuny"
+  },
+  {
+    "id": "artista-pradilla-1",
+    "nombre": "Museo Carmen Thyssen Málaga",
+    "url": "https://www.carmenthyssenmalaga.org/en/artista/francisco-pradilla-ortiz",
+    "artista": "pradilla"
+  },
+  {
+    "id": "artista-pradilla-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Francisco_Pradilla_y_Ortiz",
+    "artista": "pradilla"
+  },
+  {
+    "id": "artista-bonheur-1",
+    "nombre": "Museo del Prado, Rosa Bonheur",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/13bfc4ed-9db0-42cb-acff-28a216bc53f8",
+    "artista": "bonheur"
+  },
+  {
+    "id": "artista-bonheur-2",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://www.culture.gouv.fr/Thematiques/Musees/Les-musees-en-France/Les-collections-des-musees-de-France/Decouvrir-les-collections/Les-femmes-artistes-sortent-de-leur-reserve/Icones/Bonheur-Rosa",
+    "artista": "bonheur"
+  },
+  {
+    "id": "artista-gisbert-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Antonio_Gisbert",
+    "artista": "gisbert"
+  },
+  {
+    "id": "artista-gisbert-2",
+    "nombre": "Museo del Prado, Fusilamiento de Torrijos",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/execution-of-torrijos-and-his-companions-on-the/cc128630-425b-4752-a805-008d26556bbb",
+    "artista": "gisbert"
+  },
+  {
+    "id": "artista-jimenez-aranda-1",
+    "nombre": "Museo del Prado, Luis Jiménez Aranda",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/jimenez-aranda-luis/6e730fa1-1d8e-47a8-908e-6c1a74837f49",
+    "artista": "jimenez-aranda"
+  },
+  {
+    "id": "artista-jimenez-aranda-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Luis_Jim%C3%A9nez_Aranda",
+    "artista": "jimenez-aranda"
   }
 ]

@@ -72,6 +72,7 @@ export const MOVIMIENTOS_EN_SALA: (DatosPuerta & { id: SalaMovimiento })[] = [
   { id: 'barroco-europeo', nombre: 'Barroco europeo', portada: 'obra-104' },
   { id: 'rococo-neoclasicismo', nombre: 'Rococó y Neoclasicismo', portada: 'obra-109' },
   { id: 'goya-romanticismo', nombre: 'Goya y el Romanticismo', portada: 'obra-121' },
+  { id: 'realismo-historia', nombre: 'Realismo y pintura de historia', portada: 'obra-132' },
 ];
 /** Las cuatro primeras salas de la colección. */
 export const CATEGORIAS: DatosPuerta[] = [
@@ -261,6 +262,7 @@ const SINONIMOS: Record<Categoria, string> = {
   'barroco-europeo': 'pintura cuadro barroco Italia Flandes Holanda Francia',
   'rococo-neoclasicismo': 'pintura cuadro rococó neoclásico galante',
   'goya-romanticismo': 'pintura cuadro romántico romántica prerrafaelita',
+  'realismo-historia': 'pintura cuadro realista histórica historia social',
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 

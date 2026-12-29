@@ -367,5 +367,29 @@
     "otros_nombres": [
       "Milano"
     ]
+  },
+  {
+    "id": "orsay",
+    "nombre": "Musée d'Orsay",
+    "ciudad": "París",
+    "pais": "Francia",
+    "en_catalogo": [
+      "Musée d'Orsay"
+    ],
+    "otros_nombres": [
+      "Museo de Orsay"
+    ]
+  },
+  {
+    "id": "museo-ruso",
+    "nombre": "Museo Ruso",
+    "ciudad": "San Petersburgo",
+    "pais": "Rusia",
+    "en_catalogo": [
+      "Museo Ruso, San Petersburgo"
+    ],
+    "otros_nombres": [
+      "Russian Museum"
+    ]
   }
 ]

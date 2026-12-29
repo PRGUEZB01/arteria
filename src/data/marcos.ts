@@ -27,6 +27,10 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   constable: 'acanto',
   turner: 'acanto',
   goya: 'laurel',
+  // Los del bosque de Barbizon preferían marcos de follaje muy tallado.
+  courbet: 'acanto',
+  millet: 'acanto',
+  corot: 'acanto',
 };
 const POR_EPOCA: [RegExp, ModeloMarco][] = [
   [/primitivos|hispanoflamenca/i, 'gotico'],
@@ -34,7 +38,8 @@ const POR_EPOCA: [RegExp, ModeloMarco][] = [
   [/renacimiento/i, 'rosetas'],
   [/barroco/i, 'acanto'],
   [/rococó|siglo XVIII|vedutismo/i, 'rocalla'],
-  [/neoclasicismo/i, 'laurel'],
+  // Los grandes cuadros de historia de las exposiciones: laurel, como en los premios.
+  [/neoclasicismo|pintura de historia/i, 'laurel'],
   [/romanticismo/i, 'palmetas'],
   [/realismo|siglo XIX|aire libre|prerrafael/i, 'estrias'],
 ];
