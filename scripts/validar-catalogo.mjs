@@ -110,6 +110,8 @@ Archivo generado por \`npm run validar\`. Todo es de dominio público o tiene un
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
+Los marcos son un adorno de la app, no los originales de los cuadros. Unos se calculan con scripts/marcos.py y otros se han hecho con inteligencia artificial.
+
 ${fotos
   .map((id) => imagenes.get(id))
   .map(

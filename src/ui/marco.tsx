@@ -6,8 +6,9 @@ import type { ModeloMarco } from '@/data/tipos';
 
 import { useIdentificador } from './identificador';
 import { MarcoModerno } from './marco-moderno';
-import { moldura } from './molduras';
+import { moldura, pintado } from './molduras';
 import { color } from './tema';
+import { Textura } from './textura';
 
 interface Props {
   /** Medidas de la obra, sin contar el marco. */
@@ -21,7 +22,25 @@ interface Props {
 /** Marco tallado alrededor de la obra. Nunca la tapa ni la modifica. */
 export function Marco({ ancho, alto, grosor, modelo = 'gallones', children }: Props) {
   if (modelo === 'moderno') return <MarcoModerno {...{ ancho, alto, grosor, children }} />;
-  const talla = moldura(modelo, grosor);
+  const pintura = pintado(modelo, ancho, alto, grosor);
+  if (pintura) {
+    const { borde, mete, adornos } = pintura;
+    return (
+      <View style={{ width: ancho + grosor * 2, height: alto + grosor * 2 }}>
+        {/* La sombra sale de la moldura, no de las tallas que asoman por las esquinas. */}
+        <View style={[estilos.marco, estilos.fondo, { position: 'absolute', left: mete, right: mete, top: mete, bottom: mete }]} />
+        <View style={[borde, { width: ancho + grosor * 2, height: alto + grosor * 2 }]}>
+          <View style={{ width: ancho, height: alto }}>{children}</View>
+          {adornos.map(({ dibujo, estilo }, i) => (
+            <View key={i} style={[estilo, estilos.adorno]}>
+              <Textura fuente={dibujo} />
+            </View>
+          ))}
+        </View>
+      </View>
+    );
+  }
+  const talla = moldura(modelo as Parameters<typeof moldura>[0], grosor);
   if (!talla) return <MarcoDibujado {...{ ancho, alto, grosor, children }} />;
   return (
     <View style={[estilos.marco, estilos.fondo, talla, { width: ancho + grosor * 2, height: alto + grosor * 2 }]}>
@@ -125,6 +144,7 @@ function MarcoDibujado({ ancho, alto, grosor: g, children }: Props) {
 }
 
 const estilos = StyleSheet.create({
+  adorno: { pointerEvents: 'none' },
   fondo: { backgroundColor: '#0c0805' },
   marco: { boxShadow: '0px 18px 26px rgba(3, 8, 16, 0.62), 0px 3px 6px rgba(3, 8, 16, 0.5)' },
 });

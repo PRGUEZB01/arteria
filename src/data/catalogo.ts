@@ -123,7 +123,7 @@ export const piezaDeObra = (o: ObraCompleta): Pieza => ({
   deSala: DE_SALA[o.derechos.id],
   mediana: MEDIANAS[o.derechos.id],
   proporcion: o.derechos.ancho / o.derechos.alto,
-  marco: o.categoria === 'esculturas' ? 'moderno' : marcoDe(o.artista.id, fichaDe(o.id)?.movimiento),
+  marco: o.categoria === 'esculturas' ? 'moderno' : marcoDe(o.artista.id, fichaDe(o.id)?.movimiento, o.id),
   ovalo: o.ovalo,
   arco: o.arco,
 });

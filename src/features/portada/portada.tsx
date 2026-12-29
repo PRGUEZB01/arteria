@@ -8,6 +8,7 @@ import type { Pieza } from '@/data/tipos';
 import type { HuecoSala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Cuadro } from '@/ui/cuadro';
+import { OJOS } from '@/ui/geometria';
 import { IconoBajar } from '@/ui/iconos';
 import { Marco } from '@/ui/marco';
 import { useOrdenador } from '@/ui/ordenador';
@@ -98,7 +99,7 @@ export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala)
   const bajado = useRef(0);
   const tapado = useRef(false);
   const [alFinal, setAlFinal] = useState(false);
-  /** Por dónde va la pared cuando se para. Las puertas giran alrededor del centro de lo que se ve, no del de toda la pared. */
+  /** Por dónde va la pared cuando se para. Las puertas giran con la pared, a la altura de los ojos, y no desde el centro de toda la lista. */
   const [parada, setParada] = useState(0);
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(espera.current), []);
@@ -141,7 +142,7 @@ export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala)
               <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho }} />
             ))}
           </View>,
-          { ...estilos.pared, minHeight: visto, paddingTop: arriba, paddingBottom: abajo, transformOrigin: `50% ${Math.round(parada + visto / 2)}px` },
+          { ...estilos.pared, minHeight: visto, paddingTop: arriba, paddingBottom: abajo, transformOrigin: `50% ${Math.round(parada + altoPared * OJOS)}px` },
         )}
       </ScrollView>
       {sobra > 8 && !alFinal && (

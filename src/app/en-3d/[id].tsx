@@ -7,10 +7,11 @@ import { obraPorId } from '@/data/catalogo';
 import { EsculturaGirable } from '@/features/escultura/girable';
 import { type Bulto, bultoDe, modeloDe } from '@/features/escultura/modelos';
 import { Rodeable } from '@/features/escultura/rodeable';
-import { Columnas, ParedFondo, Polvo, Tarima } from '@/features/sala/ambiente';
+import { Columnas, Muros, Polvo } from '@/features/sala/ambiente';
 import { alturas, colocarEnPeana } from '@/features/sala/medidas';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Foco } from '@/ui/foco';
+import { geometriaDe } from '@/ui/geometria';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior } from '@/ui/iconos';
 import { color, letra } from '@/ui/tema';
@@ -28,14 +29,11 @@ interface EscenaProps {
 function EnSala({ bulto, titulo, detalle, vista, alto, margenArriba }: EscenaProps) {
   const x = useSharedValue(0);
   const { techo, altoSuelo, altoSala, altoPared } = alturas(alto, margenArriba);
+  const g = geometriaDe({ vista, alto, techo, altoPared, paradas: 1 });
   const { foto, pedestal, arriba } = colocarEnPeana(bulto, { ancho: vista, alto: altoSala, altoPared });
   return (
     <>
-      <View style={estilos.fondo}>
-        <Tarima techo x={x} ancho={vista} alto={techo} largoSala={0} />
-        <ParedFondo x={x} ancho={vista} alto={altoPared} largoSala={0} />
-        <Tarima x={x} ancho={vista} alto={altoSuelo} largoSala={0} />
-      </View>
+      <Muros x={x} g={g} />
       <View style={{ position: 'absolute', left: 0, right: 0, top: techo, height: altoSala }}>
         <View style={estilos.fondo}>
           <Foco x={vista / 2} alto={altoSala} centroY={arriba + foto.alto / 2} anchoObra={foto.ancho} altoObra={foto.alto} sueloY={altoPared} />
@@ -43,9 +41,7 @@ function EnSala({ bulto, titulo, detalle, vista, alto, margenArriba }: EscenaPro
         <Rodeable bulto={bulto} arriba={arriba} escultura={foto} pedestal={pedestal} titulo={titulo} detalle={detalle} conCartela={pedestal.ancho >= 230} />
       </View>
       <Polvo ancho={vista} alto={alto} />
-      <View style={estilos.fondo}>
-        <Columnas x={x} vista={vista} arriba={techo - 10} alto={altoSala + 10 - altoSuelo * 0.34} paradas={1} />
-      </View>
+      <Columnas x={x} g={g} arriba={techo - 10} alto={altoSala + 10 - altoSuelo * 0.34} />
     </>
   );
 }

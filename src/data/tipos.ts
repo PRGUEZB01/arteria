@@ -126,6 +126,16 @@ export type ModeloMarco =
   | 'liso'
   | 'gallones'
   | 'estrias'
+  | 'negro'
+  | 'filetes'
+  | 'nogal'
+  | 'retablo'
+  | 'estofado'
+  | 'recortes'
+  | 'traceria'
+  | 'marmol'
+  | 'arabesco'
+  | 'grutesco'
   | 'moderno';
 
 /** Lo mínimo para enseñar una imagen con su marco: sirve para obras y para retratos de artistas. */

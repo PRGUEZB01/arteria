@@ -1,4 +1,4 @@
-"""Textura de nogal barnizado que se repite sin juntas, para las columnas y el altavoz en 3D.
+"""Textura de nogal barnizado que se repite sin juntas, para el altavoz.
 
 Uso: python3 scripts/nogal.py   (necesita Pillow y numpy)
 Es un dibujo calculado, no una foto: vetas, poros y manchas a partir de ruido.
@@ -30,6 +30,6 @@ tono = 0.48 + (veta**1.6 - 0.4) * 0.17 + (fina - 0.5) * 0.10 + ruido(3, 2) * 0.0
 tono = np.clip(tono, 0, 1)[..., None]
 oscuro, medio, claro = (np.array(c, float) for c in ((40, 22, 12), (96, 60, 35), (150, 102, 63)))
 c = np.where(tono < 0.5, oscuro + (medio - oscuro) * tono * 2, medio + (claro - medio) * (tono - 0.5) * 2)
-raiz = Path(__file__).resolve().parent.parent
-Image.fromarray(c.clip(0, 255).astype('uint8')).save(raiz / 'assets/ambiente/nogal.webp', quality=82, method=6)
-print((raiz / 'assets/ambiente/nogal.webp').stat().st_size // 1024, 'KB')
+aqui = Path(__file__).resolve().parent
+Image.fromarray(c.clip(0, 255).astype('uint8')).save(aqui / 'nogal.webp', quality=82, method=6)
+print((aqui / 'nogal.webp').stat().st_size // 1024, 'KB')

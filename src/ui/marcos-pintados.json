@@ -1,0 +1,102 @@
+{
+  "negro": {
+    "esquina": [
+      189,
+      188
+    ],
+    "vuelo": 0,
+    "mete": 0.0
+  },
+  "filetes": {
+    "esquina": [
+      206,
+      201
+    ],
+    "vuelo": 0,
+    "mete": 0.0
+  },
+  "nogal": {
+    "esquina": [
+      206,
+      243
+    ],
+    "vuelo": 6,
+    "mete": 0,
+    "centro_h": [
+      306,
+      126
+    ],
+    "centro_b": [
+      306,
+      126
+    ],
+    "centro_v": [
+      188,
+      126
+    ]
+  },
+  "retablo": {
+    "esquina": [
+      247,
+      253
+    ],
+    "vuelo": 14,
+    "mete": 0.16,
+    "centro_h": [
+      222,
+      134
+    ],
+    "centro_v": [
+      276,
+      134
+    ]
+  },
+  "estofado": {
+    "esquina": [
+      195,
+      154
+    ],
+    "vuelo": 1,
+    "mete": 0.0
+  },
+  "recortes": {
+    "esquina": [
+      231,
+      231
+    ],
+    "vuelo": 13,
+    "mete": 0.1
+  },
+  "traceria": {
+    "esquina": [
+      167,
+      167
+    ],
+    "vuelo": 6,
+    "mete": 0.05
+  },
+  "marmol": {
+    "esquina": [
+      205,
+      186
+    ],
+    "vuelo": 1,
+    "mete": 0.0
+  },
+  "arabesco": {
+    "esquina": [
+      223,
+      240
+    ],
+    "vuelo": 1,
+    "mete": 0.0
+  },
+  "grutesco": {
+    "esquina": [
+      218,
+      149
+    ],
+    "vuelo": 2,
+    "mete": 0.13
+  }
+}

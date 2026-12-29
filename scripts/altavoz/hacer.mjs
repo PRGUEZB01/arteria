@@ -1,4 +1,4 @@
-// Dibuja el altavoz de las salas a partir de su modelo en 3D (`src/features/sala3d/piezas.ts`), visto en 21 posturas.
+// Dibuja el altavoz de las salas a partir de su modelo en 3D (`piezas.ts`), visto en 21 posturas.
 // Uso: node scripts/altavoz/hacer.mjs   (necesita esbuild, playwright y, para guardar en webp, python3 con Pillow)
 import { execFileSync, execSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const raiz = fileURLToPath(new URL('../../', import.meta.url));
 const carpeta = mkdtempSync(join(tmpdir(), 'altavoz-'));
 execSync(`npx --no-install esbuild scripts/altavoz/dibujo.ts --bundle --outfile=${carpeta}/dibujo.js --log-level=error`, { cwd: raiz, stdio: 'inherit' });
-copyFileSync(`${raiz}assets/ambiente/nogal.webp`, `${carpeta}/nogal.webp`);
+copyFileSync(`${raiz}scripts/altavoz/nogal.webp`, `${carpeta}/nogal.webp`);
 writeFileSync(`${carpeta}/index.html`, '<!doctype html><script src="dibujo.js"></script>');
 const servidor = createServer((p, r) => {
   try {

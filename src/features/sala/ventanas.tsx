@@ -1,10 +1,9 @@
 import { Image, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
-import Animated, { type SharedValue } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { caer, LLUVIA, useAmbiental } from '@/ui/ambiental';
 import { useIdentificador } from '@/ui/identificador';
-import { Capa } from '@/ui/recorrido';
 import { color } from '@/ui/tema';
 
 import type { Colocacion } from './medidas';
@@ -367,47 +366,17 @@ function DeFrente({ m, altoPared, altoSala, derecha }: { m: MedidasVentana; alto
   );
 }
 
-interface Props {
-  x: SharedValue<number>;
-  m: MedidasVentana;
-  vista: number;
-  altoPared: number;
-  altoSala: number;
-  arriba: number;
-  paradas: number;
-}
+/** Las dos ventanas de una pared, a los lados de la obra. Van colgadas en ella y giran con ella. */
+export const VentanasDeFrente = ({ m, altoPared, altoSala }: { m: MedidasVentana; altoPared: number; altoSala: number }) =>
+  [false, true].map((derecha) => <DeFrente key={String(derecha)} m={m} altoPared={altoPared} altoSala={altoSala} derecha={derecha} />);
 
-/**
- * Las ventanas de la sala, una a cada lado de cada obra. Son todas iguales, así que con las de dos paradas basta para
- * toda la sala: al pasar de obra vuelven a su sitio, como las columnas.
- */
-export function Ventanas({ x, m, vista, altoPared, altoSala, arriba, paradas }: Props) {
-  return (
-    <Capa
-      x={x}
-      mueve="columnas"
-      segun="sala"
-      veces={paradas - 1}
-      calcular={(v) => {
-        'worklet';
-        return { transform: [{ translateX: -(v % vista) }] };
-      }}
-      style={{ position: 'absolute', left: 0, top: arriba, width: vista, height: altoSala, pointerEvents: 'none' }}
-    >
-      {[0, 1].map((k) => (
-        <View key={k} style={{ position: 'absolute', left: k * vista, top: 0, width: vista, height: altoSala }}>
-          {[false, true].map((derecha) =>
-            m.pared ? (
-              <ParedLateral key={String(derecha)} m={m} altoPared={altoPared} derecha={derecha} />
-            ) : (
-              <DeFrente key={String(derecha)} m={m} altoPared={altoPared} altoSala={altoSala} derecha={derecha} />
-            ),
-          )}
-        </View>
-      ))}
-    </Capa>
-  );
-}
+/** Lo que separa dos obras cuando las ventanas van en ángulo: la pared derecha de una y la izquierda de la otra. */
+export const MuroDeVentanas = ({ m, altoPared, arriba }: { m: MedidasVentana; altoPared: number; arriba: number }) =>
+  [true, false].map((derecha) => (
+    <View key={String(derecha)} style={{ position: 'absolute', left: derecha ? -m.lado : 0, top: arriba, width: m.lado, height: altoPared }}>
+      <ParedLateral m={m} altoPared={altoPared} derecha={derecha} />
+    </View>
+  ));
 
 const estilos = StyleSheet.create({
   arriba: { position: 'absolute', left: 0, top: 0 },

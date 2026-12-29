@@ -1,12 +1,11 @@
 /** Herramientas para pintar la luz de una obra en su sala (ver `luz-propia.web.tsx`). */
+import { geometriaDe } from '@/ui/geometria';
+
 /** Lo que el dibujo sobra por cada lado de la pantalla, para que al pasar de obra una luz se funda con la siguiente. */
 export const VUELO = 0.16;
 /** Lo que miden la cornisa y el rodapié (`ambiente.tsx`): la luz pintada en la pared se queda entre los dos. */
 export const CORNISA = 26;
 export const RODAPIE = 28;
-/** La misma cámara con la que se ve el parqué (`Tarima` en `ambiente.tsx`). */
-const CAMARA = 420;
-const [COSENO, SENO] = [Math.cos((64 * Math.PI) / 180), Math.sin((64 * Math.PI) / 180)];
 
 export interface Pincel {
   c: CanvasRenderingContext2D;
@@ -125,10 +124,11 @@ export function superficies(c: CanvasRenderingContext2D, W: number, H: number, P
     c.drawImage(hecho, 0, 0);
     c.restore();
   };
-  const alto = H - P;
+  // Los mismos ojos con los que se ve el parqué (`Muros`, en `ambiente.tsx`).
+  const { lejos, arriba: ojos, abajo: alSuelo } = geometriaDe({ vista: W, alto: H, techo: 0, altoPared: P, paradas: 1, ordenador: W >= 900 });
   const punto: Suelo['punto'] = (u, v) => {
-    const k = CAMARA / (CAMARA - v * SENO);
-    return [W / 2 + u * k, P + v * COSENO * k, k];
+    const k = lejos / (lejos - v);
+    return [W / 2 + u * k, ojos + alSuelo * k, k];
   };
   return {
     pared: (pinta, suave = 2) => aparte(pinta, suave, CORNISA, P - RODAPIE),
@@ -137,11 +137,11 @@ export function superficies(c: CanvasRenderingContext2D, W: number, H: number, P
         (q) =>
           pinta({
             c: q,
-            fondo: (CAMARA * alto) / (CAMARA * COSENO + alto * SENO),
+            fondo: lejos * (1 - alSuelo / (H - ojos)),
             punto,
             mancha: (u, v, r, color, a) => {
               const [x, y, k] = punto(u, v);
-              const [rx, ry] = [r * k, r * COSENO * k * k];
+              const [rx, ry] = [r * k, (r * alSuelo * k * k) / lejos];
               q.save();
               q.translate(x, y);
               q.scale(1, ry / rx);

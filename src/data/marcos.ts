@@ -4,6 +4,40 @@ import type { ModeloMarco } from './tipos';
  * Qué marco lleva cada obra. Se elige por el gusto de su época, no porque sea el que tiene en el museo:
  * es un adorno de la sala, y la app no dice en ningún sitio que sea el original.
  */
+/**
+ * Las salas con más marcos entre los que elegir se cuelgan cuadro a cuadro, para que nunca haya dos iguales seguidos (decisión
+ * de Pablo, 30-12-2026). El número es el de la obra.
+ */
+const POR_OBRA: Record<string, ModeloMarco> = Object.fromEntries(
+  (
+    [
+      // Siglo de Oro
+      ['retablo', '155 162 048 206 047 016'],
+      ['estofado', '084 160 049'],
+      ['nogal', '156 087 089 091 046'],
+      ['negro', '083 158 088 090 092 051 017'],
+      ['filetes', '085 159 161 057 053'],
+      ['recortes', '157 058 164'],
+      // Primitivos flamencos
+      ['traceria', '165 063 166 068'],
+      ['marmol', '061 064 069'],
+      ['negro', '067'],
+      ['filetes', '070'],
+      ['flamenco', '168'],
+      // Renacimiento y Manierismo
+      ['arabesco', '071 073 171 173 175 060 203'],
+      ['grutesco', '072 074 172 078 059'],
+      ['filetes', '075'],
+      ['estofado', '080'],
+      ['recortes', '081 025'],
+      // Barroco europeo
+      ['retablo', '093 097'],
+      ['filetes', '177 098 179 028'],
+      ['negro', '101 030 205'],
+      ['recortes', '055'],
+    ] as [ModeloMarco, string][]
+  ).flatMap(([modelo, obras]) => obras.split(' ').map((n) => [`obra-${n}`, modelo])),
+);
 const POR_ARTISTA: Record<string, ModeloMarco> = {
   // Flandes, Holanda y el Siglo de Oro más sobrio: madera oscura con filo dorado.
   rembrandt: 'flamenco',
@@ -63,5 +97,5 @@ const POR_EPOCA: [RegExp, ModeloMarco][] = [
   [/realismo|luminismo|siglo XIX|aire libre|prerrafael/i, 'estrias'],
 ];
 
-export const marcoDe = (artista: string, movimiento = ''): ModeloMarco =>
-  POR_ARTISTA[artista] ?? POR_EPOCA.find(([epoca]) => epoca.test(movimiento))?.[1] ?? 'gallones';
+export const marcoDe = (artista: string, movimiento = '', obra = ''): ModeloMarco =>
+  POR_OBRA[obra] ?? POR_ARTISTA[artista] ?? POR_EPOCA.find(([epoca]) => epoca.test(movimiento))?.[1] ?? 'gallones';

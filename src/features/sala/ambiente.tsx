@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react';
 import { PixelRatio, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue, useReducedMotion } from 'react-native-reanimated';
 
 import { MOTAS } from '@/ui/ambiental';
-import { Capa } from '@/ui/recorrido';
+import { fondoVisible, type Geometria } from '@/ui/geometria';
+import { Capa, POR_CSS } from '@/ui/recorrido';
 import { Repetida } from '@/ui/repetida';
 import { Textura } from '@/ui/textura';
 import { color } from '@/ui/tema';
@@ -12,80 +14,112 @@ import { Vela } from './vela';
 type Valor = SharedValue<number>;
 
 const LOSA = 160;
-const TARIMA = 720;
 const CORNISA = 26;
 const RODAPIE = 28;
+/** Lo que mide en el suelo y en el techo cada dibujo que se repite. En una pantalla ancha, un tercio más. */
+const PARQUE = [540, 192];
+const CASETONES = [540, 108];
 /** Cada columna en su propia capa, del tamaño justo: juntas formaban una tan grande como la pantalla. */
 const SUELTA = Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : null;
 
-interface Plano {
+interface MurosProps {
   x: Valor;
-  ancho: number;
-  alto: number;
-  /** Lo que se recorre de punta a punta de la sala. */
-  largoSala: number;
+  g: Geometria;
+  /** Lo que va colgado en cada pared, como las ventanas. */
+  colgado?: ReactNode;
 }
 
-/** Pared del fondo, con su cornisa y su rodapié. Se mueve más despacio que las obras. */
-export function ParedFondo({ x, ancho, alto, largoSala }: Plano) {
-  return (
-    <View style={{ width: ancho, height: alto, overflow: 'hidden', backgroundColor: color.pared }}>
+/**
+ * Las paredes de la sala, cada una con su trozo de suelo y de techo. Son dos juegos que se turnan: el de la obra que se mira y
+ * el de la siguiente. Todo gira alrededor de quien mira (ver `recorrido.tsx`).
+ */
+export function Muros({ x, g, colgado }: MurosProps) {
+  const { vista, alto, techo, altoPared, paso, lejos, horizonte, paradas } = g;
+  const izquierda = (vista - paso) / 2;
+  const k = vista >= 900 ? 4 / 3 : 1;
+  const fondoSuelo = fondoVisible(g, g.abajo, alto - horizonte);
+  const fondoTecho = fondoVisible(g, g.arriba, horizonte);
+  /** Cada trozo es un gajo: acaba en las rayas que van de quien mira a las dos esquinas. */
+  const gajo = (fondo: number, haciaArriba: boolean) => {
+    const q = (fondo / lejos) * 50 - 0.12;
+    const [pared, cerca] = haciaArriba ? ['100%', '0%'] : ['0%', '100%'];
+    return POR_CSS ? ({ clipPath: `polygon(0% ${pared},100% ${pared},${100 - q}% ${cerca},${q}% ${cerca})` } as ViewStyle) : null;
+  };
+  const juegos = paradas > 1 ? [0, 1] : [0];
+  const capa = (n: number, mueve: 'pared' | 'suelo' | 'techo', style: ViewStyle, contenido: ReactNode) => {
+    const [abajo, arriba] = [g.abajo, g.arriba];
+    return (
       <Capa
+        key={`${mueve}${n}`}
         x={x}
-        mueve="pared"
+        mueve={`${mueve}${n ? 'Impar' : 'Par'}`}
         segun="sala"
-        veces={(largoSala * 0.45) / LOSA}
+        veces={(paradas - 1) / 2}
+        // Sin animaciones ligadas al deslizamiento, la pared pasa de lado, sin girar.
         calcular={(v) => {
           'worklet';
-          return { transform: [{ translateX: -((v * 0.45) % LOSA) }] };
+          const s = v / vista;
+          const corre = (2 * Math.round((s - n) / 2) + n - s) * paso;
+          if (mueve === 'pared') return { transform: [{ translateX: corre }] };
+          return {
+            transform: [{ perspective: lejos }, { translateX: corre }, { translateY: mueve === 'suelo' ? abajo : -arriba }, { rotateX: mueve === 'suelo' ? '90deg' : '-90deg' }],
+          };
         }}
-        style={{ width: ancho + LOSA, height: alto }}
+        style={[{ position: 'absolute', left: izquierda, width: paso }, style]}
       >
-        <Repetida fuente={require('@/assets/ambiente/pared.webp')} ancho={LOSA} alto={240} style={StyleSheet.absoluteFill} />
-        <View style={[estilos.sombraCornisa, { top: CORNISA }]}>
-          <Textura fuente={require('@/assets/ambiente/sombra-cornisa.png')} />
-        </View>
-        <Repetida fuente={require('@/assets/ambiente/cornisa.webp')} ancho={LOSA} alto={CORNISA} style={[estilos.moldura, { top: 0, height: CORNISA }]} />
-        <Repetida fuente={require('@/assets/ambiente/rodapie.webp')} ancho={LOSA} alto={RODAPIE} style={[estilos.moldura, { bottom: 0, height: RODAPIE }]} />
+        {contenido}
       </Capa>
-      <View style={[estilos.sombra, { top: CORNISA, bottom: RODAPIE }]}>
-        <Textura fuente={require('@/assets/ambiente/sombra-pared.png')} />
-      </View>
-    </View>
-  );
-}
-
-/** Parqué o techo de casetones en perspectiva real: un plano tumbado que se desliza con la sala. */
-export function Tarima({ x, ancho, alto, largoSala, techo }: Plano & { techo?: boolean }) {
-  // Solo se dibuja la parte del plano que llega a verse. Con uno mayor, el móvil se quedaba sin memoria.
-  const largo = ancho + TARIMA + 40;
-  const fondo = Math.ceil((420 * alto) / (420 * 0.438 + alto * 0.899)) + 12;
-  const grados = techo ? '-64deg' : '64deg';
+    );
+  };
   return (
-    <View style={{ width: ancho, height: alto, overflow: 'hidden', backgroundColor: '#1c0f07' }}>
-      <Capa
-        x={x}
-        mueve={techo ? 'techo' : 'suelo'}
-        segun="sala"
-        veces={(largoSala * 0.9) / TARIMA}
-        calcular={(v) => {
-          'worklet';
-          return { transform: [{ perspective: 420 }, { rotateX: grados }, { translateX: TARIMA / 2 - ((v * 0.9) % TARIMA) }] };
-        }}
-        style={[
-          { position: 'absolute', left: (ancho - largo) / 2, width: largo, height: fondo, transformOrigin: techo ? 'bottom' : 'top' },
-          techo ? { bottom: 0 } : { top: 0 },
-        ]}
-      >
-        {techo ? (
-          <Repetida fuente={require('@/assets/ambiente/techo.webp')} ancho={TARIMA} alto={144} style={[StyleSheet.absoluteFill, estilos.desdeAbajo]} />
-        ) : (
-          <Repetida fuente={require('@/assets/ambiente/suelo.webp')} ancho={TARIMA} alto={256} style={StyleSheet.absoluteFill} />
-        )}
-      </Capa>
-      <View style={estilos.sombra}>
-        <Textura fuente={techo ? require('@/assets/ambiente/sombra-techo.png') : require('@/assets/ambiente/sombra-suelo.png')} />
-      </View>
+    <View style={estilos.fondo}>
+      {juegos.map((n) =>
+        capa(
+          n,
+          'suelo',
+          { top: horizonte, height: fondoSuelo, transformOrigin: 'top' },
+          <View style={[estilos.plano, gajo(fondoSuelo, false)]}>
+            <Repetida fuente={require('@/assets/ambiente/suelo.webp')} ancho={PARQUE[0] * k} alto={PARQUE[1] * k} style={StyleSheet.absoluteFill} />
+            <View style={estilos.sombra}>
+              <Textura fuente={require('@/assets/ambiente/sombra-suelo.png')} />
+            </View>
+          </View>,
+        ),
+      )}
+      {juegos.map((n) =>
+        capa(
+          n,
+          'techo',
+          { top: horizonte - fondoTecho, height: fondoTecho, transformOrigin: 'bottom' },
+          <View style={[estilos.plano, gajo(fondoTecho, true)]}>
+            <Repetida fuente={require('@/assets/ambiente/techo.webp')} ancho={CASETONES[0] * k} alto={CASETONES[1] * k} style={[StyleSheet.absoluteFill, estilos.desdeAbajo]} />
+            <View style={estilos.sombra}>
+              <Textura fuente={require('@/assets/ambiente/sombra-techo.png')} />
+            </View>
+          </View>,
+        ),
+      )}
+      {juegos.map((n) =>
+        capa(
+          n,
+          'pared',
+          { top: techo, height: altoPared, transformOrigin: `50% ${g.arriba}px` },
+          <>
+            <View style={[estilos.plano, { backgroundColor: color.pared }]}>
+              <Repetida fuente={require('@/assets/ambiente/pared.webp')} ancho={LOSA} alto={240} style={StyleSheet.absoluteFill} />
+              <View style={[estilos.sombraCornisa, { top: CORNISA }]}>
+                <Textura fuente={require('@/assets/ambiente/sombra-cornisa.png')} />
+              </View>
+              <Repetida fuente={require('@/assets/ambiente/cornisa.webp')} ancho={LOSA} alto={CORNISA} style={[estilos.moldura, { top: 0, height: CORNISA }]} />
+              <Repetida fuente={require('@/assets/ambiente/rodapie.webp')} ancho={LOSA} alto={RODAPIE} style={[estilos.moldura, { bottom: 0, height: RODAPIE }]} />
+              <View style={[estilos.sombra, { top: CORNISA, bottom: RODAPIE }]}>
+                <Textura fuente={require('@/assets/ambiente/sombra-pared.png')} />
+              </View>
+            </View>
+            {colgado && <View style={{ position: 'absolute', left: -izquierda, width: vista, top: 0, height: altoPared }}>{colgado}</View>}
+          </>,
+        ),
+      )}
     </View>
   );
 }
@@ -140,37 +174,52 @@ function Columna({ izquierda, h: alto, n, velas }: { izquierda: number; h: numbe
 /** «Ninguna» si ninguna obra de la sala las lleva: entonces ni se dibujan. */
 export type Velas = 'encendidas' | 'apagadas' | 'ninguna';
 
-interface ColumnasProps {
-  velas?: Velas;
+interface EsquinasProps {
   x: Valor;
-  vista: number;
-  arriba: number;
-  alto: number;
-  paradas: number;
-  ordenador?: boolean;
+  g: Geometria;
+  /** Lo que hay en cada esquina, con su centro en el cero. `n` es cuál de las tres. */
+  children: (n: number) => ReactNode;
 }
 
-/** Columnas en primer plano, una entre cada dos obras. Pasan por delante, un poco más deprisa. */
-export function Columnas({ velas = 'encendidas', x, vista, arriba, alto, paradas, ordenador }: ColumnasProps) {
-  // Tres columnas bastan para toda la sala: al salir una por la izquierda, vuelve a entrar por la derecha.
-  // En reposo asoma media por cada borde. En una pantalla ancha y baja no caben junto a la cartela, salvo en el ordenador.
-  const paso = ordenador ? vista + 44 : vista * 1.13;
+/**
+ * Lo que hay entre pared y pared: una columna o, en Retratos, el muro de las ventanas. Con tres basta para toda la sala: la que
+ * se va, la que cruza y la que llega. Al acabar cada paso, cada una ocupa el sitio de la anterior.
+ */
+export function Esquinas({ x, g, children }: EsquinasProps) {
+  const { vista, paso, horizonte, paradas } = g;
   return (
-    <Capa
-      x={x}
-      mueve="columnas"
-      segun="sala"
-      veces={paradas - 1}
-      calcular={(v) => {
-        'worklet';
-        return { transform: [{ translateX: -(((v * paso) / vista) % paso) }] };
-      }}
-      style={{ position: 'absolute', left: 0, top: arriba, width: paso, height: alto }}
-    >
-      {[-0.5, 0.5, 1.5].map((k, n) => (
-        <Columna key={k} izquierda={vista / 2 + k * paso} h={alto} n={n} velas={velas} />
+    <View style={estilos.fondo}>
+      {(['esquinaSale', 'esquinaCruza', 'esquinaLlega'] as const).map((mueve, n) => (
+        <Capa
+          key={mueve}
+          x={x}
+          mueve={mueve}
+          segun="sala"
+          veces={paradas - 1}
+          calcular={(v) => {
+            'worklet';
+            const s = v / vista;
+            return { transform: [{ translateX: (n - 0.5 - (s - Math.floor(s))) * paso }] };
+          }}
+          style={{ position: 'absolute', left: vista / 2, top: 0, width: 0, height: g.alto, transformOrigin: `0px ${horizonte}px` }}
+        >
+          {children(n)}
+        </Capa>
       ))}
-    </Capa>
+    </View>
+  );
+}
+
+/** Columnas de las esquinas, con sus velas. */
+export function Columnas({ velas = 'encendidas', x, g, arriba, alto }: { velas?: Velas; x: Valor; g: Geometria; arriba: number; alto: number }) {
+  return (
+    <Esquinas x={x} g={g}>
+      {(n) => (
+        <View style={{ position: 'absolute', left: 0, top: arriba }}>
+          <Columna izquierda={0} h={alto} n={n} velas={velas} />
+        </View>
+      )}
+    </Esquinas>
   );
 }
 
@@ -205,6 +254,8 @@ export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
 }
 
 const estilos = StyleSheet.create({
+  fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
+  plano: { ...StyleSheet.absoluteFill, overflow: 'hidden', backgroundColor: '#1c0f07' },
   moldura: { position: 'absolute', left: 0, right: 0 },
   sombraCornisa: { position: 'absolute', left: 0, right: 0, height: 34 },
   /** Los casetones empiezan a contarse desde la pared. */

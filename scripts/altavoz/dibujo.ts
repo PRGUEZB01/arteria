@@ -17,7 +17,7 @@ import {
   WebGLRenderer,
 } from 'three';
 
-import { ALTAVOZ, altavoz, materiales, reflejos, sombraDeSuelo } from '../../src/features/sala3d/piezas';
+import { ALTAVOZ, altavoz, materiales, reflejos, sombraDeSuelo } from './piezas';
 
 /** Grados que se ve girado en cada dibujo: entrando por la derecha, en su sitio (el del medio) y saliendo por la izquierda. */
 const GIROS = Array.from({ length: 21 }, (_, i) => (i <= 10 ? 17 - 4.1 * i : -24 - 2.1 * (i - 10)));

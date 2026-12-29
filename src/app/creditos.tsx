@@ -87,6 +87,9 @@ export default function Creditos() {
             Las fotos se ven enteras, a menor tamaño que las originales. En 3D, las esculturas se muestran sin el fondo de la foto, y esos
             recortes tienen la misma licencia que ella. En la música, salvo en El Archiduque, se ha igualado el volumen.
           </Text>
+          <Text style={personalEstilos.nota}>
+            Los marcos son un adorno, no los originales de los cuadros. Algunos se han hecho con inteligencia artificial.
+          </Text>
         </View>
       )}
     </Pagina>

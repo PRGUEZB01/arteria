@@ -41,15 +41,13 @@ interface Props extends Hueco {
   indice: number;
   vista: number;
   activa: boolean;
-  /** El altavoz ya se ve en 3D: aquí solo queda la zona que se toca y lo que se enciende con la música. */
-  soloToque: boolean;
 }
 
 /**
  * Altavoz de suelo. Al tocarlo se elige la música. Son dibujos del mismo modelo en 3D visto en veintiuna posturas
  * (`scripts/altavoz`): al pasar de obra se va girando, como si se pasara por delante. Cuando suena, los conos laten.
  */
-export function Altavoz({ x, indice, vista, activa, soloToque, ...hueco }: Props) {
+export function Altavoz({ x, indice, vista, activa, ...hueco }: Props) {
   const router = useRouter();
   const suena = useMusica((m) => m.suena) && activa;
   const cono = useAmbiental('cono');
@@ -70,24 +68,22 @@ export function Altavoz({ x, indice, vista, activa, soloToque, ...hueco }: Props
       disabled={!activa}
       onPress={() => router.push('/musica')}
       hitSlop={6}
-      style={({ pressed }) => [estilos.altavoz, { left: sitio.izquierda, bottom: sitio.abajo, width: sitio.ancho, height: sitio.alto }, pressed && !soloToque && { opacity: 0.85 }]}>
-      {!soloToque && (
-        <View style={[estilos.dibujo, caja]}>
-          <Capa
-            x={x}
-            mueve="altavoz"
-            segun="parada"
-            calcular={(v) => {
-              'worklet';
-              const i = Math.min(n - 1, Math.max(0, Math.round((v / vista - indice + 1) * ((n - 1) / 2))));
-              return { transform: [{ translateX: -w * i }] };
-            }}
-            style={{ width: w * n, height: h }}>
-            <Textura fuente={require('@/assets/ambiente/altavoz.webp')} />
-          </Capa>
-        </View>
-      )}
-      {suena && !soloToque && (
+      style={({ pressed }) => [estilos.altavoz, { left: sitio.izquierda, bottom: sitio.abajo, width: sitio.ancho, height: sitio.alto }, pressed && { opacity: 0.85 }]}>
+      <View style={[estilos.dibujo, caja]}>
+        <Capa
+          x={x}
+          mueve="altavoz"
+          segun="parada"
+          calcular={(v) => {
+            'worklet';
+            const i = Math.min(n - 1, Math.max(0, Math.round((v / vista - indice + 1) * ((n - 1) / 2))));
+            return { transform: [{ translateX: -w * i }] };
+          }}
+          style={{ width: w * n, height: h }}>
+          <Textura fuente={require('@/assets/ambiente/altavoz.webp')} />
+        </Capa>
+      </View>
+      {suena && (
         <Animated.View style={[estilos.dibujo, caja, cono]}>
           <Textura fuente={require('@/assets/ambiente/altavoz-golpe.webp')} />
         </Animated.View>

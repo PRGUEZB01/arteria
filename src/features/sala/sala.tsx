@@ -8,26 +8,27 @@ import type { ObraCompleta } from '@/data/tipos';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { consultar, olvidar, recordar } from '@/features/contemplar/memoria';
 import { BotonInstalar } from '@/features/instalar/boton-instalar';
-import { Altavoz, sitioAltavoz } from '@/features/musica/altavoz';
+import { Altavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
-import { EN_3D, Mobiliario } from '@/features/sala3d/mobiliario';
 import { BotonRedondo } from '@/ui/boton-redondo';
-import { escalaLampara, Foco } from '@/ui/foco';
+import { Foco } from '@/ui/foco';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { Letrero } from '@/ui/letrero';
 import { useOrdenador } from '@/ui/ordenador';
-import { AMBITO, Capa, Recorrido } from '@/ui/recorrido';
+import { geometriaDe } from '@/ui/geometria';
+import { deslizar } from '@/ui/deslizar';
+import { ambito, Capa, Recorrido } from '@/ui/recorrido';
 import { color } from '@/ui/tema';
 import { Textura } from '@/ui/textura';
 
-import { Columnas, ParedFondo, Polvo, Tarima } from './ambiente';
+import { Columnas, Esquinas, Muros, Polvo } from './ambiente';
 import { ElegirHoja } from './elegir-hoja';
 import { conVelas, luzDe, sitioObjeto } from './luces';
 import { LuzPropia } from './luz-propia';
 import { alturas, ANCHO_TRAMO, colocar, sitioLetrero } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
-import { medirVentanas, tieneVentanas, Ventanas } from './ventanas';
+import { medirVentanas, MuroDeVentanas, tieneVentanas, VentanasDeFrente } from './ventanas';
 
 /** Obras a cada lado que se ven dibujadas. */
 const CERCA = 2;
@@ -37,6 +38,9 @@ const PARA_VENTANA = 62;
 const GUARDA = Platform.OS === 'web';
 /** Cada obra en su propia capa, para que al pasar solo haya que moverla. */
 const SUELTA = Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : null;
+
+/** La luz de la pared no pasa de la cornisa, pero sí se junta con la de la obra de al lado. */
+const HASTA_EL_TECHO = (Platform.OS === 'web' ? { overflowX: 'visible', overflowY: 'clip' } : { overflow: 'hidden' }) as ViewStyle;
 
 export interface HuecoSala {
   ancho: number;
@@ -72,15 +76,16 @@ interface PaginaProps {
   /** La que se está viendo: las demás no reciben toques, porque giradas pueden quedar por delante de ella sin que se vea. */
   activa: boolean;
   nombre?: string;
-  /** Los muebles se ven en 3D, así que aquí no se dibujan. */
-  en3D: boolean;
+  /** De esquina a esquina de cada pared, y altura de los ojos en ella (ver `geometria.ts`). */
+  paso: number;
+  ojos: number;
   /** Espacio de abajo que ocupa el propio móvil. */
   abajo: number;
   alAbrir: Abrir;
 }
 
 /** Una parada del recorrido: gira y se aleja al salir, y su foco se enciende al llegar. */
-const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, ordenador, activa, nombre, en3D, abajo, alAbrir }: PaginaProps) {
+const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, ordenador, activa, nombre, paso, ojos, abajo, alAbrir }: PaginaProps) {
   const { obra } = estancia;
   const sitio = obra && colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto, altoPared, lateral, ordenador });
   const encendida = (luz: ReactNode, style: ViewStyle, clave: string) => (
@@ -98,8 +103,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
       {luz}
     </Capa>
   );
-  // Los mismos valores que en `recorrido.tsx`. Con 0,2 la cartela de un cuadro muy ancho asomaba por el borde estando en la obra de al lado.
-  const acerca = vista > alto ? 0.16 : 0.2;
+  // En la web gira con su pared (ver `recorrido.tsx`). Lo que se calcula aquí es para donde eso no se puede: pasa de lado, con ella.
   const girar = (contenido: ReactNode, style?: ViewStyle) => (
     <Capa
       x={x}
@@ -107,17 +111,9 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
       segun="parada"
       calcular={(v) => {
         'worklet';
-        const d = v / vista - indice;
-        return {
-          transform: [
-            { perspective: Math.max(900, vista * 2.3) },
-            { translateX: d * vista * acerca },
-            { rotateY: `${d * -48}deg` },
-            { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 },
-          ],
-        };
+        return { transform: [{ translateX: (indice - v / vista) * (paso - vista) }] };
       }}
-      style={style}
+      style={[{ transformOrigin: `50% ${ojos}px` }, style]}
     >
       {contenido}
     </Capa>
@@ -133,9 +129,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
   const propio = <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared, girar })}</View>;
   return (
     <>
-      <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
-        {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} soloLuz={en3D} />}
-      </View>
+      {girar(propia ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} />, sitio ? estilos.luces : estilos.lucesSuaves)}
       {propia?.objeto && objeto && (
         <View style={[{ position: 'absolute', left: objeto.izquierda, top: objeto.arriba, width: objeto.ancho, height: objeto.alto, pointerEvents: 'none' }, SUELTA]}>
           <Textura fuente={propia.objeto.dibujo} />
@@ -161,7 +155,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
         </View>
       )}
       {/* Apoyado en el suelo de cada parada: pasa con ella, y se ve por un lado o por otro según dónde esté. */}
-      <Altavoz x={x} indice={indice} vista={vista} alto={alto} altoSuelo={alto - altoPared} abajo={abajo} ancha={vista >= 900} lateral={lateral} activa={activa} soloToque={en3D} />
+      <Altavoz x={x} indice={indice} vista={vista} alto={alto} altoSuelo={alto - altoPared} abajo={abajo} ancha={vista >= 900} lateral={lateral} activa={activa} />
     </>
   );
 });
@@ -194,28 +188,7 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
           altoPared,
         )
       : null;
-  const verVentanas = ventanas && (
-    <View style={estilos.fondo}>
-      <Ventanas x={x} m={ventanas} vista={vista} altoPared={altoPared} altoSala={altoSala} arriba={techo} paradas={estancias.length} />
-    </View>
-  );
-
-  // En la sala de prueba, columnas, focos, candelabros y altavoz son de verdad en tres dimensiones. Hasta que cargan se ven los de siempre.
-  const [en3D, setEn3D] = useState(false);
-  const deAltavoz = sitioAltavoz({ alto: altoSala, altoSuelo, abajo: margen.bottom, ancha: vista >= 900 });
-  const medidas3D = {
-    vista,
-    alto,
-    techo,
-    altoPared,
-    altoSuelo,
-    ordenador,
-    focos: obras.map((obra) => {
-      const { luz } = colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto: altoSala, altoPared, lateral, ordenador });
-      return escalaLampara(luz.centroY, luz.alto);
-    }),
-    altavoz: { x: deAltavoz.izquierda + deAltavoz.ancho / 2, pie: alto - deAltavoz.abajo, alto: deAltavoz.alto },
-  };
+  const g = geometriaDe({ vista, alto, techo, altoPared, ordenador, paradas: estancias.length, lateral: Boolean(ventanas?.pared) });
 
   const alCambiar = (i: number) => {
     setActual(i);
@@ -231,7 +204,7 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
     const t = setTimeout(() => startTransition(() => setMontadas((m) => [...m, falta])), 220);
     return () => clearTimeout(t);
   }, [actual, montadas, vista, estancias]);
-  const ir = (i: number) => lista.current?.scrollTo({ x: Math.max(0, Math.min(ultimo, i)) * vista, animated: true });
+  const ir = (i: number) => deslizar(lista.current, Math.max(0, Math.min(ultimo, i)) * vista);
 
   /** Va a una obra elegida en la lista. Si está lejos, sin recorrer las de en medio. */
   const saltar = (i: number) => {
@@ -298,32 +271,27 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
   });
 
   return (
-    <View style={[estilos.sala, AMBITO]} onLayout={medir}>
+    <View style={[estilos.sala, ambito(g)]} onLayout={medir}>
       {alto > 0 && (
         <>
-          <View style={estilos.fondo}>
-            <Tarima techo x={x} ancho={vista} alto={techo} largoSala={ultimo * vista} />
-            <ParedFondo x={x} ancho={vista} alto={altoPared} largoSala={ultimo * vista} />
-            <Tarima x={x} ancho={vista} alto={altoSuelo} largoSala={ultimo * vista} />
-          </View>
-
-          {ventanas && !ventanas.pared && verVentanas}
+          <Muros x={x} g={g} colgado={ventanas && !ventanas.pared && <VentanasDeFrente m={ventanas} altoPared={altoPared} altoSala={altoSala} />} />
           <Recorrido
             lista={lista}
             x={x}
             total={estancias.length}
             vista={vista}
-            alto={altoSala}
+            alto={alto}
             actual={indice}
             tapado={tapado}
             alCambiar={alCambiar}
-            style={{ position: 'absolute', left: 0, right: 0, top: techo, height: altoSala }}
+            // Llega hasta arriba del todo: al girar, lo que está cerca de la cornisa sube por encima de ella.
+            style={StyleSheet.absoluteFill}
           >
             {(i) => {
               const cerca = Math.abs(i - actual) <= CERCA;
               if (!cerca && !montadas.includes(i)) return null;
               return (
-                <View style={[estilos.libre, { display: cerca ? 'flex' : 'none' }]}>
+                <View style={[estilos.libre, { top: techo, display: cerca ? 'flex' : 'none' }]}>
                   <Pagina
                     estancia={estancias[i]}
                     indice={i}
@@ -335,7 +303,8 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
                     ordenador={ordenador}
                     activa={i === actual}
                     nombre={nombre}
-                    en3D={en3D}
+                    paso={g.paso}
+                    ojos={g.arriba}
                     abajo={margen.bottom}
                     alAbrir={alAbrir}
                   />
@@ -344,18 +313,20 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
             }}
           </Recorrido>
 
-          {/* Las paredes laterales están más cerca que los cuadros: al deslizar, pasan por delante. */}
-          {ventanas?.pared && verVentanas}
           <Polvo ancho={vista} alto={alto} />
-          {EN_3D.includes(sala) && (
-            <Mobiliario medidas={medidas3D} lista={lista} velas={conVelas(estancias[actual]?.obra)} alEstar={setEn3D} />
-          )}
-          {!ventanas?.pared && !en3D && (
-            <View style={estilos.fondo}>
-              <Columnas
-                velas={!estancias.some((e) => conVelas(e.obra)) ? 'ninguna' : conVelas(estancias[actual]?.obra) ? 'encendidas' : 'apagadas'}
-                x={x} vista={vista} arriba={techo - 10} alto={alto - techo + 10 - altoSuelo * 0.34} paradas={estancias.length} ordenador={ordenador} />
-            </View>
+          {/* Lo de las esquinas está más cerca que los cuadros: al deslizar, pasa por delante. */}
+          {ventanas?.pared ? (
+            <Esquinas x={x} g={g}>
+              {() => <MuroDeVentanas m={ventanas} altoPared={altoPared} arriba={techo} />}
+            </Esquinas>
+          ) : (
+            <Columnas
+              velas={!estancias.some((e) => conVelas(e.obra)) ? 'ninguna' : conVelas(estancias[actual]?.obra) ? 'encendidas' : 'apagadas'}
+              x={x}
+              g={g}
+              arriba={techo - 10}
+              alto={altoSala + 10 - altoSuelo * 0.34}
+            />
           )}
 
           {obras.length > 0 ? (
@@ -395,7 +366,8 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
 
 const estilos = StyleSheet.create({
   sala: { flex: 1, backgroundColor: color.noche, overflow: 'hidden' },
-  luces: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
+  luces: { ...StyleSheet.absoluteFill, ...HASTA_EL_TECHO, pointerEvents: 'none' },
+  lucesSuaves: { ...StyleSheet.absoluteFill, ...HASTA_EL_TECHO, pointerEvents: 'none', opacity: 0.5 },
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none', overflow: 'hidden' },
   /** Deja pasar los toques a lo de detrás. Tiene que ir aquí: puesto en línea, el navegador no hace caso a `box-none`. */
   libre: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none' },
