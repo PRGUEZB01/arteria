@@ -262,7 +262,8 @@
       {
         "tipo": "influyo",
         "nombre": "Édouard Manet",
-        "texto": "Partió de El 3 de mayo para La ejecución de Maximiliano."
+        "texto": "Partió de El 3 de mayo para La ejecución de Maximiliano.",
+        "artista": "manet"
       }
     ]
   },
@@ -1128,6 +1129,12 @@
         "nombre": "Eugène Delacroix",
         "texto": "Le impresionó su forma de tratar la superficie del cuadro.",
         "artista": "delacroix"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Claude Monet",
+        "texto": "Estudió sus paisajes en Londres, durante la guerra de 1870.",
+        "artista": "monet"
       }
     ]
   },
@@ -1239,6 +1246,12 @@
         "tipo": "contemporaneo",
         "nombre": "John Ruskin",
         "texto": "Crítico que lo defendió y difundió su obra."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Claude Monet",
+        "texto": "Vio sus cuadros en Londres, durante la guerra de 1870.",
+        "artista": "monet"
       }
     ]
   },
@@ -1406,6 +1419,12 @@
         "anio": 1909,
         "texto": "Expone en Nueva York.",
         "destacado": true
+      },
+      {
+        "anio": 1909,
+        "texto": "Pinta Chicos en la playa, en Valencia.",
+        "destacado": true,
+        "obra": "obra-144"
       },
       {
         "anio": 1911,
@@ -1623,7 +1642,8 @@
       {
         "tipo": "influyo",
         "nombre": "Édouard Manet",
-        "texto": "Admiró la libertad de su pincelada."
+        "texto": "Admiró la libertad de su pincelada.",
+        "artista": "manet"
       },
       {
         "tipo": "influyo",
@@ -3329,7 +3349,8 @@
       {
         "tipo": "contemporaneo",
         "nombre": "Claude Monet",
-        "texto": "Expusieron juntos en 1889."
+        "texto": "Expusieron juntos en 1889.",
+        "artista": "monet"
       },
       {
         "tipo": "discipulo",
@@ -4504,6 +4525,220 @@
         "nombre": "Federico de Madrazo",
         "texto": "Su suegro. Los hijos del pintor en el salón japonés era un regalo para él.",
         "artista": "madrazo"
+      }
+    ]
+  },
+  {
+    "artista": "monet",
+    "vida": [
+      "Nació en París, pero creció en El Havre, junto al mar. De adolescente vendía caricaturas a la gente del pueblo. El pintor Eugène Boudin lo llevó a pintar al aire libre, y aquello le cambió la vida.",
+      "En 1861 lo mandaron de soldado a Argelia, y volvió enfermo. Se casó con Camille en 1870 y, para huir de la guerra, se marcharon a Londres. Después vivieron en Argenteuil. En 1874 expuso Impresión, sol naciente. Eran años de mucho trabajo y poco dinero. Camille murió en 1879, con 32 años.",
+      "En 1883 se instaló en Giverny con Alice Hoschedé, con la que se casó más tarde, y con los hijos de los dos. Allí plantó un jardín, hizo un estanque y lo pintó durante casi treinta años, aunque cada vez veía peor."
+    ],
+    "formacion": "Aprendió con Boudin en la costa de Normandía. En París pasó por la Académie Suisse y por el taller de Charles Gleyre, donde conoció a Renoir y a Bazille.",
+    "evolucion": "Empezó con escenas al aire libre y figuras grandes. En los años setenta soltó la pincelada. Desde 1890 pintó series: los almiares, los álamos, la catedral de Ruan. Al final, en los Nenúfares, casi desaparecen el cielo y la orilla y solo queda el agua.",
+    "epoca": "El Salón oficial decidía quién era pintor y quién no. Monet y sus amigos montaron su propia exposición en 1874. Los tubos de pintura y el tren, que eran algo nuevo, les ayudaban a salir a pintar fuera.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Pintó muchas veces la catedral de Ruan, pero lo que le interesaba era cómo cambiaba la luz sobre la piedra. Las fuentes consultadas no hablan de su fe."
+    },
+    "legado": "Sin él no se entiende la pintura del siglo XX. Sus últimos Nenúfares, enormes y casi sin formas, abrieron el camino a muchos pintores abstractos.",
+    "donde": "El Museo Marmottan Monet y el Museo de Orsay, en París, tienen los conjuntos más importantes. Los grandes Nenúfares están en la Orangerie. Su casa de Giverny se puede visitar.",
+    "reconocimientos": "El marchante Durand-Ruel le compró cuadros desde los años de Londres. En 1927, un año después de su muerte, Francia abrió las salas de los Nenúfares en la Orangerie.",
+    "hitos": [
+      {
+        "anio": 1840,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1845,
+        "texto": "Su familia se instala en El Havre."
+      },
+      {
+        "anio": 1858,
+        "texto": "Conoce a Eugène Boudin, que lo lleva a pintar al aire libre.",
+        "destacado": true
+      },
+      {
+        "anio": 1861,
+        "texto": "Es soldado en Argelia."
+      },
+      {
+        "anio": 1870,
+        "texto": "Se casa con Camille y se refugia en Londres."
+      },
+      {
+        "anio": 1872,
+        "texto": "Pinta Impresión, sol naciente.",
+        "destacado": true,
+        "obra": "obra-136"
+      },
+      {
+        "anio": 1874,
+        "texto": "Primera exposición impresionista.",
+        "destacado": true
+      },
+      {
+        "anio": 1875,
+        "texto": "Pinta a Camille y a Jean en Mujer con sombrilla.",
+        "destacado": true,
+        "obra": "obra-138"
+      },
+      {
+        "anio": 1879,
+        "texto": "Muere Camille."
+      },
+      {
+        "anio": 1883,
+        "texto": "Se instala en Giverny.",
+        "destacado": true
+      },
+      {
+        "anio": 1892,
+        "texto": "Empieza la serie de la catedral de Ruan.",
+        "destacado": true
+      },
+      {
+        "anio": 1899,
+        "texto": "Empieza a pintar los nenúfares de su estanque.",
+        "destacado": true
+      },
+      {
+        "anio": 1912,
+        "texto": "Le descubren cataratas en los dos ojos."
+      },
+      {
+        "anio": 1926,
+        "texto": "Muere en Giverny, con 86 años."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Eugène Boudin",
+        "texto": "Pintor de la costa normanda. Le enseñó a trabajar al aire libre."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Charles Gleyre",
+        "texto": "En su taller de París conoció a Renoir y a Bazille."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "J. M. W. Turner",
+        "texto": "Estudió sus cuadros en Londres durante la guerra.",
+        "artista": "turner"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "John Constable",
+        "texto": "También lo descubrió en Londres.",
+        "artista": "constable"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Édouard Manet",
+        "texto": "Amigo suyo. Lo visitó en Argenteuil.",
+        "artista": "manet"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Auguste Rodin",
+        "texto": "Expusieron juntos en 1889.",
+        "artista": "rodin"
+      }
+    ]
+  },
+  {
+    "artista": "manet",
+    "vida": [
+      "Nació en una familia acomodada de París. Su padre era juez y quería que estudiara Derecho. Él prefería el mar: viajó de joven a Río de Janeiro y suspendió dos veces el examen de la Marina. Entonces le dejaron ser pintor.",
+      "En 1863 enseñó El almuerzo sobre la hierba en el Salón de los Rechazados, y en 1865, Olympia. Los dos fueron un escándalo. Ese mismo verano vino a España para ver a Velázquez en el Prado.",
+      "Fue amigo de los impresionistas, pero nunca quiso exponer con ellos: él buscaba el éxito en el Salón oficial. Desde 1879 estuvo muy enfermo y casi no podía andar. Terminó Un bar del Folies Bergère en 1882 y murió la primavera siguiente."
+    ],
+    "formacion": "Estudió seis años en el taller de Thomas Couture. Aprendió sobre todo copiando en el Louvre y viajando por Holanda, Alemania e Italia.",
+    "evolucion": "Empezó con temas españoles, colores oscuros y figuras muy recortadas, casi sin sombras. En los años setenta aclaró la paleta y pintó cafés, trenes y barcas. Al final, cuando no podía salir, hizo pequeños cuadros de flores.",
+    "epoca": "París cambiaba muy deprisa: calles nuevas, cafés, estaciones, luz eléctrica. En el Salón, en cambio, todavía mandaban los temas antiguos. Manet puso esa vida nueva en cuadros grandes.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "En 1864 pintó algunos temas religiosos. Las fuentes consultadas no explican qué pensaba él de la religión."
+    },
+    "legado": "Los impresionistas lo tomaron como guía. Su manera de recordarnos que un cuadro es una superficie plana, con pintura encima, está en el comienzo del arte moderno.",
+    "donde": "El Museo de Orsay, en París, guarda Olympia, El almuerzo sobre la hierba y El balcón. Un bar del Folies Bergère está en The Courtauld, en Londres.",
+    "reconocimientos": "Le llegaron muy tarde. En 1881 recibió una medalla en el Salón y la Legión de Honor, dos años antes de morir.",
+    "hitos": [
+      {
+        "anio": 1832,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1850,
+        "texto": "Entra en el taller de Thomas Couture.",
+        "aprox": true
+      },
+      {
+        "anio": 1861,
+        "texto": "Expone por primera vez en el Salón."
+      },
+      {
+        "anio": 1863,
+        "texto": "Escándalo con El almuerzo sobre la hierba.",
+        "destacado": true
+      },
+      {
+        "anio": 1865,
+        "texto": "Escándalo con Olympia. Viaja a España y descubre a Velázquez en el Prado.",
+        "destacado": true
+      },
+      {
+        "anio": 1867,
+        "texto": "Enseña su obra en un pabellón propio."
+      },
+      {
+        "anio": 1868,
+        "texto": "Conoce a Berthe Morisot."
+      },
+      {
+        "anio": 1881,
+        "texto": "Recibe la Legión de Honor.",
+        "destacado": true
+      },
+      {
+        "anio": 1882,
+        "texto": "Termina Un bar del Folies Bergère.",
+        "destacado": true,
+        "obra": "obra-140"
+      },
+      {
+        "anio": 1883,
+        "texto": "Muere en París, a los 51 años."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Thomas Couture",
+        "texto": "Su maestro durante seis años."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Diego Velázquez",
+        "texto": "Lo copió en el Louvre y vino al Prado a verlo.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Francisco de Goya",
+        "texto": "Partió de El 3 de mayo para La ejecución de Maximiliano.",
+        "artista": "goya"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Claude Monet",
+        "texto": "Amigo suyo. Lo pintó trabajando en su barca.",
+        "artista": "monet"
       }
     ]
   }

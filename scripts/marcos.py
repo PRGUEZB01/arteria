@@ -400,6 +400,17 @@ def palmetas():
     return P, L, lado, esquina, None
 
 
+def canas():
+    """Impresionismo: marco liso pintado de blanco, de cañas, como los que usaban Degas y Pissarro, con un filo dorado."""
+    P, L = .40, 1.30
+
+    def lado(s, d):
+        h = perfil(d, [(0, .02), (.03, .34), (.07, .40), (.10, .30), (.74, .24), (.76, .10), (.79, .10), (.81, .30), (.87, .34), (.92, .24), (1, .04)])
+        t = (d - .11) / .63
+        return h + np.where((t > 0) & (t < 1), .115 * np.abs(np.sin(np.pi * 6 * t)) ** .62, 0)
+    return P, L, lado, lambda x, y, h: h, (lambda D, H: suave(.765, .785, D), 'MARFIL')
+
+
 def filete():
     """Moldura fina y lisa, para cartelas y placas."""
     def lado(s, d):
@@ -409,7 +420,7 @@ def filete():
     return .5, 1.25, lado, lambda x, y, h: h, None
 
 
-MODELOS = {f.__name__: f for f in (rosetas, gallones, acanto, laurel, flamenco, estrias, gotico, cueros, placas, rocalla, palmetas, filete)}
+MODELOS = {f.__name__: f for f in (rosetas, gallones, acanto, laurel, flamenco, estrias, gotico, cueros, placas, rocalla, palmetas, canas, filete)}
 
 # ---- Luz y materiales
 
@@ -419,6 +430,7 @@ EBANO = [(0, '#080402'), (.18, '#1c0f08'), (.42, '#3b2213'), (.62, '#623c20'), (
 FONDOS = {'EBANO': EBANO,
           'NEGRO': [(0, '#040303'), (.20, '#0d0a09'), (.45, '#1d1715'), (.64, '#3a302b'), (.82, '#83746a'), (1, '#efe4d8')],
           'NOGAL': [(0, '#0d0603'), (.18, '#2a150a'), (.42, '#57321a'), (.62, '#85542e'), (.80, '#bd8a57'), (1, '#f6dfb9')],
+          'MARFIL': [(0, '#2e271d'), (.16, '#6a5f4e'), (.34, '#b0a48d'), (.52, '#dcd2be'), (.72, '#f1e9d8'), (1, '#fffdf4')],
           'AZUL': [(0, '#050a18'), (.18, '#0c1a3c'), (.42, '#18336b'), (.62, '#2a549a'), (.80, '#6d95cc'), (1, '#e6f0ff')]}
 
 
@@ -473,7 +485,7 @@ def tallar(nombre):
         # Dónde hay oro: según la distancia al borde o, en los modelos de dos colores, también según lo que sobresale la talla.
         donde, fondo = madera if isinstance(madera, tuple) else (lambda D, H: madera(D), 'EBANO')
         m = gaussian_filter(np.clip(donde(D, H), 0, 1), 1)[..., None]
-        veta = 1 + (.04 if fondo in ('AZUL', 'NEGRO') else .10) * np.clip(ruido((T, int(P * T)), (1.2, 40), 8), -2, 2)[i, j]
+        veta = 1 + (.04 if fondo in ('AZUL', 'NEGRO', 'MARFIL') else .10) * np.clip(ruido((T, int(P * T)), (1.2, 40), 8), -2, 2)[i, j]
         rgb = rgb * m + RAMPA(np.clip((luz * .98 * veta + brillo * 1.5), 0, 1), FONDOS[fondo]) * (1 - m)
     rgb[~dentro] = 0
     im = Image.fromarray((np.clip(rgb, 0, 1) * 255).round().astype('uint8')).resize((N // CALIDAD,) * 2, Image.LANCZOS)

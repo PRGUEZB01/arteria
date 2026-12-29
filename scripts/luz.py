@@ -27,3 +27,14 @@ guardar('sombra-cornisa.png',np.broadcast_to(c('#02060d'),(64,4,3)),np.repeat((.
 # Paso de la pared al texto de la ficha
 h=np.arange(64)[:,None]/63;guardar('fundido.png',np.broadcast_to(c('#0d1a2d'),(64,4,3)),np.repeat(h*h*(3-2*h),4,1))
 guardar('fundido-lado.png',np.broadcast_to(c('#0d1a2d'),(4,64,3)),np.repeat((h*h*(3-2*h)).T,4,0))
+# Red de luz que deja el agua al moverse, para la sala de los impresionistas. Son rayos de verdad: cada uno se desvía según lo
+# inclinada que esté el agua donde cae, y donde se juntan muchos, brilla. Se repite sin que se note.
+def red(n, semilla, fuerza, rayos=1400):
+    az = np.random.default_rng(semilla); v, u = np.mgrid[0:rayos, 0:rayos] / rayos; dx = np.zeros_like(u); dy = np.zeros_like(u)
+    for _ in range(26):
+        a, b = az.integers(-5, 6, 2); k = max(1, a * a + b * b); onda = np.cos(2 * np.pi * (a * u + b * v) + az.random() * 7) * az.normal() / k ** .62
+        dx += a * onda; dy += b * onda
+    q = np.histogram2d(((v + dy * fuerza) % 1).ravel(), ((u + dx * fuerza) % 1).ravel(), n, [[0, 1], [0, 1]])[0]
+    q = sum(np.roll(q, (i, j), (0, 1)) * w for i, j, w in ((0, 0, .4), (1, 0, .15), (-1, 0, .15), (0, 1, .15), (0, -1, .15)))
+    return q / q.mean()
+agua = np.clip((red(256, 11, .017) - .75) / 3.4, 0, 1) ** .8; guardar('luz-agua.png', np.broadcast_to(c('#fffbe8'), (256, 256, 3)), agua)

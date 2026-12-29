@@ -6,7 +6,8 @@ export type SalaMovimiento =
   | 'barroco-europeo'
   | 'rococo-neoclasicismo'
   | 'goya-romanticismo'
-  | 'realismo-historia';
+  | 'realismo-historia'
+  | 'impresionismo-luz';
 export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica' | SalaMovimiento;
 
 /** Pintura ovalada: `true` si llena la foto o [centro x, centro y, radio x, radio y] en tanto por uno. */
@@ -112,6 +113,7 @@ export type ModeloMarco =
   | 'rocalla'
   | 'laurel'
   | 'palmetas'
+  | 'canas'
   | 'gallones'
   | 'estrias'
   | 'moderno';

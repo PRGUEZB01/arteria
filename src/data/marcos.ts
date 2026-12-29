@@ -31,6 +31,11 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   courbet: 'acanto',
   millet: 'acanto',
   corot: 'acanto',
+  // Los impresionistas discutieron mucho sus marcos. Unos los querían blancos y lisos; otros vendían con los dorados de siempre.
+  morisot: 'canas',
+  degas: 'canas',
+  pissarro: 'canas',
+  cassatt: 'canas',
 };
 const POR_EPOCA: [RegExp, ModeloMarco][] = [
   [/primitivos|hispanoflamenca/i, 'gotico'],
@@ -41,7 +46,8 @@ const POR_EPOCA: [RegExp, ModeloMarco][] = [
   // Los grandes cuadros de historia de las exposiciones: laurel, como en los premios.
   [/neoclasicismo|pintura de historia/i, 'laurel'],
   [/romanticismo/i, 'palmetas'],
-  [/realismo|siglo XIX|aire libre|prerrafael/i, 'estrias'],
+  [/impresionismo/i, 'rocalla'],
+  [/realismo|luminismo|siglo XIX|aire libre|prerrafael/i, 'estrias'],
 ];
 
 export const marcoDe = (artista: string, movimiento = ''): ModeloMarco =>

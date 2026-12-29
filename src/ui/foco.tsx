@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { useIdentificador } from './identificador';
 import { Luz } from './luz';
@@ -26,10 +26,10 @@ const sinCapa = (luz: ReactNode, style: ViewStyle, clave: string) => (
 );
 
 /** Medidas del proyector y altura a la que queda su lente. */
-const LAMPARA = { ancho: 48, alto: 54, lente: 47 };
+export const LAMPARA = { ancho: 48, alto: 54, lente: 47 };
 
 /** Proyector de museo: soporte de latón, cuerpo negro torneado con aletas, aro dorado y lente encendida. */
-function Lampara({ x, escala }: { x: number; escala: number }) {
+export function Lampara({ x, escala, gira = 0 }: { x: number; escala: number; /** Grados que se inclina hacia un lado. */ gira?: number }) {
   const id = useIdentificador();
   const metal = (n: string, tonos: string[]) => (
     <LinearGradient id={id + n} x1="0" y1="0" x2="1" y2="0">
@@ -38,10 +38,12 @@ function Lampara({ x, escala }: { x: number; escala: number }) {
       ))}
     </LinearGradient>
   );
-  const w = LAMPARA.ancho * escala;
+  // Inclinado ocupa más sitio a los lados.
+  const caja = gira ? LAMPARA.ancho * 1.7 : LAMPARA.ancho;
+  const w = caja * escala;
   return (
     <View style={{ position: 'absolute', left: x - w / 2, top: 0 }}>
-      <Svg width={w} height={LAMPARA.alto * escala} viewBox={`-24 0 ${LAMPARA.ancho} ${LAMPARA.alto}`}>
+      <Svg width={w} height={LAMPARA.alto * escala} viewBox={`${-caja / 2} 0 ${caja} ${LAMPARA.alto}`}>
         <Defs>
           {metal('n', ['#04060a', '#1b222d', '#5c6675', '#2a323e', '#10151d', '#04060a'])}
           {metal('o', ['#4d3714', '#b98f45', '#fff0c4', '#c29a52', '#80602a', '#3b2a0f'])}
@@ -54,7 +56,8 @@ function Lampara({ x, escala }: { x: number; escala: number }) {
         {/* Florón del techo y tija */}
         <Path d="M-11 0H11V2.4C11 5 7 6 3.4 6.2H-3.4C-7 6 -11 5 -11 2.4Z" fill={`url(#${id}o)`} />
         <Rect x={-1.8} y={6} width={3.6} height={9} fill={`url(#${id}o)`} />
-        {/* Horquilla que sujeta el cuerpo */}
+        <G transform={`rotate(${gira} 0 15)`}>
+          {/* Horquilla que sujeta el cuerpo */}
         <Path d="M-15.5 27V19.5C-15.5 16 -13 14.6 -9.5 14.6H9.5C13 14.6 15.5 16 15.5 19.5V27" fill="none" stroke="#0b0f16" strokeWidth={3.4} />
         <Path d="M-15.5 26V19.5C-15.5 16 -13 14.6 -9.5 14.6H9.5" fill="none" stroke="#475061" strokeWidth={0.9} />
         {/* Cuerpo con aletas */}
@@ -68,6 +71,7 @@ function Lampara({ x, escala }: { x: number; escala: number }) {
         <Path d="M-15.2 42.4H15.2" stroke="#4d3714" strokeWidth={0.7} strokeOpacity={0.7} />
         <Ellipse cx={0} cy={46.8} rx={15.8} ry={4.4} fill="#4d3714" />
         <Ellipse cx={0} cy={47} rx={14.2} ry={3.5} fill={`url(#${id}l)`} />
+        </G>
       </Svg>
     </View>
   );

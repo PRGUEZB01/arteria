@@ -391,5 +391,42 @@
     "otros_nombres": [
       "Russian Museum"
     ]
+  },
+  {
+    "id": "marmottan",
+    "nombre": "Musée Marmottan Monet",
+    "ciudad": "París",
+    "pais": "Francia",
+    "en_catalogo": [
+      "Musée Marmottan Monet, París"
+    ],
+    "otros_nombres": [
+      "Museo Marmottan"
+    ]
+  },
+  {
+    "id": "courtauld",
+    "nombre": "The Courtauld",
+    "ciudad": "Londres",
+    "pais": "Reino Unido",
+    "en_catalogo": [
+      "The Courtauld, Londres"
+    ],
+    "otros_nombres": [
+      "Courtauld Gallery",
+      "Galería Courtauld"
+    ]
+  },
+  {
+    "id": "chicago",
+    "nombre": "The Art Institute of Chicago",
+    "ciudad": "Chicago",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "The Art Institute of Chicago"
+    ],
+    "otros_nombres": [
+      "Instituto de Arte de Chicago"
+    ]
   }
 ]

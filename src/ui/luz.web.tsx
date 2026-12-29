@@ -6,7 +6,7 @@ import type { LuzProps } from './luz';
 /** Son manchas muy suaves: con un punto de cada cinco se ven igual. */
 const DETALLE = 0.2;
 const cargadas = new Map<number, Promise<HTMLImageElement>>();
-function cargar(dibujo: number) {
+export function cargar(dibujo: number) {
   let promesa = cargadas.get(dibujo);
   if (!promesa) {
     promesa = new Promise((bien) => {

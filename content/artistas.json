@@ -1989,5 +1989,174 @@
     "resumen": "Aprendió con su hermano José, también pintor, y vivió varios años en Roma, donde trató a Fortuny y a Rosales. Después se instaló en Francia, en Pontoise, y se hizo francés.",
     "importancia": "Fue de los primeros españoles que pintaron la vida moderna tal como era, sin adornos. La visita al hospital abrió el camino a la pintura social de fin de siglo.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "morisot",
+    "nombre": "Berthe Morisot",
+    "nacimiento": {
+      "anio": 1841,
+      "lugar": "Bourges, Francia",
+      "fecha": "14 de enero de 1841"
+    },
+    "fallecimiento": {
+      "anio": 1895,
+      "lugar": "París"
+    },
+    "nombre_completo": "Berthe Morisot",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintora",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Aprendió de joven junto a su hermana Edma, y Corot las animó a pintar al aire libre. Fue amiga de Manet, posó para él y se casó con su hermano Eugène en 1874.",
+    "importancia": "Fue la primera mujer del grupo impresionista y expuso en casi todas sus muestras. Pintó la vida de cada día con una pincelada muy libre y muy clara.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "monet",
+    "nombre": "Claude Monet",
+    "nacimiento": {
+      "anio": 1840,
+      "lugar": "París",
+      "fecha": "14 de noviembre de 1840"
+    },
+    "fallecimiento": {
+      "anio": 1926,
+      "lugar": "Giverny, Francia",
+      "fecha": "5 de diciembre de 1926"
+    },
+    "nombre_completo": "Oscar-Claude Monet",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Creció en El Havre, junto al mar, y de joven vendía caricaturas. Pasó años con muy poco dinero. Desde 1883 vivió en Giverny, donde hizo el jardín que pintó hasta el final.",
+    "importancia": "Es el pintor que mejor representa el impresionismo. Pintó lo mismo una y otra vez, con luces distintas, porque lo que buscaba no eran las cosas sino la luz.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "degas",
+    "nombre": "Edgar Degas",
+    "nacimiento": {
+      "anio": 1834,
+      "lugar": "París"
+    },
+    "fallecimiento": {
+      "anio": 1917,
+      "lugar": "París"
+    },
+    "nombre_completo": "Hilaire-Germain-Edgar Degas",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor, dibujante y escultor",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Era hijo de un banquero. Pasó tres años en Italia copiando a los maestros. Participó en casi todas las exposiciones impresionistas, y al final de su vida casi no veía.",
+    "importancia": "Pintó bailarinas, lavanderas y carreras de caballos con encuadres que nadie había usado. Prefería el dibujo y el taller a salir a pintar al campo.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "renoir",
+    "nombre": "Auguste Renoir",
+    "nacimiento": {
+      "anio": 1841,
+      "lugar": "Limoges, Francia",
+      "fecha": "25 de febrero de 1841"
+    },
+    "fallecimiento": {
+      "anio": 1919,
+      "lugar": "Cagnes-sur-Mer, Francia",
+      "fecha": "3 de diciembre de 1919"
+    },
+    "nombre_completo": "Pierre-Auguste Renoir",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y escultor",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Empezó de niño decorando porcelana. En el taller de Gleyre conoció a Monet. De mayor tuvo una artritis muy fuerte en las manos, y aun así siguió pintando hasta el final.",
+    "importancia": "Es el pintor de la alegría: bailes, meriendas, amigos y niños. Junto a Monet aprendió a pintar la luz a manchas, y él la puso sobre la gente.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "manet",
+    "nombre": "Édouard Manet",
+    "nacimiento": {
+      "anio": 1832,
+      "lugar": "París",
+      "fecha": "23 de enero de 1832"
+    },
+    "fallecimiento": {
+      "anio": 1883,
+      "lugar": "París",
+      "fecha": "30 de abril de 1883"
+    },
+    "nombre_completo": "Édouard Manet",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Realismo e impresionismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Hijo de un juez, quiso ser marino antes que pintor. Olympia y El almuerzo sobre la hierba fueron dos escándalos. Murió a los 51 años, tras una larga enfermedad.",
+    "importancia": "Está en el comienzo de la pintura moderna. Llevó la vida de su tiempo a cuadros grandes, sin adornarla, y los impresionistas lo tuvieron por su guía.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "sargent",
+    "nombre": "John Singer Sargent",
+    "nacimiento": {
+      "anio": 1856,
+      "lugar": "Florencia, Italia"
+    },
+    "fallecimiento": {
+      "anio": 1925,
+      "lugar": "Londres"
+    },
+    "nombre_completo": "John Singer Sargent",
+    "nacionalidad": "Estadounidense",
+    "profesion": "Pintor",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Sus padres eran estadounidenses y viajaban sin parar por Europa. Se formó en París con Carolus-Duran. El escándalo de Madame X lo llevó a vivir a Inglaterra.",
+    "importancia": "Fue el retratista más buscado de su tiempo a los dos lados del Atlántico. Además pintó acuarelas y escenas al aire libre con una soltura asombrosa.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "cassatt",
+    "nombre": "Mary Cassatt",
+    "nacimiento": {
+      "anio": 1844,
+      "lugar": "Allegheny, Estados Unidos"
+    },
+    "fallecimiento": {
+      "anio": 1926,
+      "lugar": "Le Mesnil-Théribus, Francia"
+    },
+    "nombre_completo": "Mary Stevenson Cassatt",
+    "nacionalidad": "Estadounidense",
+    "profesion": "Pintora y grabadora",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Estudió en Filadelfia y se instaló en París. Degas la invitó a exponer con los impresionistas, y fue la única estadounidense del grupo. Al final perdió la vista.",
+    "importancia": "Pintó a las mujeres y a los niños sin cursilería, con mucho respeto. También aconsejó a coleccionistas de su país, que así compraron obras impresionistas.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "pissarro",
+    "nombre": "Camille Pissarro",
+    "nacimiento": {
+      "anio": 1830,
+      "lugar": "Santo Tomás, Antillas",
+      "fecha": "10 de julio de 1830"
+    },
+    "fallecimiento": {
+      "anio": 1903,
+      "lugar": "París",
+      "fecha": "13 de noviembre de 1903"
+    },
+    "nombre_completo": "Jacob-Abraham-Camille Pissarro",
+    "nacionalidad": "Danesa y francesa",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Nació en una isla del Caribe que era danesa y a los 25 años se marchó a París. Tuvo ocho hijos y pocos ingresos. Una enfermedad de los ojos lo obligó a pintar desde las ventanas.",
+    "importancia": "Fue el único que participó en las ocho exposiciones impresionistas. Era el mayor de todos y un gran maestro: Cézanne se llamaba a sí mismo alumno suyo.",
+    "estado": "contrastado con el museo"
   }
 ]

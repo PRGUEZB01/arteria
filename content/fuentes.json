@@ -3693,5 +3693,249 @@
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Luis_Jim%C3%A9nez_Aranda",
     "artista": "jimenez-aranda"
+  },
+  {
+    "id": "obra-135-1",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/WAE_4Ek4Dn6EnA",
+    "obra": "obra-135",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-135-2",
+    "nombre": "National Gallery, Berthe Morisot",
+    "url": "https://nationalgallery.org.uk/artists/berthe-morisot",
+    "obra": "obra-135",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-136-1",
+    "nombre": "Musée Marmottan Monet",
+    "url": "https://marmottan.fr/en/notice/4014",
+    "obra": "obra-136",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-136-2",
+    "nombre": "Fondation Claude Monet, Giverny",
+    "url": "https://claudemonetgiverny.fr/en/actualites/impression-sunrise-the-saga-of-a-legendary-painting/",
+    "obra": "obra-136",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-137-1",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://www.pop.culture.gouv.fr/notice/joconde/000PE003814",
+    "obra": "obra-137",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-137-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Ballet_Class_(Degas,_Mus%C3%A9e_d%27Orsay)",
+    "obra": "obra-137",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-138-1",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/collection/art-object-page.61379.html",
+    "obra": "obra-138",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-138-2",
+    "nombre": "EBSCO",
+    "url": "https://ebsco.com/research-starters/history/claude-monet",
+    "obra": "obra-138",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-138-3",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Claude%5FMonet/",
+    "obra": "obra-138",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "obra-139-1",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/dance-at-le-moulin-de-la-galette/rQEx7CtGiKE3yg?hl=en",
+    "obra": "obra-139",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-139-2",
+    "nombre": "Larousse",
+    "url": "https://www.larousse.fr/encyclopedie/oeuvre/Moulin_de_la_Galette/126778",
+    "obra": "obra-139",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-139-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bal_du_moulin_de_la_Galette",
+    "obra": "obra-139",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-140-1",
+    "nombre": "The Courtauld",
+    "url": "https://gallerycollections.courtauld.ac.uk/object-p-1934-sc-234",
+    "obra": "obra-140",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-140-2",
+    "nombre": "The Courtauld, guía para mirar el cuadro",
+    "url": "https://courtauld.ac.uk/wp-content/uploads/2021/11/A-closer-look-ABATFB.pdf",
+    "obra": "obra-140",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-141-1",
+    "nombre": "Tate",
+    "url": "https://tate.org.uk/art/artworks/sargent-carnation-lily-lily-rose-n01615/how-john-singer-sargent-painted-carnation-lily",
+    "obra": "obra-141",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-141-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Carnation,_Lily,_Lily,_Rose",
+    "obra": "obra-141",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-142-1",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/mary-cassatt-the-childs-bath",
+    "obra": "obra-142",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-142-2",
+    "nombre": "Wikipedia",
+    "url": "https://www.wikiwand.com/en/articles/The_Child's_Bath",
+    "obra": "obra-142",
+    "respalda": ["fecha", "dimensiones", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-143-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/camille-pissarro-the-boulevard-montmartre-at-night",
+    "obra": "obra-143",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-143-2",
+    "nombre": "National Gallery, cuadro del mes",
+    "url": "https://www.nationalgallery.org.uk/paintings/picture-of-the-month/picture-of-the-month-april-2023",
+    "obra": "obra-143",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-144-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/edd7a202-c069-49f1-a3f4-eacf9b4022c2",
+    "obra": "obra-144",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-144-2",
+    "nombre": "The History of Art",
+    "url": "https://www.thehistoryofart.org/es/joaquin-sorolla/ninos-en-la-playa/",
+    "obra": "obra-144",
+    "respalda": ["fecha", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "artista-morisot-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/berthe-morisot",
+    "artista": "morisot"
+  },
+  {
+    "id": "artista-morisot-2",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://www.culture.gouv.fr/Thematiques/Musees/Les-musees-en-France/Les-collections-des-musees-de-France/Decouvrir-les-collections/Les-femmes-artistes-sortent-de-leur-reserve/Icones/Morisot-Berthe",
+    "artista": "morisot"
+  },
+  {
+    "id": "artista-monet-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/ja/essays/claude-monet-1840-1926",
+    "artista": "monet"
+  },
+  {
+    "id": "artista-monet-2",
+    "nombre": "Larousse",
+    "url": "https://www.larousse.fr/encyclopedie/personnage/Monet/133685",
+    "artista": "monet"
+  },
+  {
+    "id": "artista-monet-3",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Claude%5FMonet/",
+    "artista": "monet"
+  },
+  {
+    "id": "artista-monet-4",
+    "nombre": "EBSCO",
+    "url": "https://ebsco.com/research-starters/history/claude-monet",
+    "artista": "monet"
+  },
+  {
+    "id": "artista-degas-1",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/artists/1219-edgar-degas",
+    "artista": "degas"
+  },
+  {
+    "id": "artista-renoir-1",
+    "nombre": "Artnet",
+    "url": "https://www.artnet.com/artists/pierre-auguste-renoir/biography",
+    "artista": "renoir"
+  },
+  {
+    "id": "artista-manet-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/edouard-manet",
+    "artista": "manet"
+  },
+  {
+    "id": "artista-manet-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/essays/edouard-manet-1832-1883",
+    "artista": "manet"
+  },
+  {
+    "id": "artista-manet-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "artista": "manet"
+  },
+  {
+    "id": "artista-sargent-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/john-singer-sargent-1856-1925",
+    "artista": "sargent"
+  },
+  {
+    "id": "artista-cassatt-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/en/essays/mary-stevenson-cassatt-1844-1926",
+    "artista": "cassatt"
+  },
+  {
+    "id": "artista-pissarro-1",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/artists/1791-camille-pissarro",
+    "artista": "pissarro"
+  },
+  {
+    "id": "artista-pissarro-2",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Camille_Pissarro",
+    "artista": "pissarro"
   }
 ]

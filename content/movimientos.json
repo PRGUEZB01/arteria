@@ -77,6 +77,15 @@
     ]
   },
   {
+    "id": "impresionismo",
+    "nombre": "Impresionismo",
+    "en_catalogo": [
+      "Impresionismo",
+      "Realismo e impresionismo",
+      "Luminismo"
+    ]
+  },
+  {
     "id": "escultura-moderna",
     "nombre": "Escultura moderna",
     "en_catalogo": [

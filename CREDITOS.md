@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (138)
+## Fotos (148)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -140,6 +140,16 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - El Cid, de Rosa Bonheur. [Original](https://commons.wikimedia.org/wiki/File:Rosa_Bonheur_-_Portrait_of_a_Lion_-_Prado.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Fusilamiento de Torrijos y sus compañeros en las playas de Málaga, de Antonio Gisbert. [Original](https://commons.wikimedia.org/wiki/File:Fusilamiento_de_Torrijos_(Gisbert).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Una sala del hospital durante la visita del médico en jefe, de Luis Jiménez Aranda. [Original](https://commons.wikimedia.org/wiki/File:La_visita_al_hospital_de_Luis_Jim%C3%A9nez_Aranda.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La cuna, de Berthe Morisot. [Original](https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Impresión, sol naciente, de Claude Monet. [Original](https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La clase de danza, de Edgar Degas. [Original](https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_The_Ballet_Class_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Mujer con sombrilla, de Claude Monet. [Original](https://commons.wikimedia.org/wiki/File:Claude_Monet,_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son,_1875,_NGA_61379.jpg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Baile en el Moulin de la Galette, de Auguste Renoir. [Original](https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Un bar del Folies Bergère, de Édouard Manet. [Original](https://commons.wikimedia.org/wiki/File:%22Un_Bar_aux_Folies-Berg%C3%A8re%22_by_%C3%89douard_Manet_(1882).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Clavel, lirio, lirio, rosa, de John Singer Sargent. [Original](https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Carnation,_Lily,_Lily,_Rose_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El baño del niño, de Mary Cassatt. [Original](https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El bulevar Montmartre de noche, de Camille Pissarro. [Original](https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_The_Boulevard_Montmartre_at_Night,_1897.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Chicos en la playa, de Joaquín Sorolla. [Original](https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

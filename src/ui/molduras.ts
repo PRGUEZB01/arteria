@@ -20,6 +20,7 @@ const DIBUJOS: Record<Exclude<ModeloMarco, 'moderno'> | 'filete', { dibujo: numb
   placas: { dibujo: require('@/assets/ambiente/marcos/placas.webp'), esquina: 179 },
   rocalla: { dibujo: require('@/assets/ambiente/marcos/rocalla.webp'), esquina: 210 },
   palmetas: { dibujo: require('@/assets/ambiente/marcos/palmetas.webp'), esquina: 194 },
+  canas: { dibujo: require('@/assets/ambiente/marcos/canas.webp'), esquina: 140 },
   filete: { dibujo: require('@/assets/ambiente/marcos/filete.webp'), esquina: 135 },
 };
 const EN_WEB = Platform.OS === 'web';
