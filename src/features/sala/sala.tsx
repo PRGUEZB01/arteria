@@ -119,16 +119,16 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
     : { centroY: alto * 0.42, anchoObra: Math.min(vista * 0.9, 900), altoObra: alto * 0.56 };
   // Algunas obras tienen su propia luz y, en el suelo, un objeto que sale en ellas.
   const propia = sitio && luzDe(obra);
-  const objeto = propia && sitioObjeto(propia.objeto, sitio, { obra, ancho: vista, alto, altoPared, ordenador });
+  const objeto = sitio && propia?.objeto && sitioObjeto(propia.objeto, sitio, { obra, ancho: vista, alto, altoPared, ordenador });
   const luz = { x: vista / 2, alto, ...zona, sueloY: sitio ? altoPared : undefined, capa: encendida };
   const toques = activa ? estilos.libre : estilos.quieta;
   const propio = <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared, girar })}</View>;
   return (
     <>
       <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
-        {objeto ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} />}
+        {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} />}
       </View>
-      {objeto && (
+      {propia?.objeto && objeto && (
         <View style={[{ position: 'absolute', left: objeto.izquierda, top: objeto.arriba, width: objeto.ancho, height: objeto.alto, pointerEvents: 'none' }, SUELTA]}>
           <Textura fuente={propia.objeto.dibujo} />
         </View>

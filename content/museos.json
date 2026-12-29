@@ -428,5 +428,67 @@
     "otros_nombres": [
       "Instituto de Arte de Chicago"
     ]
+  },
+  {
+    "id": "barnes",
+    "nombre": "Fundación Barnes",
+    "ciudad": "Filadelfia",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "Fundación Barnes, Filadelfia"
+    ],
+    "otros_nombres": [
+      "Barnes Foundation"
+    ]
+  },
+  {
+    "id": "moma",
+    "nombre": "MoMA",
+    "ciudad": "Nueva York",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "MoMA, Nueva York"
+    ],
+    "otros_nombres": [
+      "Museum of Modern Art",
+      "Museo de Arte Moderno"
+    ]
+  },
+  {
+    "id": "oslo",
+    "nombre": "Nasjonalmuseet",
+    "ciudad": "Oslo",
+    "pais": "Noruega",
+    "en_catalogo": [
+      "Nasjonalmuseet, Oslo"
+    ],
+    "otros_nombres": [
+      "Museo Nacional de Noruega",
+      "Galería Nacional de Oslo"
+    ]
+  },
+  {
+    "id": "boston",
+    "nombre": "Museum of Fine Arts",
+    "ciudad": "Boston",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "Museum of Fine Arts, Boston"
+    ],
+    "otros_nombres": [
+      "Museo de Bellas Artes de Boston"
+    ]
+  },
+  {
+    "id": "belvedere",
+    "nombre": "Belvedere",
+    "ciudad": "Viena",
+    "pais": "Austria",
+    "en_catalogo": [
+      "Belvedere, Viena"
+    ],
+    "otros_nombres": [
+      "Galería Belvedere"
+    ]
   }
 ]

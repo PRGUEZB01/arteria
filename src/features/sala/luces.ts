@@ -3,10 +3,13 @@ import type { ObraCompleta } from '@/data/tipos';
 
 /**
  * Salas en las que cada cuadro tiene su propia luz: la que está pintada en él. Llega desde donde llega en la obra, a la hora
- * que es en la obra, y en el suelo hay un objeto pequeño que también sale en ella. Todo va por detrás o a un lado: nada tapa
+ * que es en la obra. En Impresionismo y luz hay además, en el suelo, un objeto pequeño que también sale en ella; Postimpresionismo y
+ * simbolismo solo lleva la luz, porque así lo pidió Pablo. Todo va por detrás o a un lado: nada tapa
  * el cuadro, nada se mueve y nada se puede pulsar. Los objetos se modelan con `scripts/objetos.py`.
  */
-export type Escena = 'ventana' | 'amanecer' | 'ensayo' | 'mediodia' | 'arboleda' | 'cabaret' | 'farolillos' | 'agua' | 'noche' | 'playa';
+export type Escena = 'ventana' | 'amanecer' | 'ensayo' | 'mediodia' | 'arboleda' | 'cabaret' | 'farolillos' | 'agua' | 'noche' | 'playa'
+  // Postimpresionismo y simbolismo
+  | 'desfiladero' | 'puntos' | 'provenza' | 'amarillo' | 'estrellas' | 'gas' | 'ocaso' | 'taberna' | 'selva' | 'oro';
 
 interface Objeto {
   dibujo: number;
@@ -20,8 +23,8 @@ interface Objeto {
 export interface LuzDeObra {
   escena: Escena;
   /** De dónde llega: un foco del techo a un lado, los del suelo, o ninguno, porque alumbra el sol o el propio objeto. */
-  foco?: 'izquierda' | 'derecha' | 'suelo';
-  objeto: Objeto;
+  foco?: 'izquierda' | 'derecha' | 'centro' | 'suelo';
+  objeto?: Objeto;
 }
 
 const LUCES: Record<string, LuzDeObra> = {
@@ -35,6 +38,16 @@ const LUCES: Record<string, LuzDeObra> = {
   'obra-142': { escena: 'agua', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/jarra.webp'), proporcion: 1.12, alto: 0.94, pie: 0.88 } },
   'obra-143': { escena: 'noche', objeto: { dibujo: require('@/assets/ambiente/objetos/farola.webp'), proporcion: 0.74, alto: 0.8, pie: 0.86 } },
   'obra-144': { escena: 'playa', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/caracola.webp'), proporcion: 1.26, alto: 0.76, pie: 0.82 } },
+  'obra-145': { escena: 'desfiladero', foco: 'izquierda' },
+  'obra-146': { escena: 'puntos' },
+  'obra-147': { escena: 'provenza', foco: 'derecha' },
+  'obra-148': { escena: 'amarillo', foco: 'izquierda' },
+  'obra-149': { escena: 'estrellas' },
+  'obra-150': { escena: 'gas', foco: 'suelo' },
+  'obra-151': { escena: 'ocaso' },
+  'obra-152': { escena: 'taberna', foco: 'centro' },
+  'obra-153': { escena: 'selva' },
+  'obra-154': { escena: 'oro', foco: 'centro' },
 };
 export const luzDe = (obra?: { id: string }): LuzDeObra | undefined => obra && LUCES[obra.id];
 

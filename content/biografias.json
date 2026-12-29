@@ -1846,6 +1846,12 @@
         "nombre": "Francisco de Goya",
         "texto": "Lo tuvo entre sus referencias.",
         "artista": "goya"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Vincent van Gogh",
+        "texto": "Lo admiró toda su vida.",
+        "artista": "van-gogh"
       }
     ]
   },
@@ -4344,6 +4350,12 @@
         "nombre": "Alberto Durero",
         "texto": "Copió sus grabados para aprender.",
         "artista": "durero"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustave Moreau",
+        "texto": "Copió sus cuadros en Italia, y se nota en Edipo y la Esfinge.",
+        "artista": "gustave-moreau"
       }
     ]
   },
@@ -5790,7 +5802,8 @@
       {
         "tipo": "influyo",
         "nombre": "Vincent van Gogh",
-        "texto": "Admiraba sus negros y su rapidez."
+        "texto": "Admiraba sus negros y su rapidez.",
+        "artista": "van-gogh"
       },
       {
         "tipo": "influyo",
@@ -5900,7 +5913,8 @@
       {
         "tipo": "influyo",
         "nombre": "Paul Cézanne",
-        "texto": "Quería hacer un Poussin del natural."
+        "texto": "Quería hacer un Poussin del natural.",
+        "artista": "cezanne"
       },
       {
         "tipo": "influyo",
@@ -6436,7 +6450,8 @@
       {
         "tipo": "influyo",
         "nombre": "Paul Cézanne",
-        "texto": "Aprendió de sus bodegones."
+        "texto": "Aprendió de sus bodegones.",
+        "artista": "cezanne"
       }
     ]
   },
@@ -7132,6 +7147,12 @@
         "nombre": "Edgar Degas",
         "texto": "Le aconsejó que dibujara líneas, muchas líneas.",
         "artista": "degas"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustave Moreau",
+        "texto": "Su Edipo está pensado como respuesta al suyo.",
+        "artista": "gustave-moreau"
       }
     ]
   },
@@ -7317,6 +7338,24 @@
         "nombre": "Ingres",
         "texto": "La crítica los presentó como rivales, aunque Delacroix lo admiraba.",
         "artista": "ingres"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustave Moreau",
+        "texto": "Lo admiró desde joven por su color.",
+        "artista": "gustave-moreau"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Georges Seurat",
+        "texto": "Tomó notas de cómo combinaba los colores.",
+        "artista": "seurat"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Paul Cézanne",
+        "texto": "Lo tuvo por modelo en sus primeros cuadros.",
+        "artista": "cezanne"
       }
     ]
   },
@@ -7628,6 +7667,12 @@
         "tipo": "contemporaneo",
         "nombre": "James McNeill Whistler",
         "texto": "Pintor estadounidense al que conoció en Normandía en 1865."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Paul Cézanne",
+        "texto": "De joven imitó su pasta espesa.",
+        "artista": "cezanne"
       }
     ]
   },
@@ -7712,7 +7757,8 @@
       {
         "tipo": "influyo",
         "nombre": "Vincent van Gogh",
-        "texto": "Copió sus figuras de campesinos."
+        "texto": "Copió sus figuras de campesinos.",
+        "artista": "van-gogh"
       }
     ]
   },
@@ -8664,7 +8710,8 @@
       {
         "tipo": "contemporaneo",
         "nombre": "Paul Gauguin",
-        "texto": "Pintor y amigo suyo. Degas le compró varios cuadros."
+        "texto": "Pintor y amigo suyo. Degas le compró varios cuadros.",
+        "artista": "gauguin"
       },
       {
         "tipo": "contemporaneo",
@@ -8677,6 +8724,18 @@
         "nombre": "Mary Cassatt",
         "texto": "La invitó a exponer con los impresionistas. Fueron amigos cuarenta años.",
         "artista": "cassatt"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Gustave Moreau",
+        "texto": "Se conocieron en Italia. Moreau fue casi un maestro para él.",
+        "artista": "gustave-moreau"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Toulouse-Lautrec",
+        "texto": "Aprendió de sus encuadres y de sus bailarinas.",
+        "artista": "toulouse-lautrec"
       }
     ]
   },
@@ -9127,6 +9186,12 @@
         "artista": "turner"
       },
       {
+        "tipo": "influencia",
+        "nombre": "Georges Seurat",
+        "texto": "Probó sus puntos durante unos años.",
+        "artista": "seurat"
+      },
+      {
         "tipo": "contemporaneo",
         "nombre": "Claude Monet",
         "texto": "Se conocieron en París y coincidieron en Londres en 1870.",
@@ -9135,12 +9200,786 @@
       {
         "tipo": "discipulo",
         "nombre": "Paul Cézanne",
-        "texto": "Pintaron juntos en Pontoise. Se llamaba a sí mismo alumno suyo."
+        "texto": "Pintaron juntos en Pontoise. Se llamaba a sí mismo alumno suyo.",
+        "artista": "cezanne"
       },
       {
         "tipo": "discipulo",
         "nombre": "Paul Gauguin",
-        "texto": "Aprendió a pintar a su lado."
+        "texto": "Aprendió a pintar a su lado.",
+        "artista": "gauguin"
+      }
+    ]
+  },
+  {
+    "artista": "gustave-moreau",
+    "vida": [
+      "Nació en París, en una familia culta. Su padre era arquitecto y su madre, música. Le dejaron ser pintor desde muy joven, y vivió con ellos casi toda la vida en la misma casa.",
+      "En 1856 murió su amigo y maestro, el pintor Théodore Chassériau, y fue un golpe enorme. Al año siguiente se marchó a Italia. Pasó allí dos años copiando a los maestros, y conoció a un joven Degas, al que ayudó en sus comienzos.",
+      "Edipo y la Esfinge lo hizo famoso en 1864, pero después expuso cada vez menos. Durante más de treinta años quiso en secreto a Alexandrine Dureux. Murió en 1898 y dejó al Estado su casa entera, con miles de cuadros y dibujos."
+    ],
+    "formacion": "Estuvo dos años en el taller de François Picot y luego aprendió por su cuenta, mirando a Delacroix. Decía que Chassériau era el único maestro que había tenido.",
+    "evolucion": "Empezó cerca del romanticismo. Tras Italia, su dibujo se volvió fino y preciso, y sus cuadros se llenaron de joyas, telas y ruinas imaginadas. En sus acuarelas finales el color va tan suelto que casi no hay figuras.",
+    "epoca": "Era el París de los grandes bulevares, del tren y de la fotografía. Mientras los impresionistas salían a la calle, él se quedaba en casa con la Biblia y los mitos griegos.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Fue un profesor muy querido, que pedía a cada alumno que buscara su propio camino. De su clase salieron Matisse, Rouault y Marquet. En los años veinte, los surrealistas lo redescubrieron.",
+    "donde": "Edipo y la Esfinge está en el Metropolitan de Nueva York. Su casa de París es hoy el Museo Gustave Moreau, con unas 1.200 pinturas y acuarelas y más de 10.000 dibujos.",
+    "hitos": [
+      {
+        "anio": 1826,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1857,
+        "texto": "Viaja a Italia y se queda dos años.",
+        "destacado": true
+      },
+      {
+        "anio": 1864,
+        "texto": "Triunfa en el Salón con Edipo y la Esfinge.",
+        "obra": "obra-145",
+        "destacado": true
+      },
+      {
+        "anio": 1888,
+        "texto": "Entra en la Academia de Bellas Artes."
+      },
+      {
+        "anio": 1892,
+        "texto": "Empieza a dar clase en la Escuela de Bellas Artes.",
+        "destacado": true
+      },
+      {
+        "anio": 1898,
+        "texto": "Muere en París y deja su casa y su obra al Estado."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "François Picot",
+        "texto": "Estuvo dos años en su taller."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Théodore Chassériau",
+        "texto": "Su gran amigo, al que consideraba su único maestro."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Andrea Mantegna",
+        "texto": "Lo copió en Italia. Los críticos lo vieron enseguida en su Edipo.",
+        "artista": "mantegna"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Ingres",
+        "texto": "Había pintado antes a Edipo y la Esfinge, y él le dio la vuelta.",
+        "artista": "ingres"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Eugène Delacroix",
+        "texto": "Lo admiraba y aprendió mirando sus cuadros.",
+        "artista": "delacroix"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Edgar Degas",
+        "texto": "Se conocieron en Italia, y lo ayudó en sus comienzos.",
+        "artista": "degas"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Henri Matisse",
+        "texto": "Fue alumno suyo en la Escuela de Bellas Artes."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Georges Rouault",
+        "texto": "Su alumno preferido y el primer conservador de su museo."
+      }
+    ]
+  },
+  {
+    "artista": "seurat",
+    "vida": [
+      "Nació en París en una familia con dinero, así que nunca tuvo que vender para comer. Era reservado, iba siempre muy bien vestido y contaba poco de su vida, incluso a sus amigos.",
+      "En 1884 el Salón rechazó su primer cuadro grande, Un baño en Asnières. Entonces fundó con otros pintores la Sociedad de Artistas Independientes, donde cualquiera podía exponer sin jurado. Allí conoció a Paul Signac, su mejor aliado.",
+      "Vivía en secreto con una modelo, Madeleine Knobloch, y tuvieron un hijo. Su familia se enteró poco antes del final. En marzo de 1891 enfermó y murió en pocos días. El niño murió dos semanas después."
+    ],
+    "formacion": "Fue a una escuela de dibujo del barrio y, desde 1878, a la Escuela de Bellas Artes, con Henri Lehmann. Lo demás lo sacó de los libros de ciencia: estudió a Chevreul, un químico que explicó cómo cambia un color según el que tiene al lado.",
+    "evolucion": "Primero dibujó con lápiz negro sobre papel rugoso, sin líneas, solo con sombras. Después probó a pintar con toques de color separados, y en La Grande Jatte los convirtió en puntos. Al final quiso contar la alegría y la tristeza con la dirección de las líneas.",
+    "epoca": "La ciencia parecía capaz de explicarlo todo, también la luz. París tenía fábricas nuevas junto al río, y los domingos la gente iba a las orillas del Sena a descansar. Eso es lo que pintó.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Signac siguió pintando y explicando sus ideas cuando él faltó. Van Gogh, Pissarro y Matisse probaron los puntos, y su manera de pensar el color llegó hasta Mondrian y Kandinsky.",
+    "donde": "La Grande Jatte está en Chicago. Un baño en Asnières, en la National Gallery de Londres. Hay otras obras suyas en Orsay y en el Metropolitan.",
+    "hitos": [
+      {
+        "anio": 1859,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1878,
+        "texto": "Entra en la Escuela de Bellas Artes."
+      },
+      {
+        "anio": 1884,
+        "texto": "El Salón rechaza Un baño en Asnières. Empieza La Grande Jatte.",
+        "obra": "obra-146",
+        "destacado": true
+      },
+      {
+        "anio": 1886,
+        "texto": "La Grande Jatte se ve en la última exposición impresionista.",
+        "destacado": true
+      },
+      {
+        "anio": 1890,
+        "texto": "Nace su hijo, Pierre-Georges."
+      },
+      {
+        "anio": 1891,
+        "texto": "Muere en París, a los 31 años.",
+        "destacado": true
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Henri Lehmann",
+        "texto": "Fue su profesor en la Escuela de Bellas Artes."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Michel Eugène Chevreul",
+        "texto": "Químico. De sus libros aprendió cómo se afectan los colores."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Eugène Delacroix",
+        "texto": "Estudió sus cuadros y tomó notas de sus colores.",
+        "artista": "delacroix"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Paul Signac",
+        "texto": "Amigo y compañero. Defendió sus ideas toda la vida."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Henri Matisse",
+        "texto": "De joven probó a pintar con sus toques de color."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Camille Pissarro",
+        "texto": "Se atrevió a probar sus puntos a los 55 años.",
+        "artista": "pissarro"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Vincent van Gogh",
+        "texto": "Fue a ver su taller horas antes de irse a Arlés.",
+        "artista": "van-gogh"
+      }
+    ]
+  },
+  {
+    "artista": "cezanne",
+    "vida": [
+      "Nació en Aix-en-Provence. Su padre tenía un banco y quería que fuese abogado. En el colegio se hizo muy amigo de Émile Zola, que sería escritor y que lo animó a irse a París a pintar.",
+      "En París lo rechazaron una y otra vez. Expuso con los impresionistas en 1874, y las críticas fueron durísimas. Tuvo un hijo con Hortense Fiquet, y durante años se lo ocultó a su padre. Cuando él murió, en 1886, heredó lo bastante para vivir sin vender.",
+      "Volvió a su tierra y trabajó casi solo. En 1895 el marchante Vollard le montó su primera exposición, y los pintores jóvenes empezaron a hablar de él. En octubre de 1906 le cayó una tormenta encima mientras pintaba en el campo. Enfermó de neumonía y murió a la semana."
+    ],
+    "formacion": "Fue a clases de dibujo en Aix y después a la Académie Suisse, en París, donde conoció a Pissarro. La Escuela de Bellas Artes lo suspendió dos veces.",
+    "evolucion": "De joven pintaba escenas oscuras, con mucha pasta. Al lado de Pissarro aclaró los colores y aprendió a mirar el campo. Luego buscó algo más firme: pinceladas ordenadas, formas sencillas y varias vistas a la vez en la misma mesa. Al final sus acuarelas casi se deshacen en manchas.",
+    "epoca": "Francia se llenaba de trenes y de fábricas, también en Provenza. En París, los impresionistas querían atrapar el instante. Él vio en eso una falta y buscó lo que permanece.",
+    "creencias": {
+      "consta": "Fue bautizado católico y, ya mayor, volvió a practicar con mucha fe.",
+      "evidencias": [
+        "Lo bautizaron de niño en Aix.",
+        "Volvió al catolicismo en 1891, según sus biógrafos."
+      ],
+      "obra": "Los bodegones y la montaña son sus temas principales. Los cuadros religiosos son muy raros en él."
+    },
+    "legado": "Matisse lo llamó «una especie de dios de la pintura». Tras la gran exposición de 1907 en París, Picasso y Braque partieron de él para llegar al cubismo.",
+    "donde": "La montaña Sainte-Victoire está en la Fundación Barnes de Filadelfia, y Los jugadores de cartas, en el Museo de Orsay. En Aix se puede visitar su último taller.",
+    "hitos": [
+      {
+        "anio": 1839,
+        "texto": "Nace en Aix-en-Provence."
+      },
+      {
+        "anio": 1861,
+        "texto": "Llega a París y conoce a Pissarro."
+      },
+      {
+        "anio": 1874,
+        "texto": "Expone con los impresionistas.",
+        "destacado": true
+      },
+      {
+        "anio": 1886,
+        "texto": "Se casa con Hortense, y muere su padre."
+      },
+      {
+        "anio": 1892,
+        "texto": "Pinta la montaña Sainte-Victoire de la Fundación Barnes.",
+        "obra": "obra-147"
+      },
+      {
+        "anio": 1894,
+        "texto": "Pinta Los jugadores de cartas.",
+        "obra": "obra-152",
+        "destacado": true
+      },
+      {
+        "anio": 1895,
+        "texto": "Vollard le monta su primera exposición.",
+        "destacado": true
+      },
+      {
+        "anio": 1906,
+        "texto": "Muere en Aix-en-Provence."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Joseph Gibert",
+        "texto": "Le dio clases de dibujo en Aix."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Camille Pissarro",
+        "texto": "Pintaron juntos en Pontoise y le enseñó a aclarar los colores.",
+        "artista": "pissarro"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Eugène Delacroix",
+        "texto": "Fue uno de sus modelos cuando empezaba.",
+        "artista": "delacroix"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Gustave Courbet",
+        "texto": "De él aprendió, de joven, a pintar con mucha pasta.",
+        "artista": "courbet"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Jean Siméon Chardin",
+        "texto": "Aprendió de sus bodegones.",
+        "artista": "chardin"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Nicolas Poussin",
+        "texto": "Decía que quería hacer un Poussin del natural.",
+        "artista": "nicolas-poussin"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Émile Zola",
+        "texto": "Escritor y amigo del colegio. Una novela suya los fue separando."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pablo Picasso",
+        "texto": "Dijo que Cézanne era el padre de todos ellos."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Henri Matisse",
+        "texto": "Lo llamó «una especie de dios de la pintura»."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Paul Gauguin",
+        "texto": "Compró cuadros suyos para estudiarlos. A Cézanne no le gustó.",
+        "artista": "gauguin"
+      }
+    ]
+  },
+  {
+    "artista": "van-gogh",
+    "vida": [
+      "Nació en un pueblo del sur de los Países Bajos, hijo de un pastor protestante. Trabajó en una tienda de arte, dio clases y en 1879 fue predicador entre los mineros de Bélgica. Vivía tan pobre como ellos, y la Iglesia lo echó por eso.",
+      "A los 27 años decidió ser pintor. Su hermano Theo, que vendía arte en París, le mandó dinero toda la vida, y las cartas entre los dos cuentan cada cuadro. En 1886 se fue a vivir con él y descubrió el color de los impresionistas.",
+      "En 1888 se marchó a Arlés, a buscar la luz del sur. Tras la pelea con Gauguin sufrió una crisis muy grave, y pasó un año en el sanatorio de Saint-Rémy sin dejar de pintar. Murió en Auvers en julio de 1890, a los 37 años, de una herida de bala que se hizo él mismo. Theo murió seis meses después."
+    ],
+    "formacion": "Aprendió casi solo, copiando estampas y manuales de dibujo. Su primo Anton Mauve le dio las primeras lecciones, y en París fue unos meses al taller de Cormon.",
+    "evolucion": "Al principio pintó campesinos con colores de tierra, como en Los comedores de patatas. En París aclaró la paleta, y en Arlés llegaron los amarillos y los azules puros. En Saint-Rémy la pincelada empezó a girar y a retorcerse.",
+    "epoca": "En París se vendían estampas japonesas por todas partes, y le enseñaron los colores planos y los encuadres raros. Los pintores jóvenes ya no querían copiar la luz, como los impresionistas, sino decir algo más.",
+    "creencias": {
+      "consta": "Se crió en una familia protestante y de joven fue muy religioso. Después se alejó de la Iglesia.",
+      "evidencias": [
+        "Su padre era pastor de la Iglesia reformada neerlandesa.",
+        "En 1879 fue predicador en las minas del Borinage, en Bélgica."
+      ],
+      "obra": "Algunos de sus cuadros, como El sembrador, guardan ideas cristianas."
+    },
+    "legado": "Jo, la viuda de Theo, guardó los cuadros y publicó las cartas. Gracias a ella el mundo lo conoció. Los fauvistas y los expresionistas alemanes lo tuvieron por maestro.",
+    "donde": "Los girasoles están en la National Gallery de Londres, y La noche estrellada, en el MoMA de Nueva York. El Museo Van Gogh de Ámsterdam tiene la mayor colección.",
+    "hitos": [
+      {
+        "anio": 1853,
+        "texto": "Nace en Zundert, en los Países Bajos."
+      },
+      {
+        "anio": 1879,
+        "texto": "Predica entre los mineros de Bélgica."
+      },
+      {
+        "anio": 1880,
+        "texto": "Decide ser pintor.",
+        "destacado": true
+      },
+      {
+        "anio": 1886,
+        "texto": "Se va a vivir a París con su hermano Theo."
+      },
+      {
+        "anio": 1888,
+        "texto": "En Arlés pinta Los girasoles.",
+        "obra": "obra-148",
+        "destacado": true
+      },
+      {
+        "anio": 1889,
+        "texto": "En el sanatorio de Saint-Rémy pinta La noche estrellada.",
+        "obra": "obra-149",
+        "destacado": true
+      },
+      {
+        "anio": 1890,
+        "texto": "Muere en Auvers-sur-Oise."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Anton Mauve",
+        "texto": "Su primo. Le enseñó a usar el óleo y la acuarela."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Georges Seurat",
+        "texto": "Visitó su taller en 1888 y salió impresionado por el color.",
+        "artista": "seurat"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Rembrandt",
+        "texto": "Lo admiraba desde joven y fue a verlo al museo de Ámsterdam.",
+        "artista": "rembrandt"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Frans Hals",
+        "texto": "Admiraba lo rápido que pintaba.",
+        "artista": "frans-hals"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Jean-François Millet",
+        "texto": "Copió sus campesinos muchas veces, también en el sanatorio.",
+        "artista": "millet"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Theo van Gogh",
+        "texto": "Su hermano pequeño. Le mandó dinero toda la vida."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Paul Gauguin",
+        "texto": "Vivió con él nueve semanas en Arlés. Acabaron muy mal.",
+        "artista": "gauguin"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Toulouse-Lautrec",
+        "texto": "Se conocieron en París. Lo defendió de un crítico en 1890.",
+        "artista": "toulouse-lautrec"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Edvard Munch",
+        "texto": "Sus colores lo marcaron cuando llegó a París.",
+        "artista": "munch"
+      }
+    ]
+  },
+  {
+    "artista": "toulouse-lautrec",
+    "vida": [
+      "Nació en Albi, en una familia de condes muy antigua. Sus padres eran primos hermanos, y él tuvo siempre los huesos frágiles. A los trece años se rompió una pierna y a los catorce, la otra. No volvieron a crecer, y de mayor medía poco más de metro y medio.",
+      "Como no podía montar a caballo ni cazar, dibujaba. En 1882 llegó a París y se instaló en Montmartre, el barrio de los cabarets. Iba cada noche a los mismos sitios, y allí se hizo amigo de las bailarinas y los cantantes que pintaba.",
+      "Bebía mucho, y su salud se fue hundiendo. En 1899 su familia lo ingresó tres meses en una clínica, y él dibujó un circo entero de memoria para demostrar que estaba bien. Murió dos años después en casa de su madre, a los 36."
+    ],
+    "formacion": "Su primer profesor fue René Princeteau, un pintor de caballos sordomudo, amigo de su familia. En París estudió con Bonnat y luego con Cormon, en cuyo taller conoció a Van Gogh.",
+    "evolucion": "Empezó por los caballos y los retratos al aire libre. Después buscó la luz artificial y los encuadres cortados. Pintaba con óleo muy diluido, a veces sobre cartón. En los carteles simplificó todo: una silueta, tres colores y el nombre del artista.",
+    "epoca": "París se llenó de cabarets, de luz eléctrica y de carteles en las paredes. La nueva imprenta de colores permitía hacerlos muy grandes, y los artistas de la noche se convirtieron en estrellas.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Demostró que un cartel de calle podía ser una obra de arte. Se ha dicho que sin él no habría existido Andy Warhol.",
+    "donde": "En el Moulin Rouge está en Chicago. En Albi, su ciudad, el Museo Toulouse-Lautrec guarda la mayor colección, y su madre ayudó a crearlo.",
+    "hitos": [
+      {
+        "anio": 1864,
+        "texto": "Nace en Albi."
+      },
+      {
+        "anio": 1882,
+        "texto": "Se va a estudiar a París.",
+        "destacado": true
+      },
+      {
+        "anio": 1889,
+        "texto": "Abre el Moulin Rouge, y se convierte en cliente fijo."
+      },
+      {
+        "anio": 1892,
+        "texto": "Empieza En el Moulin Rouge.",
+        "obra": "obra-150",
+        "destacado": true
+      },
+      {
+        "anio": 1899,
+        "texto": "Lo ingresan tres meses en una clínica."
+      },
+      {
+        "anio": 1901,
+        "texto": "Muere en casa de su madre, a los 36 años."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "René Princeteau",
+        "texto": "Pintor de caballos y amigo de su familia. Fue su primer profesor."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Fernand Cormon",
+        "texto": "Estudió unos cinco años en su taller de París."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Utagawa Hiroshige",
+        "texto": "De las estampas japonesas tomó los colores planos y los cortes."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Edgar Degas",
+        "texto": "De él aprendió a cortar las figuras y a mirar entre bastidores.",
+        "artista": "degas"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Vincent van Gogh",
+        "texto": "Se conocieron en el taller de Cormon. Quiso batirse en duelo por él.",
+        "artista": "van-gogh"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Andy Warhol",
+        "texto": "Sus carteles de famosos abrieron el camino a los suyos."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Edvard Munch",
+        "texto": "Conoció su obra en París.",
+        "artista": "munch"
+      }
+    ]
+  },
+  {
+    "artista": "munch",
+    "vida": [
+      "Nació en un pueblo de Noruega y creció en Oslo, que entonces se llamaba Kristiania. Su padre era médico militar y muy religioso. Su madre murió de tuberculosis cuando él tenía cinco años, y su hermana Sophie, cuando tenía catorce. Esas muertes están detrás de muchos de sus cuadros.",
+      "A los 17 años escribió en su diario que iba a ser pintor. En 1892 lo invitaron a exponer en Berlín. Se armó tal escándalo que cerraron la muestra a la semana, y de pronto todo el mundo sabía quién era. Allí empezó su gran serie sobre el amor, el miedo y la muerte.",
+      "La bebida y los nervios lo llevaron a una clínica de Copenhague en 1908. Salió mejor, volvió a Noruega y pintó hasta los ochenta años, casi siempre solo. Cuando los alemanes ocuparon el país, dejó en su testamento toda su obra a la ciudad de Oslo."
+    ],
+    "formacion": "Estudió en la escuela de arte de Kristiania, y el pintor Christian Krohg fue su primer apoyo. En 1889 ganó una beca para París, donde fue alumno de Bonnat.",
+    "evolucion": "Empezó con un realismo de grises. En París vio a Gauguin, a Van Gogh y a Toulouse-Lautrec, y entendió que el color podía contar un estado de ánimo. Llegaron las líneas onduladas y las caras sin rasgos. Después de 1908 pintó con más luz, también campesinos y el sol.",
+    "epoca": "A finales del siglo XIX, escritores como Ibsen y Strindberg se atrevían a hablar de los nervios, los celos y la soledad. Freud empezaba a estudiar la mente. Munch hizo lo mismo con los pinceles.",
+    "creencias": {
+      "consta": "Creció con un padre de una fe muy severa, y él se apartó de ella.",
+      "evidencias": [
+        "Su padre, Christian Munch, era pietista, una rama muy estricta del protestantismo.",
+        "En su diario escribió que quería explicarse a sí mismo la vida y su sentido."
+      ],
+      "obra": "El miedo a la enfermedad y a la muerte aparece en La niña enferma."
+    },
+    "legado": "Es uno de los padres del expresionismo, sobre todo en Alemania. Los nazis retiraron 82 obras suyas de los museos por considerarlas «arte degenerado». Hoy El grito es hasta un emoji.",
+    "donde": "El grito está en el Nasjonalmuseet de Oslo. El Museo Munch, también en Oslo, guarda unas 1.100 pinturas suyas y otra versión del mismo cuadro.",
+    "hitos": [
+      {
+        "anio": 1863,
+        "texto": "Nace en Løten, en Noruega."
+      },
+      {
+        "anio": 1877,
+        "texto": "Muere su hermana Sophie."
+      },
+      {
+        "anio": 1889,
+        "texto": "Gana una beca y se va a París."
+      },
+      {
+        "anio": 1892,
+        "texto": "Cierran su exposición de Berlín a la semana de abrir.",
+        "destacado": true
+      },
+      {
+        "anio": 1893,
+        "texto": "Pinta El grito.",
+        "obra": "obra-151",
+        "destacado": true
+      },
+      {
+        "anio": 1908,
+        "texto": "Ingresa en una clínica de Copenhague."
+      },
+      {
+        "anio": 1940,
+        "texto": "Deja su obra a la ciudad de Oslo.",
+        "destacado": true
+      },
+      {
+        "anio": 1944,
+        "texto": "Muere en su casa de Oslo."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Christian Krohg",
+        "texto": "Pintor y periodista. Lo defendió cuando todos lo criticaban."
+      },
+      {
+        "tipo": "maestro",
+        "nombre": "Léon Bonnat",
+        "texto": "Fue su profesor en París, aunque sus clases lo aburrían."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Paul Gauguin",
+        "texto": "En París vio cómo usaba el color para contar emociones.",
+        "artista": "gauguin"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Vincent van Gogh",
+        "texto": "Le interesó la fuerza de sus colores.",
+        "artista": "van-gogh"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Toulouse-Lautrec",
+        "texto": "Conoció sus cuadros en París.",
+        "artista": "toulouse-lautrec"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "August Strindberg",
+        "texto": "Escritor sueco. Se hicieron amigos en Berlín."
+      }
+    ]
+  },
+  {
+    "artista": "gauguin",
+    "vida": [
+      "Nació en París, pero pasó la primera infancia en Lima, con la familia de su madre. Su abuela era Flora Tristán, una escritora que defendió a las mujeres y a los obreros. De joven fue marino, y después ganó mucho dinero como agente de bolsa.",
+      "Pintaba los domingos y coleccionaba a los impresionistas. En 1882 se hundió la bolsa y decidió vivir de la pintura. Su mujer, Mette, se volvió a Dinamarca con los cinco hijos. En 1888 pasó nueve semanas en Arlés con Van Gogh, hasta la noche en que todo acabó mal.",
+      "En 1891 se fue a Tahití en busca de un mundo sin tocar, y encontró una colonia francesa. Allí vivió con muchachas de trece y catorce años, y esa parte de su vida se juzga hoy con dureza. Enfermo y sin dinero, se marchó en 1901 a las islas Marquesas, donde murió."
+    ],
+    "formacion": "No fue a ninguna escuela de arte. Pissarro le enseñó a pintar, y aprendió también comprando y estudiando cuadros de Cézanne.",
+    "evolucion": "Empezó como impresionista. En Bretaña dejó las sombras y rodeó los colores planos con una línea oscura, como en las vidrieras. En Tahití añadió dioses, sueños y frisos de figuras, y también talló madera y grabó.",
+    "epoca": "Francia tenía colonias por medio mundo, y en París se enseñaban sus objetos en las exposiciones universales. Muchos artistas buscaban lejos lo que creían perdido en Europa, y él contó esas islas más como las soñaba que como eran.",
+    "creencias": {
+      "consta": "Se educó en un colegio católico, y de mayor criticó con dureza a la Iglesia.",
+      "evidencias": [
+        "Estuvo tres años interno en un seminario cerca de Orleans.",
+        "En las Marquesas se enfrentó al obispo y escribió contra el catolicismo."
+      ],
+      "obra": "En sus cuadros mezcla la Biblia con dioses de Tahití, como en ¿De dónde venimos?"
+    },
+    "legado": "Tres años después de su muerte, una gran exposición en París lo descubrió a los jóvenes. Matisse, Derain y Picasso tomaron de él el color libre y la mirada hacia otras culturas.",
+    "donde": "¿De dónde venimos? está en Boston. En Madrid, el Thyssen tiene varias obras suyas. También hay muchas en Orsay y en San Petersburgo.",
+    "hitos": [
+      {
+        "anio": 1848,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1850,
+        "texto": "Su familia se va a vivir a Perú."
+      },
+      {
+        "anio": 1873,
+        "texto": "Se casa con Mette. Trabaja en la bolsa."
+      },
+      {
+        "anio": 1882,
+        "texto": "Se hunde la bolsa y decide ser pintor.",
+        "destacado": true
+      },
+      {
+        "anio": 1888,
+        "texto": "Vive nueve semanas con Van Gogh en Arlés.",
+        "destacado": true
+      },
+      {
+        "anio": 1891,
+        "texto": "Se marcha a Tahití.",
+        "destacado": true
+      },
+      {
+        "anio": 1897,
+        "texto": "Pinta ¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?",
+        "obra": "obra-153",
+        "destacado": true
+      },
+      {
+        "anio": 1903,
+        "texto": "Muere en las islas Marquesas."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Camille Pissarro",
+        "texto": "Le enseñó a pintar y lo invitó a exponer con los impresionistas.",
+        "artista": "pissarro"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Paul Cézanne",
+        "texto": "Compró varios cuadros suyos para aprender de ellos.",
+        "artista": "cezanne"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Émile Bernard",
+        "texto": "Pintaron juntos en Bretaña y buscaron el color plano."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Vincent van Gogh",
+        "texto": "Vivieron juntos nueve semanas en Arlés, hasta la gran pelea.",
+        "artista": "van-gogh"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Edgar Degas",
+        "texto": "El pintor que más admiraba. Lo apoyó y le compró cuadros.",
+        "artista": "degas"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Henri Matisse",
+        "texto": "Aprendió de él a usar el color con libertad."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pablo Picasso",
+        "texto": "Le interesó su mirada hacia otras culturas."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Edvard Munch",
+        "texto": "Vio sus cuadros en París, y le enseñaron a pintar con sentimiento.",
+        "artista": "munch"
+      }
+    ]
+  },
+  {
+    "artista": "klimt",
+    "vida": [
+      "Nació cerca de Viena, el segundo de siete hermanos. Su padre grababa oro y ganaba poco. A los catorce años entró con una beca en la escuela de artes decorativas, y su hermano Ernst fue detrás.",
+      "Los dos montaron una empresa con un compañero, Franz Matsch, y decoraron techos de teatros por todo el imperio. En 1892 murieron su padre y Ernst con pocos meses de diferencia. Pasó años de crisis, y cuando volvió ya pintaba de otra manera.",
+      "En 1897 fundó con otros artistas la Secesión de Viena. Los cuadros que hizo para la universidad escandalizaron, y no quiso aceptar más encargos del Estado. Vivía con su madre y sus hermanas, y Emilie Flöge, diseñadora de moda, fue su compañera de toda la vida. Murió en 1918, tras un ataque y una neumonía."
+    ],
+    "formacion": "Estudió pintura decorativa en la Escuela de Artes y Oficios de Viena, de 1876 a 1883. Admiraba a Hans Makart, el pintor más famoso de la ciudad.",
+    "evolucion": "De joven hacía techos muy clásicos. Con la Secesión llegaron las líneas curvas y los cuerpos sin disimulo. Entre 1901 y 1909 vivió su época dorada, con pan de oro y dibujos de mosaico. Después dejó el oro y llenó los cuadros de flores y de color.",
+    "epoca": "La Viena de 1900 era la capital de un imperio a punto de acabarse, y también la ciudad de Freud, de Mahler y de los cafés. Los jóvenes querían que el arte entrara en todo: en los muebles, en los vestidos y en las casas.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Ayudó a los más jóvenes, sobre todo a Egon Schiele. Sus cuadros para la universidad ardieron en 1945, según se cree, y solo quedan fotos. El beso es hoy una de las imágenes más repetidas del mundo.",
+    "donde": "El beso está en el Belvedere de Viena, que tiene la mayor colección de cuadros suyos. En el edificio de la Secesión se puede ver su Friso de Beethoven.",
+    "hitos": [
+      {
+        "anio": 1862,
+        "texto": "Nace en Baumgarten, junto a Viena."
+      },
+      {
+        "anio": 1876,
+        "texto": "Entra en la Escuela de Artes y Oficios."
+      },
+      {
+        "anio": 1892,
+        "texto": "Mueren su padre y su hermano Ernst."
+      },
+      {
+        "anio": 1897,
+        "texto": "Funda con otros la Secesión de Viena.",
+        "destacado": true
+      },
+      {
+        "anio": 1903,
+        "texto": "Ve los mosaicos de Rávena.",
+        "destacado": true
+      },
+      {
+        "anio": 1908,
+        "texto": "Enseña El beso, y el Estado lo compra.",
+        "obra": "obra-154",
+        "destacado": true
+      },
+      {
+        "anio": 1918,
+        "texto": "Muere en Viena."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Hans Makart",
+        "texto": "El pintor más famoso de Viena, al que quiso parecerse de joven."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Franz von Matsch",
+        "texto": "Compañero de estudios. Decoraron juntos muchos teatros."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Emilie Flöge",
+        "texto": "Diseñadora de moda y compañera suya hasta el final."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Egon Schiele",
+        "texto": "Lo ayudó en sus comienzos, y aprendió mucho de él."
       }
     ]
   }

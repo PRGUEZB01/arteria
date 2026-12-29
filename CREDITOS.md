@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (148)
+## Fotos (158)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -150,6 +150,16 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - El baño del niño, de Mary Cassatt. [Original](https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El bulevar Montmartre de noche, de Camille Pissarro. [Original](https://commons.wikimedia.org/wiki/File:Camille_Pissarro,_The_Boulevard_Montmartre_at_Night,_1897.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Chicos en la playa, de Joaquín Sorolla. [Original](https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Edipo y la Esfinge, de Gustave Moreau. [Original](https://commons.wikimedia.org/wiki/File:Oedipus_and_the_Sphinx_MET_DP-14201-023.jpg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Tarde de domingo en la isla de la Grande Jatte, de Georges Seurat. [Original](https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La montaña Sainte-Victoire vista desde Bellevue, de Paul Cézanne. [Original](https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Mont_Sainte-Victoire_(La_Montagne_Sainte-Victoire)_-_BF13_-_Barnes_Foundation.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Los girasoles, de Vincent van Gogh. [Original](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_(1888,_National_Gallery_London).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La noche estrellada, de Vincent van Gogh. [Original](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- En el Moulin Rouge, de Toulouse-Lautrec. [Original](https://commons.wikimedia.org/wiki/File:Henri_de_Toulouse-Lautrec_-_At_the_Moulin_Rouge_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El grito, de Edvard Munch. Foto: Børre Høstland, Nasjonalmuseet. [Original](https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_NG.M.00939_-_National_Museum_of_Art,_Architecture_and_Design.jpg). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Los jugadores de cartas, de Paul Cézanne. [Original](https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Les_Joueurs_de_cartes.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- ¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?, de Paul Gauguin. [Original](https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_D%27ou_venons-nous.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El beso, de Gustav Klimt. [Original](https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

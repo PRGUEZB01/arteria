@@ -4027,5 +4027,288 @@
     "nombre": "Wikipedia, Los comuneros de Castilla",
     "url": "https://en.wikipedia.org/wiki/The_Execution_of_the_Comuneros_of_Castile",
     "artista": "gisbert"
+  },
+  {
+    "id": "obra-145-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/437153",
+    "obra": "obra-145",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-145-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Oedipus_and_the_Sphinx",
+    "obra": "obra-145",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-146-1",
+    "nombre": "The Art Institute of Chicago",
+    "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+    "obra": "obra-146",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-146-2",
+    "nombre": "The Metropolitan Museum of Art, Seurat y el neoimpresionismo",
+    "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism",
+    "obra": "obra-146",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-146-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte",
+    "obra": "obra-146",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-147-1",
+    "nombre": "Fundación Barnes",
+    "url": "https://prints.barnesfoundation.org/detail/455657/cézanne-mont-sainte-victoire-la-montagne-sainte-victoire-1892-1895",
+    "obra": "obra-147",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-147-2",
+    "nombre": "PubHist",
+    "url": "https://www.pubhist.com/w16663",
+    "obra": "obra-147",
+    "respalda": ["tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-147-3",
+    "nombre": "The Metropolitan Museum of Art, Cézanne",
+    "url": "https://www.metmuseum.org/essays/paul-cezanne-1839-1906",
+    "obra": "obra-147",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-147-4",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mont_Sainte-Victoire_seen_from_Bellevue",
+    "obra": "obra-147",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-148-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+    "obra": "obra-148",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-148-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+    "obra": "obra-148",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-149-1",
+    "nombre": "MoMA, Nueva York",
+    "url": "https://www.moma.org/collection/works/79802?locale=es",
+    "obra": "obra-149",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-149-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+    "obra": "obra-149",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-150-1",
+    "nombre": "The Art Institute of Chicago",
+    "url": "https://www.artic.edu/artworks/61128/at-the-moulin-rouge",
+    "obra": "obra-150",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-150-2",
+    "nombre": "The Metropolitan Museum of Art, Toulouse-Lautrec",
+    "url": "https://www.metmuseum.org/toah/hd/laut/hd_laut.htm",
+    "obra": "obra-150",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-151-1",
+    "nombre": "Nasjonalmuseet, Oslo",
+    "url": "https://nasjonalmuseet.no/en/collection/object/NG.M.00939",
+    "obra": "obra-151",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-151-2",
+    "nombre": "Nasjonalmuseet, guía de la colección",
+    "url": "https://www.nasjonalmuseet.no/en/guide/collection/60/the-scream/",
+    "obra": "obra-151",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-152-1",
+    "nombre": "Ministerio de Cultura de Francia",
+    "url": "https://www.pop.culture.gouv.fr/notice/joconde/000PE003753",
+    "obra": "obra-152",
+    "respalda": ["dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-152-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/fr/art/collection/search/435868",
+    "obra": "obra-152",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-152-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Card_Players",
+    "obra": "obra-152",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-153-1",
+    "nombre": "Museum of Fine Arts, Boston",
+    "url": "https://collections.mfa.org/objects/32558",
+    "obra": "obra-153",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-153-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F",
+    "obra": "obra-153",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-154-1",
+    "nombre": "Belvedere, Viena",
+    "url": "https://sammlungtest.belvedere.at/objects/6678/der-kuss-liebespaar",
+    "obra": "obra-154",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable"]
+  },
+  {
+    "id": "obra-154-2",
+    "nombre": "Belvedere, quién fue Klimt",
+    "url": "https://www.belvedere.at/en/stories/who-was-gustav-klimt",
+    "obra": "obra-154",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-154-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)",
+    "obra": "obra-154",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "artista-gustave-moreau-1",
+    "nombre": "Larousse",
+    "url": "https://www.larousse.fr/encyclopedie/peinture/Moreau/139046",
+    "artista": "gustave-moreau"
+  },
+  {
+    "id": "artista-gustave-moreau-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gustave_Moreau",
+    "artista": "gustave-moreau"
+  },
+  {
+    "id": "artista-gustave-moreau-3",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/437153",
+    "artista": "gustave-moreau"
+  },
+  {
+    "id": "artista-seurat-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism",
+    "artista": "seurat"
+  },
+  {
+    "id": "artista-seurat-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Georges_Seurat",
+    "artista": "seurat"
+  },
+  {
+    "id": "artista-cezanne-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/paul-cezanne-1839-1906",
+    "artista": "cezanne"
+  },
+  {
+    "id": "artista-cezanne-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "artista": "cezanne"
+  },
+  {
+    "id": "artista-van-gogh-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/toah/hd/gogh/",
+    "artista": "van-gogh"
+  },
+  {
+    "id": "artista-van-gogh-2",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+    "artista": "van-gogh"
+  },
+  {
+    "id": "artista-van-gogh-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+    "artista": "van-gogh"
+  },
+  {
+    "id": "artista-toulouse-lautrec-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/toah/hd/laut/hd_laut.htm",
+    "artista": "toulouse-lautrec"
+  },
+  {
+    "id": "artista-toulouse-lautrec-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec",
+    "artista": "toulouse-lautrec"
+  },
+  {
+    "id": "artista-munch-1",
+    "nombre": "Munchmuseet, Oslo",
+    "url": "https://www.munch.no/en/edvard-munch/edvard-munch-timeline/",
+    "artista": "munch"
+  },
+  {
+    "id": "artista-munch-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Edvard_Munch",
+    "artista": "munch"
+  },
+  {
+    "id": "artista-gauguin-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/paul-gauguin-1848-1903",
+    "artista": "gauguin"
+  },
+  {
+    "id": "artista-gauguin-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Paul_Gauguin",
+    "artista": "gauguin"
+  },
+  {
+    "id": "artista-klimt-1",
+    "nombre": "Belvedere, Viena",
+    "url": "https://www.belvedere.at/en/stories/who-was-gustav-klimt",
+    "artista": "klimt"
+  },
+  {
+    "id": "artista-klimt-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gustav_Klimt",
+    "artista": "klimt"
   }
 ]

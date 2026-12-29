@@ -2158,5 +2158,181 @@
     "resumen": "Nació en una isla del Caribe que era danesa y a los 25 años se marchó a París. Tuvo ocho hijos y pocos ingresos. Una enfermedad de los ojos lo obligó a pintar desde las ventanas.",
     "importancia": "Fue el único que participó en las ocho exposiciones impresionistas. Era el mayor de todos y un gran maestro: Cézanne se llamaba a sí mismo alumno suyo.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "gustave-moreau",
+    "nombre": "Gustave Moreau",
+    "nacimiento": {
+      "anio": 1826,
+      "lugar": "París",
+      "fecha": "6 de abril de 1826"
+    },
+    "fallecimiento": {
+      "anio": 1898,
+      "lugar": "París",
+      "fecha": "18 de abril de 1898"
+    },
+    "nombre_completo": "Gustave Moreau",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y profesor",
+    "movimiento": "Simbolismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Hijo de un arquitecto, vivió siempre en París, casi encerrado en su taller. Se hizo famoso en 1864 con Edipo y la Esfinge. Al final fue profesor de Matisse y de Rouault.",
+    "importancia": "Pintó mitos y sueños cuando los demás pintaban la calle. Los simbolistas y, mucho después, los surrealistas lo tuvieron por uno de los suyos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "seurat",
+    "nombre": "Georges Seurat",
+    "nacimiento": {
+      "anio": 1859,
+      "lugar": "París",
+      "fecha": "2 de diciembre de 1859"
+    },
+    "fallecimiento": {
+      "anio": 1891,
+      "lugar": "París",
+      "fecha": "29 de marzo de 1891"
+    },
+    "nombre_completo": "Georges-Pierre Seurat",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Neoimpresionismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Estudió en la Escuela de Bellas Artes y leyó a fondo a los científicos del color. Trabajaba despacio y en secreto. Murió de repente, a los 31 años.",
+    "importancia": "Inventó la pintura de puntos: colores puros, uno al lado de otro, que se mezclan en el ojo. Con muy pocos cuadros cambió la manera de pensar el color.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "cezanne",
+    "nombre": "Paul Cézanne",
+    "nacimiento": {
+      "anio": 1839,
+      "lugar": "Aix-en-Provence, Francia",
+      "fecha": "19 de enero de 1839"
+    },
+    "fallecimiento": {
+      "anio": 1906,
+      "lugar": "Aix-en-Provence, Francia",
+      "fecha": "22 de octubre de 1906"
+    },
+    "nombre_completo": "Paul Cézanne",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Postimpresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Hijo de un banquero de Provenza y amigo de la infancia de Zola. Expuso con los impresionistas y luego se retiró a su tierra. Su primera exposición propia llegó a los 56 años.",
+    "importancia": "Quiso que la pintura volviera a tener peso y orden, y la construyó con planos de color. Picasso dijo que era el padre de todos ellos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "van-gogh",
+    "nombre": "Vincent van Gogh",
+    "nacimiento": {
+      "anio": 1853,
+      "lugar": "Zundert, Países Bajos",
+      "fecha": "30 de marzo de 1853"
+    },
+    "fallecimiento": {
+      "anio": 1890,
+      "lugar": "Auvers-sur-Oise, Francia",
+      "fecha": "29 de julio de 1890"
+    },
+    "nombre_completo": "Vincent Willem van Gogh",
+    "nacionalidad": "Neerlandesa",
+    "profesion": "Pintor",
+    "movimiento": "Postimpresionismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Fue vendedor de arte y predicador antes de ponerse a pintar, a los 27 años. Lo mantuvo su hermano Theo. En solo diez años hizo unos 900 cuadros, y murió casi desconocido.",
+    "importancia": "Usó el color y la pincelada para contar lo que sentía, no solo lo que veía. De él aprendieron los expresionistas, y hoy es uno de los pintores más queridos del mundo.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "toulouse-lautrec",
+    "nombre": "Toulouse-Lautrec",
+    "nacimiento": {
+      "anio": 1864,
+      "lugar": "Albi, Francia",
+      "fecha": "24 de noviembre de 1864"
+    },
+    "fallecimiento": {
+      "anio": 1901,
+      "lugar": "Saint-André-du-Bois, Francia",
+      "fecha": "9 de septiembre de 1901"
+    },
+    "nombre_completo": "Henri Marie Raymond de Toulouse-Lautrec-Monfa",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor, dibujante y cartelista",
+    "movimiento": "Postimpresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Era hijo de condes. De niño se rompió las dos piernas y dejaron de crecerle. Se instaló en Montmartre, y pintó sus cabarets, sus circos y a la gente de la noche.",
+    "importancia": "Convirtió el cartel de calle en arte. Con líneas muy marcadas y colores planos retrató a los artistas de cabaret como nadie, y sin burlarse de ellos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "munch",
+    "nombre": "Edvard Munch",
+    "nacimiento": {
+      "anio": 1863,
+      "lugar": "Løten, Noruega",
+      "fecha": "12 de diciembre de 1863"
+    },
+    "fallecimiento": {
+      "anio": 1944,
+      "lugar": "Oslo",
+      "fecha": "23 de enero de 1944"
+    },
+    "nombre_completo": "Edvard Munch",
+    "nacionalidad": "Noruega",
+    "profesion": "Pintor y grabador",
+    "movimiento": "Simbolismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Perdió de niño a su madre y a su hermana Sophie, por la tuberculosis. En 1892 una exposición suya en Berlín fue un escándalo que lo hizo famoso. Dejó casi toda su obra a Oslo.",
+    "importancia": "Pintó el miedo, los celos, el amor y la enfermedad, cosas que antes no tenían imagen. Es uno de los padres del expresionismo.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "gauguin",
+    "nombre": "Paul Gauguin",
+    "nacimiento": {
+      "anio": 1848,
+      "lugar": "París",
+      "fecha": "7 de junio de 1848"
+    },
+    "fallecimiento": {
+      "anio": 1903,
+      "lugar": "Atuona, islas Marquesas",
+      "fecha": "8 de mayo de 1903"
+    },
+    "nombre_completo": "Eugène Henri Paul Gauguin",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor, escultor y grabador",
+    "movimiento": "Postimpresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Fue marino y agente de bolsa, y lo dejó todo por la pintura. Vivió nueve semanas con Van Gogh en Arlés. En 1891 se marchó a Tahití, y murió en las islas Marquesas.",
+    "importancia": "Pintó con colores planos e inventados, buscando la emoción y no el parecido. De él partieron Matisse y muchos pintores del siglo XX.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "klimt",
+    "nombre": "Gustav Klimt",
+    "nacimiento": {
+      "anio": 1862,
+      "lugar": "Viena",
+      "fecha": "14 de julio de 1862"
+    },
+    "fallecimiento": {
+      "anio": 1918,
+      "lugar": "Viena",
+      "fecha": "6 de febrero de 1918"
+    },
+    "nombre_completo": "Gustav Klimt",
+    "nacionalidad": "Austriaca",
+    "profesion": "Pintor y decorador",
+    "movimiento": "Modernismo vienés",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Hijo de un grabador de oro, empezó pintando techos de teatros. En 1897 fundó con otros la Secesión de Viena y fue su primer presidente. Murió en 1918, el mismo año que Schiele.",
+    "importancia": "Mezcló la pintura con el oro y con los dibujos de los tejidos. Es el gran nombre del modernismo en Viena.",
+    "estado": "contrastado con el museo"
   }
 ]

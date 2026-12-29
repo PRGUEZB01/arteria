@@ -74,6 +74,7 @@ export const MOVIMIENTOS_EN_SALA: (DatosPuerta & { id: SalaMovimiento })[] = [
   { id: 'goya-romanticismo', nombre: 'Goya y el Romanticismo', portada: 'obra-121' },
   { id: 'realismo-historia', nombre: 'Realismo y pintura de historia', portada: 'obra-132' },
   { id: 'impresionismo-luz', nombre: 'Impresionismo y luz', portada: 'obra-138' },
+  { id: 'postimpresionismo-simbolismo', nombre: 'Postimpresionismo y simbolismo', portada: 'obra-149' },
 ];
 /** Las cuatro primeras salas de la colección. */
 export const CATEGORIAS: DatosPuerta[] = [
@@ -265,6 +266,7 @@ const SINONIMOS: Record<Categoria, string> = {
   'goya-romanticismo': 'pintura cuadro romántico romántica prerrafaelita',
   'realismo-historia': 'pintura cuadro realista histórica historia social',
   'impresionismo-luz': 'pintura cuadro impresionista luminismo aire libre',
+  'postimpresionismo-simbolismo': 'pintura cuadro postimpresionista simbolista puntillismo expresionismo modernismo sueño',
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 

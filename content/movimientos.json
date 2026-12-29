@@ -86,6 +86,22 @@
     ]
   },
   {
+    "id": "postimpresionismo",
+    "nombre": "Postimpresionismo",
+    "en_catalogo": [
+      "Postimpresionismo",
+      "Neoimpresionismo"
+    ]
+  },
+  {
+    "id": "simbolismo",
+    "nombre": "Simbolismo",
+    "en_catalogo": [
+      "Simbolismo",
+      "Modernismo vienés"
+    ]
+  },
+  {
     "id": "escultura-moderna",
     "nombre": "Escultura moderna",
     "en_catalogo": [

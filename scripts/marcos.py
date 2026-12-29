@@ -411,6 +411,26 @@ def canas():
     return P, L, lado, lambda x, y, h: h, (lambda D, H: suave(.765, .785, D), 'MARFIL')
 
 
+def liso():
+    """Hacia 1900: una tabla ancha y casi lisa, dorada sobre la madera, con tres cuadritos en cada esquina, como en la Viena de Klimt."""
+    P, L = .40, 1.25
+
+    def lado(s, d):
+        h = perfil(d, [(0, .02), (.03, .30), (.09, .34), (.12, .20), (.17, .17), (.70, .135), (.73, .24), (.80, .26), (.83, .13), (.90, .11), (.93, .19), (.97, .19), (1, .04)])
+        for c in (.225, .645):
+            h = h - .035 * np.exp(-((d - c) / .008) ** 2)
+        # La veta de la madera se nota bajo el oro
+        return h + np.where((d > .24) & (d < .63), .0022 * np.sin(d * 150) + .0018 * np.sin(d * 97 + 1), 0)
+
+    def esquina(x, y, h):
+        for i in range(3):
+            c = .315 + .125 * i
+            dentro = np.maximum(np.abs(x - c), np.abs(y - c)) < .048
+            h = np.where(dentro, .16 + .085 * bloque(x - c, y - c, .048, .048, 9), h)
+        return h
+    return P, L, lado, esquina, None
+
+
 def filete():
     """Moldura fina y lisa, para cartelas y placas."""
     def lado(s, d):
@@ -420,7 +440,7 @@ def filete():
     return .5, 1.25, lado, lambda x, y, h: h, None
 
 
-MODELOS = {f.__name__: f for f in (rosetas, gallones, acanto, laurel, flamenco, estrias, gotico, cueros, placas, rocalla, palmetas, canas, filete)}
+MODELOS = {f.__name__: f for f in (rosetas, gallones, acanto, laurel, flamenco, estrias, gotico, cueros, placas, rocalla, palmetas, canas, liso, filete)}
 
 # ---- Luz y materiales
 

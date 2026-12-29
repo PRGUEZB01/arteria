@@ -36,9 +36,16 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   degas: 'canas',
   pissarro: 'canas',
   cassatt: 'canas',
+  // Seurat enseñó La Grande Jatte con un marco blanco.
+  seurat: 'canas',
+  // A Moreau lo premiaron en el Salón, y a Cézanne lo vendían con marcos franceses antiguos.
+  'gustave-moreau': 'laurel',
+  cezanne: 'rocalla',
 };
 const POR_EPOCA: [RegExp, ModeloMarco][] = [
   [/primitivos|hispanoflamenca/i, 'gotico'],
+  // Hacia 1900: tabla dorada y lisa, sin tallas que compitan con el cuadro.
+  [/postimpresionismo|simbolismo|modernismo/i, 'liso'],
   [/manierismo|veneciano/i, 'cueros'],
   [/renacimiento/i, 'rosetas'],
   [/barroco/i, 'acanto'],
