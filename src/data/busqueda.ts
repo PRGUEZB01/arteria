@@ -24,19 +24,31 @@ export const llano = (t: string) =>
 const palabras = (t: string) => llano(t).match(/[a-z0-9]+/g) ?? [];
 
 /** Palabras que no distinguen nada: «el museo del Prado» busca lo mismo que «Prado». */
-const VACIAS = new Set('a al con de del el en la las lo los o por su un una y the of'.split(' '));
+const VACIAS = new Set('a al con de del el en la las lo los o obra obras por que su un una y the of'.split(' '));
+const SIGLOS = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx', 'xxi'];
 const terminos = (consulta: string) => {
-  const todas = palabras(consulta);
+  // «siglo 17» es lo mismo que «siglo XVII».
+  const todas = palabras(consulta).map((p, i, l) => (l[i - 1] === 'siglo' && SIGLOS[Number(p)]) || p);
   const utiles = todas.filter((p) => !VACIAS.has(p));
   return utiles.length ? utiles : todas;
 };
+/** Cada palabra y, además, pegada a la siguiente: «vangogh» y «mona lisa» se escriben de las dos maneras. */
+const conPegadas = (t: string) => {
+  const p = palabras(t);
+  return [...p, ...p.slice(1).flatMap((x, i) => (SUELTA.test(x) || SUELTA.test(p[i]) ? [] : [p[i] + x]))];
+};
+/** Siglos y años no se pegan a nada: «XVII» junto a «1656» no es ninguna palabra. */
+const SUELTA = /^([ivxl]+|\d+)$/;
 
 export const preparar = (entradas: Entrada[]): Preparada[] =>
-  entradas.map((e) => ({ id: e.id, campos: e.campos.map(palabras), texto: new Set(palabras(e.texto ?? '')) }));
+  entradas.map((e) => ({ id: e.id, campos: e.campos.map(conPegadas), texto: new Set(palabras(e.texto ?? '')) }));
 
 const ROMANO = /^[ivxl]+$/;
 /** Basta con el principio de la palabra, salvo en los siglos: «XV» no es «XVI». */
-const coincide = (palabra: string, termino: string) => palabra === termino || (palabra.startsWith(termino) && !ROMANO.test(palabra));
+const coincide = (palabra: string, termino: string) =>
+  palabra === termino || (palabra.startsWith(termino) && !ROMANO.test(palabra)) || (termino.length > 4 && termino.endsWith('s') && singular(termino).includes(palabra));
+/** «caballos» también encuentra «caballo», y «flores», «flor». */
+const singular = (t: string) => [t.slice(0, -1), ...(t.endsWith('es') ? [t.slice(0, -2)] : [])];
 
 /** Letras de diferencia entre dos palabras, hasta un máximo. Un cambio de orden cuenta como una sola. */
 export function distancia(a: string, b: string, maximo = 2) {
@@ -53,6 +65,8 @@ export function distancia(a: string, b: string, maximo = 2) {
   }
   return fila[b.length];
 }
+/** Una sola letra de diferencia en la palabra entera. */
+const casi = (palabra: string, termino: string) => termino.length > 3 && distancia(palabra, termino, 1) <= 1;
 const parecida = (palabra: string, termino: string) => {
   const margen = termino.length < 4 ? 0 : termino.length < 8 ? 1 : 2;
   return distancia(palabra, termino, margen) <= margen || distancia(palabra.slice(0, termino.length), termino, margen) <= margen;
@@ -93,5 +107,10 @@ export function buscar(indice: Preparada[], consulta: string): Hallazgo {
     .filter((e) => !ids.includes(e.id) && ts.every((t) => t.length > 2 && [...e.texto, ...e.campos.flat()].some((p) => coincide(p, t))))
     .map((e) => e.id);
   if (ids.length || mencionan.length) return { ids, mencionan, parecidos: false };
-  return { ids: ordenar(indice.map((e) => ({ id: e.id, puntos: puntuar(e.campos, ts, parecida) }))), mencionan: [], parecidos: true };
+  // Primero lo que se diferencia en una letra; solo si no hay nada, lo que se parece de lejos.
+  for (const vale of [casi, parecida]) {
+    const cerca = ordenar(indice.map((e) => ({ id: e.id, puntos: puntuar(e.campos, ts, (p, t) => coincide(p, t) || vale(p, t)) })));
+    if (cerca.length) return { ids: cerca, mencionan: [], parecidos: true };
+  }
+  return { ids: [], mencionan: [], parecidos: true };
 }

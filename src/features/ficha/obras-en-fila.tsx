@@ -26,7 +26,7 @@ export function ObrasEnFila({ obras, seguidas, motivos }: Props) {
             <View style={estilos.hueco}>
               <Cuadro pieza={piezaDeObra(o)} ancho={132} alto={132} grosor={11} />
             </View>
-            <Text style={ficha.obraTitulo} numberOfLines={2}>
+            <Text style={ficha.obraTitulo} numberOfLines={3}>
               {enCartela(o)}
             </Text>
             {motivos && <Text style={estilos.motivo}>{motivos[i]}</Text>}

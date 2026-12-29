@@ -10,6 +10,7 @@ import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { cargado } from '@/data/guardado';
+import { alAbrir } from '@/features/sin-internet/guardado';
 import { Avisos } from '@/ui/aviso';
 import { color } from '@/ui/tema';
 
@@ -36,6 +37,7 @@ export default function Raiz() {
 
   useEffect(() => {
     cargado.then(() => setPersonal(true));
+    alAbrir();
   }, []);
   useEffect(() => {
     if (lista) SplashScreen.hideAsync();
@@ -63,7 +65,7 @@ export default function Raiz() {
             <Stack.Screen name="mi-sala/[id]" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="elegir/[sala]" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="contemplar/[obra]" options={{ animation: 'fade', contentStyle: { backgroundColor: '#000' } }} />
-            {['visor/[id]', 'guardar/[obra]', 'compartir/[obra]', 'filtrar/[campo]', 'musica', 'instalar'].map((nombre) => (
+            {['visor/[id]', 'guardar/[obra]', 'compartir/[obra]', 'filtrar/[campo]', 'musica', 'instalar', 'sin-internet'].map((nombre) => (
               <Stack.Screen key={nombre} name={nombre} options={{ presentation: 'transparentModal', animation: 'fade' }} />
             ))}
           </Stack>

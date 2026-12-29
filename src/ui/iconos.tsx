@@ -129,6 +129,12 @@ export const IconoBajar = (p: Props) => (
     <Path d="M5 9L12 16L19 9" />
   </Icono>
 );
+/** Una flecha que baja hasta una línea: guardar en el aparato. */
+export const IconoDescargar = (p: Props) => (
+  <Icono {...p}>
+    <Path d="M12 4V15M7 10.5L12 15.5L17 10.5M5 20H19" />
+  </Icono>
+);
 export const IconoReproducir = (p: Props) => (
   <Icono {...p}>
     <Path d="M7 4.5L19.5 12L7 19.5Z" fill={p.tinta} />

@@ -48,7 +48,7 @@ export default function Artistas() {
                         </View>
                         <Text style={estilos.nombre}>{a.nombre}</Text>
                         <Text style={estilos.anios}>{aniosDe(a)}</Text>
-                        <Text style={estilos.pie} numberOfLines={1}>
+                        <Text style={estilos.pie} numberOfLines={3}>
                           {!a.retrato ? `Obra: ${cara.titulo}` : a.retrato.nota ? 'Posible retrato suyo' : 'Su retrato'}
                         </Text>
                       </Pressable>

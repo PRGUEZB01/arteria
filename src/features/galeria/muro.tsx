@@ -22,6 +22,9 @@ const GROSOR = 13;
 const PIE = 104;
 const CORAZON = 42;
 const HUECO = 20;
+/** Alto de un renglón del título. Los pocos títulos que no caben en dos llevan un tercero. */
+const RENGLON = 20;
+const esLargo = (o: ObraCompleta, ancho: number) => enCartela(o).length * 8.4 > ancho * 1.85;
 
 interface Colgado {
   obra: ObraCompleta;
@@ -37,7 +40,7 @@ function repartir(obras: ObraCompleta[], columnas: number, ancho: number, pie: n
     const p = obra.derechos.ancho / obra.derechos.alto;
     const alto = Math.round((ancho - GROSOR * 2) / p) + GROSOR * 2;
     pila.obras.push({ obra, y: pila.alto, alto });
-    pila.alto += alto + pie;
+    pila.alto += alto + pie + (esLargo(obra, ancho) ? RENGLON : 0);
   }
   return pilas;
 }
@@ -60,6 +63,7 @@ function Tarjeta({
   vista: number;
 }) {
   const { obra, y, alto } = colgado;
+  const largo = esLargo(obra, ancho);
   const quieto = useReducedMotion();
   // Al asomar por abajo, el cuadro se levanta hasta quedar colgado en la pared.
   const estilo = useAnimatedStyle(() => {
@@ -73,13 +77,13 @@ function Tarjeta({
   const pieza = piezaDeObra(obra);
   const [w, h] = [ancho - GROSOR * 2, alto - GROSOR * 2];
   return (
-    <Animated.View style={[{ position: 'absolute', top: y, width: ancho, height: alto + pie }, estilo]}>
+    <Animated.View style={[{ position: 'absolute', top: y, width: ancho, height: alto + pie + (largo ? RENGLON : 0) }, estilo]}>
       <Link href={{ pathname: '/obra/[id]', params: { id: obra.id } }} asChild>
         <Pressable>
           <Marco ancho={w} alto={h} grosor={GROSOR} modelo={pieza.marco}>
             <Foto pieza={pieza} ancho={w} alto={h} />
           </Marco>
-          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.titulo} numberOfLines={2}>
+          <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.titulo} numberOfLines={largo ? 3 : 2}>
             {enCartela(obra)}
           </Text>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.artista} numberOfLines={1}>
@@ -91,7 +95,7 @@ function Tarjeta({
         </Pressable>
       </Link>
       {corazon && (
-        <View style={[estilos.corazon, { top: alto + pie - 58 }]}>
+        <View style={[estilos.corazon, { top: alto + pie + (largo ? RENGLON : 0) - 58 }]}>
           <Corazon obra={obra} />
         </View>
       )}
@@ -117,8 +121,9 @@ export function Muro({ obras, contenido, scroll, arriba, vista, corazon }: Props
   const columnas = contenido >= 970 ? 4 : contenido >= 610 ? 3 : 2;
   const ancho = Math.floor((contenido - HUECO * (columnas - 1)) / columnas);
   return (
-    <View style={{ flexDirection: 'row', gap: HUECO }}>
-      {repartir(obras, columnas, ancho, pie).map((pila, i) => (
+    <View style={{ flexDirection: 'row', justifyContent: 'center', gap: HUECO }}>
+      {/* Con menos obras que columnas, las que hay quedan en el centro. */}
+      {repartir(obras, Math.max(1, Math.min(columnas, obras.length)), ancho, pie).map((pila, i) => (
         <View key={i} style={{ width: ancho, height: pila.alto }}>
           {pila.obras.filter((c) => cerca(c.y, c.alto + pie)).map((c) => (
             <Tarjeta key={c.obra.id} colgado={c} ancho={ancho} pie={pie} corazon={corazon} scroll={scroll} arriba={arriba} vista={vista} />

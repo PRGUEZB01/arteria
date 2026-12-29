@@ -7,6 +7,7 @@ import fuentesJson from '../../content/fuentes.json';
 import imagenesJson from '../../content/imagenes.json';
 import movimientosJson from '../../content/movimientos.json';
 import museosJson from '../../content/museos.json';
+import nombres from '../../content/nombres.json';
 import previasJson from '../../content/previas.json';
 
 import { buscar, type Entrada, type Hallazgo, preparar } from './busqueda';
@@ -284,18 +285,25 @@ const SINONIMOS: Record<Categoria, string> = {
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 
+/** «Mujeres pintoras» también es una manera de buscar. */
+const oficio = (a: Artista) => `${a.profesion ?? ''}${/pintora/i.test(a.profesion ?? '') ? ' mujer mujeres' : ''}`;
+/** Otros títulos y otras maneras de escribir un nombre, para encontrarlos aunque se escriban en inglés o como suenan. */
+const OTROS = nombres as { obras: Record<string, string | undefined>; artistas: Record<string, string | undefined> };
+
 const indiceObras = preparar(
   porFecha.map((o): Entrada => {
     const f = fichaDe(o.id);
     return {
       id: o.id,
       campos: [
-        o.titulo,
+        `${o.titulo} ${o.titulo_corto ?? ''}`,
         `${o.artista.nombre} ${o.artista.nombre_completo ?? ''} ${o.atribucion ?? ''}`,
+        OTROS.obras[o.id] ?? '',
+        OTROS.artistas[o.artista.id] ?? '',
         `${o.museo} ${nombresDeMuseo(museoDe(o))}`,
         `${f?.movimiento ?? ''} ${movimientoDe(o)?.nombre ?? ''}`,
         `siglo ${sigloDe(o) ?? ''} ${o.fecha ?? ''}`,
-        `${SALAS.find((c) => c.id === o.categoria)?.nombre} ${SINONIMOS[o.categoria]} ${o.tecnica ?? ''} ${o.artista.nacionalidad ?? ''}`,
+        `${SALAS.find((c) => c.id === o.categoria)?.nombre} ${SINONIMOS[o.categoria]} ${o.tecnica ?? ''} ${o.artista.nacionalidad ?? ''} ${oficio(o.artista)}`,
       ],
       texto: f && `${f.descripcion} ${f.destacable ?? ''} ${f.contexto} ${f.curiosidad} ${f.interpretacion}`,
     };
@@ -338,14 +346,16 @@ const indiceSugerencias = preparar(
     const artista = s.clase === 'artista' ? artistas.get(s.id) : undefined;
     return {
       id: String(i),
-      campos: [s.nombre, nombresDeMuseo(museo), movimiento?.en_catalogo.join(' ') ?? '', artista?.nombre_completo ?? ''],
+      campos: [s.nombre, nombresDeMuseo(museo), movimiento?.en_catalogo.join(' ') ?? '', `${artista?.nombre_completo ?? ''} ${OTROS.artistas[artista?.id ?? ''] ?? ''}`],
     };
   }),
 );
 /** Artistas, museos, movimientos, épocas y salas cuyo nombre coincide con lo escrito. Las erratas solo se perdonan si se pide. */
 export function sugerir(texto: string, conErratas: boolean): Sugerencia[] {
   if (!texto.trim()) return [];
-  const { ids, parecidos } = buscar(indiceSugerencias, texto);
+  // «Cuadros de Velázquez» también debe ofrecer a Velázquez.
+  const nombre = texto.replace(/(^|\s)(cuadros?|pinturas?|pintor(a|as|es)?)(?=\s)/gi, ' ');
+  const { ids, parecidos } = buscar(indiceSugerencias, nombre);
   return parecidos && !conErratas ? [] : ids.map((i) => SUGERENCIAS[Number(i)]);
 }
 
@@ -357,7 +367,7 @@ export const ARTISTAS_POR_MOVIMIENTO = MOVIMIENTOS.map((m) => ({
 
 const indiceArtistas = preparar(
   ARTISTAS_POR_MOVIMIENTO.flatMap((m) =>
-    m.artistas.map((a): Entrada => ({ id: a.id, campos: [a.nombre, a.nombre_completo ?? '', m.nombre, a.nacionalidad ?? '', a.profesion ?? ''] })),
+    m.artistas.map((a): Entrada => ({ id: a.id, campos: [a.nombre, `${a.nombre_completo ?? ''} ${OTROS.artistas[a.id] ?? ''}`, m.nombre, a.nacionalidad ?? '', oficio(a)] })),
   ),
 );
 /** Artistas por su nombre, su movimiento, su país o su oficio. */

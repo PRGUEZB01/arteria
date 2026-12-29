@@ -1083,6 +1083,12 @@
         "nombre": "Mary Cassatt",
         "texto": "Lo estudió durante su viaje a España.",
         "artista": "cassatt"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustav Klimt",
+        "texto": "De joven copió sus retratos de infantas.",
+        "artista": "klimt"
       }
     ]
   },
@@ -1495,6 +1501,12 @@
         "nombre": "Aureliano de Beruete",
         "texto": "Paisajista y amigo íntimo. Había sido alumno de Carlos de Haes.",
         "obra": "obra-023"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "John Singer Sargent",
+        "texto": "Se conocieron en París en 1900. Se escribían y se regalaron cuadros.",
+        "artista": "sargent"
       }
     ]
   },
@@ -2289,14 +2301,27 @@
         "artista": "murillo"
       },
       {
+        "tipo": "contemporaneo",
+        "nombre": "Antonio de Pereda",
+        "texto": "Coincidieron en el encargo del Salón de Reinos, en Madrid.",
+        "artista": "antonio-de-pereda"
+      },
+      {
         "tipo": "discipulo",
         "nombre": "Juan de Zurbarán",
         "texto": "Su hijo y colaborador, excelente pintor de bodegones."
       },
       {
         "tipo": "influyo",
-        "nombre": "Jean-François Millet y Gustave Courbet",
-        "texto": "Jonathan Brown señala que les sirvió de modelo."
+        "nombre": "Jean-François Millet",
+        "texto": "Jonathan Brown señala que fue un modelo para él.",
+        "artista": "millet"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustave Courbet",
+        "texto": "Jonathan Brown señala que fue un modelo para él.",
+        "artista": "courbet"
       }
     ]
   },
@@ -3639,6 +3664,12 @@
         "tipo": "discipulo",
         "nombre": "Antoine Bourdelle",
         "texto": "Ayudante suyo antes de ser un escultor famoso."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustav Klimt",
+        "texto": "El museo Belvedere de Viena lo cuenta entre los que le inspiraron.",
+        "artista": "klimt"
       }
     ]
   },
@@ -3730,6 +3761,18 @@
         "nombre": "Hugo van der Goes",
         "texto": "Tuvo en su ciudad el retablo de Gante y lo estudió.",
         "artista": "hugo-van-der-goes"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "John Everett Millais",
+        "texto": "De joven estudió El matrimonio Arnolfini, que estaba cerca de su escuela.",
+        "artista": "millais"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Bartolomé Bermejo",
+        "texto": "Fue uno de sus modelos.",
+        "artista": "bermejo"
       }
     ]
   },
@@ -3819,6 +3862,12 @@
         "nombre": "Alberto Durero",
         "texto": "Admiró sus tablas en el viaje a los Países Bajos.",
         "artista": "durero"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Bartolomé Bermejo",
+        "texto": "Su pintura flamenca fue una de sus referencias.",
+        "artista": "bermejo"
       }
     ]
   },
@@ -4028,6 +4077,18 @@
         "tipo": "contemporaneo",
         "nombre": "Miguel Ximénez",
         "texto": "Pintor aragonés que usó sus modelos."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Jan van Eyck",
+        "texto": "El Prado cuenta que la pintura flamenca que él inició fue su gran punto de partida.",
+        "artista": "van-eyck"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Rogier van der Weyden",
+        "texto": "Otro de los flamencos que el Prado señala como referencia suya.",
+        "artista": "van-der-weyden"
       }
     ]
   },
@@ -5359,6 +5420,12 @@
         "nombre": "Diego Velázquez",
         "texto": "Fue jurado del concurso que ganó Velázquez en 1627.",
         "artista": "velazquez"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Antonio de Pereda",
+        "texto": "Los dos pintaron victorias del rey para el Salón de Reinos.",
+        "artista": "antonio-de-pereda"
       }
     ]
   },
@@ -7701,6 +7768,12 @@
         "tipo": "contemporaneo",
         "nombre": "John Ruskin",
         "texto": "Crítico que defendió al grupo."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Jan van Eyck",
+        "texto": "Estudió su Matrimonio Arnolfini en la National Gallery. El espejo y la técnica le fascinaron.",
+        "artista": "van-eyck"
       }
     ]
   },
@@ -7866,6 +7939,12 @@
         "nombre": "Paul Cézanne",
         "texto": "De joven imitó su pasta espesa.",
         "artista": "cezanne"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Francisco de Zurbarán",
+        "texto": "Según Jonathan Brown, la seriedad de sus figuras le sirvió de modelo.",
+        "artista": "zurbaran"
       }
     ]
   },
@@ -7963,6 +8042,12 @@
         "nombre": "Vincent van Gogh",
         "texto": "Copió sus figuras de campesinos.",
         "artista": "van-gogh"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Francisco de Zurbarán",
+        "texto": "Según Jonathan Brown, sus figuras serias y quietas le sirvieron de modelo.",
+        "artista": "zurbaran"
       }
     ]
   },
@@ -8883,14 +8968,14 @@
         "aprox": true
       },
       {
-        "anio": 1872,
-        "texto": "Pasa unos meses en Nueva Orleans."
-      },
-      {
-        "anio": 1873,
+        "anio": 1871,
         "texto": "Empieza La clase de danza.",
         "obra": "obra-137",
         "destacado": true
+      },
+      {
+        "anio": 1872,
+        "texto": "Pasa unos meses en Nueva Orleans."
       },
       {
         "anio": 1874,
@@ -9267,6 +9352,12 @@
         "nombre": "Claude Monet",
         "texto": "Lo visitó en Giverny, lo retrató pintando y aprendió de él a trabajar al aire libre.",
         "artista": "monet"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Joaquín Sorolla",
+        "texto": "Se conocieron en París en 1900. Se escribían y se regalaron cuadros.",
+        "artista": "sorolla"
       }
     ]
   },
@@ -9681,15 +9772,15 @@
         "texto": "Se casa con Hortense, y muere su padre."
       },
       {
+        "anio": 1890,
+        "texto": "Empieza Los jugadores de cartas.",
+        "obra": "obra-152",
+        "destacado": true
+      },
+      {
         "anio": 1892,
         "texto": "Pinta la montaña Sainte-Victoire de la Fundación Barnes.",
         "obra": "obra-147"
-      },
-      {
-        "anio": 1894,
-        "texto": "Pinta Los jugadores de cartas.",
-        "obra": "obra-152",
-        "destacado": true
       },
       {
         "anio": 1895,
@@ -9888,6 +9979,12 @@
         "nombre": "Edvard Munch",
         "texto": "Sus colores lo marcaron cuando llegó a París.",
         "artista": "munch"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Gustav Klimt",
+        "texto": "El museo Belvedere de Viena ha demostrado que vio sus cuadros y le inspiraron.",
+        "artista": "klimt"
       }
     ]
   },
@@ -10242,6 +10339,24 @@
         "texto": "El pintor más famoso de Viena, al que quiso parecerse de joven."
       },
       {
+        "tipo": "influencia",
+        "nombre": "Vincent van Gogh",
+        "texto": "El museo Belvedere de Viena ha demostrado que vio sus cuadros y le inspiraron.",
+        "artista": "van-gogh"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Auguste Rodin",
+        "texto": "El museo Belvedere de Viena lo cuenta entre los que le inspiraron.",
+        "artista": "rodin"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Diego Velázquez",
+        "texto": "De joven copió sus retratos de infantas.",
+        "artista": "velazquez"
+      },
+      {
         "tipo": "contemporaneo",
         "nombre": "Franz von Matsch",
         "texto": "Compañero de estudios. Decoraron juntos muchos teatros."
@@ -10466,6 +10581,18 @@
         "tipo": "contemporaneo",
         "nombre": "Giovanni Battista Crescenzi",
         "texto": "El noble y artista italiano que lo protegió."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Juan Bautista Maíno",
+        "texto": "Los dos pintaron victorias del rey para el Salón de Reinos.",
+        "artista": "maino"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Francisco de Zurbarán",
+        "texto": "Coincidieron en el encargo del Salón de Reinos, en Madrid.",
+        "artista": "zurbaran"
       }
     ]
   },

@@ -1,7 +1,7 @@
 // Convierte `dist` en una web que se puede instalar en el móvil y abrir sin conexión.
 // Uso: npm run web:compilar. Variables: ARTERIA_BASE (carpeta, como /arteria) y ARTERIA_URL (dirección completa).
 import { createHash } from 'node:crypto';
-import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -61,11 +61,24 @@ const archivos = readdirSync(dist, { recursive: true, withFileTypes: true })
   .map((f) => `${f.parentPath.slice(dist.length).replaceAll('\\', '/')}/${f.name}`.replace(/^\/*/, '/'));
 // La librería 3D pesa y casi nadie la necesita al instalar: se guarda la primera vez que se ve una escultura que la usa.
 const EN_3D = /\/escena-.*\.js$|\/modelos\//;
-// Lo imprescindible se guarda al instalar. Las fotos, según se van viendo. La música siempre se pide a la red.
+// Lo imprescindible se guarda al instalar. Las fotos, según se van viendo. La música, solo si alguien pide guardarla.
 const armazon = archivos
   .filter((f) => /\.(js|ttf)$/.test(f) && f !== '/sin-conexion.js' && !EN_3D.test(f))
   .concat(archivos.filter((f) => f.includes('/ambiente/')));
 const fotos = archivos.filter((f) => (/\/assets\/.*\.(jpg|png)$/.test(f) || EN_3D.test(f)) && !armazon.includes(f));
+const canciones = archivos.filter((f) => f.endsWith('.mp3'));
+// Lo que se puede guardar entero desde «Verlo sin internet» (`src/features/sin-internet`), con su peso.
+const conPeso = (lista) => lista.map((f) => [base + f, statSync(dist + f).size]);
+const LISTA = '/para-guardar.json';
+writeFileSync(
+  dist + LISTA,
+  JSON.stringify({
+    salas: conPeso(fotos.filter((f) => !/\/(obras|medianas)\//.test(f))),
+    detalle: conPeso(fotos.filter((f) => f.includes('/obras/'))),
+    musica: conPeso(canciones),
+  }),
+);
+armazon.push(LISTA);
 const version = createHash('sha256').update(pagina).update(archivos.join()).digest('hex').slice(0, 12);
 
 writeFileSync(
@@ -73,9 +86,11 @@ writeFileSync(
   `// Generado por scripts/preparar-web.mjs
 const VERSION = 'arteria-${version}';
 const FOTOS = 'arteria-fotos';
+const MUSICA = 'arteria-musica';
 const BASE = '${base}';
 const ARMAZON = ${JSON.stringify(armazon)};
 const VIGENTES = new Set(${JSON.stringify(fotos)}.map((f) => BASE + f));
+const CANCIONES = new Set(${JSON.stringify(canciones)}.map((f) => BASE + f));
 /** Un mismo archivo puede pedirse como «[id].js» o «%5Bid%5D.js»: se guarda siempre con el nombre sin codificar. */
 const nombre = (u) => decodeURIComponent(new URL(u, location).pathname);
 const guardar = async (c, u) => {
@@ -93,9 +108,11 @@ addEventListener('install', (e) => {
 addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k !== VERSION && k !== FOTOS) await caches.delete(k);
-      const c = await caches.open(FOTOS);
-      for (const p of await c.keys()) if (!VIGENTES.has(nombre(p.url))) await c.delete(p);
+      for (const k of await caches.keys()) if (![VERSION, FOTOS, MUSICA].includes(k)) await caches.delete(k);
+      for (const [k, sirven] of [[FOTOS, VIGENTES], [MUSICA, CANCIONES]]) {
+        const c = await caches.open(k);
+        for (const p of await c.keys()) if (!sirven.has(nombre(p.url))) await c.delete(p);
+      }
       await clients.claim();
     })(),
   );
@@ -103,10 +120,51 @@ addEventListener('activate', (e) => {
 /** Las páginas, de la red si contesta pronto; si no, la que está guardada. */
 const conPlazo = (p, ms) => Promise.race([fetch(p), new Promise((_, no) => setTimeout(() => no(new Error('lenta')), ms))]);
 
+/** Cada foto está en cuatro tamaños. Sin internet, si falta el que se pide, vale otro que sí esté guardado. */
+const TAMANOS = ['medianas', 'salas', 'obras', 'miniaturas'];
+const POR_OBRA = {};
+for (const f of VIGENTES) {
+  const m = /\\/(medianas|salas|obras|miniaturas)\\/([^/.]+)\\./.exec(f);
+  if (m) (POR_OBRA[m[2]] ??= {})[m[1]] = f;
+}
+const otroTamano = async (n) => {
+  const m = /\\/(?:medianas|salas|obras|miniaturas)\\/([^/.]+)\\./.exec(n);
+  for (const t of m ? TAMANOS : []) {
+    const f = POR_OBRA[m[1]]?.[t];
+    const r = f && (await caches.match(f));
+    if (r) return r;
+  }
+};
+/** La música guardada. El navegador la pide a trozos para poder saltar dentro de la pieza. */
+const cancion = async (p) => {
+  const hecha = await caches.match(nombre(p.url));
+  if (!hecha) return fetch(new URL(p.url).pathname, { headers: p.headers });
+  const trozo = /^bytes=(\\d+)-(\\d*)$/.exec(p.headers.get('range') ?? '');
+  if (!trozo) return hecha;
+  const b = await hecha.blob();
+  const desde = Number(trozo[1]);
+  const hasta = Math.min(trozo[2] ? Number(trozo[2]) : b.size, b.size - 1);
+  if (desde > hasta) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + b.size } });
+  return new Response(b.slice(desde, hasta + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': 'audio/mpeg',
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(hasta - desde + 1),
+      'Content-Range': 'bytes ' + desde + '-' + hasta + '/' + b.size,
+    },
+  });
+};
+
 addEventListener('fetch', (e) => {
   const { request: p } = e;
   const u = new URL(p.url);
-  if (p.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.mp3')) return;
+  if (p.method !== 'GET' || u.origin !== location.origin || p.headers.has('x-guardar')) return;
+  if (u.pathname.endsWith('.mp3')) {
+    // La app añade «?guardada» solo a la que ya está en el aparato. Las demás van a la red sin pasar por aquí.
+    if (u.search === '?guardada') e.respondWith(cancion(p));
+    return;
+  }
   if (p.mode === 'navigate') {
     e.respondWith(
       conPlazo(p, 4000)
@@ -119,7 +177,14 @@ addEventListener('fetch', (e) => {
     (async () => {
       const hecha = await caches.match(nombre(p.url));
       if (hecha) return hecha;
-      const r = await fetch(p);
+      let r;
+      try {
+        r = await fetch(p);
+      } catch (fallo) {
+        const otra = await otroTamano(nombre(p.url));
+        if (otra) return otra;
+        throw fallo;
+      }
       if (r.ok && VIGENTES.has(nombre(p.url))) (await caches.open(FOTOS)).put(nombre(p.url), r.clone()).catch(() => {});
       return r;
     })(),

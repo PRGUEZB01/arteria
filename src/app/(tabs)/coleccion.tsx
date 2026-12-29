@@ -10,8 +10,9 @@ import { ficha } from '@/features/ficha/partes';
 import { NombreSala } from '@/features/personal/nombre-sala';
 import { Pagina, personalEstilos } from '@/features/personal/pagina';
 import { PuertaSala } from '@/features/personal/puerta-sala';
+import { sePuedeGuardar } from '@/features/sin-internet/guardado';
 import { Boton } from '@/ui/boton';
-import { IconoMas } from '@/ui/iconos';
+import { IconoDescargar, IconoMas } from '@/ui/iconos';
 import { color, letra } from '@/ui/tema';
 
 /** Espacio personal: las salas que hace cada uno y las obras que ya ha visitado. */
@@ -83,6 +84,16 @@ export default function Coleccion() {
                 </ScrollView>
               )}
             </View>
+
+            {sePuedeGuardar && (
+              <View style={estilos.primera}>
+                <Text style={personalEstilos.subtitulo} accessibilityRole="header">
+                  Sin internet
+                </Text>
+                <Text style={estilos.texto}>Guarda las salas, los cuadros y la música para verlo todo aunque no tengas conexión.</Text>
+                <Boton texto="Guardar para verlo sin internet" icono={IconoDescargar} alPulsar={() => router.push('/sin-internet')} />
+              </View>
+            )}
 
             <View>
               <Text style={personalEstilos.nota}>Tus favoritos y tus salas son solo tuyos: nadie más los ve ni pasan a otro móvil.</Text>

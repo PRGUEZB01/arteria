@@ -48,7 +48,7 @@ Para verla en un móvil con Expo Go: `npm start` y escanea el código.
 - Android, con Chrome: menú de los tres puntos y «Instalar aplicación».
 - iPhone, con Safari: botón de compartir y «Añadir a pantalla de inicio».
 
-Se abre como una app más. Las salas y las fotos ya vistas funcionan sin conexión. La música necesita conexión.
+Se abre como una app más. Las salas y las fotos ya vistas funcionan sin conexión. Para tenerlo todo, también la música, abre «Mi colección» y toca «Guardar para verlo sin internet».
 
 **Con el archivo de Android.** Está en la página «Releases» del proyecto en GitHub. Lleva dentro las fotos y la música, así que funciona entera sin conexión. En iPhone no hay archivo instalable: Apple exige una cuenta de pago.
 

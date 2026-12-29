@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buscar, distancia, preparar } from '../src/data/busqueda.ts';
 
@@ -42,4 +43,24 @@ test('perdona una errata y avisa', () => {
   assert.deepEqual([r.ids, r.parecidos], [['meninas'], true]);
   assert.deepEqual(ids('xyz'), []);
   assert.equal(distancia('goya', 'gyoa'), 1);
+});
+test('las palabras pegadas o mal partidas también valen', () => {
+  assert.deepEqual(ids('miguelangel'), ['moribundo']);
+  assert.deepEqual(ids('nuevayork'), ['toledo']);
+  // Los siglos y los años no se pegan: «XVI» no puede salir en el XVII.
+  assert.deepEqual(ids('siglo 17'), ['meninas']);
+  assert.deepEqual(ids('siglo 16'), ['toledo', 'moribundo']);
+});
+test('el plural encuentra el singular', () => assert.deepEqual(ids('esclavos'), ['moribundo']));
+test('primero lo que falla en una letra y luego lo que se parece de lejos', () => {
+  const r = buscar(preparar([{ id: 'bosco', campos: ['El Bosco Bosch'] }, { id: 'bosque', campos: ['Paisaje con bosque'] }]), 'bosh');
+  assert.deepEqual([r.ids, r.parecidos], [['bosco'], true]);
+});
+test('los otros nombres apuntan a obras y artistas que existen', () => {
+  const leer = (n) => JSON.parse(readFileSync(new URL(`../content/${n}.json`, import.meta.url), 'utf8'));
+  const { obras, artistas } = leer('nombres');
+  const deObra = new Set([...leer('catalogo_60_obras'), ...leer('catalogo_movimientos')].map((o) => o.id));
+  const deArtista = new Set(leer('artistas').map((a) => a.id));
+  assert.deepEqual(Object.keys(obras).filter((id) => !deObra.has(id)), []);
+  assert.deepEqual(Object.keys(artistas).filter((id) => !deArtista.has(id)), []);
 });

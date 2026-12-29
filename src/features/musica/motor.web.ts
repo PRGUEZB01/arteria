@@ -1,5 +1,7 @@
 import { Asset } from 'expo-asset';
 
+import { musicaGuardada } from '@/features/sin-internet/guardado';
+
 import type { Rotulo, Senal } from './motor';
 
 /**
@@ -68,7 +70,7 @@ export function crearMotor(avisa: (s: Senal) => void) {
       if (entero) URL.revokeObjectURL(entero);
       entero = '';
       pendiente = desde;
-      url = Asset.fromModule(archivo).uri;
+      url = musicaGuardada(Asset.fromModule(archivo).uri);
       a.src = url;
       avisa({ cargando: true });
       intentar(a);

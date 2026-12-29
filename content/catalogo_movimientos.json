@@ -1026,13 +1026,7 @@
     "ficha_museo": "https://www.museodelprado.es/en/the-collection/art-work/the-parasol/a230a80f-a899-4535-9e90-ad883bd096c5",
     "wikidata": null,
     "imagen": "obra-115",
-    "anio": 1777,
-    "sin_contrastar": [
-      "fecha",
-      "tecnica",
-      "dimensiones",
-      "inventario"
-    ]
+    "anio": 1777
   },
   {
     "id": "obra-116",
@@ -1101,13 +1095,7 @@
     "ficha_museo": "https://www.museodelprado.es/en/the-collection/art-work/the-drowning-dog/4ea6a3d1-00ee-49ee-b423-ab1c6969bca6",
     "wikidata": null,
     "imagen": "obra-119",
-    "anio": 1820,
-    "sin_contrastar": [
-      "fecha",
-      "tecnica",
-      "dimensiones",
-      "inventario"
-    ]
+    "anio": 1820
   },
   {
     "id": "obra-120",
@@ -1126,8 +1114,6 @@
     "imagen": "obra-120",
     "anio": 1823,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
       "dimensiones",
       "inventario"
     ]
@@ -1166,9 +1152,6 @@
     "imagen": "obra-122",
     "anio": 1846,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
-      "dimensiones",
       "inventario"
     ]
   },
@@ -1196,7 +1179,6 @@
       0.85
     ],
     "sin_contrastar": [
-      "tecnica",
       "dimensiones"
     ]
   },
@@ -1234,9 +1216,6 @@
     "imagen": "obra-125",
     "anio": 1849,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
-      "dimensiones",
       "inventario"
     ]
   },
@@ -1274,9 +1253,6 @@
     "imagen": "obra-127",
     "anio": 1864,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
-      "dimensiones",
       "inventario"
     ]
   },
@@ -1423,8 +1399,6 @@
     "imagen": "obra-135",
     "anio": 1872,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
       "dimensiones",
       "inventario"
     ]
@@ -1451,7 +1425,7 @@
     "titulo": "La clase de danza",
     "artista": "degas",
     "categoria": "impresionismo-luz",
-    "fecha": "1873-1876",
+    "fecha": "1871-1874",
     "tecnica": "Óleo sobre lienzo",
     "dimensiones": "85 × 75 cm",
     "alto_cm": 85.0,
@@ -1461,10 +1435,7 @@
     "ficha_museo": "https://www.pop.culture.gouv.fr/notice/joconde/000PE003814",
     "wikidata": null,
     "imagen": "obra-137",
-    "anio": 1873,
-    "sin_contrastar": [
-      "fecha"
-    ]
+    "anio": 1871
   },
   {
     "id": "obra-138",
@@ -1500,8 +1471,6 @@
     "imagen": "obra-139",
     "anio": 1876,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
       "dimensiones",
       "inventario"
     ]
@@ -1560,9 +1529,6 @@
     "imagen": "obra-142",
     "anio": 1893,
     "sin_contrastar": [
-      "fecha",
-      "tecnica",
-      "dimensiones",
       "inventario"
     ]
   },
@@ -1653,7 +1619,6 @@
     "anio": 1892,
     "titulo_corto": "La montaña Sainte-Victoire",
     "sin_contrastar": [
-      "tecnica",
       "dimensiones",
       "inventario"
     ]
@@ -1731,7 +1696,7 @@
     "titulo": "Los jugadores de cartas",
     "artista": "cezanne",
     "categoria": "postimpresionismo-simbolismo",
-    "fecha": "1894-1895",
+    "fecha": "hacia 1890-1895",
     "tecnica": "Óleo sobre lienzo",
     "dimensiones": "47,5 × 57 cm",
     "alto_cm": 47.5,
@@ -1741,11 +1706,7 @@
     "ficha_museo": "https://www.musee-orsay.fr/fr/oeuvres/1312",
     "wikidata": null,
     "imagen": "obra-152",
-    "anio": 1894,
-    "sin_contrastar": [
-      "fecha",
-      "tecnica"
-    ]
+    "anio": 1890
   },
   {
     "id": "obra-153",
@@ -2138,7 +2099,6 @@
     "imagen": "obra-173",
     "anio": 1506,
     "sin_contrastar": [
-      "dimensiones",
       "inventario"
     ]
   },
@@ -2591,10 +2551,7 @@
     "ficha_museo": "https://www.moma.org/visit/accessibility/meetme/modules/module_six.html",
     "wikidata": null,
     "imagen": "obra-198",
-    "anio": 1897,
-    "sin_contrastar": [
-      "inventario"
-    ]
+    "anio": 1897
   },
   {
     "id": "obra-199",

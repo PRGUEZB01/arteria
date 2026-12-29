@@ -5284,5 +5284,482 @@
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Henri_Julien_Felix_Rousseau",
     "artista": "henri-rousseau"
+  },
+  {
+    "id": "f8-008-1",
+    "nombre": "The Eclectic Light Company, los paisajes de Martín Rico",
+    "url": "https://eclecticlight.co/2018/12/12/landscapes-of-martin-rico-1-1852-1872/",
+    "obra": "obra-008",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-012-1",
+    "nombre": "Wikipedia, Dos hombres contemplando la luna",
+    "url": "https://en.wikipedia.org/wiki/Two_Men_Contemplating_the_Moon",
+    "obra": "obra-012",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "f8-013-1",
+    "nombre": "Wikipedia, The Hay Wain",
+    "url": "https://en.wikipedia.org/wiki/The_Hay_Wain",
+    "obra": "obra-013",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-014-1",
+    "nombre": "Wikipedia, The Fighting Temeraire",
+    "url": "https://en.wikipedia.org/wiki/The_Fighting_Temeraire",
+    "obra": "obra-014",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-015-1",
+    "nombre": "National Gallery en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/rain-steam-and-speed-the-great-western-railway-joseph-mallord-william-turner/3gErCUZWBIktDg",
+    "obra": "obra-015",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-016-1",
+    "nombre": "Wikipedia, Retrato de Juan de Pareja",
+    "url": "https://en.wikipedia.org/wiki/Portrait_of_Juan_de_Pareja",
+    "obra": "obra-016",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "f8-017-1",
+    "nombre": "Wikipedia, El bufón Calabacillas",
+    "url": "https://en.wikipedia.org/wiki/The_Jester_Calabacillas_(Madrid)",
+    "obra": "obra-017",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-018-1",
+    "nombre": "Wikipedia, La condesa de Chinchón",
+    "url": "https://en.wikipedia.org/wiki/The_Countess_of_Chinchon",
+    "obra": "obra-018",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-019-1",
+    "nombre": "Wikipedia, La familia de Carlos IV",
+    "url": "https://en.wikipedia.org/wiki/Charles_IV_of_Spain_and_His_Family",
+    "obra": "obra-019",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-020-1",
+    "nombre": "Wikipedia, Amalia de Llano",
+    "url": "https://en.wikipedia.org/wiki/Amalia_de_Llano",
+    "obra": "obra-020",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "f8-024-1",
+    "nombre": "Wikipedia, El caballero de la mano en el pecho",
+    "url": "https://en.wikipedia.org/wiki/The_Nobleman_with_his_Hand_on_his_Chest",
+    "obra": "obra-024",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "f8-025-1",
+    "nombre": "Wikipedia, Carlos V en Mühlberg",
+    "url": "https://en.wikipedia.org/wiki/Equestrian_Portrait_of_Charles_V",
+    "obra": "obra-025",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-026-1",
+    "nombre": "Wikipedia, Autorretrato de Tiziano",
+    "url": "https://en.wikipedia.org/wiki/Self-Portrait_(Titian,_Madrid)",
+    "obra": "obra-026",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-027-1",
+    "nombre": "Wikipedia, Autorretrato de 1660",
+    "url": "https://en.wikipedia.org/wiki/Self-Portrait_(Rembrandt,_Altman)",
+    "obra": "obra-027",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "f8-028-1",
+    "nombre": "Wikipedia, Autorretrato a los 63 años",
+    "url": "https://en.wikipedia.org/wiki/Self-Portrait_at_the_Age_of_63",
+    "obra": "obra-028",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-029-1",
+    "nombre": "David Freedberg, los retratos de Van Dyck en el Prado",
+    "url": "https://arthistory.columbia.edu/sites/default/files/content/faculty/pdfs/freedberg/Van Dyck's Portraits in the Prado.pdf",
+    "obra": "obra-029",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-029-2",
+    "nombre": "Wikipedia, Endymion Porter y Van Dyck",
+    "url": "https://en.wikipedia.org/wiki/Self-portrait_with_Sir_Endymion_Porter",
+    "obra": "obra-029",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-030-1",
+    "nombre": "David Freedberg, los retratos de Van Dyck en el Prado",
+    "url": "https://arthistory.columbia.edu/sites/default/files/content/faculty/pdfs/freedberg/Van Dyck's Portraits in the Prado.pdf",
+    "obra": "obra-030",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-032-1",
+    "nombre": "Time, «Marble for the Met»",
+    "url": "https://time.com/archive/6874253/museums-marble-for-the-met",
+    "obra": "obra-032",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-032-2",
+    "nombre": "The Metropolitan Museum of Art, cabeza de Medusa",
+    "url": "https://www.metmuseum.org/art/collection/search/204759",
+    "obra": "obra-032",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f8-042-1",
+    "nombre": "Wikipedia, Fauno molestado por niños",
+    "url": "https://en.wikipedia.org/wiki/A_Faun_Teased_by_Children",
+    "obra": "obra-042",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
+    "id": "f8-043-1",
+    "nombre": "Wikipedia, Busto de Francesco Barberini",
+    "url": "https://en.wikipedia.org/wiki/Bust_of_Francesco_Barberini",
+    "obra": "obra-043",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-046-1",
+    "nombre": "Meer, Rilke y el arte español",
+    "url": "https://www.meer.com/es/115030-rainer-maria-rilke-y-el-arte-espanol",
+    "obra": "obra-046",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f8-048-1",
+    "nombre": "Smarthistory, Murillo",
+    "url": "https://smarthistory.org/?p=55732",
+    "obra": "obra-048",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-051-1",
+    "nombre": "Wikipedia, Bodegón con cacharros",
+    "url": "https://en.wikipedia.org/wiki/Still_Life_with_Pots",
+    "obra": "obra-051",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-053-1",
+    "nombre": "Wikipedia, El martirio de san Felipe",
+    "url": "https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Philip",
+    "obra": "obra-053",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-054-1",
+    "nombre": "Wikipedia, Las tres Gracias",
+    "url": "https://en.wikipedia.org/wiki/The_Three_Graces_(Rubens,_Madrid)",
+    "obra": "obra-054",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-055-1",
+    "nombre": "Wikipedia, El jardín del Amor",
+    "url": "https://en.wikipedia.org/wiki/The_Garden_of_Love_(Rubens)",
+    "obra": "obra-055",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-056-1",
+    "nombre": "Wikipedia, La bacanal de los andrios",
+    "url": "https://en.wikipedia.org/wiki/The_Bacchanal_of_the_Andrians",
+    "obra": "obra-056",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-045-1",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/artworks/155845-hand-god",
+    "obra": "obra-045",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-057-1",
+    "nombre": "Wikipedia, Las meninas",
+    "url": "https://en.wikipedia.org/wiki/Las_Meninas",
+    "obra": "obra-057",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-057-2",
+    "nombre": "Smarthistory, Las meninas",
+    "url": "https://smarthistory.org/diego-velazquez-las-meninas/",
+    "obra": "obra-057",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "f8-058-1",
+    "nombre": "Wikipedia, La rendición de Breda",
+    "url": "https://en.wikipedia.org/wiki/The_Surrender_of_Breda",
+    "obra": "obra-058",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-104-1",
+    "nombre": "Essential Vermeer",
+    "url": "https://www.essentialvermeer.com/catalogue/girl_with_a_pearl_earring.html",
+    "obra": "obra-104",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-108-1",
+    "nombre": "Smarthistory, El señor y la señora Andrews",
+    "url": "https://smarthistory.org/?p=7518",
+    "obra": "obra-108",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f8-128-1",
+    "nombre": "Moncloa, Eduardo Rosales",
+    "url": "https://www.moncloa.com/2026/09/05/eduardo-rosales-testamento-isabel-catolica-3426600/",
+    "obra": "obra-128",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-143-1",
+    "nombre": "Art UK",
+    "url": "https://artuk.org/artworks/115484",
+    "obra": "obra-143",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-151-1",
+    "nombre": "CBS News, la frase escondida de El grito",
+    "url": "https://www.cbsnews.com/news/the-scream-hidden-message-edvard-munch-painted-by-a-madman",
+    "obra": "obra-151",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f8-165-1",
+    "nombre": "The New Statesman, el retablo de Gante",
+    "url": "https://www.newstatesman.com/long-reads/2020/02/van-eyck-ghent-altarpiece-stolen-survived",
+    "obra": "obra-165",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-165-2",
+    "nombre": "History Today, el robo de 1934",
+    "url": "https://www.historytoday.com/archive/missing-pieces/theft-ghent-altarpiece",
+    "obra": "obra-165",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f8-059-1",
+    "nombre": "Wikipedia, El cardenal",
+    "url": "https://en.wikipedia.org/wiki/Portrait_of_a_Cardinal_(Raphael)",
+    "obra": "obra-059",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-120-1",
+    "nombre": "Hamburger Kunsthalle, Caspar David Friedrich",
+    "url": "https://www.hamburger-kunsthalle.de/en/caspar-david-friedrich-englisch",
+    "obra": "obra-120",
+    "respalda": ["fecha"]
+  },
+  {
+    "id": "f8-120-2",
+    "nombre": "Linda Hall Library, Caspar David Friedrich",
+    "url": "https://www.lindahall.org/about/news/scientist-of-the-day/caspar-david-friedrich/",
+    "obra": "obra-120",
+    "respalda": ["tecnica"]
+  },
+  {
+    "id": "f8-123-1",
+    "nombre": "Tate Britain",
+    "url": "https://www.tate.org.uk/art/artworks/millais-ophelia-n01506",
+    "obra": "obra-123",
+    "respalda": ["fecha", "tecnica"]
+  },
+  {
+    "id": "f8-125-2",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/jwESwQ4qvb87oQ?hl=es",
+    "obra": "obra-125",
+    "respalda": ["fecha", "tecnica", "dimensiones"]
+  },
+  {
+    "id": "f8-127-1",
+    "nombre": "Universidad de Míchigan, archivo Hart",
+    "url": "https://quod.lib.umich.edu/h/hart/x-872951/1",
+    "obra": "obra-127",
+    "respalda": ["fecha", "tecnica", "dimensiones"]
+  },
+  {
+    "id": "f8-127-2",
+    "nombre": "The National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/research/the-leaning-tree-trunk?viewPage=3",
+    "obra": "obra-127",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-137-2",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/the-ballet-class/fwE5p5FTjV9Ezg?hl=en",
+    "obra": "obra-137",
+    "respalda": ["fecha", "tecnica", "contexto"]
+  },
+  {
+    "id": "f8-139-1",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/dance-at-le-moulin-de-la-galette/rQEx7CtGiKE3yg?hl=fr",
+    "obra": "obra-139",
+    "respalda": ["fecha", "tecnica"]
+  },
+  {
+    "id": "f8-152-2",
+    "nombre": "The Metropolitan Museum of Art, exposición de 2011",
+    "url": "https://www.metmuseum.org/exhibitions/listings/2011/cezannes-card-players/photo-gallery",
+    "obra": "obra-152",
+    "respalda": ["tecnica", "dimensiones"]
+  },
+  {
+    "id": "f8-159-1",
+    "nombre": "Finestre sull’Arte, Cristo crucificado",
+    "url": "https://www.finestresullarte.info/es/obras-y-artistas/esencialidad-y-sufrimiento-la-belleza-de-cristo-en-la-cruz-de-diego-velazquez",
+    "obra": "obra-159",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-169-1",
+    "nombre": "Finestre sull’Arte, La Trinidad",
+    "url": "https://www.finestresullarte.info/es/obras-y-artistas/un-nuevo-cuadro-la-trinidad-de-masaccio",
+    "obra": "obra-169",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-172-1",
+    "nombre": "Smarthistory, La escuela de Atenas",
+    "url": "https://smarthistory.org/raphael-school-of-athens-2/",
+    "obra": "obra-172",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-172-2",
+    "nombre": "TheCollector, La escuela de Atenas",
+    "url": "https://thecollector.com/raphael-school-athens-painting/",
+    "obra": "obra-172",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "f8-173-1",
+    "nombre": "Smarthistory, La tempestad",
+    "url": "https://smarthistory.org/giorgione-the-tempest",
+    "obra": "obra-173",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-173-2",
+    "nombre": "Finestre sull’Arte, La tempestad",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/giorgione-s-tempest-the-mystery-no-one-has-yet-solved",
+    "obra": "obra-173",
+    "respalda": ["dimensiones", "contexto"]
+  },
+  {
+    "id": "f8-176-1",
+    "nombre": "The National Gallery, «Beyond Caravaggio»",
+    "url": "https://www.nationalgallery.org.uk/documents/beyond-caravaggio-exhibition-in-focus?viewPage=2",
+    "obra": "obra-176",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-176-2",
+    "nombre": "Smarthistory, La vocación de san Mateo",
+    "url": "https://smarthistory.org/?p=2445",
+    "obra": "obra-176",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "f8-178-1",
+    "nombre": "Estudio médico sobre la Lección de anatomía",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4746154",
+    "obra": "obra-178",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8-183-1",
+    "nombre": "Museo del Prado, El 2 de mayo",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-2nd-of-may-1808-in-madrid-or-the-fight/57dacf2e-5d10-4ded-85aa-9ff6f741f6b1",
+    "obra": "obra-183",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "f8-184-1",
+    "nombre": "Fundación Goya en Aragón, Saturno",
+    "url": "https://nueva.fundaciongoyaenaragon.es/obra/saturno-devorando-a-un-hijo/660?print=1",
+    "obra": "obra-184",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
+  },
+  {
+    "id": "f8-194-1",
+    "nombre": "Fundación MAPFRE, Sorolla y Estados Unidos",
+    "url": "https://www.fundacionmapfre.org/en/art-and-culture/exhibitions/historical/year-2014/sorolla-united-states",
+    "obra": "obra-194",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "f8-198-1",
+    "nombre": "MoMA, La gitana dormida",
+    "url": "https://www.moma.org/collection/works/80172",
+    "obra": "obra-198",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "f8r-1",
+    "nombre": "The National Gallery, «Reflections»",
+    "url": "https://www.nationalgallery.org.uk/about-us/press-and-media/press-releases/reflections-van-eyck-and-the-pre-raphaelites",
+    "artista": "millais"
+  },
+  {
+    "id": "f8r-2",
+    "nombre": "Museo del Prado, exposición Bartolomé Bermejo",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/bartolome-bermejo/66e35a1d-77bc-aca0-bab3-6788bd54672f",
+    "artista": "bermejo"
+  },
+  {
+    "id": "f8r-3",
+    "nombre": "Wikipedia, el Salón de Reinos",
+    "url": "https://en.wikipedia.org/wiki/Hall_of_Realms",
+    "artista": "antonio-de-pereda"
+  },
+  {
+    "id": "f8r-4",
+    "nombre": "The Irish Times, Sargent y Sorolla",
+    "url": "https://www.irishtimes.com/news/two-painters-in-similar-light-1.1292975",
+    "artista": "sorolla"
+  },
+  {
+    "id": "f8r-5",
+    "nombre": "Belvedere, Viena, Klimt y sus modelos",
+    "url": "https://www.belvedere.at/en/klimt-inspired-van-gogh-rodin-matisse.md",
+    "artista": "klimt"
+  },
+  {
+    "id": "f8r-6",
+    "nombre": "Klimt Database, España",
+    "url": "https://www.klimt-database.com/en/network-vienna-1900/places/spain/",
+    "artista": "klimt"
   }
 ]
