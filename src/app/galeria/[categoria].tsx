@@ -1,6 +1,6 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 
-import { CATEGORIAS } from '@/data/catalogo';
+import { SALAS } from '@/data/catalogo';
 import { Galeria } from '@/features/galeria/galeria';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { IconoSala } from '@/ui/iconos';
@@ -10,7 +10,7 @@ import { color } from '@/ui/tema';
 export default function GaleriaCategoria() {
   const { categoria } = useLocalSearchParams<{ categoria: string }>();
   const router = useRouter();
-  const datos = CATEGORIAS.find((c) => c.id === categoria);
+  const datos = SALAS.find((c) => c.id === categoria);
   if (!datos) return <Redirect href="/explorar" />;
   return (
     <Galeria

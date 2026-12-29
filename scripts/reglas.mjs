@@ -1,6 +1,7 @@
 // Reglas que debe cumplir una obra para poder aparecer en ARTÉRIA.
 export const LICENCIAS = ['Dominio público', 'CC0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'];
-export const CATEGORIAS = ['retratos', 'paisajismo', 'esculturas', 'pintura-clasica'];
+export const SALAS_MOVIMIENTO = ['primitivos-flamencos'];
+export const CATEGORIAS = ['retratos', 'paisajismo', 'esculturas', 'pintura-clasica', ...SALAS_MOVIMIENTO];
 const LADO_MINIMO = 700;
 
 const esWeb = (u) => typeof u === 'string' && u.startsWith('https://');
@@ -20,10 +21,24 @@ export function revisar(obra, imagen, artistas, ficha, fuentes = 0) {
       for (const parte of ['descripcion', 'contexto', 'interpretacion', 'curiosidad'])
         if (!ficha[parte]) e.push(`a la ficha le falta: ${parte}`);
     if (!fuentes) e.push('no tiene ninguna fuente');
+    if (SALAS_MOVIMIENTO.includes(obra.categoria)) {
+      e.push(...revisarDestacable(ficha?.destacable));
+      if (fuentes < 2) e.push('necesita al menos dos fuentes');
+    }
   }
 
   if (!imagen) return [...e, 'no tiene imagen registrada'];
   return [...e, ...revisarImagen(imagen, obra.categoria === 'esculturas')];
+}
+
+/** «Lo destacable» habla de la obra y da un motivo concreto. El título del apartado ya lo dice: el texto no lo repite. */
+export function revisarDestacable(texto) {
+  if (!texto) return ['a la ficha le falta: destacable'];
+  const e = [];
+  if (/^lo destacable/i.test(texto)) e.push('«Lo destacable» repite el título del apartado');
+  if (/est[áa] (aquí|en la app|en esta sala)|debido a/i.test(texto)) e.push('«Lo destacable» habla de la app y no de la obra');
+  if (texto.split(/[.!?…](\s|$)/).filter((f) => f?.trim()).length < 3) e.push('«Lo destacable» se queda corto');
+  return e;
 }
 
 /** Derechos y calidad de una fotografía, sea de una obra o del retrato de un artista. */

@@ -6,7 +6,7 @@ import { revisar, revisarArtista, revisarGrupos, revisarImagen, revisarPieza, re
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const leer = (n) => JSON.parse(readFileSync(`${raiz}content/${n}.json`, 'utf8'));
-const obras = leer('catalogo_60_obras');
+const obras = [...leer('catalogo_60_obras'), ...leer('catalogo_movimientos')];
 const imagenes = new Map(leer('imagenes').map((i) => [i.id, i]));
 const fichas = new Map(leer('fichas').map((f) => [f.obra, f]));
 const fuentes = leer('fuentes');

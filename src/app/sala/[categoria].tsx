@@ -15,7 +15,7 @@ export default function SalaCategoria() {
   const { categoria } = useLocalSearchParams<{ categoria: string }>();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const ordenador = useOrdenador();
   // Las obras se fijan al entrar: si quitas una de favoritos mientras paseas, la sala no se descoloca.
   const [datos] = useState(() => {
@@ -23,6 +23,9 @@ export default function SalaCategoria() {
     return d && { ...d, estancias: d.obras.map((obra) => ({ id: obra.id, obra })) };
   });
   if (!datos?.estancias.length) return <Redirect href="/" />;
+  // Los nombres largos van con la letra menor y, si hace falta, en dos líneas, para que se lean enteros en el móvil.
+  const cabe = (letras: number) => datos.nombre.length * letras <= width - 196;
+  const nombre = cabe(11.4) ? null : cabe(9.6) ? estilos.mediano : estilos.menor;
   return (
     <View style={{ flex: 1 }}>
       <Sala estancias={datos.estancias} sala={categoria} nombre={datos.nombre} />
@@ -31,7 +34,7 @@ export default function SalaCategoria() {
           <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
         {/* En el ordenador lo dice el letrero de pie; aquí queda solo para los lectores de pantalla. */}
-        <Text style={[estilos.titulo, ordenador && { opacity: 0 }]} accessibilityRole="header" numberOfLines={1}>
+        <Text style={[estilos.titulo, nombre, ordenador && { opacity: 0 }]} accessibilityRole="header" numberOfLines={nombre === estilos.menor ? 2 : 1}>
           {datos.nombre}
         </Text>
         {'sala' in filtrosDe(categoria) ? (
@@ -49,4 +52,6 @@ export default function SalaCategoria() {
 const estilos = StyleSheet.create({
   cabecera: { position: 'absolute', left: 6, right: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', pointerEvents: 'box-none' },
   titulo: { position: 'absolute', left: 92, right: 46, fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
+  mediano: { fontSize: 20, lineHeight: 24, letterSpacing: -0.4 },
+  menor: { fontSize: 17, lineHeight: 18, letterSpacing: -0.2 },
 });

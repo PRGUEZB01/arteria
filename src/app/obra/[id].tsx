@@ -109,6 +109,11 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
       {textos && (
         <>
           <Text style={[ficha.grande, { marginTop: 34 }]}>{textos.descripcion}</Text>
+          {textos.destacable && (
+            <Apartado titulo="Lo destacable">
+              <Text style={ficha.texto}>{textos.destacable}</Text>
+            </Apartado>
+          )}
           <Apartado titulo="Contexto histórico">
             <Text style={ficha.texto}>{textos.contexto}</Text>
           </Apartado>

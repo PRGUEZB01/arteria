@@ -1,6 +1,7 @@
 """Crea las versiones reducidas de cada imagen.
 
-Uso: python3 scripts/miniaturas.py   (necesita Pillow: pip install pillow)
+Uso: python3 scripts/miniaturas.py [obra-061 obra-062…]   (necesita Pillow: pip install pillow)
+Sin nada detrás las hace todas; con nombres, solo esas.
 Solo reduce el tamaño: no recorta ni retoca nada.
 
 - assets/miniaturas: galería, listas y lo que se ve mientras llega la foto.
@@ -9,6 +10,7 @@ Solo reduce el tamaño: no recorta ni retoca nada.
 - assets/obras y assets/retratos: la foto grande, solo para ampliar.
 """
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -16,6 +18,8 @@ from PIL import Image
 raiz = Path(__file__).resolve().parent.parent
 TAMANOS = {'miniaturas': ((560, 840), 80), 'salas': ((760, 1040), 82), 'medianas': ((1100, 1500), 82)}
 for registro in json.loads((raiz / 'content' / 'imagenes.json').read_text(encoding='utf8')):
+    if sys.argv[1:] and registro['id'] not in sys.argv[1:]:
+        continue
     original = Image.open(raiz / registro['archivo']).convert('RGB')
     for carpeta, (medida, calidad) in TAMANOS.items():
         destino = raiz / 'assets' / carpeta

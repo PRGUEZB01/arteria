@@ -1,6 +1,7 @@
 import artistasJson from '../../content/artistas.json';
 import biografiasJson from '../../content/biografias.json';
 import obrasJson from '../../content/catalogo_60_obras.json';
+import deMovimientoJson from '../../content/catalogo_movimientos.json';
 import fichasJson from '../../content/fichas.json';
 import fuentesJson from '../../content/fuentes.json';
 import imagenesJson from '../../content/imagenes.json';
@@ -23,13 +24,14 @@ import type {
   Pieza,
   RegistroImagen,
   Relacion,
+  SalaMovimiento,
 } from './tipos';
 
 // Único punto de acceso a los datos. Las pantallas nunca leen los JSON directamente.
 const artistas = new Map((artistasJson as Artista[]).map((a) => [a.id, a]));
 const imagenes = new Map((imagenesJson as RegistroImagen[]).map((i) => [i.id, i]));
 
-const obras: ObraCompleta[] = (obrasJson as Obra[]).flatMap((obra) => {
+const obras: ObraCompleta[] = [...(obrasJson as Obra[]), ...(deMovimientoJson as Obra[])].flatMap((obra) => {
   const artista = artistas.get(obra.artista);
   const derechos = imagenes.get(obra.imagen);
   const fuente = IMAGENES[obra.imagen];
@@ -55,13 +57,26 @@ export const movimientoDe = (obra: ObraCompleta) => MOVIMIENTOS.find((m) => m.en
 /** Movimiento al que pertenece un texto como «Alto Renacimiento». */
 export const movimientoDeTexto = (texto?: string) => MOVIMIENTOS.find((m) => m.en_catalogo.includes(texto ?? ''));
 
-/** Las cuatro salas de la colección, con la obra que les sirve de portada. */
-export const CATEGORIAS: { id: Categoria; nombre: string; texto: string; portada: string }[] = [
+export interface DatosPuerta {
+  id: Categoria;
+  nombre: string;
+  texto: string;
+  /** Obra que se ve en la puerta. */
+  portada: string;
+}
+/** Salas por movimientos, por orden de época. Las primeras que se ven al entrar. */
+export const MOVIMIENTOS_EN_SALA: (DatosPuerta & { id: SalaMovimiento })[] = [
+  { id: 'primitivos-flamencos', nombre: 'Primitivos flamencos', texto: 'Siglos XV y XVI', portada: 'obra-063' },
+];
+/** Las cuatro primeras salas de la colección. */
+export const CATEGORIAS: DatosPuerta[] = [
   { id: 'retratos', nombre: 'Retratos', texto: 'Rostros que aún nos miran', portada: 'obra-024' },
   { id: 'paisajismo', nombre: 'Paisajismo', texto: 'Montañas, ruinas y luz', portada: 'obra-005' },
   { id: 'esculturas', nombre: 'Esculturas', texto: 'Mármol, bronce y madera', portada: 'obra-044' },
   { id: 'pintura-clasica', nombre: 'Pintura clásica', texto: 'Los grandes maestros', portada: 'obra-046' },
 ];
+/** Todas las salas, en el orden en que se recorren. */
+export const SALAS: DatosPuerta[] = [...MOVIMIENTOS_EN_SALA, ...CATEGORIAS];
 
 export const obrasDe = (categoria: string) => obras.filter((o) => o.categoria === categoria);
 
@@ -77,6 +92,7 @@ export const piezaDeObra = (o: ObraCompleta): Pieza => ({
   proporcion: o.derechos.ancho / o.derechos.alto,
   marco: o.categoria === 'esculturas' ? 'moderno' : marcoDe(o.artista.id, fichaDe(o.id)?.movimiento),
   ovalo: o.ovalo,
+  arco: o.arco,
 });
 
 /** Artistas con alguna obra en la app, por orden de nacimiento. */
@@ -197,7 +213,7 @@ export const CAMPOS: Record<Campo, DatosCampo> = {
     nombre: 'Sala',
     todos: 'Todas las salas',
     de: (o) => o.categoria,
-    opciones: CATEGORIAS.map((c) => ({ id: c.id, nombre: c.nombre })),
+    opciones: SALAS.map((c) => ({ id: c.id, nombre: c.nombre })),
   },
 };
 export const ORDEN_CAMPOS = Object.keys(CAMPOS) as Campo[];
@@ -219,6 +235,7 @@ const SINONIMOS: Record<Categoria, string> = {
   paisajismo: 'paisaje pintura cuadro',
   esculturas: 'escultura estatua talla',
   'pintura-clasica': 'pintura cuadro',
+  'primitivos-flamencos': 'pintura cuadro tabla óleo flamenco',
 };
 const nombresDeMuseo = (m?: Museo) => (m ? [m.nombre, m.ciudad, m.pais, ...m.otros_nombres].join(' ') : '');
 
@@ -233,9 +250,9 @@ const indiceObras = preparar(
         `${o.museo} ${nombresDeMuseo(museoDe(o))}`,
         `${f?.movimiento ?? ''} ${movimientoDe(o)?.nombre ?? ''}`,
         `siglo ${sigloDe(o) ?? ''} ${o.fecha ?? ''}`,
-        `${CATEGORIAS.find((c) => c.id === o.categoria)?.nombre} ${SINONIMOS[o.categoria]} ${o.tecnica ?? ''} ${o.artista.nacionalidad ?? ''}`,
+        `${SALAS.find((c) => c.id === o.categoria)?.nombre} ${SINONIMOS[o.categoria]} ${o.tecnica ?? ''} ${o.artista.nacionalidad ?? ''}`,
       ],
-      texto: f && `${f.descripcion} ${f.contexto} ${f.curiosidad} ${f.interpretacion}`,
+      texto: f && `${f.descripcion} ${f.destacable ?? ''} ${f.contexto} ${f.curiosidad} ${f.interpretacion}`,
     };
   }),
 );

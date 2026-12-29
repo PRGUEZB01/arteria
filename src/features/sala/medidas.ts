@@ -35,10 +35,13 @@ const grosorDe = (ancho: number, alto: number) => (alto < 420 ? 20 : Math.min(an
 /** Lo que ocupan por arriba la cornisa y el foco, y por abajo el rodapié, sin contar el aire. */
 const TECHO = 62;
 const RODAPIE = 28;
+/** El título que lleva la cartela: el corto, si lo tiene y el entero no cabría. */
+export const enCartela = (obra: ObraCompleta, anchoCartela: number) => (anchoCartela < 240 && obra.titulo_corto) || obra.titulo;
 /** De la obra al suelo: la separación, la cartela con las líneas que vaya a tener y el rodapié, que siempre se ve. */
 function huecoCartela(obra: ObraCompleta, ancho: number) {
-  const letra = Math.min(300, Math.max(200, ancho - 20)) - 38;
-  const titulo = obra.titulo.length * 9.4 > letra ? 2 : 1;
+  const cartela = Math.min(300, Math.max(200, ancho - 20));
+  const letra = cartela - 38;
+  const titulo = enCartela(obra, cartela).length * 9.4 > letra ? 2 : 1;
   const detalle = (obra.artista.nombre.length + (obra.fecha?.length ?? 0) + 2) * 7.3 > letra ? 2 : 1;
   return 14 + 61 + titulo * 21 + detalle * 19 + RODAPIE + 5;
 }
@@ -126,7 +129,8 @@ export function colocar(obra: ObraCompleta, tramo: Tramo): Colocacion {
   const g = escultura ? Math.round(Math.max(20, Math.min(ancho * 0.087, altoPared * 0.056, 44))) : grosorDe(ancho, alto);
   // Los cuadros grandes se ven más grandes, sin llegar a la escala real.
   const escala = proporcion < 1 && !escultura ? Math.min(1, Math.max(0.8, Math.sqrt((obra.alto_cm ?? 120) / 168))) : 1;
-  const maxAncho = Math.min(ancho * 0.8, 680, ancho - lateral * 2);
+  // Una obra muy ancha, como un tríptico, deja sitio a su cartela cuando va al lado.
+  const maxAncho = Math.min(ancho * 0.8, 680, ancho - lateral * 2, alLado && proporcion > 2.4 ? ancho - 2 * (SEPARACION + 150 + 6) : ancho);
   // Con el móvil tumbado, la obra se cuelga entre el foco y el rodapié.
   const [desde, hasta] = [40, altoPared - RODAPIE - 10];
   const colgar = (cartela: number) =>

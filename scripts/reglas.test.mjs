@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { revisar, revisarArtista, revisarPieza, SIN_DATOS } from './reglas.mjs';
+import { revisar, revisarArtista, revisarDestacable, revisarPieza, SIN_DATOS } from './reglas.mjs';
 
 const artistas = new Set(['haes']);
 const obra = { titulo: 'Prueba', artista: 'haes', categoria: 'paisajismo', museo: 'Museo', estado: 'por contrastar' };
@@ -31,6 +31,19 @@ test('exige ficha y fuente a las obras que se muestran', () => {
   assert.match(revisar(mostrada, imagen, artistas, ficha, 0).join(), /fuente/);
   assert.match(revisar(mostrada, imagen, artistas, { ...ficha, contexto: '' }, 1).join(), /contexto/);
   assert.deepEqual(revisar(mostrada, imagen, artistas, ficha, 1), []);
+});
+test('en las salas por movimiento exige «Lo destacable» y dos fuentes', () => {
+  const mostrada = { ...obra, categoria: 'primitivos-flamencos', estado: 'contrastada', ficha_museo: 'https://a.b' };
+  const ficha = { descripcion: 'a', contexto: 'b', interpretacion: 'c', curiosidad: 'd' };
+  const destacable = 'Aquí manda el paisaje. Antes era solo el fondo. Mira el río: parte la tabla en dos.';
+  assert.match(revisar(mostrada, imagen, artistas, ficha, 2).join(), /destacable/);
+  assert.match(revisar(mostrada, imagen, artistas, { ...ficha, destacable }, 1).join(), /dos fuentes/);
+  assert.deepEqual(revisar(mostrada, imagen, artistas, { ...ficha, destacable }, 2), []);
+});
+test('«Lo destacable» habla de la obra y no de la app', () => {
+  assert.match(revisarDestacable('Este cuadro está aquí debido a su fama. Es bueno. Es grande.').join(), /habla de la app/);
+  assert.match(revisarDestacable('Lo destacable de este cuadro es la luz. Entra por la izquierda. Llega al suelo.').join(), /repite/);
+  assert.match(revisarDestacable('Es una obra maestra.').join(), /corto/);
 });
 test('exige la web de origen', () => assert.match(revisar(obra, { ...imagen, web_origen: null }, artistas).join(), /web de origen/));
 

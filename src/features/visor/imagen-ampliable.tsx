@@ -5,6 +5,7 @@ import { GestureDetector, usePinchGesture, useSimultaneousGestures, useTapGestur
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { BotonRedondo } from '@/ui/boton-redondo';
+import { Arco } from '@/ui/foto';
 import { IconoMas, IconoMenos } from '@/ui/iconos';
 import { color } from '@/ui/tema';
 
@@ -20,13 +21,15 @@ interface Props {
   miniatura: number;
   proporcion: number;
   descripcion: string;
+  /** Si la tabla acaba en arco: ver `Obra.arco`. */
+  arco?: number[];
 }
 
 /**
  * Foto fija que se amplía con dos dedos, doble toque, rueda del ratón o botones. No se puede arrastrar: se queda siempre en su
  * sitio, y para ver otra zona se amplía sobre ella.
  */
-export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion }: Props) {
+export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, arco }: Props) {
   const caja = useRef<ComponentRef<typeof View>>(null);
   const [hueco, setHueco] = useState({ ancho: 0, alto: 0 });
   const sinMovimiento = useReducedMotion();
@@ -107,6 +110,7 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion }: 
               allowDownscaling={false}
               accessibilityLabel={descripcion}
             />
+            {arco && ancho > 0 && <Arco medidas={arco} ancho={ancho} alto={alto} />}
           </Animated.View>
         </View>
       </GestureDetector>

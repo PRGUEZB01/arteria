@@ -1,4 +1,6 @@
-export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica';
+/** Salas que reúnen a varios artistas de un mismo movimiento. */
+export type SalaMovimiento = 'primitivos-flamencos';
+export type Categoria = 'retratos' | 'paisajismo' | 'esculturas' | 'pintura-clasica' | SalaMovimiento;
 
 /** Pintura ovalada: `true` si llena la foto o [centro x, centro y, radio x, radio y] en tanto por uno. */
 export type Ovalo = true | number[];
@@ -15,7 +17,7 @@ export interface Artista {
   nombre: string;
   nacimiento: Momento;
   fallecimiento: Momento;
-  wikidata: string;
+  wikidata?: string;
   estado: string;
   // Lectura rápida. La tienen todos los artistas con alguna obra en la app.
   nombre_completo?: string;
@@ -109,11 +111,14 @@ export interface Pieza {
   proporcion: number;
   marco?: ModeloMarco;
   ovalo?: Ovalo;
+  arco?: number[];
 }
 
 export interface Obra {
   id: string;
   titulo: string;
+  /** Para la cartela estrecha del móvil, si el título entero no cabe. */
+  titulo_corto?: string;
   artista: string;
   categoria: Categoria;
   /** Tal como la da el museo: «1876», «hacia 1823». */
@@ -131,6 +136,8 @@ export interface Obra {
   anio: number | null;
   /** La pintura es ovalada y la foto trae las esquinas en blanco. */
   ovalo?: Ovalo;
+  /** Tabla acabada en arco, con las esquinas en blanco en la foto: [izquierda, arranque, derecha, abajo, radio], en tanto por uno del ancho o del alto. */
+  arco?: number[];
   /** Autoría tal como la da el museo cuando no es segura o es compartida. */
   atribucion?: string;
   /** Datos que aún no se han podido comprobar en el museo. */
@@ -141,6 +148,8 @@ export interface Ficha {
   obra: string;
   movimiento: string;
   descripcion: string;
+  /** Por qué es famosa o merece su lugar. La llevan todas las obras de las salas por movimiento. */
+  destacable?: string;
   contexto: string;
   interpretacion: string;
   curiosidad: string;

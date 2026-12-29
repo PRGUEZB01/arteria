@@ -8,7 +8,10 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const base = process.env.ARTERIA_BASE ?? '';
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const url = process.env.ARTERIA_URL ?? (vercel && `https://${vercel}`);
-const RESUMEN = 'Una sala de museo en el móvil: 60 obras de arte clásico, sus artistas y sus historias.';
+const cuantas = ['catalogo_60_obras', 'catalogo_movimientos']
+  .flatMap((n) => JSON.parse(readFileSync(new URL(`../content/${n}.json`, import.meta.url), 'utf8')))
+  .filter((o) => o.estado === 'contrastada').length;
+const RESUMEN = `Una sala de museo en el móvil: ${cuantas} obras de arte clásico, sus artistas y sus historias.`;
 
 const manifiesto = {
   name: 'ARTÉRIA',

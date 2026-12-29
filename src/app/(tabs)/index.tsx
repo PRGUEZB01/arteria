@@ -1,8 +1,9 @@
-import { Portada, SeccionMusica } from '@/features/portada/portada';
+import { Portada, PortadaMovimientos, SeccionMusica } from '@/features/portada/portada';
 import { type Estancia, Sala } from '@/features/sala/sala';
 
-/** Entrada de la casa. Los cuadros solo se ven al entrar en una de las cuatro salas; al lado está la futura sala de música. */
+/** Entrada de la casa: las salas por movimientos, las cuatro primeras y la futura sala de música. Los cuadros solo se ven al entrar en una sala. */
 const paradas: Estancia[] = [
+  { id: 'movimientos', contenido: (h) => <PortadaMovimientos {...h} /> },
   { id: 'portada', contenido: (h) => <Portada {...h} /> },
   { id: 'musica', contenido: (h) => <SeccionMusica {...h} /> },
 ];

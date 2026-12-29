@@ -2,7 +2,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { CATEGORIAS, encontrarObras, piezaDeObra } from '@/data/catalogo';
+import { encontrarObras, piezaDeObra, SALAS } from '@/data/catalogo';
 import { alternarEnSala, personal, useSalaPropia } from '@/data/guardado';
 import { obrasPorId } from '@/data/salas';
 import { Pagina, personalEstilos } from '@/features/personal/pagina';
@@ -35,7 +35,7 @@ export default function Elegir() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: 22, paddingTop: 10 }}>
               {favoritas.length > 0 && <Filtro texto="Favoritos" activo={grupo === 'favoritas'} alPulsar={() => setGrupo('favoritas')} />}
               <Filtro texto="Todas" activo={grupo === 'todas'} alPulsar={() => setGrupo('todas')} />
-              {CATEGORIAS.map((c) => (
+              {SALAS.map((c) => (
                 <Filtro key={c.id} texto={c.nombre} activo={grupo === c.id} alPulsar={() => setGrupo(c.id)} />
               ))}
             </ScrollView>

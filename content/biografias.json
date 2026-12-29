@@ -2812,7 +2812,8 @@
       {
         "tipo": "maestro",
         "nombre": "Pedro Berruguete",
-        "texto": "Su padre, pintor."
+        "texto": "Su padre, pintor.",
+        "artista": "pedro-berruguete"
       },
       {
         "tipo": "influencia",
@@ -3250,6 +3251,73 @@
         "tipo": "discipulo",
         "nombre": "Antoine Bourdelle",
         "texto": "Ayudante suyo antes de ser un escultor famoso."
+      }
+    ]
+  },
+  {
+    "artista": "pedro-berruguete",
+    "vida": [
+      "Nació en Paredes de Nava, en una familia de la pequeña nobleza. Hacia 1472 o 1473 se marchó a Italia, seguramente primero a Roma.",
+      "Lo más probable es que trabajara después en Urbino para el duque Federico de Montefeltro. Un documento de 1477 nombra allí a un «Pedro Español» que podría ser él.",
+      "En 1483 ya estaba de vuelta en Castilla. Pintó retablos en Paredes de Nava, Toledo y Ávila. Murió a finales de 1503 sin terminar el de la catedral de Ávila, y dejó seis hijos."
+    ],
+    "formacion": "No se sabe con quién aprendió. El Prado cree que fue en Castilla, con un maestro que conocía la pintura del norte de Europa, y no en Flandes, como se ha dicho a veces.",
+    "evolucion": "Nunca abandonó el detalle flamenco. En Italia aprendió a pintar cuerpos en movimiento, más que a construir la perspectiva. En sus obras castellanas conviven el gótico, lo mudéjar y el Renacimiento.",
+    "epoca": "Los conventos y las catedrales de Castilla encargaban grandes retablos en tiempos de los Reyes Católicos. En Ávila trabajó para el convento de Santo Tomás, que era sede de la Inquisición.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": "Casi toda su obra conocida son encargos de la Iglesia. Las fuentes consultadas no hablan de su fe personal."
+    },
+    "legado": "El Banco de España lo presenta como uno de los pintores que introdujeron el Renacimiento en España. Su hijo Alonso fue uno de los grandes escultores del siglo XVI.",
+    "donde": "Las tablas de los retablos de santo Domingo y san Pedro Mártir, del convento de Santo Tomás de Ávila, están en el Prado. En Paredes de Nava se conserva el retablo de Santa Eulalia.",
+    "reconocimientos": "Entre sus obras más conocidas están los seis reyes y profetas de Paredes de Nava, pintados hacia 1490.",
+    "hitos": [
+      {
+        "anio": 1450,
+        "texto": "Nace en Paredes de Nava, Palencia.",
+        "aprox": true
+      },
+      {
+        "anio": 1473,
+        "texto": "Llega probablemente a Urbino.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1483,
+        "texto": "Está de vuelta en Castilla.",
+        "destacado": true
+      },
+      {
+        "anio": 1490,
+        "texto": "Pinta el retablo de Santa Eulalia, en Paredes de Nava.",
+        "aprox": true,
+        "destacado": true
+      },
+      {
+        "anio": 1491,
+        "texto": "Empieza sus trabajos para Santo Tomás de Ávila, como este Auto de fe.",
+        "aprox": true,
+        "destacado": true,
+        "obra": "obra-066"
+      },
+      {
+        "anio": 1499,
+        "texto": "Comienza el retablo de la catedral de Ávila."
+      },
+      {
+        "anio": 1503,
+        "texto": "Muere, probablemente en Madrid.",
+        "aprox": true
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "discipulo",
+        "nombre": "Alonso Berruguete",
+        "texto": "Su hijo, que empezó a aprender con él.",
+        "artista": "berruguete"
       }
     ]
   }

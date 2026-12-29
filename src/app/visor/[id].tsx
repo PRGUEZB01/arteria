@@ -55,6 +55,7 @@ export default function Visor() {
               miniatura={vista.pieza.miniatura}
               proporcion={vista.pieza.proporcion}
               descripcion={`${vista.pieza.titulo}, ${vista.autor}`}
+              arco={vista.pieza.arco}
             />
             <ScrollView
               style={[estilos.datos, lateral && estilos.datosLateral, lateral && bajo && { width: 300 }]}

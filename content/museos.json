@@ -167,5 +167,19 @@
       "Brugge",
       "Onze-Lieve-Vrouwekerk"
     ]
+  },
+  {
+    "id": "berlin",
+    "nombre": "Gemäldegalerie",
+    "ciudad": "Berlín",
+    "pais": "Alemania",
+    "en_catalogo": [
+      "Gemäldegalerie, Berlín"
+    ],
+    "otros_nombres": [
+      "Berlin",
+      "Staatliche Museen zu Berlin",
+      "Pinacoteca de Berlín"
+    ]
   }
 ]

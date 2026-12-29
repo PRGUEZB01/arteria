@@ -1,11 +1,20 @@
 [
   {
+    "id": "primitivos-flamencos",
+    "nombre": "Primitivos flamencos",
+    "en_catalogo": [
+      "Primitivos flamencos",
+      "Pintura hispanoflamenca"
+    ]
+  },
+  {
     "id": "renacimiento",
     "nombre": "Renacimiento",
     "en_catalogo": [
       "Renacimiento",
       "Alto Renacimiento",
-      "Renacimiento veneciano"
+      "Renacimiento veneciano",
+      "Renacimiento flamenco"
     ]
   },
   {

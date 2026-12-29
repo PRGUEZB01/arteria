@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (64)
+## Fotos (74)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -66,6 +66,16 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - Las lanzas o La rendición de Breda, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Velazquez-The_Surrender_of_Breda.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El cardenal, de Rafael. [Original](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Cardinal_(by_Raphael)_-_Prado_Museum.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Sagrada Familia del cordero, de Rafael. [Original](https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_La_Sagrada_Familia_con_un_cordero.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El matrimonio Arnolfini, de Jan van Eyck. [Original](https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El Descendimiento, de Rogier van der Weyden. [Original](https://commons.wikimedia.org/wiki/File:El_Descendimiento,_by_Rogier_van_der_Weyden,_from_Prado_in_Google_Earth.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de una joven, de Petrus Christus. [Original](https://commons.wikimedia.org/wiki/File:Petrus_Christus_(um_1410-20_-_um_1475)_-_Portrait_of_a_Young_Lady_-_532_-_Gem%C3%A4ldegalerie.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Tríptico de la Adoración de los Magos, de Hans Memling. [Original](https://commons.wikimedia.org/wiki/File:Memling_-_Adoration_of_the_Magi_Triptych.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Santo Domingo de Silos entronizado como obispo, de Bartolomé Bermejo. [Original](https://commons.wikimedia.org/wiki/File:Santo_Domingo_de_Silos_(Bartolom%C3%A9_Bermejo).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Auto de fe presidido por santo Domingo de Guzmán, de Pedro Berruguete. [Original](https://commons.wikimedia.org/wiki/File:Pedro_Berruguete_Saint_Dominic_Presiding_over_an_Auto-da-fe_1495.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El jardín de las delicias, de El Bosco. [Original](https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El carro de heno, de El Bosco. [Original](https://commons.wikimedia.org/wiki/File:Bosch_-_Haywain_Triptych_(1512-1515).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El paso de la laguna Estigia, de Joachim Patinir. [Original](https://commons.wikimedia.org/wiki/File:Crossing_the_River_Styx.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El triunfo de la Muerte, de Pieter Bruegel el Viejo. [Original](https://commons.wikimedia.org/wiki/File:The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

@@ -7,7 +7,7 @@ import { Cartela } from '@/ui/cartela';
 import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 
-import { type Colocacion, SEPARACION } from './medidas';
+import { type Colocacion, enCartela, SEPARACION } from './medidas';
 
 interface Props {
   obra: ObraCompleta;
@@ -28,6 +28,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
   const leer = `${obra.titulo}. ${detalle}. Leer ficha`;
   const ficha = { pathname: '/obra/[id]', params: { id: obra.id } } as const;
   const pieza = piezaDeObra(obra);
+  const titulo = enCartela(obra, sitio.anchoCartela);
 
   return (
     <View style={estilos.centrado}>
@@ -42,7 +43,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
         <View style={estilos.pie}>
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
-              <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
+              <Cartela titulo={titulo} detalle={detalle} ancho={sitio.anchoCartela} />
             </Pressable>
           </Link>
         </View>
@@ -60,7 +61,7 @@ export function ObraExpuesta({ obra, sitio, alAbrir }: Props) {
         <View style={[estilos.lado, { width: sitio.anchoCartela, marginLeft: sitio.luz.ancho / 2 + SEPARACION }]}>
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
-              <Cartela titulo={obra.titulo} detalle={detalle} ancho={sitio.anchoCartela} />
+              <Cartela titulo={titulo} detalle={detalle} ancho={sitio.anchoCartela} />
             </Pressable>
           </Link>
         </View>

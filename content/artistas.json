@@ -700,5 +700,203 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Escultor parisino al que rechazó la Escuela de Bellas Artes. Un viaje a Italia en 1876 le descubrió a Miguel Ángel. En 1880 recibió el encargo de La puerta del Infierno.",
     "importancia": "Apartó el monumento público de las alegorías y le dio posturas y gestos personales. En 1916 donó su colección a Francia, origen del Museo Rodin."
+  },
+  {
+    "id": "van-eyck",
+    "nombre": "Jan van Eyck",
+    "nacimiento": {
+      "anio": 1390,
+      "lugar": "Probablemente Maaseik",
+      "fecha": "hacia 1390"
+    },
+    "fallecimiento": {
+      "anio": 1441,
+      "lugar": "Brujas"
+    },
+    "nombre_completo": "Jan van Eyck",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Primitivos flamencos",
+    "periodo": "Siglos XIV y XV",
+    "resumen": "Trabajó en La Haya, Lille y Brujas, y fue pintor de Felipe el Bueno, duque de Borgoña, que lo envió a Portugal en 1428. De su juventud se sabe muy poco.",
+    "importancia": "La National Gallery lo considera el iniciador de una pintura que imita al detalle la luz y la superficie de cada cosa. La logró con el óleo, en capas finas y transparentes.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "van-der-weyden",
+    "nombre": "Rogier van der Weyden",
+    "nacimiento": {
+      "anio": 1399,
+      "lugar": "Tournai",
+      "fecha": "hacia 1399"
+    },
+    "fallecimiento": {
+      "anio": 1464,
+      "lugar": "Bruselas"
+    },
+    "nombre_completo": "Rogier van der Weyden",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Primitivos flamencos",
+    "periodo": "Siglo XV",
+    "resumen": "Aprendió con Robert Campin en Tournai y desde 1435 fue el pintor oficial de Bruselas. Trabajó para el duque de Borgoña, para la Iglesia y para príncipes de otros países.",
+    "importancia": "Unió el detalle de los flamencos con una gran intensidad en los gestos. Sus modelos se copiaron en los Países Bajos, en España y hasta en Italia durante más de un siglo.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "christus",
+    "nombre": "Petrus Christus",
+    "nacimiento": {
+      "anio": 1415,
+      "lugar": "Baerle",
+      "fecha": "hacia 1415"
+    },
+    "fallecimiento": {
+      "anio": 1475,
+      "lugar": "Brujas",
+      "fecha": "1475 o 1476"
+    },
+    "nombre_completo": "Petrus Christus",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Primitivos flamencos",
+    "periodo": "Siglo XV",
+    "resumen": "En 1444 compró la ciudadanía de Brujas para poder trabajar allí como pintor. Fue el principal de la ciudad entre la muerte de Van Eyck y la llegada de Memling.",
+    "importancia": "Sacó a sus retratados del fondo oscuro y los colocó en habitaciones de verdad. En 1457 ya dominaba la perspectiva con un solo punto de fuga.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "memling",
+    "nombre": "Hans Memling",
+    "nacimiento": {
+      "anio": 1433,
+      "lugar": "Seligenstadt",
+      "fecha": "hacia 1433"
+    },
+    "fallecimiento": {
+      "anio": 1494,
+      "lugar": "Brujas",
+      "fecha": "11 de agosto de 1494"
+    },
+    "nombre_completo": "Hans Memling",
+    "nacionalidad": "Alemana",
+    "profesion": "Pintor",
+    "movimiento": "Primitivos flamencos",
+    "periodo": "Siglo XV",
+    "resumen": "Nació en Alemania y se hizo ciudadano de Brujas en 1465. Allí dirigió un taller muy activo, con clientes de la ciudad y muchos comerciantes italianos y españoles.",
+    "importancia": "Continuó el trabajo de Van Eyck y Van der Weyden con figuras más humanas y serenas. Fue de los primeros en poner un paisaje detrás de los retratados.",
+    "nota": "Su nacimiento no está documentado. Las fuentes consultadas lo sitúan entre 1433 y 1440.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "bermejo",
+    "nombre": "Bartolomé Bermejo",
+    "nacimiento": {
+      "anio": 1440,
+      "lugar": "Probablemente Córdoba",
+      "fecha": "hacia 1440"
+    },
+    "fallecimiento": {
+      "anio": 1501,
+      "lugar": "Probablemente Barcelona",
+      "fecha": "hacia 1501"
+    },
+    "nombre_completo": "Bartolomé de Cárdenas",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Pintura hispanoflamenca",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Vivió de ciudad en ciudad: Valencia, Daroca, Zaragoza y Barcelona. Su primera obra documentada es de 1468. Se conservan unas veinte pinturas suyas.",
+    "importancia": "Dominó el óleo a la manera flamenca, con reflejos de metal y telas transparentes. La National Gallery lo considera el mejor pintor español del siglo XV.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "pedro-berruguete",
+    "nombre": "Pedro Berruguete",
+    "nacimiento": {
+      "anio": 1450,
+      "lugar": "Paredes de Nava, Palencia",
+      "fecha": "hacia 1450"
+    },
+    "fallecimiento": {
+      "anio": 1503,
+      "lugar": "Probablemente Madrid",
+      "fecha": "hacia diciembre de 1503"
+    },
+    "nombre_completo": "Pedro Berruguete",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Pintura hispanoflamenca",
+    "periodo": "Siglo XV",
+    "resumen": "Pintor castellano y padre del escultor Alonso Berruguete. Trabajó en Italia, probablemente para el duque de Urbino, y volvió a Castilla para pintar grandes retablos.",
+    "importancia": "Mezcló el detalle flamenco con lo que vio en Italia, sobre todo los cuerpos en movimiento. Es uno de los que llevaron el Renacimiento a la pintura castellana.",
+    "nota": "El Prado sitúa su nacimiento entre 1445 y 1450 y su muerte en diciembre de 1503. Otras fuentes la dan ya en 1504.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "bosco",
+    "nombre": "El Bosco",
+    "nacimiento": {
+      "anio": 1450,
+      "lugar": "Bolduque, ’s-Hertogenbosch",
+      "fecha": "hacia 1450"
+    },
+    "fallecimiento": {
+      "anio": 1516,
+      "lugar": "Bolduque",
+      "fecha": "agosto de 1516"
+    },
+    "nombre_completo": "Jheronimus van Aken",
+    "nacionalidad": "Neerlandesa",
+    "profesion": "Pintor",
+    "movimiento": "Primitivos flamencos",
+    "periodo": "Siglos XV y XVI",
+    "portada": "obra-067",
+    "resumen": "Venía de una familia de pintores. Nació y murió en Bolduque, la ciudad de la que tomó el nombre. Desde 1486 perteneció a la cofradía de Nuestra Señora.",
+    "importancia": "Creó un mundo propio, lleno de criaturas imposibles, para hablar del pecado y de la condición humana. Felipe II lo admiró tanto que España conserva el mayor grupo de originales suyos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "patinir",
+    "nombre": "Joachim Patinir",
+    "nacimiento": {
+      "anio": 1480,
+      "lugar": "Dinant",
+      "fecha": "hacia 1480"
+    },
+    "fallecimiento": {
+      "anio": 1524,
+      "lugar": "Amberes"
+    },
+    "nombre_completo": "Joachim Patinir",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Renacimiento flamenco",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "En 1515 ya era maestro en Amberes. Fue amigo de Alberto Durero, que lo retrató, y de Quentin Massys, que pintó las figuras de algunos de sus cuadros.",
+    "importancia": "El Prado lo presenta como el primer pintor flamenco de paisajes. En sus cuadros, las historias religiosas o mitológicas son casi una excusa para pintar la naturaleza.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "bruegel",
+    "nombre": "Pieter Bruegel el Viejo",
+    "nacimiento": {
+      "anio": 1525,
+      "lugar": "Breda o sus alrededores",
+      "fecha": "hacia 1525"
+    },
+    "fallecimiento": {
+      "anio": 1569,
+      "lugar": "Bruselas"
+    },
+    "nombre_completo": "Pieter Bruegel",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor y dibujante",
+    "movimiento": "Renacimiento flamenco",
+    "periodo": "Siglo XVI",
+    "resumen": "Aprendió con Pieter Coecke y viajó por Italia entre 1552 y 1554. Vivió en Amberes, donde dibujó más de cuarenta grabados, y después en Bruselas, su época más productiva.",
+    "importancia": "Pintó la vida de la gente corriente y convirtió el paisaje en su gran novedad, según el Metropolitan. Fundó una familia de pintores: sus hijos Pieter y Jan siguieron su oficio.",
+    "nota": "No se sabe con seguridad cuándo ni dónde nació. Las fuentes consultadas dan entre 1525 y 1530.",
+    "estado": "contrastado con el museo"
   }
 ]

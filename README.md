@@ -24,14 +24,14 @@ Para verla en un móvil con Expo Go: `npm start` y escanea el código.
 
 ## Dónde está cada cosa
 
-- `content/`: obras, artistas, imágenes con su licencia y fuentes.
+- `content/`: obras (`catalogo_60_obras.json`, las primeras; `catalogo_movimientos.json`, las de las salas por movimiento), artistas, imágenes con su licencia y fuentes.
 - `content/fichas.json`: los textos de cada ficha, con la interpretación separada de los datos.
 - `content/museos.json` y `content/movimientos.json`: los grupos que usan el buscador y los filtros.
-- `content/biografias.json`: biografía completa de los 29 artistas y sus relaciones. Los datos breves están en `artistas.json`.
+- `content/biografias.json`: biografía completa de los artistas y sus relaciones. Los datos breves están en `artistas.json`.
 - `content/musica.json`: las 23 grabaciones, con su intérprete, su licencia y su origen.
 - `assets/musica/`: las grabaciones comprimidas.
 - `assets/retratos/`: retratos de artistas con licencia libre.
-- `assets/obras/`: las 60 fotos, reducidas de tamaño y sin retocar.
+- `assets/obras/`: las fotos de las obras, reducidas de tamaño y sin retocar.
 - `assets/miniaturas/`: las mismas fotos en pequeño, para la galería y las listas.
 - `assets/medianas/`: las mismas fotos al tamaño de las salas y las fichas. Las dos carpetas se crean con `python3 scripts/miniaturas.py`.
 - `src/app/`: pantallas y navegación.

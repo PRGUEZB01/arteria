@@ -1287,5 +1287,396 @@
     "nombre": "Wikipedia, formación y academias",
     "url": "https://en.wikipedia.org/wiki/Bertel_Thorvaldsen",
     "artista": "thorvaldsen"
+  },
+  {
+    "id": "obra-061-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait",
+    "obra": "obra-061",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-061-2",
+    "nombre": "Lorne Campbell, catálogo de la National Gallery",
+    "url": "https://www.nationalgallery.org.uk/paintings/catalogues/campbell-1998/the-arnolfini-portrait",
+    "obra": "obra-061",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-061-3",
+    "nombre": "National Gallery, Jan van Eyck",
+    "url": "https://www.nationalgallery.org.uk/artists/jan-van-eyck",
+    "obra": "obra-061",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-061-4",
+    "nombre": "Maryan Ainsworth en CODART",
+    "url": "https://canon.codart.nl/artwork/arnolfini-portrait/",
+    "obra": "obra-061",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "obra-062-1",
+    "nombre": "Stephan Kemperdick en CODART",
+    "url": "https://canon.codart.nl/artwork/descent-from-the-cross/",
+    "obra": "obra-062",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-062-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/rogier-van-der-weyden-deposition",
+    "obra": "obra-062",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-062-3",
+    "nombre": "National Gallery, Rogier van der Weyden",
+    "url": "https://www.nationalgallery.org.uk/artists/rogier-van-der-weyden",
+    "obra": "obra-062",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-062-4",
+    "nombre": "Wikipedia, que cita a Von Simson",
+    "url": "https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_(van_der_Weyden)",
+    "obra": "obra-062",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-063-1",
+    "nombre": "Gemäldegalerie de Berlín, en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/portrait-of-a-young-woman/7gGzufpMLWlZ0A",
+    "obra": "obra-063",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-063-2",
+    "nombre": "Emma Capron en CODART",
+    "url": "https://canon.codart.nl/artwork/portrait-of-a-young-girl/",
+    "obra": "obra-063",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-063-3",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/petrus-christus-portrait-of-a-young-woman",
+    "obra": "obra-063",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-063-4",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/petrus-christus-active-by-1444-died-147576",
+    "obra": "obra-063",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-063-5",
+    "nombre": "Wikipedia, que cita a Joel Upton",
+    "url": "https://en.wikipedia.org/wiki/Portrait_of_a_Young_Girl_(Christus)",
+    "obra": "obra-063",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-064-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/0efd3706-0f54-4a23-87e3-dc8cd930e85a",
+    "obra": "obra-064",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-064-2",
+    "nombre": "Museo del Prado, lectura fácil",
+    "url": "https://www.museodelprado.es/en/easy-to-read/triptych-of-the-adoration-of-the-magi-hans-memling/3f88599f-3604-aef2-be9a-7e23dd89cc42",
+    "obra": "obra-064",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-064-3",
+    "nombre": "Museo del Prado, Hans Memling",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/4cb9c039-0d27-439f-9358-0c58b235696c",
+    "obra": "obra-064",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-064-4",
+    "nombre": "National Gallery, Hans Memling",
+    "url": "https://www.nationalgallery.org.uk/artists/hans-memling",
+    "obra": "obra-064",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-065-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/saint-dominic-of-silos-enthroned-as-a-bishop/f4cd7ad1-cc50-48fe-86f5-71dfe6672db1",
+    "obra": "obra-065",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "interpretacion"]
+  },
+  {
+    "id": "obra-065-2",
+    "nombre": "Museo del Prado, estudio del retablo",
+    "url": "https://www.museodelprado.es/aprende/investigacion/estudios-y-restauraciones/recurso/retablo-de-santo-domingo-de-silos-bartolome/e0df68d1-8bd4-4bf5-9d68-d235e07b4a9a",
+    "obra": "obra-065",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-065-3",
+    "nombre": "Museu Nacional d'Art de Catalunya",
+    "url": "https://www.museunacional.cat/sites/default/files/dossier_prensa_6.pdf",
+    "obra": "obra-065",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-065-4",
+    "nombre": "National Gallery, Bartolomé Bermejo",
+    "url": "https://nationalgallery.org.uk/artists/bartolome-bermejo",
+    "obra": "obra-065",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-066-1",
+    "nombre": "Museu Nacional d'Art de Catalunya",
+    "url": "https://www.museunacional.cat/en/node/166514",
+    "obra": "obra-066",
+    "respalda": ["fecha", "tecnica", "interpretacion"]
+  },
+  {
+    "id": "obra-066-2",
+    "nombre": "Sonia Caballero, Universidad de Salamanca",
+    "url": "https://digitum.um.es/digitum/bitstream/10201/27753/1/LOS%20GESTOS%20DE%20LA%20INQUISICI%C3%93N.pdf",
+    "obra": "obra-066",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-066-3",
+    "nombre": "Museo del Prado, Pedro Berruguete",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/5ceca922-7b6f-4073-8163-0f4b9b65d0ca",
+    "obra": "obra-066",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-067-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/triptych-garden-earthly-delights/02388242-6d6a-4e9e-a992-e1311eab3609",
+    "obra": "obra-067",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-067-2",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/?p=1592",
+    "obra": "obra-067",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-067-3",
+    "nombre": "Patrimonio Nacional",
+    "url": "https://www.patrimonionacional.es/microsites/escorial2016/guia.pdf",
+    "obra": "obra-067",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-068-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/7673843a-d2b6-497a-ac80-16242b36c3ce",
+    "obra": "obra-068",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-068-2",
+    "nombre": "Exposición de El Bosco en el Prado, 2016",
+    "url": "https://www.fbbva.es/wp-content/uploads/2017/06/NdP_exposicion_Bosco_Prado.pdf",
+    "obra": "obra-068",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-069-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/c51349b6-049e-476c-a388-5ae6d301e8c1",
+    "obra": "obra-069",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-069-2",
+    "nombre": "Véronique Bücken en CODART",
+    "url": "https://canon.codart.nl/?p=130",
+    "obra": "obra-069",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-069-3",
+    "nombre": "Museo del Prado, Joachim Patinir",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/joachim-patinir/f29b6144-6e38-42f4-95b4-a7f948a5039a",
+    "obra": "obra-069",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-070-1",
+    "nombre": "Museo del Prado, restauración de 2018",
+    "url": "https://www.museodelprado.es/en/whats-on/new/the-museo-del-prado-is-presenting-the-triumph-of/921e6d27-cd0d-4dea-749a-9b22148e5a52",
+    "obra": "obra-070",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-070-2",
+    "nombre": "CODART",
+    "url": "https://www.codart.nl/?p=75839",
+    "obra": "obra-070",
+    "respalda": ["fecha", "tecnica", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-070-3",
+    "nombre": "The Art Newspaper",
+    "url": "https://www.theartnewspaper.com/2018/10/02/death-triumphs-museo-del-prado-completes-challenging-two-year-long-bruegel-restoration",
+    "obra": "obra-070",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-070-4",
+    "nombre": "Universidad Complutense de Madrid",
+    "url": "https://ucm.es/ecologiaysostenibilidadenlaedadmedia/el-triunfo-de-la-muerte",
+    "obra": "obra-070",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-070-5",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Triumph_of_Death",
+    "obra": "obra-070",
+    "respalda": ["destacable", "dimensiones"]
+  },
+  {
+    "id": "artista-van-eyck-1",
+    "nombre": "National Gallery, Jan van Eyck",
+    "url": "https://www.nationalgallery.org.uk/artists/jan-van-eyck",
+    "artista": "van-eyck"
+  },
+  {
+    "id": "artista-van-eyck-2",
+    "nombre": "Maryan Ainsworth en CODART",
+    "url": "https://canon.codart.nl/artwork/arnolfini-portrait/",
+    "artista": "van-eyck"
+  },
+  {
+    "id": "artista-van-der-weyden-1",
+    "nombre": "National Gallery, Rogier van der Weyden",
+    "url": "https://www.nationalgallery.org.uk/artists/rogier-van-der-weyden",
+    "artista": "van-der-weyden"
+  },
+  {
+    "id": "artista-van-der-weyden-2",
+    "nombre": "Museo del Prado, exposición de 2015",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/rogier-van-der-weyden-ca1399-1464/f1a74216-aefe-4573-941d-ef8bee73682d",
+    "artista": "van-der-weyden"
+  },
+  {
+    "id": "artista-christus-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/petrus-christus-active-by-1444-died-147576",
+    "artista": "christus"
+  },
+  {
+    "id": "artista-christus-2",
+    "nombre": "National Gallery, Petrus Christus",
+    "url": "https://www.nationalgallery.org.uk/artists/petrus-christus",
+    "artista": "christus"
+  },
+  {
+    "id": "artista-christus-3",
+    "nombre": "Emma Capron en CODART",
+    "url": "https://canon.codart.nl/artwork/portrait-of-a-young-girl/",
+    "artista": "christus"
+  },
+  {
+    "id": "artista-memling-1",
+    "nombre": "Museo del Prado, Hans Memling",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/4cb9c039-0d27-439f-9358-0c58b235696c",
+    "artista": "memling"
+  },
+  {
+    "id": "artista-memling-2",
+    "nombre": "Museos de Flandes",
+    "url": "https://vlaamseprimitieven.vlaamsekunstcollectie.be/en/biographies/hans-memling/quicktabs_7%3D1.html",
+    "artista": "memling"
+  },
+  {
+    "id": "artista-memling-3",
+    "nombre": "National Gallery, Hans Memling",
+    "url": "https://www.nationalgallery.org.uk/artists/hans-memling",
+    "artista": "memling"
+  },
+  {
+    "id": "artista-bermejo-1",
+    "nombre": "National Gallery, Bartolomé Bermejo",
+    "url": "https://nationalgallery.org.uk/artists/bartolome-bermejo",
+    "artista": "bermejo"
+  },
+  {
+    "id": "artista-bermejo-2",
+    "nombre": "Museu Nacional d'Art de Catalunya",
+    "url": "https://www.museunacional.cat/sites/default/files/dossier_prensa_6.pdf",
+    "artista": "bermejo"
+  },
+  {
+    "id": "artista-pedro-berruguete-1",
+    "nombre": "Museo del Prado, Pedro Berruguete",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/5ceca922-7b6f-4073-8163-0f4b9b65d0ca",
+    "artista": "pedro-berruguete"
+  },
+  {
+    "id": "artista-pedro-berruguete-2",
+    "nombre": "Banco de España",
+    "url": "https://coleccion.bde.es/wca/en/secciones/coleccion/artistas/pedro-berruguete-136.html",
+    "artista": "pedro-berruguete"
+  },
+  {
+    "id": "artista-pedro-berruguete-3",
+    "nombre": "Sonia Caballero, Universidad de Salamanca",
+    "url": "https://digitum.um.es/digitum/bitstream/10201/27753/1/LOS%20GESTOS%20DE%20LA%20INQUISICI%C3%93N.pdf",
+    "artista": "pedro-berruguete"
+  },
+  {
+    "id": "artista-bosco-1",
+    "nombre": "Museo del Prado, El Bosco",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/bosch-hieronymus/c9716e4a-4c24-44dd-ac65-44bc4661c8b5",
+    "artista": "bosco"
+  },
+  {
+    "id": "artista-bosco-2",
+    "nombre": "Exposición de El Bosco en el Prado, 2016",
+    "url": "https://www.fbbva.es/wp-content/uploads/2017/06/NdP_exposicion_Bosco_Prado.pdf",
+    "artista": "bosco"
+  },
+  {
+    "id": "artista-bosco-3",
+    "nombre": "Patrimonio Nacional",
+    "url": "https://www.patrimonionacional.es/microsites/escorial2016/guia.pdf",
+    "artista": "bosco"
+  },
+  {
+    "id": "artista-patinir-1",
+    "nombre": "Museo del Prado, Joachim Patinir",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/joachim-patinir/f29b6144-6e38-42f4-95b4-a7f948a5039a",
+    "artista": "patinir"
+  },
+  {
+    "id": "artista-patinir-2",
+    "nombre": "Véronique Bücken en CODART",
+    "url": "https://canon.codart.nl/?p=130",
+    "artista": "patinir"
+  },
+  {
+    "id": "artista-bruegel-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/pieter-bruegel-the-elder-ca-1525-1569",
+    "artista": "bruegel"
+  },
+  {
+    "id": "artista-bruegel-2",
+    "nombre": "Kunsthistorisches Museum, Viena",
+    "url": "https://www.khm.at/en/digital/artists/pieter-bruegel-the-elder",
+    "artista": "bruegel"
   }
 ]
