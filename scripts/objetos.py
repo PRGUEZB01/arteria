@@ -354,6 +354,15 @@ def caracola():
 OBJETOS = {f.__name__: f for f in (cuna, barca, regadera, sombrilla, sombrero, compotera, farolillos, jarra, farola, caracola)}
 
 
+def blanquear(origen, destino):
+    """La sombrilla de Paseo a orillas del mar es la misma, con la tela blanca: se cambia el verde y se dejan sus luces y sus sombras."""
+    from PIL import Image
+    a = np.asarray(Image.open(f'{SALIDA}{origen}.webp').convert('RGBA')).astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    verde = (np.clip((g - np.maximum(r, b) - 5) / 9, 0, 1) * np.clip((a[..., 3] - 60) / 60, 0, 1))[..., None]; v = np.clip((g / 175) ** .62, 0, 1)[..., None]
+    a[..., :3] = a[..., :3] * (1 - verde) + (np.array([112, 118, 150]) * (1 - v) + np.array([255, 249, 236]) * v) * verde
+    Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA').save(f'{SALIDA}{destino}.webp', quality=88, alpha_quality=90, method=6)
+
+
 # ---- Foto
 
 def retratar(nombre, muestras=160):

@@ -15,7 +15,9 @@
     "wikidata": "Q27781203",
     "imagen": "obra-001",
     "anio": 1881,
-    "sin_contrastar": ["inventario"]
+    "sin_contrastar": [
+      "inventario"
+    ]
   },
   {
     "id": "obra-002",
@@ -33,7 +35,9 @@
     "wikidata": "Q27780717",
     "imagen": "obra-002",
     "anio": 1866,
-    "sin_contrastar": ["inventario"]
+    "sin_contrastar": [
+      "inventario"
+    ]
   },
   {
     "id": "obra-003",
@@ -153,7 +157,11 @@
     "wikidata": "Q27954477",
     "imagen": "obra-009",
     "anio": 1838,
-    "sin_contrastar": ["fecha", "dimensiones", "inventario"]
+    "sin_contrastar": [
+      "fecha",
+      "dimensiones",
+      "inventario"
+    ]
   },
   {
     "id": "obra-010",
@@ -358,7 +366,9 @@
     "wikidata": "Q23073062",
     "imagen": "obra-021",
     "anio": 1855,
-    "sin_contrastar": ["inventario"]
+    "sin_contrastar": [
+      "inventario"
+    ]
   },
   {
     "id": "obra-022",
@@ -495,7 +505,12 @@
     "wikidata": "Q3630749",
     "imagen": "obra-029",
     "anio": 1633,
-    "ovalo": [0.4982, 0.5016, 0.4895, 0.49]
+    "ovalo": [
+      0.4982,
+      0.5016,
+      0.4895,
+      0.49
+    ]
   },
   {
     "id": "obra-030",
@@ -819,7 +834,10 @@
     "ficha_museo": "https://www.museodelprado.es/aprende/enciclopedia/voz/inmaculada-concepcion-de-los-venerables-la-murillo/6bb0aadc-4b8d-48d7-a14f-ca4d45a11e6d",
     "wikidata": "Q2456003",
     "imagen": "obra-048",
-    "anio": 1660
+    "anio": 1660,
+    "tambien_en": [
+      "siglo-de-oro"
+    ]
   },
   {
     "id": "obra-049",
@@ -853,7 +871,10 @@
     "ficha_museo": "https://app.smartify.org/es-ES/objects/francisco-de-zurbaran-agnus-dei",
     "wikidata": "Q4693305",
     "imagen": "obra-050",
-    "anio": 1635
+    "anio": 1635,
+    "tambien_en": [
+      "siglo-de-oro"
+    ]
   },
   {
     "id": "obra-051",
@@ -887,7 +908,10 @@
     "ficha_museo": "https://www.museodelprado.es/coleccion/obra-de-arte/el-sueo-de-jacob/c84dbc72-af49-4a7c-88df-a66046bc88cd",
     "wikidata": "Q2052008",
     "imagen": "obra-052",
-    "anio": 1639
+    "anio": 1639,
+    "tambien_en": [
+      "siglo-de-oro"
+    ]
   },
   {
     "id": "obra-053",
@@ -939,7 +963,9 @@
     "wikidata": "Q1195238",
     "imagen": "obra-055",
     "anio": 1630,
-    "sin_contrastar": ["inventario"]
+    "sin_contrastar": [
+      "inventario"
+    ]
   },
   {
     "id": "obra-056",
@@ -973,7 +999,10 @@
     "ficha_museo": "https://www.museodelprado.es/en/the-collection/art-work/las-meninas/9fdc7800-9ade-48b0-ab8b-edee94ea877f",
     "wikidata": "Q208758",
     "imagen": "obra-057",
-    "anio": 1656
+    "anio": 1656,
+    "tambien_en": [
+      "siglo-de-oro"
+    ]
   },
   {
     "id": "obra-058",
@@ -990,7 +1019,10 @@
     "ficha_museo": "https://www.museodelprado.es/coleccion/obra-de-arte/las-lanzas-o-la-rendicion-de-breda/0cc7577a-51d9-44fd-b4d5-4dba8d9cb13a",
     "wikidata": "Q1133420",
     "imagen": "obra-058",
-    "anio": 1635
+    "anio": 1635,
+    "tambien_en": [
+      "siglo-de-oro"
+    ]
   },
   {
     "id": "obra-059",

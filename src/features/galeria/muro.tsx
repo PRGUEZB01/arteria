@@ -18,7 +18,9 @@ import { Marco } from '@/ui/marco';
 import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
 
 const GROSOR = 13;
-const PIE = 146;
+/** Lo que ocupa el texto de debajo, y lo que añade el corazón cuando se enseña. */
+const PIE = 104;
+const CORAZON = 42;
 const HUECO = 20;
 
 interface Colgado {
@@ -28,14 +30,14 @@ interface Colgado {
 }
 
 /** Reparte las obras en columnas, siempre en la más corta. Cada una conserva su proporción. */
-function repartir(obras: ObraCompleta[], columnas: number, ancho: number) {
+function repartir(obras: ObraCompleta[], columnas: number, ancho: number, pie: number) {
   const pilas: { alto: number; obras: Colgado[] }[] = Array.from({ length: columnas }, () => ({ alto: 0, obras: [] }));
   for (const obra of obras) {
     const pila = pilas.reduce((a, b) => (b.alto < a.alto ? b : a));
     const p = obra.derechos.ancho / obra.derechos.alto;
     const alto = Math.round((ancho - GROSOR * 2) / p) + GROSOR * 2;
     pila.obras.push({ obra, y: pila.alto, alto });
-    pila.alto += alto + PIE;
+    pila.alto += alto + pie;
   }
   return pilas;
 }
@@ -43,12 +45,16 @@ function repartir(obras: ObraCompleta[], columnas: number, ancho: number) {
 function Tarjeta({
   colgado,
   ancho,
+  pie,
+  corazon,
   scroll,
   arriba,
   vista,
 }: {
   colgado: Colgado;
   ancho: number;
+  pie: number;
+  corazon?: boolean;
   scroll: SharedValue<number>;
   arriba: number;
   vista: number;
@@ -67,10 +73,9 @@ function Tarjeta({
   const pieza = piezaDeObra(obra);
   const [w, h] = [ancho - GROSOR * 2, alto - GROSOR * 2];
   return (
-    <Animated.View style={[{ position: 'absolute', top: y, width: ancho, height: alto + PIE }, estilo]}>
+    <Animated.View style={[{ position: 'absolute', top: y, width: ancho, height: alto + pie }, estilo]}>
       <Link href={{ pathname: '/obra/[id]', params: { id: obra.id } }} asChild>
         <Pressable>
-          <View style={estilos.halo} />
           <Marco ancho={w} alto={h} grosor={GROSOR} modelo={pieza.marco}>
             <Foto pieza={pieza} ancho={w} alto={h} />
           </Marco>
@@ -85,9 +90,11 @@ function Tarjeta({
           </Text>
         </Pressable>
       </Link>
-      <View style={[estilos.corazon, { top: alto + PIE - 58 }]}>
-        <Corazon obra={obra} />
-      </View>
+      {corazon && (
+        <View style={[estilos.corazon, { top: alto + pie - 58 }]}>
+          <Corazon obra={obra} />
+        </View>
+      )}
     </Animated.View>
   );
 }
@@ -99,19 +106,22 @@ interface Props {
   /** Distancia desde el principio de la página hasta el muro. */
   arriba: number;
   vista: number;
+  /** Enseña el corazón debajo de cada obra. Solo en Favoritos, para poder quitarlas; en las demás está en la ficha. */
+  corazon?: boolean;
 }
 
 /** Obras colgadas en columnas, cada una entera y con su proporción. */
-export function Muro({ obras, contenido, scroll, arriba, vista }: Props) {
+export function Muro({ obras, contenido, scroll, arriba, vista, corazon }: Props) {
+  const pie = PIE + (corazon ? CORAZON : 0);
   const cerca = useCerca(scroll, arriba, vista);
   const columnas = contenido >= 970 ? 4 : contenido >= 610 ? 3 : 2;
   const ancho = Math.floor((contenido - HUECO * (columnas - 1)) / columnas);
   return (
     <View style={{ flexDirection: 'row', gap: HUECO }}>
-      {repartir(obras, columnas, ancho).map((pila, i) => (
+      {repartir(obras, columnas, ancho, pie).map((pila, i) => (
         <View key={i} style={{ width: ancho, height: pila.alto }}>
-          {pila.obras.filter((c) => cerca(c.y, c.alto + PIE)).map((c) => (
-            <Tarjeta key={c.obra.id} colgado={c} ancho={ancho} scroll={scroll} arriba={arriba} vista={vista} />
+          {pila.obras.filter((c) => cerca(c.y, c.alto + pie)).map((c) => (
+            <Tarjeta key={c.obra.id} colgado={c} ancho={ancho} pie={pie} corazon={corazon} scroll={scroll} arriba={arriba} vista={vista} />
           ))}
         </View>
       ))}
@@ -120,7 +130,6 @@ export function Muro({ obras, contenido, scroll, arriba, vista }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  halo: { position: 'absolute', left: 6, right: 6, top: 6, height: 90, boxShadow: '0px 0px 46px 12px rgba(255, 223, 159, 0.34)' },
   titulo: { fontFamily: letra.titulo, fontSize: 18, lineHeight: 20, letterSpacing: -0.3, color: color.cal, marginTop: 12, textAlign: 'center' },
   artista: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, marginTop: 3, textAlign: 'center' },
   fecha: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.bruma, textAlign: 'center' },

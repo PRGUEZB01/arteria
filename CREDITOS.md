@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (158)
+## Fotos (210)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -160,6 +160,58 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - Los jugadores de cartas, de Paul Cézanne. [Original](https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_-_Les_Joueurs_de_cartes.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - ¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?, de Paul Gauguin. [Original](https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_D%27ou_venons-nous.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El beso, de Gustav Klimt. [Original](https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El expolio, de El Greco. [Original](https://commons.wikimedia.org/wiki/File:El_Expolio_del_Greco_Catedral_de_Toledo.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Vieja friendo huevos, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Diego_Velazquez_-_An_Old_Woman_Cooking_Eggs_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Cristo abrazando a san Bernardo, de Francisco Ribalta. [Original](https://commons.wikimedia.org/wiki/File:Francisco_Ribalta_001.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- San Serapio, de Francisco de Zurbarán. [Original](https://commons.wikimedia.org/wiki/File:San_Serapio,_por_Francisco_de_Zurbar%C3%A1n.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Cristo crucificado, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El milagro del pozo, de Alonso Cano. [Original](https://commons.wikimedia.org/wiki/File:El_milagro_del_pozo._Alonso_Cano_(1638-1640).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Venus del espejo, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Inocencio X, de Diego Velázquez. [Original](https://commons.wikimedia.org/wiki/File:Retrato_del_Papa_Inocencio_X._Roma,_by_Diego_Vel%C3%A1zquez.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El sueño del caballero, de Antonio de Pereda. [Original](https://commons.wikimedia.org/wiki/File:Antonio_de_Pereda_-_El_sue%C3%B1o_del_caballero_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La vocación de san Mateo, de Juan de Pareja. [Original](https://commons.wikimedia.org/wiki/File:Pareja-vocacion_mateo.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Sagrada Forma, de Claudio Coello. [Original](https://commons.wikimedia.org/wiki/File:Adoraci%C3%B3n_de_la_Sagrada_Forma_por_Carlos_II_(Museo_del_Prado).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Adoración del Cordero Místico, de Jan van Eyck. [Original](https://commons.wikimedia.org/wiki/File:Hubert_van_Eyck_004.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Tríptico Portinari, de Hugo van der Goes. [Original](https://commons.wikimedia.org/wiki/File:Hugo_van_der_Goes_004.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La torre de Babel, de Pieter Bruegel el Viejo. [Original](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Los cazadores en la nieve, de Pieter Bruegel el Viejo. [Original](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La Trinidad, de Masaccio. [Original](https://commons.wikimedia.org/wiki/File:Masaccio,_Holy_Trinity,_1425-28,_Santa_Maria_Novella,_Florence.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La primavera, de Sandro Botticelli. [Original](https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La última cena, de Leonardo da Vinci. [Original](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La escuela de Atenas, de Rafael. [Original](https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La tempestad, de Giorgione. [Original](https://commons.wikimedia.org/wiki/File:Accademia_-_La_tempesta_-_Giorgione.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Venus de Urbino, de Tiziano. [Original](https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Los embajadores, de Hans Holbein el Joven. [Original](https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La vocación de san Mateo, de Caravaggio. [Original](https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El descendimiento de la cruz, de Pedro Pablo Rubens. [Original](https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Descent_from_the_Cross_(Antwerp_Cathedral).,_c._1613.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Lección de anatomía del doctor Tulp, de Rembrandt. [Original](https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp_-_146_-_Mauritshuis.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La lechera, de Johannes Vermeer. [Original](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Madame de Pompadour, de François Boucher. [Original](https://commons.wikimedia.org/wiki/File:Madame_de_Pompadour.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El juramento de los Horacios, de Jacques-Louis David. [Original](https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_Oath_of_the_Horatii_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La maja desnuda, de Francisco de Goya. [Original](https://commons.wikimedia.org/wiki/File:Maja_desnuda_(museo_del_Prado).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El 2 de mayo de 1808 en Madrid, de Francisco de Goya. [Original](https://commons.wikimedia.org/wiki/File:El_dos_de_mayo_de_1808_en_Madrid.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Saturno devorando a su hijo, de Francisco de Goya. [Original](https://commons.wikimedia.org/wiki/File:Francisco_de_Goya,_Saturno_devorando_a_su_hijo_(1819-1823).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La muerte de Sardanápalo, de Eugène Delacroix. [Original](https://commons.wikimedia.org/wiki/File:La_Mort_de_Sardanapale_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2346.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Las espigadoras, de Jean-François Millet. [Original](https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project_2.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El vagón de tercera, de Honoré Daumier. [Original](https://commons.wikimedia.org/wiki/File:The_Third-Class_Carriage_MET_DT2142.jpg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- ¡Aún dicen que el pescado es caro!, de Joaquín Sorolla. [Original](https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_A%C3%BAn_dicen_que_el_pescado_es_caro.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Almuerzo sobre la hierba, de Édouard Manet. [Original](https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Luncheon_on_the_Grass_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Olympia, de Édouard Manet. [Original](https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Olympia_-_Google_Art_Project_2.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Calle de París, día de lluvia, de Gustave Caillebotte. [Original](https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El almuerzo de los remeros, de Auguste Renoir. [Original](https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El estanque de nenúfares, de Claude Monet. [Original](https://commons.wikimedia.org/wiki/File:Claude_Monet,_The_Water-Lily_Pond_(National_Gallery,_London).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Paseo a orillas del mar, de Joaquín Sorolla. [Original](https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Terraza de café por la noche, de Vincent van Gogh. [Original](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Terrasse_des_Caf%C3%A9s_an_der_Place_du_Forum_in_Arles_am_Abend1.jpeg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El dormitorio, de Vincent van Gogh. [Original](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de Adele Bloch-Bauer I, de Gustav Klimt. [Original](https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Portr%C3%A4t_der_Adele_Bloch-Bauer_I_(1907).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- La gitana dormida, de Henri Rousseau. [Original](https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_La_Boh%C3%A9mienne_endormie_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- David, de Miguel Ángel. Foto: Jörg Bittner Unna. [Original](https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_Fir_JBU004.jpg). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- La Piedad, de Miguel Ángel. Foto: Jebulon. [Original](https://commons.wikimedia.org/wiki/File:Michelangelo%27s_Piet%C3%A0_Saint_Peter%27s_Basilica_Vatican_City.jpg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Apolo y Dafne, de Gian Lorenzo Bernini. Foto: Architas. [Original](https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- El éxtasis de santa Teresa, de Gian Lorenzo Bernini. Foto: Alvesgaspar. [Original](https://commons.wikimedia.org/wiki/File:Ecstasy_of_Saint_Teresa_September_2015-2a.jpg). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- La dama del armiño, de Leonardo da Vinci. [Original](https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato, de Vincent van Gogh. [Original](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Vista de Delft, de Johannes Vermeer. [Original](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).

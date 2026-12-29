@@ -2334,5 +2334,275 @@
     "resumen": "Hijo de un grabador de oro, empezó pintando techos de teatros. En 1897 fundó con otros la Secesión de Viena y fue su primer presidente. Murió en 1918, el mismo año que Schiele.",
     "importancia": "Mezcló la pintura con el oro y con los dibujos de los tejidos. Es el gran nombre del modernismo en Viena.",
     "estado": "contrastado con el museo"
+  },
+  {
+    "id": "francisco-ribalta",
+    "nombre": "Francisco Ribalta",
+    "nacimiento": {
+      "anio": 1565,
+      "lugar": "Solsona, Lérida"
+    },
+    "fallecimiento": {
+      "anio": 1628,
+      "lugar": "Valencia"
+    },
+    "nombre_completo": "Francisco Ribalta",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglos XVI y XVII",
+    "resumen": "Se formó en El Escorial y en Madrid, y en 1599 se instaló en Valencia. Pintó casi solo cuadros religiosos, y sus mejores obras son las últimas.",
+    "importancia": "Fue de los primeros en España que usaron la luz y la sombra para que un milagro pareciera real. Abrió el camino a Ribera y a Zurbarán.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "alonso-cano",
+    "nombre": "Alonso Cano",
+    "nacimiento": {
+      "anio": 1601,
+      "lugar": "Granada"
+    },
+    "fallecimiento": {
+      "anio": 1667,
+      "lugar": "Granada"
+    },
+    "nombre_completo": "Alonso Cano Almansa",
+    "nacionalidad": "Española",
+    "profesion": "Pintor, escultor y arquitecto",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Aprendió a pintar en Sevilla, junto a Velázquez. Trabajó en la corte de Madrid y terminó en Granada, donde diseñó la fachada de la catedral.",
+    "importancia": "Es el único artista español de su siglo que fue de los mejores en las tres artes: pintura, escultura y arquitectura.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "antonio-de-pereda",
+    "nombre": "Antonio de Pereda",
+    "nacimiento": {
+      "anio": 1611,
+      "lugar": "Valladolid"
+    },
+    "fallecimiento": {
+      "anio": 1678,
+      "lugar": "Madrid",
+      "fecha": "30 de enero de 1678"
+    },
+    "nombre_completo": "Antonio de Pereda y Salgado",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Llegó de niño a Madrid y triunfó muy joven, pero perdió a su protector y se quedó fuera de la corte. Vivió de pintar para iglesias y conventos.",
+    "importancia": "Nadie en España pintó mejor los objetos: metales, telas, relojes, calaveras. Sus cuadros sobre lo corta que es la vida son los más conocidos de su tiempo.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "juan-de-pareja",
+    "nombre": "Juan de Pareja",
+    "nacimiento": {
+      "anio": 1608,
+      "lugar": "Antequera, Málaga"
+    },
+    "fallecimiento": {
+      "anio": 1670,
+      "lugar": "Madrid"
+    },
+    "nombre_completo": "Juan de Pareja",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Fue esclavo y ayudante de Velázquez durante unos veinte años. En 1650 consiguió su carta de libertad, y después trabajó como pintor en Madrid.",
+    "importancia": "Pasó de moler los colores de otro a firmar sus propios cuadros. Su historia obliga a mirar de otra manera los talleres del Siglo de Oro.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "claudio-coello",
+    "nombre": "Claudio Coello",
+    "nacimiento": {
+      "anio": 1642,
+      "lugar": "Madrid"
+    },
+    "fallecimiento": {
+      "anio": 1693,
+      "lugar": "Madrid",
+      "fecha": "20 de abril de 1693"
+    },
+    "nombre_completo": "Claudio Coello",
+    "nacionalidad": "Española",
+    "profesion": "Pintor",
+    "movimiento": "Barroco",
+    "periodo": "Siglo XVII",
+    "resumen": "Hijo de un broncista portugués, fue pintor de Carlos II. Dedicó años a un solo cuadro, La Sagrada Forma, que sigue en El Escorial.",
+    "importancia": "Es el último gran pintor del Siglo de Oro. En su obra se juntan el espacio de Velázquez y el color de Venecia y de Flandes.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "hugo-van-der-goes",
+    "nombre": "Hugo van der Goes",
+    "nacimiento": {
+      "anio": 1440,
+      "lugar": "Seguramente en Gante"
+    },
+    "fallecimiento": {
+      "anio": 1482,
+      "lugar": "Auderghem, cerca de Bruselas"
+    },
+    "nombre_completo": "Hugo van der Goes",
+    "nacionalidad": "Flamenca",
+    "profesion": "Pintor",
+    "movimiento": "Primitivos flamencos",
+    "periodo": "Siglo XV",
+    "resumen": "Fue el pintor más importante de Gante. En la cima de su fama cerró el taller y se fue a vivir a un convento.",
+    "importancia": "Metió en la pintura flamenca a gente sencilla llena de emoción. Su gran tríptico cambió la manera de pintar de los florentinos.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "masaccio",
+    "nombre": "Masaccio",
+    "nacimiento": {
+      "anio": 1401,
+      "lugar": "San Giovanni Valdarno, Florencia",
+      "fecha": "21 de diciembre de 1401"
+    },
+    "fallecimiento": {
+      "anio": 1428,
+      "lugar": "Roma"
+    },
+    "nombre_completo": "Tommaso di Ser Giovanni di Simone",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Primer Renacimiento",
+    "periodo": "Siglo XV",
+    "resumen": "Vivió 26 años y trabajó menos de diez. Le bastaron para dar un vuelco a la pintura de Florencia.",
+    "importancia": "Fue el primero que aplicó a la pintura la perspectiva y una luz que viene de un solo sitio. Todos los que vinieron después fueron a copiarlo.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "giorgione",
+    "nombre": "Giorgione",
+    "nacimiento": {
+      "anio": 1477,
+      "lugar": "Castelfranco Veneto, Italia"
+    },
+    "fallecimiento": {
+      "anio": 1510,
+      "lugar": "Venecia",
+      "fecha": "17 de septiembre de 1510"
+    },
+    "nombre_completo": "Giorgio Barbarelli da Castelfranco",
+    "nacionalidad": "Italiana",
+    "profesion": "Pintor",
+    "movimiento": "Renacimiento veneciano",
+    "periodo": "Siglos XV y XVI",
+    "resumen": "Trabajó en Venecia poco más de diez años y murió de peste. Se conservan muy pocos cuadros suyos, y casi todos tienen algo de misterio.",
+    "importancia": "Hizo que el paisaje y el ambiente contaran tanto como las figuras. De él salió Tiziano, y con él toda la pintura veneciana.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "hans-holbein",
+    "nombre": "Hans Holbein el Joven",
+    "nacimiento": {
+      "anio": 1497,
+      "lugar": "Augsburgo, Alemania"
+    },
+    "fallecimiento": {
+      "anio": 1543,
+      "lugar": "Londres"
+    },
+    "nombre_completo": "Hans Holbein",
+    "nacionalidad": "Alemana",
+    "profesion": "Pintor, dibujante y diseñador",
+    "movimiento": "Renacimiento alemán",
+    "periodo": "Siglo XVI",
+    "resumen": "Hijo de pintor, trabajó en Basilea y después en Londres, donde fue pintor de Enrique VIII.",
+    "importancia": "Es uno de los mejores retratistas de la historia. Si sabemos qué cara tenían Enrique VIII, Tomás Moro o Erasmo, es por él.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "francois-boucher",
+    "nombre": "François Boucher",
+    "nacimiento": {
+      "anio": 1703,
+      "lugar": "París",
+      "fecha": "29 de septiembre de 1703"
+    },
+    "fallecimiento": {
+      "anio": 1770,
+      "lugar": "París",
+      "fecha": "30 de mayo de 1770"
+    },
+    "nombre_completo": "François Boucher",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor, dibujante y grabador",
+    "movimiento": "Rococó",
+    "periodo": "Siglo XVIII",
+    "resumen": "Fue el pintor preferido de Madame de Pompadour y primer pintor del rey. Hizo cuadros, tapices, decorados y dibujos para porcelana.",
+    "importancia": "Dio al rococó su cara más conocida: rosas, sedas, nubes y diosas. Durante treinta años media Europa quiso vivir dentro de sus cuadros.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "honore-daumier",
+    "nombre": "Honoré Daumier",
+    "nacimiento": {
+      "anio": 1808,
+      "lugar": "Marsella",
+      "fecha": "26 de febrero de 1808"
+    },
+    "fallecimiento": {
+      "anio": 1879,
+      "lugar": "Valmondois, Francia"
+    },
+    "nombre_completo": "Honoré-Victorin Daumier",
+    "nacionalidad": "Francesa",
+    "profesion": "Dibujante, pintor y escultor",
+    "movimiento": "Realismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Se hizo famoso con sus caricaturas en los periódicos. Una de ellas, contra el rey, lo llevó a la cárcel. De sus cuadros casi nadie se enteró hasta el final.",
+    "importancia": "Hizo unas 4.000 litografías que cuentan Francia entera. Como pintor, miró a la gente corriente con una seriedad que admiraron Degas y Van Gogh.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "gustave-caillebotte",
+    "nombre": "Gustave Caillebotte",
+    "nacimiento": {
+      "anio": 1848,
+      "lugar": "París",
+      "fecha": "19 de agosto de 1848"
+    },
+    "fallecimiento": {
+      "anio": 1894,
+      "lugar": "Petit-Gennevilliers, Francia",
+      "fecha": "21 de febrero de 1894"
+    },
+    "nombre_completo": "Gustave Caillebotte",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor y mecenas",
+    "movimiento": "Impresionismo",
+    "periodo": "Siglo XIX",
+    "resumen": "Heredó una fortuna y la usó para pintar y para ayudar a sus amigos impresionistas. También diseñaba barcos, cultivaba orquídeas y coleccionaba sellos.",
+    "importancia": "Pintó el París nuevo con encuadres de fotógrafo. Y dejó al Estado su colección, que hoy es el corazón del Museo de Orsay.",
+    "estado": "contrastado con el museo"
+  },
+  {
+    "id": "henri-rousseau",
+    "nombre": "Henri Rousseau",
+    "nacimiento": {
+      "anio": 1844,
+      "lugar": "Laval, Francia"
+    },
+    "fallecimiento": {
+      "anio": 1910,
+      "lugar": "París",
+      "fecha": "2 de septiembre de 1910"
+    },
+    "nombre_completo": "Henri Julien Félix Rousseau",
+    "nacionalidad": "Francesa",
+    "profesion": "Pintor",
+    "movimiento": "Postimpresionismo",
+    "periodo": "Siglos XIX y XX",
+    "resumen": "Cobraba impuestos a las puertas de París y empezó a pintar en serio con más de cuarenta años. Aprendió solo. Nunca salió de Francia.",
+    "importancia": "Demostró que se puede ser un gran pintor sin haber ido a la escuela. Picasso y los surrealistas lo tuvieron por un maestro.",
+    "estado": "contrastado con el museo"
   }
 ]

@@ -139,12 +139,21 @@ export function dibujar(relaciones: Relacion[], ancho: number, nombre: string): 
       const ny = n.y + alturaRama(n.relacion, n.alto);
       const desde = x0 + s * 48;
       const hasta = n.x - s * (n.relacion.artista ? 36 : n.ancho / 2);
-      n.linea = `M${desde} ${cy}C${(desde + hasta) / 2} ${cy} ${(desde + hasta) / 2} ${ny} ${hasta} ${ny}`;
+      // Con tres a un lado, la curva pasaría por encima del de en medio: la línea sube o baja por el pasillo que queda junto al centro.
+      const pasillo = x0 + s * 60;
+      const v = Math.sign(ny - cy);
+      n.linea =
+        lados.some((l) => l.length > 2 && l.includes(n.relacion)) && Math.abs(ny - cy) > 60
+          ? `M${desde} ${cy}Q${pasillo} ${cy} ${pasillo} ${cy + v * 8}V${ny - v * 6}Q${pasillo} ${ny} ${pasillo + s * 6} ${ny}H${hasta}`
+          : `M${desde} ${cy}C${(desde + hasta) / 2} ${cy} ${(desde + hasta) / 2} ${ny} ${hasta} ${ny}`;
     } else {
       const sube = n.y < centro.y;
       const y1 = sube ? salidas.arriba : salidas.abajo;
       const y2 = sube ? n.y + n.alto + 2 : n.y + 4;
-      n.linea = `M${x0} ${y1}C${x0} ${(y1 + y2) / 2} ${n.x} ${(y1 + y2) / 2} ${n.x} ${y2}`;
+      // Si los de su tiempo ocupan más alto que el cuadro, primero sale recta hasta dejarlos atrás.
+      const sobra = (altoMedio - altoCentro) / 2;
+      const y0 = sube ? Math.min(y1, centro.y - sobra + 6) : Math.max(y1, centro.y + centro.alto + sobra + 2);
+      n.linea = `M${x0} ${y1}V${y0}C${x0} ${(y0 + y2) / 2} ${n.x} ${(y0 + y2) / 2} ${n.x} ${y2}`;
     }
     n.camino = n.linea;
   }

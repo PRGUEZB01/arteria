@@ -890,6 +890,11 @@
         "texto": "Se casa con Juana Pacheco."
       },
       {
+        "anio": 1618,
+        "texto": "Pinta Vieja friendo huevos, con 18 o 19 años.",
+        "obra": "obra-156"
+      },
+      {
         "anio": 1623,
         "texto": "Es nombrado pintor de Felipe IV.",
         "destacado": true
@@ -913,6 +918,11 @@
         "obra": "obra-087"
       },
       {
+        "anio": 1632,
+        "texto": "Pinta hacia este año el Cristo crucificado.",
+        "obra": "obra-159"
+      },
+      {
         "anio": 1635,
         "texto": "Pinta La rendición de Breda.",
         "destacado": true,
@@ -934,6 +944,16 @@
         "texto": "Pinta a Juan de Pareja y a Inocencio X en Roma.",
         "destacado": true,
         "obra": "obra-016"
+      },
+      {
+        "anio": 1650,
+        "texto": "Retrata al papa Inocencio X.",
+        "obra": "obra-162"
+      },
+      {
+        "anio": 1651,
+        "texto": "La Venus del espejo aparece por primera vez en un inventario.",
+        "obra": "obra-161"
       },
       {
         "anio": 1652,
@@ -1005,6 +1025,12 @@
         "artista": "maino"
       },
       {
+        "tipo": "contemporaneo",
+        "nombre": "Alonso Cano",
+        "texto": "Compañeros de taller en Sevilla, con Pacheco.",
+        "artista": "alonso-cano"
+      },
+      {
         "tipo": "discipulo",
         "nombre": "Juan Bautista Martínez del Mazo",
         "texto": "Su yerno. Hizo copias oficiales de sus cuadros."
@@ -1013,7 +1039,8 @@
         "tipo": "discipulo",
         "nombre": "Juan de Pareja",
         "texto": "Su ayudante, esclavo suyo hasta que lo liberó.",
-        "obra": "obra-016"
+        "obra": "obra-016",
+        "artista": "juan-de-pareja"
       },
       {
         "tipo": "influyo",
@@ -1124,6 +1151,11 @@
         "destacado": true
       },
       {
+        "anio": 1797,
+        "texto": "Pinta por estos años La maja desnuda.",
+        "obra": "obra-182"
+      },
+      {
         "anio": 1799,
         "texto": "Publica Los caprichos y asciende a primer pintor de cámara.",
         "destacado": true
@@ -1147,11 +1179,21 @@
         "obra": "obra-116"
       },
       {
+        "anio": 1814,
+        "texto": "Pinta El 2 de mayo de 1808.",
+        "obra": "obra-183"
+      },
+      {
         "anio": 1820,
         "texto": "Empieza las Pinturas negras en la Quinta del Sordo.",
         "destacado": true,
         "aprox": true,
         "obra": "obra-119"
+      },
+      {
+        "anio": 1821,
+        "texto": "Pinta por estos años Saturno en la pared de su casa.",
+        "obra": "obra-184"
       },
       {
         "anio": 1824,
@@ -1365,6 +1407,11 @@
         "texto": "Se instala en Madrid."
       },
       {
+        "anio": 1894,
+        "texto": "Pinta ¡Aún dicen que el pescado es caro!",
+        "obra": "obra-188"
+      },
+      {
         "anio": 1895,
         "texto": "El Estado francés compra La vuelta de la pesca.",
         "destacado": true
@@ -1396,6 +1443,11 @@
         "texto": "Pinta Chicos en la playa, en Valencia.",
         "destacado": true,
         "obra": "obra-144"
+      },
+      {
+        "anio": 1909,
+        "texto": "Pinta Paseo a orillas del mar.",
+        "obra": "obra-194"
       },
       {
         "anio": 1911,
@@ -1493,6 +1545,11 @@
         "anio": 1577,
         "texto": "Está ya en España y se establece en Toledo.",
         "destacado": true
+      },
+      {
+        "anio": 1577,
+        "texto": "Empieza El expolio para la catedral de Toledo.",
+        "obra": "obra-155"
       },
       {
         "anio": 1578,
@@ -1641,6 +1698,11 @@
         "destacado": true
       },
       {
+        "anio": 1538,
+        "texto": "Pinta la Venus de Urbino.",
+        "obra": "obra-174"
+      },
+      {
         "anio": 1545,
         "texto": "Viaja a Roma y conoce a Miguel Ángel."
       },
@@ -1682,7 +1744,8 @@
       {
         "tipo": "influencia",
         "nombre": "Giorgione",
-        "texto": "Marcó sus primeras obras."
+        "texto": "Marcó sus primeras obras.",
+        "artista": "giorgione"
       },
       {
         "tipo": "contemporaneo",
@@ -1731,6 +1794,24 @@
         "nombre": "Nicolas Poussin",
         "texto": "Copió sus bacanales en Roma.",
         "artista": "nicolas-poussin"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Alonso Cano",
+        "texto": "Estudió sus cuadros en el palacio de Madrid.",
+        "artista": "alonso-cano"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Claudio Coello",
+        "texto": "Copió sus cuadros en el Alcázar de Madrid.",
+        "artista": "claudio-coello"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Édouard Manet",
+        "texto": "Copió la Venus de Urbino de joven y partió de ella para Olympia.",
+        "artista": "manet"
       }
     ]
   },
@@ -1768,7 +1849,8 @@
       {
         "anio": 1632,
         "texto": "Se instala en Ámsterdam. Pinta La lección de anatomía del doctor Tulp.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-178"
       },
       {
         "anio": 1634,
@@ -1969,6 +2051,12 @@
         "nombre": "Thomas Gainsborough",
         "texto": "Retratista inglés del siglo XVIII que lo admiraba.",
         "artista": "thomas-gainsborough"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Claudio Coello",
+        "texto": "Lo estudió en las colecciones del rey de España.",
+        "artista": "claudio-coello"
       }
     ]
   },
@@ -2125,6 +2213,11 @@
         "destacado": true
       },
       {
+        "anio": 1628,
+        "texto": "Pinta San Serapio para los mercedarios de Sevilla.",
+        "obra": "obra-158"
+      },
+      {
         "anio": 1629,
         "texto": "Se traslada a Sevilla."
       },
@@ -2176,6 +2269,12 @@
         "tipo": "maestro",
         "nombre": "Pedro Díaz de Villanueva",
         "texto": "Su maestro en Sevilla."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Francisco Ribalta",
+        "texto": "Abrió en España el camino de las figuras que salen de la sombra.",
+        "artista": "francisco-ribalta"
       },
       {
         "tipo": "contemporaneo",
@@ -2265,7 +2364,8 @@
       {
         "tipo": "maestro",
         "nombre": "Francisco Ribalta",
-        "texto": "Pintor valenciano. Se cree que fue su maestro."
+        "texto": "Pintor valenciano. Se cree que fue su maestro.",
+        "artista": "francisco-ribalta"
       },
       {
         "tipo": "influencia",
@@ -2334,6 +2434,11 @@
         "anio": 1609,
         "texto": "Pintor de los archiduques. Se casa con Isabella Brant.",
         "destacado": true
+      },
+      {
+        "anio": 1612,
+        "texto": "Pinta El descendimiento de la cruz para la catedral de Amberes.",
+        "obra": "obra-177"
       },
       {
         "anio": 1616,
@@ -2458,6 +2563,12 @@
         "nombre": "Théodore Géricault",
         "texto": "Lo copió en el Louvre.",
         "artista": "gericault"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Claudio Coello",
+        "texto": "Aprendió de los cuadros suyos que había en Madrid.",
+        "artista": "claudio-coello"
       }
     ]
   },
@@ -2508,6 +2619,11 @@
         "anio": 1508,
         "texto": "Julio II lo llama a Roma.",
         "destacado": true
+      },
+      {
+        "anio": 1509,
+        "texto": "Empieza La escuela de Atenas en el Vaticano.",
+        "obra": "obra-172"
       },
       {
         "anio": 1510,
@@ -3166,6 +3282,16 @@
         "destacado": true
       },
       {
+        "anio": 1498,
+        "texto": "Le encargan la Piedad del Vaticano.",
+        "obra": "obra-200"
+      },
+      {
+        "anio": 1501,
+        "texto": "Empieza el David.",
+        "obra": "obra-199"
+      },
+      {
         "anio": 1503,
         "texto": "Empieza la Madonna de Brujas.",
         "destacado": true,
@@ -3221,8 +3347,14 @@
       },
       {
         "tipo": "influencia",
-        "nombre": "Giotto y Masaccio",
+        "nombre": "Giotto",
         "texto": "Copió sus pinturas cuando aprendía."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Masaccio",
+        "texto": "De joven copió sus frescos de la capilla Brancacci.",
+        "artista": "masaccio"
       },
       {
         "tipo": "contemporaneo",
@@ -3337,7 +3469,8 @@
       {
         "anio": 1622,
         "texto": "Empieza Apolo y Dafne.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-201"
       },
       {
         "anio": 1623,
@@ -3354,7 +3487,8 @@
       {
         "anio": 1647,
         "texto": "Empieza El éxtasis de santa Teresa.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-202"
       },
       {
         "anio": 1648,
@@ -3547,7 +3681,8 @@
       {
         "anio": 1432,
         "texto": "Se termina el retablo de Gante.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-165"
       },
       {
         "anio": 1434,
@@ -3589,6 +3724,12 @@
         "nombre": "Antonello da Messina",
         "texto": "Conoció sus cuadros en Nápoles.",
         "artista": "antonello"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Hugo van der Goes",
+        "texto": "Tuvo en su ciudad el retablo de Gante y lo estudió.",
+        "artista": "hugo-van-der-goes"
       }
     ]
   },
@@ -3819,6 +3960,12 @@
         "nombre": "Petrus Christus",
         "texto": "Era el pintor principal de Brujas cuando él llegó.",
         "artista": "christus"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Hugo van der Goes",
+        "texto": "Pintaba en Gante mientras él trabajaba en Brujas.",
+        "artista": "hugo-van-der-goes"
       }
     ]
   },
@@ -4157,9 +4304,15 @@
         "destacado": true
       },
       {
+        "anio": 1563,
+        "texto": "Pinta La torre de Babel.",
+        "obra": "obra-167"
+      },
+      {
         "anio": 1565,
         "texto": "Pinta la serie de los meses, con Cazadores en la nieve.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-168"
       },
       {
         "anio": 1569,
@@ -4265,7 +4418,8 @@
       {
         "tipo": "influencia",
         "nombre": "Masaccio",
-        "texto": "De él tomó el volumen y la perspectiva."
+        "texto": "De él tomó el volumen y la perspectiva.",
+        "artista": "masaccio"
       },
       {
         "tipo": "discipulo",
@@ -4476,7 +4630,8 @@
         "anio": 1482,
         "texto": "Pinta hacia este año La primavera.",
         "destacado": true,
-        "aprox": true
+        "aprox": true,
+        "obra": "obra-170"
       },
       {
         "anio": 1485,
@@ -4653,10 +4808,16 @@
         "destacado": true
       },
       {
+        "anio": 1490,
+        "texto": "Pinta hacia este año La dama del armiño.",
+        "obra": "obra-203"
+      },
+      {
         "anio": 1498,
         "texto": "Termina La Última Cena.",
         "aprox": true,
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-171"
       },
       {
         "anio": 1503,
@@ -4712,6 +4873,12 @@
         "nombre": "Alberto Durero",
         "texto": "Le interesaron sus estudios de las proporciones y de los caballos.",
         "artista": "durero"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Giorgione",
+        "texto": "Se cree que lo conoció en Venecia, en 1500.",
+        "artista": "giorgione"
       }
     ]
   },
@@ -5386,8 +5553,9 @@
       },
       {
         "anio": 1599,
-        "texto": "Empieza la capilla Contarelli.",
-        "destacado": true
+        "texto": "Empieza la capilla Contarelli, con La vocación de san Mateo.",
+        "destacado": true,
+        "obra": "obra-176"
       },
       {
         "anio": 1600,
@@ -6191,7 +6359,13 @@
         "anio": 1658,
         "texto": "Pinta hacia este año La lechera.",
         "destacado": true,
-        "aprox": true
+        "aprox": true,
+        "obra": "obra-179"
+      },
+      {
+        "anio": 1660,
+        "texto": "Pinta hacia este año la Vista de Delft.",
+        "obra": "obra-205"
       },
       {
         "anio": 1662,
@@ -6305,6 +6479,12 @@
         "tipo": "contemporaneo",
         "nombre": "Jean-Baptiste Pater",
         "texto": "Pintor de su misma ciudad. Trabajó un tiempo a su lado."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "François Boucher",
+        "texto": "De joven grabó sus dibujos.",
+        "artista": "francois-boucher"
       }
     ]
   },
@@ -6598,7 +6778,8 @@
       {
         "tipo": "maestro",
         "nombre": "François Boucher",
-        "texto": "Pintor de moda en París. Le enseñó su estilo."
+        "texto": "Pintor de moda en París. Le enseñó su estilo.",
+        "artista": "francois-boucher"
       },
       {
         "tipo": "maestro",
@@ -6980,7 +7161,8 @@
       {
         "anio": 1785,
         "texto": "Presenta El juramento de los Horacios.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-181"
       },
       {
         "anio": 1792,
@@ -7021,6 +7203,12 @@
         "nombre": "Nicolas Poussin",
         "texto": "Su modelo de orden y de seriedad.",
         "artista": "nicolas-poussin"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "François Boucher",
+        "texto": "Pariente de su familia. Le aconsejó cuando empezaba y lo mandó al taller de Vien.",
+        "artista": "francois-boucher"
       },
       {
         "tipo": "contemporaneo",
@@ -7283,6 +7471,11 @@
       {
         "anio": 1825,
         "texto": "Viaja a Inglaterra."
+      },
+      {
+        "anio": 1827,
+        "texto": "Pinta La muerte de Sardanápalo.",
+        "obra": "obra-185"
       },
       {
         "anio": 1830,
@@ -7724,6 +7917,11 @@
         "destacado": true
       },
       {
+        "anio": 1857,
+        "texto": "A los ricos no les gustan Las espigadoras.",
+        "obra": "obra-186"
+      },
+      {
         "anio": 1867,
         "texto": "Triunfa en la Exposición Universal de París.",
         "destacado": true
@@ -7753,6 +7951,12 @@
         "nombre": "Camille Corot",
         "texto": "Pintor de la misma generación. Ayudó con dinero a su viuda.",
         "artista": "corot"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Honoré Daumier",
+        "texto": "Él pintaba a los pobres de la ciudad, y Millet, a los del campo.",
+        "artista": "honore-daumier"
       },
       {
         "tipo": "influyo",
@@ -7835,6 +8039,12 @@
         "nombre": "Jean-François Millet",
         "texto": "Ayudó con dinero a su viuda.",
         "artista": "millet"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Honoré Daumier",
+        "texto": "Le compró una casa a su amigo, que estaba casi ciego y sin dinero.",
+        "artista": "honore-daumier"
       },
       {
         "tipo": "discipulo",
@@ -8561,7 +8771,8 @@
       {
         "anio": 1899,
         "texto": "Empieza a pintar los nenúfares de su estanque.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-193"
       },
       {
         "anio": 1912,
@@ -8624,6 +8835,12 @@
         "nombre": "Camille Pissarro",
         "texto": "Se conocieron en París y coincidieron en Londres en 1870.",
         "artista": "pissarro"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Gustave Caillebotte",
+        "texto": "Lo ayudó con dinero cuando no vendía. Los dos adoraban los jardines.",
+        "artista": "gustave-caillebotte"
       },
       {
         "tipo": "influyo",
@@ -8708,6 +8925,12 @@
         "artista": "ingres"
       },
       {
+        "tipo": "influencia",
+        "nombre": "Honoré Daumier",
+        "texto": "Coleccionó cientos de sus grabados.",
+        "artista": "honore-daumier"
+      },
+      {
         "tipo": "contemporaneo",
         "nombre": "Paul Gauguin",
         "texto": "Pintor y amigo suyo. Degas le compró varios cuadros.",
@@ -8730,6 +8953,12 @@
         "nombre": "Gustave Moreau",
         "texto": "Se conocieron en Italia. Moreau fue casi un maestro para él.",
         "artista": "gustave-moreau"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Gustave Caillebotte",
+        "texto": "Organizaron juntos exposiciones y se pelearon por a quién invitar.",
+        "artista": "gustave-caillebotte"
       },
       {
         "tipo": "influyo",
@@ -8783,6 +9012,11 @@
         "destacado": true
       },
       {
+        "anio": 1880,
+        "texto": "Empieza El almuerzo de los remeros.",
+        "obra": "obra-192"
+      },
+      {
         "anio": 1881,
         "texto": "Viaja a Italia.",
         "destacado": true
@@ -8818,7 +9052,8 @@
       {
         "tipo": "contemporaneo",
         "nombre": "Gustave Caillebotte",
-        "texto": "Pintor y coleccionista. Compró el Baile en el Moulin de la Galette."
+        "texto": "Pintor y coleccionista. Compró el Baile en el Moulin de la Galette.",
+        "artista": "gustave-caillebotte"
       },
       {
         "tipo": "contemporaneo",
@@ -8869,12 +9104,14 @@
       {
         "anio": 1863,
         "texto": "Escándalo con El almuerzo sobre la hierba.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-189"
       },
       {
         "anio": 1865,
         "texto": "Escándalo con Olympia. Viaja a España y descubre a Velázquez en el Prado.",
-        "destacado": true
+        "destacado": true,
+        "obra": "obra-190"
       },
       {
         "anio": 1867,
@@ -8923,6 +9160,12 @@
         "nombre": "Frans Hals",
         "texto": "Le gustaba lo suelta que era su pincelada.",
         "artista": "frans-hals"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Copió su Venus de Urbino y partió de ella para Olympia.",
+        "artista": "tiziano"
       },
       {
         "tipo": "contemporaneo",
@@ -9375,6 +9618,12 @@
         "texto": "Amigo y compañero. Defendió sus ideas toda la vida."
       },
       {
+        "tipo": "contemporaneo",
+        "nombre": "Henri Rousseau",
+        "texto": "Expuso como él en el Salón de los Independientes.",
+        "artista": "henri-rousseau"
+      },
+      {
         "tipo": "influyo",
         "nombre": "Henri Matisse",
         "texto": "De joven probó a pintar con sus toques de color."
@@ -9556,10 +9805,25 @@
         "destacado": true
       },
       {
+        "anio": 1888,
+        "texto": "Pinta la Terraza de café por la noche.",
+        "obra": "obra-195"
+      },
+      {
+        "anio": 1888,
+        "texto": "Pinta su dormitorio de la Casa Amarilla.",
+        "obra": "obra-196"
+      },
+      {
         "anio": 1889,
         "texto": "En el sanatorio de Saint-Rémy pinta La noche estrellada.",
         "obra": "obra-149",
         "destacado": true
+      },
+      {
+        "anio": 1889,
+        "texto": "Se pinta a sí mismo en Saint-Rémy.",
+        "obra": "obra-204"
       },
       {
         "anio": 1890,
@@ -9595,6 +9859,12 @@
         "nombre": "Jean-François Millet",
         "texto": "Copió sus campesinos muchas veces, también en el sanatorio.",
         "artista": "millet"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Honoré Daumier",
+        "texto": "Admiraba cómo pintaba a la gente corriente.",
+        "artista": "honore-daumier"
       },
       {
         "tipo": "contemporaneo",
@@ -9950,6 +10220,11 @@
         "destacado": true
       },
       {
+        "anio": 1907,
+        "texto": "Termina el retrato de Adele Bloch-Bauer.",
+        "obra": "obra-197"
+      },
+      {
         "anio": 1908,
         "texto": "Enseña El beso, y el Estado lo compra.",
         "obra": "obra-154",
@@ -9980,6 +10255,924 @@
         "tipo": "influyo",
         "nombre": "Egon Schiele",
         "texto": "Lo ayudó en sus comienzos, y aprendió mucho de él."
+      }
+    ]
+  },
+  {
+    "artista": "francisco-ribalta",
+    "vida": [
+      "Nació en Solsona, en Cataluña, y se quedó huérfano joven. Hacia 1581 se marchó a Madrid. Eran los años en que Felipe II llenaba de cuadros el monasterio de El Escorial, y allí aprendió mirando.",
+      "En 1599 se instaló en Valencia, seguramente llamado por el arzobispo Juan de Ribera, que quería a los mejores artistas para su ciudad. Su mujer murió al poco de llegar, y no volvió a casarse.",
+      "Montó un taller grande, en el que trabajaba su hijo Juan, que era un pintor extraordinario. Murió en enero de 1628, y Juan, pocos meses después."
+    ],
+    "formacion": "Se formó entre los pintores españoles e italianos que trabajaban en El Escorial. Durante años imitó un poco a todos.",
+    "evolucion": "Empezó con cuadros llenos de figuras, al gusto italiano. A partir de 1611 se quedó con lo justo: una o dos personas, un fondo oscuro y una luz que las saca de la sombra.",
+    "epoca": "Valencia era una ciudad muy religiosa. En 1609 el rey echó de España a los moriscos, y la región perdió a muchísima gente. La Iglesia pedía imágenes que emocionaran.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Con él empieza en Valencia la pintura barroca. Según una tradición antigua, José de Ribera aprendió en su taller.",
+    "donde": "Cristo abrazando a san Bernardo está en el Prado. En Valencia hay obras suyas en el Museo de Bellas Artes y en el Colegio del Patriarca.",
+    "hitos": [
+      {
+        "anio": 1565,
+        "texto": "Nace en Solsona."
+      },
+      {
+        "anio": 1581,
+        "texto": "Se va a vivir a Madrid hacia este año."
+      },
+      {
+        "anio": 1599,
+        "texto": "Se instala en Valencia.",
+        "destacado": true
+      },
+      {
+        "anio": 1606,
+        "texto": "Pinta La Santa Cena para el arzobispo Ribera."
+      },
+      {
+        "anio": 1625,
+        "texto": "Empieza los cuadros de la cartuja de Portaceli, entre ellos Cristo abrazando a san Bernardo.",
+        "obra": "obra-157",
+        "destacado": true
+      },
+      {
+        "anio": 1628,
+        "texto": "Muere en Valencia."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Sebastiano del Piombo",
+        "texto": "Copió sus figuras fuertes y serias."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Juan Ribalta",
+        "texto": "Su hijo, que pintaba con él."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Vicente Castelló",
+        "texto": "Trabajó muchos años en su taller."
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "José de Ribera",
+        "texto": "Según una tradición antigua, aprendió en su taller de Valencia.",
+        "artista": "ribera"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Francisco de Zurbarán",
+        "texto": "Siguió su camino: figuras solas, blancas, saliendo de la sombra.",
+        "artista": "zurbaran"
+      }
+    ]
+  },
+  {
+    "artista": "alonso-cano",
+    "vida": [
+      "Nació en Granada. Su padre hacía retablos, así que creció entre maderas y dibujos. La familia se mudó a Sevilla, y con 15 años entró en el taller de Francisco Pacheco, donde estaba Velázquez.",
+      "En 1638 el conde-duque de Olivares lo llamó a Madrid. Iba todo bien hasta 1644, cuando su mujer apareció asesinada en casa. Lo acusaron a él y lo torturaron, y no confesó. Al final lo dejaron libre.",
+      "En 1651 volvió a Granada y se hizo sacerdote de la catedral, aunque se llevaba mal con sus compañeros. Murió allí en 1667, pocos meses después de que lo nombraran maestro mayor."
+    ],
+    "formacion": "Aprendió arquitectura con su padre y pintura con Pacheco. En la escultura se fijó en Martínez Montañés, el gran maestro de Sevilla.",
+    "evolucion": "En Sevilla sus figuras eran serias y pesadas. En Madrid cuidó los cuadros del rey y descubrió a los venecianos: la pincelada se soltó y los colores se aclararon.",
+    "epoca": "Era la España de Felipe IV, muy pobre en la calle y muy rica en la corte. En Andalucía se vivía sobre todo de los encargos de iglesias y conventos.",
+    "creencias": {
+      "consta": "Fue sacerdote, y trabajó casi toda su vida para la Iglesia. Entró en ella ya mayor, y también le servía para tener un sueldo y protección.",
+      "evidencias": [
+        "El Prado cuenta que en 1651 volvió a Granada para ordenarse y conseguir un puesto en la catedral.",
+        "En 1652 fue nombrado racionero, un cargo de la catedral con sueldo."
+      ],
+      "obra": null
+    },
+    "legado": "Con él empezó la escuela de Granada, de la que salieron Pedro de Mena y José de Mora. La fachada de la catedral se hizo con su diseño después de morir él.",
+    "donde": "El milagro del pozo está en el Prado. Lo mejor de sus últimos años, la vida de la Virgen y varias esculturas pequeñas, está en la catedral de Granada.",
+    "hitos": [
+      {
+        "anio": 1601,
+        "texto": "Nace en Granada."
+      },
+      {
+        "anio": 1616,
+        "texto": "Entra en el taller de Francisco Pacheco, en Sevilla.",
+        "destacado": true
+      },
+      {
+        "anio": 1638,
+        "texto": "Se va a Madrid y pinta El milagro del pozo.",
+        "obra": "obra-160",
+        "destacado": true
+      },
+      {
+        "anio": 1644,
+        "texto": "Asesinan a su mujer. Lo torturan y sale libre."
+      },
+      {
+        "anio": 1652,
+        "texto": "Consigue un puesto en la catedral de Granada.",
+        "destacado": true
+      },
+      {
+        "anio": 1667,
+        "texto": "Diseña la fachada de la catedral y muere en Granada."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Francisco Pacheco",
+        "texto": "Entró en su taller de Sevilla con 15 años."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Juan Martínez Montañés",
+        "texto": "El escultor más admirado de Sevilla, su modelo."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Aprendió su color en los cuadros del rey.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Diego Velázquez",
+        "texto": "Fueron compañeros en el taller de Pacheco, y luego en Madrid.",
+        "artista": "velazquez"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Pedro de Mena",
+        "texto": "El escultor que siguió su camino en Granada."
+      }
+    ]
+  },
+  {
+    "artista": "antonio-de-pereda",
+    "vida": [
+      "Nació en Valladolid en una familia de pintores: lo eran su padre, su madre y dos hermanos. De niño se fue a Madrid a aprender el oficio.",
+      "Un noble italiano, Giovanni Battista Crescenzi, lo tomó bajo su protección. Gracias a él, con poco más de veinte años pintó un cuadro de batallas para el Salón de Reinos, la misma sala para la que Velázquez hizo Las lanzas.",
+      "Crescenzi murió en 1635, y con él se acabó su sitio en la corte. Siguió trabajando para iglesias y conventos hasta su muerte, en 1678."
+    ],
+    "formacion": "Estudió en Madrid con Pedro de las Cuevas, un maestro que formó a muchos buenos pintores.",
+    "evolucion": "Primero fue muy preciso y tranquilo, atento a cada objeto. Con los años sus cuadros se llenaron de color y de movimiento.",
+    "epoca": "La España de Felipe IV perdía guerras y dinero. Se hablaba mucho del desengaño: darse cuenta de que las riquezas y la fama no duran.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Sus vanitas, los cuadros que recuerdan que todo se acaba, son de las mejores de Europa. Los expertos todavía discuten si El sueño del caballero es suyo.",
+    "donde": "El sueño del caballero está en la Real Academia de San Fernando, en Madrid. El Prado guarda El socorro de Génova, y Viena, otra gran vanitas.",
+    "hitos": [
+      {
+        "anio": 1611,
+        "texto": "Nace en Valladolid."
+      },
+      {
+        "anio": 1634,
+        "texto": "Pinta El socorro de Génova para el palacio del Buen Retiro.",
+        "destacado": true
+      },
+      {
+        "anio": 1635,
+        "texto": "Muere su protector y se queda sin sitio en la corte."
+      },
+      {
+        "anio": 1650,
+        "texto": "Pinta hacia este año El sueño del caballero.",
+        "obra": "obra-163",
+        "destacado": true
+      },
+      {
+        "anio": 1678,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Pedro de las Cuevas",
+        "texto": "Aprendió a pintar en su taller de Madrid."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Giovanni Battista Crescenzi",
+        "texto": "El noble y artista italiano que lo protegió."
+      }
+    ]
+  },
+  {
+    "artista": "juan-de-pareja",
+    "vida": [
+      "Nació en Antequera hacia 1608, esclavo, y con antepasados africanos. No se sabe cómo llegó a casa de Velázquez. Trabajó en su taller durante unos veinte años.",
+      "En 1649 viajó con él a Italia. Velázquez lo retrató en Roma, y el cuadro se enseñó en público y asombró a todos. Pocos meses después firmó su carta de libertad, que valía a partir de cuatro años más tarde.",
+      "Ya libre, se quedó en Madrid y trabajó como pintor hasta su muerte, en 1670."
+    ],
+    "formacion": "Se formó mirando y ayudando en el taller de Velázquez. Se contaba que un esclavo no podía ejercer de pintor, y sus cuadros conocidos son de cuando ya tenía la carta de libertad.",
+    "evolucion": "No quiso imitar a Velázquez. Prefirió los cuadros grandes, con muchas figuras, telas ricas y colores vivos, como los que gustaban en el Madrid de la época.",
+    "epoca": "En la España del siglo XVII había esclavos en muchas casas, sobre todo en Andalucía. También en los talleres de los artistas, aunque de ellos casi nunca se cuenta el nombre.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Durante siglos solo se lo conoció por su retrato. En los años veinte del siglo pasado Arturo Schomburg, un historiador afroamericano nacido en Puerto Rico, vino a España a buscar sus obras. En 2023 el Metropolitan le dedicó su primera gran exposición.",
+    "donde": "La vocación de san Mateo está en el Prado. Hay otras obras en el Hermitage de San Petersburgo y en museos de Estados Unidos.",
+    "hitos": [
+      {
+        "anio": 1608,
+        "texto": "Nace en Antequera hacia este año."
+      },
+      {
+        "anio": 1649,
+        "texto": "Viaja a Italia con Velázquez."
+      },
+      {
+        "anio": 1650,
+        "texto": "Velázquez lo retrata en Roma y firma su carta de libertad.",
+        "obra": "obra-016",
+        "destacado": true
+      },
+      {
+        "anio": 1658,
+        "texto": "Pinta La huida a Egipto."
+      },
+      {
+        "anio": 1661,
+        "texto": "Pinta La vocación de san Mateo y se retrata en ella.",
+        "obra": "obra-164",
+        "destacado": true
+      },
+      {
+        "anio": 1670,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Diego Velázquez",
+        "texto": "Fue su esclavo y su ayudante durante unos veinte años.",
+        "artista": "velazquez"
+      }
+    ]
+  },
+  {
+    "artista": "claudio-coello",
+    "vida": [
+      "Nació en Madrid. Su padre, portugués, trabajaba el bronce, y lo mandó a aprender dibujo para que le ayudara en el oficio. Salió pintor.",
+      "Se hizo amigo de Juan Carreño de Miranda, que le abrió las puertas del palacio del rey. Allí copió a Tiziano, a Rubens y a Van Dyck. En 1683 lo nombraron pintor del rey.",
+      "En 1685 empezó La Sagrada Forma, y tardó unos cinco años. Fue su gran éxito. Pero en 1692 el rey llamó al italiano Luca Giordano, y a Coello lo dejaron de lado. Murió pocos meses después."
+    ],
+    "formacion": "Entró muy joven en el taller de Francisco Rizi. Lo demás lo aprendió copiando los cuadros del Alcázar.",
+    "evolucion": "Fue siempre un pintor de muchos colores y muchas figuras, también en los techos y las paredes de las iglesias. Al final añadió algo más difícil: un espacio en el que se puede entrar.",
+    "epoca": "Era el final de una época. Carlos II, el último rey de los Austrias, no tuvo hijos, y a su muerte hubo guerra. El Siglo de Oro se acababa.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Con él se cierra el Siglo de Oro. Cien años después, los estudiantes de pintura, como Vicente López, iban a El Escorial a copiar su obra maestra.",
+    "donde": "La Sagrada Forma sigue en la sacristía de El Escorial. El Prado tiene varios cuadros suyos, y la copia de Vicente López.",
+    "hitos": [
+      {
+        "anio": 1642,
+        "texto": "Nace en Madrid."
+      },
+      {
+        "anio": 1683,
+        "texto": "Es nombrado pintor del rey."
+      },
+      {
+        "anio": 1685,
+        "texto": "Empieza La Sagrada Forma.",
+        "obra": "obra-206",
+        "destacado": true
+      },
+      {
+        "anio": 1692,
+        "texto": "Llega a Madrid Luca Giordano."
+      },
+      {
+        "anio": 1693,
+        "texto": "Muere en Madrid."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Francisco Rizi",
+        "texto": "Aprendió en su taller y terminó el encargo que él dejó."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Tiziano",
+        "texto": "Copió sus cuadros en el palacio del rey.",
+        "artista": "tiziano"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Pedro Pablo Rubens",
+        "texto": "Lo estudió en las colecciones del rey.",
+        "artista": "rubens"
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Anton van Dyck",
+        "texto": "Aprendió de su elegancia en los cuadros de palacio.",
+        "artista": "van-dyck"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Juan Carreño de Miranda",
+        "texto": "El amigo que le abrió las puertas de palacio."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Luca Giordano",
+        "texto": "El italiano que llegó a la corte y le quitó el sitio."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Vicente López",
+        "texto": "Copió La Sagrada Forma cuando era estudiante."
+      }
+    ]
+  },
+  {
+    "artista": "hugo-van-der-goes",
+    "vida": [
+      "No se sabe la fecha de su nacimiento. En 1467 ya era maestro en Gante, y llegó a dirigir el gremio de pintores de la ciudad.",
+      "Tenía fama, dinero y encargos importantes. Y en 1477 lo dejó todo: cerró el taller y se fue a vivir a un convento cerca de Bruselas. Allí siguió pintando.",
+      "En 1482, al volver de un viaje a Colonia, sufrió una depresión muy fuerte, y creía que estaba condenado. Los monjes intentaron calmarlo con música. Murió poco después."
+    ],
+    "formacion": "No se conoce a su maestro. En Gante tenía delante el gran retablo de los Van Eyck, y se nota que lo estudió.",
+    "evolucion": "Aprendió de los Van Eyck el detalle y el brillo de las cosas. A eso le sumó caras llenas de emoción y figuras grandes. Sus últimos cuadros son más tristes y extraños.",
+    "epoca": "Flandes era de los sitios más ricos de Europa. En Brujas y en Gante tenían oficina los banqueros italianos, y ellos se llevaron a Italia la pintura flamenca.",
+    "creencias": {
+      "consta": "Fue hermano lego, es decir, vivía en el convento sin ser monje del todo. Aquella comunidad daba mucha importancia a rezar en silencio y a meditar.",
+      "evidencias": [
+        "En 1477 entró como hermano lego en el convento de Rood Klooster, cerca de Bruselas.",
+        "Ese convento seguía la Devoción Moderna, un movimiento que pedía una fe sencilla e interior."
+      ],
+      "obra": null
+    },
+    "legado": "Su tríptico llegó a Florencia en 1483, y los pintores italianos copiaron sus pastores y sus flores.",
+    "donde": "El Tríptico Portinari está en los Uffizi, en Florencia. Hay otras obras en Berlín, Brujas y Viena.",
+    "hitos": [
+      {
+        "anio": 1440,
+        "texto": "Nace hacia este año."
+      },
+      {
+        "anio": 1467,
+        "texto": "Es maestro pintor en Gante."
+      },
+      {
+        "anio": 1474,
+        "texto": "Dirige el gremio de pintores."
+      },
+      {
+        "anio": 1477,
+        "texto": "Pinta el Tríptico Portinari en estos años.",
+        "obra": "obra-166",
+        "destacado": true
+      },
+      {
+        "anio": 1477,
+        "texto": "Cierra el taller y entra en un convento.",
+        "destacado": true
+      },
+      {
+        "anio": 1482,
+        "texto": "Muere en el convento."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Jan van Eyck",
+        "texto": "Su retablo estaba en la ciudad donde él vivía.",
+        "artista": "van-eyck"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Hans Memling",
+        "texto": "Los dos pintores más importantes de Flandes en su época.",
+        "artista": "memling"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Domenico Ghirlandaio",
+        "texto": "Imitó sus pastores en un retablo de Florencia."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Martin Schongauer",
+        "texto": "Sus grabados llevaron las ideas de Van der Goes a Alemania."
+      }
+    ]
+  },
+  {
+    "artista": "masaccio",
+    "vida": [
+      "Se llamaba Tommaso, y Masaccio es un mote cariñoso: algo así como Tomasote, el despistado. Nació en un pueblo cerca de Florencia y se fue a la ciudad de joven.",
+      "Trabajó a menudo con Masolino, un pintor mayor que él. Juntos empezaron los frescos de la capilla Brancacci, en Florencia. Y era amigo del arquitecto Brunelleschi y del escultor Donatello.",
+      "En 1428 se marchó a Roma y murió allí, con 26 años. Hubo quien dijo que lo había envenenado un rival, pero no hay pruebas."
+    ],
+    "formacion": "No se sabe con quién aprendió. Sus maestros de verdad fueron un arquitecto y un escultor: de Brunelleschi tomó la perspectiva, y de Donatello, el peso de los cuerpos.",
+    "evolucion": "Casi no tuvo tiempo de cambiar. Desde muy pronto sus figuras pesan, dan sombra y están de pie sobre el suelo, cuando las de los demás todavía parecían flotar.",
+    "epoca": "Florencia era una ciudad de comerciantes y banqueros. Se estaba levantando la cúpula de la catedral, y se descubría que el espacio se podía medir.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "La capilla Brancacci fue la escuela de Florencia. Allí iban a dibujar los jóvenes, y Miguel Ángel fue uno de ellos.",
+    "donde": "La Trinidad está en la iglesia de Santa Maria Novella, y los frescos de la capilla Brancacci, en la del Carmine. Las dos están en Florencia.",
+    "hitos": [
+      {
+        "anio": 1401,
+        "texto": "Nace cerca de Florencia."
+      },
+      {
+        "anio": 1424,
+        "texto": "Empieza a pintar la capilla Brancacci con Masolino.",
+        "destacado": true
+      },
+      {
+        "anio": 1427,
+        "texto": "Pinta La Trinidad en estos años.",
+        "obra": "obra-169",
+        "destacado": true
+      },
+      {
+        "anio": 1428,
+        "texto": "Muere en Roma, con 26 años."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "influencia",
+        "nombre": "Filippo Brunelleschi",
+        "texto": "El arquitecto que descubrió las reglas de la perspectiva."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Donatello",
+        "texto": "De sus esculturas aprendió a dar peso a las figuras."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Masolino",
+        "texto": "Pintaron juntos la capilla Brancacci."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Fra Angelico",
+        "texto": "Aprendió de él el espacio y el peso de las figuras.",
+        "artista": "fra-angelico"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Miguel Ángel",
+        "texto": "De joven dibujaba delante de sus frescos.",
+        "artista": "miguel-angel"
+      }
+    ]
+  },
+  {
+    "artista": "giorgione",
+    "vida": [
+      "Se sabe muy poco de él. Nació en Castelfranco, un pueblo cerca de Venecia, hacia 1477. Le llamaban Giorgione, que quiere decir Jorge el Grande.",
+      "Contaban que era guapo, simpático, y que cantaba y tocaba el laúd. Pintaba para un grupo pequeño de nobles cultos, a los que les gustaban las historias difíciles de adivinar.",
+      "En 1508 trabajó con Tiziano en la fachada de un gran edificio junto al Gran Canal. Dos años después lo mató la peste. Tenía poco más de treinta años."
+    ],
+    "formacion": "Se cree que aprendió con Giovanni Bellini, el pintor más importante de Venecia. También pudo conocer a Leonardo, que pasó por la ciudad en 1500.",
+    "evolucion": "Fue difuminando los contornos cada vez más. Dibujaba con el color, sin líneas, y unía figuras y paisaje con una misma luz.",
+    "epoca": "Venecia vivía del mar y del comercio, y era la ciudad de los libros impresos. Los nobles se hacían casas en el campo y leían poemas sobre pastores.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Tiziano terminó algunos de sus cuadros, y todavía se discute qué es de uno y qué del otro. Sin él no se entienden la pintura veneciana ni el paisaje.",
+    "donde": "La tempestad está en las Galerías de la Academia, en Venecia. Hay otras obras en Castelfranco, Dresde y Viena.",
+    "hitos": [
+      {
+        "anio": 1477,
+        "texto": "Nace hacia este año en Castelfranco."
+      },
+      {
+        "anio": 1500,
+        "texto": "Leonardo pasa por Venecia. Pudieron conocerse."
+      },
+      {
+        "anio": 1506,
+        "texto": "Pinta La tempestad en estos años.",
+        "obra": "obra-173",
+        "destacado": true
+      },
+      {
+        "anio": 1508,
+        "texto": "Pinta con Tiziano los frescos del Fondaco dei Tedeschi.",
+        "destacado": true
+      },
+      {
+        "anio": 1510,
+        "texto": "Muere de peste en Venecia."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Giovanni Bellini",
+        "texto": "Se cree que aprendió en su taller."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Leonardo da Vinci",
+        "texto": "Pudieron conocerse en Venecia. De él viene su manera de difuminar.",
+        "artista": "leonardo"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Sebastiano del Piombo",
+        "texto": "Aprendió de él cuando empezaba."
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Tiziano",
+        "texto": "Pintaron juntos, y Tiziano siguió su camino.",
+        "artista": "tiziano"
+      }
+    ]
+  },
+  {
+    "artista": "hans-holbein",
+    "vida": [
+      "Nació en Augsburgo. Su padre, que se llamaba igual, era un pintor conocido, y le enseñó el oficio. Muy joven se fue a Basilea, en Suiza, a ilustrar libros.",
+      "Allí retrató al sabio Erasmo de Róterdam. Cuando la Reforma protestante dejó a los pintores sin encargos de iglesias, Erasmo le dio una carta para su amigo Tomás Moro, y Holbein se marchó a Inglaterra.",
+      "Desde 1532 vivió en Londres, y fue pintor de Enrique VIII. Lo mandaron a retratar a las posibles novias del rey. Murió en 1543, seguramente de peste."
+    ],
+    "formacion": "Aprendió con su padre. También conocía el arte de Italia, por grabados y quizá por algún viaje.",
+    "evolucion": "Empezó con cuadros religiosos y dibujos para libros. En Inglaterra se dedicó al retrato, cada vez más sencillo: una persona, un fondo liso y una precisión asombrosa.",
+    "epoca": "Media Europa se separaba de la Iglesia de Roma. En algunas ciudades protestantes se quemaban las imágenes. En Londres, un paso en falso con el rey podía costar la cabeza.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Inventó la imagen de Enrique VIII, plantado con las piernas abiertas, que sigue saliendo en las películas. Sus dibujos de la corte son una maravilla.",
+    "donde": "Los embajadores está en la National Gallery de Londres. Hay retratos suyos en Basilea, en Windsor, en París y en el Museo Thyssen de Madrid.",
+    "hitos": [
+      {
+        "anio": 1497,
+        "texto": "Nace en Augsburgo hacia este año."
+      },
+      {
+        "anio": 1519,
+        "texto": "Entra en el gremio de pintores de Basilea."
+      },
+      {
+        "anio": 1526,
+        "texto": "Viaja por primera vez a Inglaterra.",
+        "destacado": true
+      },
+      {
+        "anio": 1533,
+        "texto": "Pinta Los embajadores.",
+        "obra": "obra-175",
+        "destacado": true
+      },
+      {
+        "anio": 1536,
+        "texto": "Es pintor de Enrique VIII."
+      },
+      {
+        "anio": 1539,
+        "texto": "Retrata a Ana de Cléveris para el rey."
+      },
+      {
+        "anio": 1543,
+        "texto": "Muere en Londres."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Hans Holbein el Viejo",
+        "texto": "Su padre, que le enseñó el oficio."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Erasmo de Róterdam",
+        "texto": "El sabio al que retrató, y que lo recomendó en Inglaterra."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Tomás Moro",
+        "texto": "Lo recibió en Londres, y Holbein pintó a toda su familia."
+      }
+    ]
+  },
+  {
+    "artista": "francois-boucher",
+    "vida": [
+      "Era hijo de un pintor de París, que fue su primer maestro. En 1720 ganó el Premio de Roma, el más importante para un joven, pero no había dinero para el viaje y tuvo que esperar años.",
+      "A la vuelta de Italia todo le fue bien. Pintaba deprisa, dibujaba sin parar y trabajaba para la ópera, para las fábricas de tapices y para la de porcelana. Madame de Pompadour lo adoraba.",
+      "En 1765 lo nombraron primer pintor del rey. Pero el gusto estaba cambiando, y los críticos lo atacaban por superficial. Murió en su casa del Louvre en 1770."
+    ],
+    "formacion": "Aprendió con su padre y pasó por el taller de François Lemoyne. De joven grabó los dibujos de Watteau, y le marcaron mucho.",
+    "evolucion": "De Watteau tomó la gracia, y de los italianos, los cielos llenos de cuerpos. Con los años sus colores se hicieron más dulces: rosas, azules y verdes que no existen en la naturaleza.",
+    "epoca": "Es la Francia de Luis XV, de los salones y del lujo. Las mujeres de la corte mandaban en el gusto, y se decoraba todo, desde el techo hasta la tetera.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Después de la Revolución se le despreció, porque parecía el pintor de los privilegios. Hoy se le mira de nuevo como lo que fue: un dibujante buenísimo.",
+    "donde": "Madame de Pompadour está en la Alte Pinakothek de Múnich. En Londres, la Colección Wallace tiene un conjunto magnífico, y el Louvre, muchos cuadros.",
+    "hitos": [
+      {
+        "anio": 1703,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1720,
+        "texto": "Gana el Premio de Roma.",
+        "destacado": true
+      },
+      {
+        "anio": 1731,
+        "texto": "Entra en la Academia."
+      },
+      {
+        "anio": 1736,
+        "texto": "Empieza a dibujar tapices para la fábrica de Beauvais."
+      },
+      {
+        "anio": 1756,
+        "texto": "Pinta a Madame de Pompadour.",
+        "obra": "obra-180",
+        "destacado": true
+      },
+      {
+        "anio": 1765,
+        "texto": "Es primer pintor del rey."
+      },
+      {
+        "anio": 1770,
+        "texto": "Muere en París."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "François Lemoyne",
+        "texto": "Pasó por su taller cuando empezaba."
+      },
+      {
+        "tipo": "influencia",
+        "nombre": "Antoine Watteau",
+        "texto": "De joven hizo grabados con sus dibujos.",
+        "artista": "antoine-watteau"
+      },
+      {
+        "tipo": "discipulo",
+        "nombre": "Jean-Honoré Fragonard",
+        "texto": "Su alumno más brillante.",
+        "artista": "fragonard"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Jacques-Louis David",
+        "texto": "Era pariente de su familia. Lo orientó al empezar y lo mandó con otro maestro.",
+        "artista": "jacques-louis-david"
+      }
+    ]
+  },
+  {
+    "artista": "honore-daumier",
+    "vida": [
+      "Nació en Marsella. Su padre era cristalero y soñaba con ser poeta, y se llevó a la familia a París. Pasaron hambre. Daumier se puso a trabajar de niño.",
+      "Empezó a dibujar para los periódicos y se burló del rey Luis Felipe. En 1832 lo metieron seis meses en la cárcel por pintarlo como un gigante que se tragaba el dinero de la gente. Siguió dibujando igual.",
+      "Hizo caricaturas durante cuarenta años, y pintaba en casa, casi en secreto. Al final se quedó casi ciego y sin dinero. Su amigo Corot le compró la casa donde vivía para que no lo echaran."
+    ],
+    "formacion": "Fue sobre todo autodidacta. Dibujaba en el Louvre y aprendió a hacer litografías, que son dibujos sobre piedra que se pueden imprimir muchas veces.",
+    "evolucion": "Primero se rio de los políticos, y cuando lo prohibieron, de los abogados, los médicos y los burgueses. En sus cuadros no hay chiste: quedan la gente cansada, los trenes, y Don Quijote.",
+    "epoca": "Francia tuvo en su vida dos revoluciones, dos reyes, una república y un emperador. Los periódicos se imprimían por miles, y un dibujo podía hacer caer a un ministro.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Baudelaire dijo que era uno de los hombres más importantes del arte moderno. Degas coleccionó sus grabados, y Van Gogh lo nombra muchas veces en sus cartas.",
+    "donde": "El vagón de tercera está en el Metropolitan de Nueva York, y hay otra versión en Ottawa. El Museo de Orsay tiene muchos cuadros y sus pequeños bustos de políticos.",
+    "hitos": [
+      {
+        "anio": 1808,
+        "texto": "Nace en Marsella."
+      },
+      {
+        "anio": 1832,
+        "texto": "Va a la cárcel por una caricatura del rey.",
+        "destacado": true
+      },
+      {
+        "anio": 1834,
+        "texto": "Publica La calle Transnonain, sobre una matanza en París."
+      },
+      {
+        "anio": 1862,
+        "texto": "Empieza por estos años El vagón de tercera.",
+        "obra": "obra-187",
+        "destacado": true
+      },
+      {
+        "anio": 1878,
+        "texto": "Primera gran exposición de sus cuadros."
+      },
+      {
+        "anio": 1879,
+        "texto": "Muere en Valmondois."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Charles Baudelaire",
+        "texto": "El poeta que mejor entendió su obra."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Camille Corot",
+        "texto": "Gran amigo. Le compró la casa para que no lo echaran.",
+        "artista": "corot"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Jean-François Millet",
+        "texto": "Los dos pintaron en serio a la gente pobre.",
+        "artista": "millet"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Edgar Degas",
+        "texto": "Coleccionó cientos de sus grabados.",
+        "artista": "degas"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Vincent van Gogh",
+        "texto": "Lo nombra a menudo en sus cartas.",
+        "artista": "van-gogh"
+      }
+    ]
+  },
+  {
+    "artista": "gustave-caillebotte",
+    "vida": [
+      "Su familia se había hecho rica vendiendo telas al ejército. Estudió Derecho, hizo la guerra contra Prusia y, al volver, se puso a pintar.",
+      "Con la herencia de su padre no necesitaba vender. Compraba cuadros a sus amigos impresionistas, les pagaba el alquiler del taller y organizaba las exposiciones. En 1876 expuso con ellos por primera vez.",
+      "En 1888 se fue a vivir junto al Sena. Allí pintó menos y se dedicó a sus otras pasiones: el jardín y los barcos de vela. Murió a los 45 años, mientras cuidaba sus plantas."
+    ],
+    "formacion": "Estudió con el retratista Léon Bonnat y pasó un tiempo por la Escuela de Bellas Artes, aunque casi no iba.",
+    "evolucion": "Empezó con cuadros muy dibujados, de una perspectiva casi exagerada, como si usara un gran angular. Con los años su pincelada se fue soltando, cerca de Monet.",
+    "epoca": "París era una ciudad nueva: calles anchas, farolas, estaciones de tren, puentes de hierro. Y Francia salía de una guerra perdida.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Dejó en su testamento unos 70 cuadros de sus amigos al Estado. Hubo una pelea enorme, porque muchos no los querían en un museo. Al final se quedaron con unos 40, y hoy están en Orsay. A él se le empezó a valorar como pintor mucho más tarde.",
+    "donde": "Calle de París está en Chicago. Los acuchilladores de parqué, en el Museo de Orsay, junto a los cuadros que regaló.",
+    "hitos": [
+      {
+        "anio": 1848,
+        "texto": "Nace en París."
+      },
+      {
+        "anio": 1870,
+        "texto": "Es soldado en la guerra contra Prusia."
+      },
+      {
+        "anio": 1876,
+        "texto": "Expone por primera vez con los impresionistas.",
+        "destacado": true
+      },
+      {
+        "anio": 1877,
+        "texto": "Pinta Calle de París, día de lluvia.",
+        "obra": "obra-191",
+        "destacado": true
+      },
+      {
+        "anio": 1888,
+        "texto": "Se va a vivir junto al Sena."
+      },
+      {
+        "anio": 1894,
+        "texto": "Muere y deja su colección al Estado.",
+        "destacado": true
+      },
+      {
+        "anio": 1897,
+        "texto": "Sus cuadros impresionistas se enseñan por fin en un museo."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "maestro",
+        "nombre": "Léon Bonnat",
+        "texto": "Se preparó en su taller."
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Auguste Renoir",
+        "texto": "Fue su amigo y el encargado de cumplir su testamento.",
+        "artista": "renoir"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Claude Monet",
+        "texto": "Le pagó el alquiler y le compró muchos cuadros. Hablaban de jardines.",
+        "artista": "monet"
+      },
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Edgar Degas",
+        "texto": "Exponían juntos y discutían mucho.",
+        "artista": "degas"
+      }
+    ]
+  },
+  {
+    "artista": "henri-rousseau",
+    "vida": [
+      "Nació en Laval, en una familia sin dinero. Fue soldado y después trabajó cobrando la tasa que pagaban las mercancías al entrar en París. De ahí viene su mote, el Aduanero.",
+      "Empezó a pintar en serio pasados los cuarenta. Desde 1886 expuso casi todos los años en el Salón de los Independientes, donde no había jurado. La gente iba a reírse. Él guardaba las críticas, buenas y malas.",
+      "A los 49 años dejó el trabajo para ser pintor. Vivió pobre, dando clases de música y de dibujo. En 1908 Picasso le hizo un banquete en su taller, medio en broma y medio en serio. Murió dos años después."
+    ],
+    "formacion": "No tuvo maestros. Decía que solo le había enseñado la naturaleza. Copiaba en el Louvre, y para sus selvas iba al Jardín de Plantas de París.",
+    "evolucion": "Pintó igual toda la vida: figuras quietas, contornos claros, cada hoja en su sitio. Los tamaños no siempre cuadran, y por eso sus cuadros parecen sueños.",
+    "epoca": "Era el París de la torre Eiffel y de las exposiciones universales, que traían plantas y animales de países lejanos. Él pintó junglas sin haber salido de Francia.",
+    "creencias": {
+      "consta": "No consta información suficiente sobre sus creencias personales.",
+      "evidencias": [],
+      "obra": null
+    },
+    "legado": "Con él, el arte de los que no han ido a la escuela entró en los museos. Picasso tenía cuadros suyos, y los surrealistas lo adoraban.",
+    "donde": "La gitana dormida está en el MoMA de Nueva York. El Museo de Orsay y la Orangerie, en París, tienen varias obras.",
+    "hitos": [
+      {
+        "anio": 1844,
+        "texto": "Nace en Laval."
+      },
+      {
+        "anio": 1886,
+        "texto": "Expone por primera vez en el Salón de los Independientes.",
+        "destacado": true
+      },
+      {
+        "anio": 1893,
+        "texto": "Deja su trabajo para dedicarse a pintar."
+      },
+      {
+        "anio": 1897,
+        "texto": "Pinta La gitana dormida.",
+        "obra": "obra-198",
+        "destacado": true
+      },
+      {
+        "anio": 1908,
+        "texto": "Picasso organiza un banquete en su honor.",
+        "destacado": true
+      },
+      {
+        "anio": 1910,
+        "texto": "Muere en París."
+      }
+    ],
+    "relaciones": [
+      {
+        "tipo": "contemporaneo",
+        "nombre": "Georges Seurat",
+        "texto": "Los dos expusieron en el Salón de los Independientes.",
+        "artista": "seurat"
+      },
+      {
+        "tipo": "influyo",
+        "nombre": "Pablo Picasso",
+        "texto": "Compró cuadros suyos y lo admiró siempre."
       }
     ]
   }

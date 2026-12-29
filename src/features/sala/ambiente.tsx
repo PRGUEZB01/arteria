@@ -96,8 +96,8 @@ const APLIQUE = { ancho: 132, alto: 170, platillo: 62, brazo: 42 };
 /** De la llama al platillo donde se apoya su vela. */
 const LLAMA = 66;
 
-/** Columna de nogal con capitel dorado y un aplique de dos velas. Está quieta: solo se mueve el fuego. */
-function Columna({ izquierda, h: alto, n }: { izquierda: number; h: number; n: number }) {
+/** Columna de nogal con capitel dorado y, casi siempre, un aplique de dos velas. Está quieta: solo se mueve el fuego. */
+function Columna({ izquierda, h: alto, n, velas }: { izquierda: number; h: number; n: number; velas: Velas }) {
   // Las piezas encajan justas, en puntos enteros de la pantalla: si se pisan o dejan hueco, se ve una raya en la unión.
   const justo = PixelRatio.roundToNearestPixel;
   const h = justo(alto);
@@ -114,26 +114,34 @@ function Columna({ izquierda, h: alto, n }: { izquierda: number; h: number; n: n
       {pieza(require('@/assets/ambiente/columna-fuste.webp'), { top: justo(capitel), height: h + reflejo - justo(capitel) - justo(basa + reflejo) })}
       {pieza(require('@/assets/ambiente/columna-capitel.webp'), { top: 0, height: justo(capitel) })}
       {pieza(require('@/assets/ambiente/columna-basa.webp'), { top: h + reflejo - justo(basa + reflejo), height: justo(basa + reflejo) })}
-      {/* Lo que las velas alumbran en la madera, sin salirse del fuste. */}
-      <View style={{ position: 'absolute', left: 0, width: ancho, top: capitel - 22, bottom: basa + reflejo - 38, overflow: 'hidden' }}>
-        {pieza(require('@/assets/ambiente/columna-luz.webp'), { top: y - LLAMA - luz / 2 - capitel + 22, height: luz })}
-      </View>
-      {pieza(require('@/assets/ambiente/aplique.webp'), {
-        left: (ancho - APLIQUE.ancho) / 2,
-        width: APLIQUE.ancho,
-        top: y - APLIQUE.platillo,
-        height: APLIQUE.alto,
-      })}
-      {[-1, 1].map((lado, i) => (
-        <View key={lado} style={{ position: 'absolute', left: ancho / 2 + lado * APLIQUE.brazo, top: y }}>
-          <Vela n={n * 2 + i} />
-        </View>
-      ))}
+      {velas !== 'ninguna' && (
+        <Animated.View style={[estilos.capa, { opacity: velas === 'encendidas' ? 1 : 0, transitionProperty: 'opacity', transitionDuration: 700 }]}>
+          {/* Lo que las velas alumbran en la madera, sin salirse del fuste. */}
+          <View style={{ position: 'absolute', left: 0, width: ancho, top: capitel - 22, bottom: basa + reflejo - 38, overflow: 'hidden' }}>
+            {pieza(require('@/assets/ambiente/columna-luz.webp'), { top: y - LLAMA - luz / 2 - capitel + 22, height: luz })}
+          </View>
+          {pieza(require('@/assets/ambiente/aplique.webp'), {
+            left: (ancho - APLIQUE.ancho) / 2,
+            width: APLIQUE.ancho,
+            top: y - APLIQUE.platillo,
+            height: APLIQUE.alto,
+          })}
+          {[-1, 1].map((lado, i) => (
+            <View key={lado} style={{ position: 'absolute', left: ancho / 2 + lado * APLIQUE.brazo, top: y }}>
+              <Vela n={n * 2 + i} />
+            </View>
+          ))}
+        </Animated.View>
+      )}
     </View>
   );
 }
 
+/** «Ninguna» si ninguna obra de la sala las lleva: entonces ni se dibujan. */
+export type Velas = 'encendidas' | 'apagadas' | 'ninguna';
+
 interface ColumnasProps {
+  velas?: Velas;
   x: Valor;
   vista: number;
   arriba: number;
@@ -143,7 +151,7 @@ interface ColumnasProps {
 }
 
 /** Columnas en primer plano, una entre cada dos obras. Pasan por delante, un poco más deprisa. */
-export function Columnas({ x, vista, arriba, alto, paradas, ordenador }: ColumnasProps) {
+export function Columnas({ velas = 'encendidas', x, vista, arriba, alto, paradas, ordenador }: ColumnasProps) {
   // Tres columnas bastan para toda la sala: al salir una por la izquierda, vuelve a entrar por la derecha.
   // En reposo asoma media por cada borde. En una pantalla ancha y baja no caben junto a la cartela, salvo en el ordenador.
   const paso = ordenador ? vista + 44 : vista * 1.13;
@@ -160,7 +168,7 @@ export function Columnas({ x, vista, arriba, alto, paradas, ordenador }: Columna
       style={{ position: 'absolute', left: 0, top: arriba, width: paso, height: alto }}
     >
       {[-0.5, 0.5, 1.5].map((k, n) => (
-        <Columna key={k} izquierda={vista / 2 + k * paso} h={alto} n={n} />
+        <Columna key={k} izquierda={vista / 2 + k * paso} h={alto} n={n} velas={velas} />
       ))}
     </Capa>
   );

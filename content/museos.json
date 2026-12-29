@@ -490,5 +490,263 @@
     "otros_nombres": [
       "Galería Belvedere"
     ]
+  },
+  {
+    "id": "toledo",
+    "nombre": "Catedral de Toledo",
+    "ciudad": "Toledo",
+    "pais": "España",
+    "en_catalogo": [
+      "Catedral de Toledo"
+    ],
+    "otros_nombres": [
+      "Catedral Primada"
+    ]
+  },
+  {
+    "id": "edimburgo",
+    "nombre": "National Galleries of Scotland",
+    "ciudad": "Edimburgo",
+    "pais": "Reino Unido",
+    "en_catalogo": [
+      "National Galleries of Scotland, Edimburgo"
+    ],
+    "otros_nombres": [
+      "Galería Nacional de Escocia"
+    ]
+  },
+  {
+    "id": "wadsworth",
+    "nombre": "Wadsworth Atheneum",
+    "ciudad": "Hartford",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "Wadsworth Atheneum, Hartford"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "doria",
+    "nombre": "Galería Doria Pamphilj",
+    "ciudad": "Roma",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Galería Doria Pamphilj, Roma"
+    ],
+    "otros_nombres": [
+      "Palacio Doria Pamphilj"
+    ]
+  },
+  {
+    "id": "gante",
+    "nombre": "Catedral de San Bavón",
+    "ciudad": "Gante",
+    "pais": "Bélgica",
+    "en_catalogo": [
+      "Catedral de San Bavón, Gante"
+    ],
+    "otros_nombres": [
+      "San Bavón"
+    ]
+  },
+  {
+    "id": "viena",
+    "nombre": "Kunsthistorisches Museum",
+    "ciudad": "Viena",
+    "pais": "Austria",
+    "en_catalogo": [
+      "Kunsthistorisches Museum, Viena"
+    ],
+    "otros_nombres": [
+      "Museo de Historia del Arte de Viena"
+    ]
+  },
+  {
+    "id": "novella",
+    "nombre": "Santa Maria Novella",
+    "ciudad": "Florencia",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Santa Maria Novella, Florencia"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "cenaculo",
+    "nombre": "Santa Maria delle Grazie",
+    "ciudad": "Milán",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Santa Maria delle Grazie, Milán"
+    ],
+    "otros_nombres": [
+      "Cenáculo",
+      "La Última Cena"
+    ]
+  },
+  {
+    "id": "vaticanos",
+    "nombre": "Museos Vaticanos",
+    "ciudad": "Ciudad del Vaticano",
+    "pais": "Vaticano",
+    "en_catalogo": [
+      "Museos Vaticanos"
+    ],
+    "otros_nombres": [
+      "Vaticano",
+      "Estancias de Rafael"
+    ]
+  },
+  {
+    "id": "academia-venecia",
+    "nombre": "Galerías de la Academia",
+    "ciudad": "Venecia",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Galerías de la Academia, Venecia"
+    ],
+    "otros_nombres": [
+      "Gallerie dell'Accademia"
+    ]
+  },
+  {
+    "id": "san-luis",
+    "nombre": "San Luis de los Franceses",
+    "ciudad": "Roma",
+    "pais": "Italia",
+    "en_catalogo": [
+      "San Luis de los Franceses, Roma"
+    ],
+    "otros_nombres": [
+      "San Luigi dei Francesi"
+    ]
+  },
+  {
+    "id": "amberes",
+    "nombre": "Catedral de Amberes",
+    "ciudad": "Amberes",
+    "pais": "Bélgica",
+    "en_catalogo": [
+      "Catedral de Amberes"
+    ],
+    "otros_nombres": [
+      "Nuestra Señora de Amberes"
+    ]
+  },
+  {
+    "id": "phillips",
+    "nombre": "The Phillips Collection",
+    "ciudad": "Washington",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "The Phillips Collection, Washington"
+    ],
+    "otros_nombres": [
+      "Colección Phillips"
+    ]
+  },
+  {
+    "id": "sorolla",
+    "nombre": "Museo Sorolla",
+    "ciudad": "Madrid",
+    "pais": "España",
+    "en_catalogo": [
+      "Museo Sorolla, Madrid"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "kroller",
+    "nombre": "Kröller-Müller Museum",
+    "ciudad": "Otterlo",
+    "pais": "Países Bajos",
+    "en_catalogo": [
+      "Kröller-Müller Museum, Otterlo"
+    ],
+    "otros_nombres": [
+      "Museo Kröller-Müller"
+    ]
+  },
+  {
+    "id": "van-gogh",
+    "nombre": "Museo Van Gogh",
+    "ciudad": "Ámsterdam",
+    "pais": "Países Bajos",
+    "en_catalogo": [
+      "Museo Van Gogh, Ámsterdam"
+    ],
+    "otros_nombres": [
+      "Van Gogh Museum"
+    ]
+  },
+  {
+    "id": "neue",
+    "nombre": "Neue Galerie",
+    "ciudad": "Nueva York",
+    "pais": "Estados Unidos",
+    "en_catalogo": [
+      "Neue Galerie, Nueva York"
+    ],
+    "otros_nombres": []
+  },
+  {
+    "id": "academia-florencia",
+    "nombre": "Galería de la Academia",
+    "ciudad": "Florencia",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Galería de la Academia, Florencia"
+    ],
+    "otros_nombres": [
+      "Galleria dell'Accademia"
+    ]
+  },
+  {
+    "id": "san-pedro",
+    "nombre": "Basílica de San Pedro",
+    "ciudad": "Ciudad del Vaticano",
+    "pais": "Vaticano",
+    "en_catalogo": [
+      "Basílica de San Pedro, Ciudad del Vaticano"
+    ],
+    "otros_nombres": [
+      "Vaticano"
+    ]
+  },
+  {
+    "id": "borghese",
+    "nombre": "Galería Borghese",
+    "ciudad": "Roma",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Galería Borghese, Roma"
+    ],
+    "otros_nombres": [
+      "Villa Borghese"
+    ]
+  },
+  {
+    "id": "vittoria",
+    "nombre": "Santa Maria della Vittoria",
+    "ciudad": "Roma",
+    "pais": "Italia",
+    "en_catalogo": [
+      "Santa Maria della Vittoria, Roma"
+    ],
+    "otros_nombres": [
+      "Capilla Cornaro"
+    ]
+  },
+  {
+    "id": "czartoryski",
+    "nombre": "Museo Czartoryski",
+    "ciudad": "Cracovia",
+    "pais": "Polonia",
+    "en_catalogo": [
+      "Museo Czartoryski, Cracovia"
+    ],
+    "otros_nombres": [
+      "Museo Nacional de Cracovia"
+    ]
   }
 ]

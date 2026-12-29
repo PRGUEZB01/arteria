@@ -27,7 +27,7 @@ export default function ElegirRelaciones() {
   ));
   return (
     <Pagina
-      titulo="Relaciones"
+      titulo="Relaciones entre artistas"
       volverA="/explorar"
       cabecera={(contenido) => (
         <>

@@ -9,7 +9,8 @@ import type { ObraCompleta } from '@/data/tipos';
  */
 export type Escena = 'ventana' | 'amanecer' | 'ensayo' | 'mediodia' | 'arboleda' | 'cabaret' | 'farolillos' | 'agua' | 'noche' | 'playa'
   // Postimpresionismo y simbolismo
-  | 'desfiladero' | 'puntos' | 'provenza' | 'amarillo' | 'estrellas' | 'gas' | 'ocaso' | 'taberna' | 'selva' | 'oro';
+  | 'desfiladero' | 'puntos' | 'provenza' | 'amarillo' | 'estrellas' | 'gas' | 'ocaso' | 'taberna' | 'selva' | 'oro'
+  | 'mosaico' | 'terraza' | 'dormitorio' | 'luna' | 'claro' | 'alcoba' | 'lluvia' | 'toldo' | 'estanque';
 
 interface Objeto {
   dibujo: number;
@@ -25,8 +26,16 @@ export interface LuzDeObra {
   /** De dónde llega: un foco del techo a un lado, los del suelo, o ninguno, porque alumbra el sol o el propio objeto. */
   foco?: 'izquierda' | 'derecha' | 'centro' | 'suelo';
   objeto?: Objeto;
+  /** Con luz propia, las velas de las columnas sobran. Solo Edipo las conserva, por deseo de Pablo. */
+  velas?: boolean;
 }
 
+const HALLADO = {
+  farola: { dibujo: require('@/assets/ambiente/objetos/farola.webp'), proporcion: 0.74, alto: 0.8, pie: 0.86 },
+  sombrero: { dibujo: require('@/assets/ambiente/objetos/sombrero.webp'), proporcion: 0.76, alto: 1, pie: 0.92 },
+  // La misma de Monet, con la tela blanca, como la de Clotilde.
+  sombrilla: { dibujo: require('@/assets/ambiente/objetos/sombrilla-blanca.webp'), proporcion: 1.21, alto: 0.95, pie: 0.86 },
+};
 const LUCES: Record<string, LuzDeObra> = {
   'obra-135': { escena: 'ventana', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/cuna.webp'), proporcion: 0.94, alto: 1, pie: 0.90 } },
   'obra-136': { escena: 'amanecer', objeto: { dibujo: require('@/assets/ambiente/objetos/barca.webp'), proporcion: 2.60, alto: 0.62, pie: 0.77 } },
@@ -38,7 +47,13 @@ const LUCES: Record<string, LuzDeObra> = {
   'obra-142': { escena: 'agua', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/jarra.webp'), proporcion: 1.12, alto: 0.94, pie: 0.88 } },
   'obra-143': { escena: 'noche', objeto: { dibujo: require('@/assets/ambiente/objetos/farola.webp'), proporcion: 0.74, alto: 0.8, pie: 0.86 } },
   'obra-144': { escena: 'playa', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/caracola.webp'), proporcion: 1.26, alto: 0.76, pie: 0.82 } },
-  'obra-145': { escena: 'desfiladero', foco: 'izquierda' },
+  'obra-189': { escena: 'claro' },
+  'obra-190': { escena: 'alcoba', foco: 'centro' },
+  'obra-191': { escena: 'lluvia', foco: 'centro', objeto: HALLADO.farola },
+  'obra-192': { escena: 'toldo', objeto: HALLADO.sombrero },
+  'obra-193': { escena: 'estanque' },
+  'obra-194': { escena: 'playa', foco: 'izquierda', objeto: HALLADO.sombrilla },
+  'obra-145': { escena: 'desfiladero', foco: 'izquierda', velas: true },
   'obra-146': { escena: 'puntos' },
   'obra-147': { escena: 'provenza', foco: 'derecha' },
   'obra-148': { escena: 'amarillo', foco: 'izquierda' },
@@ -48,7 +63,13 @@ const LUCES: Record<string, LuzDeObra> = {
   'obra-152': { escena: 'taberna', foco: 'centro' },
   'obra-153': { escena: 'selva' },
   'obra-154': { escena: 'oro', foco: 'centro' },
+  'obra-195': { escena: 'terraza' },
+  'obra-196': { escena: 'dormitorio', foco: 'izquierda' },
+  'obra-197': { escena: 'mosaico', foco: 'centro' },
+  'obra-198': { escena: 'luna' },
 };
+/** Si las columnas llevan velas encendidas mientras se mira esa obra. */
+export const conVelas = (obra?: { id: string }) => !obra || !LUCES[obra.id] || Boolean(LUCES[obra.id].velas);
 export const luzDe = (obra?: { id: string }): LuzDeObra | undefined => obra && LUCES[obra.id];
 
 export interface SitioObjeto {

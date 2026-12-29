@@ -6,116 +6,13 @@ import { LAMPARA, Lampara } from '@/ui/foco';
 import { useIdentificador } from '@/ui/identificador';
 import { cargar } from '@/ui/luz.web';
 
+import { PINTORES } from './escenas-pintores';
 import type { Escena } from './luces';
 import type { LuzPropiaProps } from './luz-propia';
+import { azar, mancha, type Pincel, reflejo, superficies, tono, velo, VUELO } from './pincel';
 
-/** Es luz, sin bordes: se pinta pequeña y se estira. Así ocupa muy poca memoria. */
-const DETALLE = 0.25;
-/** Lo que el dibujo sobra por cada lado de la pantalla, para que al pasar de obra una luz se funda con la siguiente. */
-const VUELO = 0.16;
-
-interface Pincel {
-  c: CanvasRenderingContext2D;
-  /** Ancho y alto de la sala, y altura a la que acaba la pared. */
-  W: number;
-  H: number;
-  P: number;
-  /** El cuadro, con su marco. */
-  o: { x: number; y: number; w: number; h: number };
-  /** El objeto del suelo, si lo hay. */
-  s: { x: number; y: number; w: number; h: number };
-  /** El haz de un foco: de dónde sale, adónde llega y lo que abre. */
-  haz: (x: number, y: number, hastaX: number, hastaY: number, abre: number, fuerza: number, tono?: string) => void;
-  agua: HTMLImageElement;
-}
-
-const tono = (hex: string, a: number) => {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
-};
-/** Siempre los mismos números «al azar», para que la luz no cambie de una visita a otra. */
-const azar = (i: number, k: number) => {
-  const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
-
-/** Mancha redonda u ovalada que se deshace hacia fuera. */
-function mancha({ c }: Pincel, x: number, y: number, rx: number, ry: number, color: string, a: number, nucleo = 0) {
-  c.save();
-  c.translate(x, y);
-  c.scale(1, ry / rx);
-  const g = c.createRadialGradient(0, 0, rx * nucleo, 0, 0, rx);
-  // Baja en curva, como la luz de verdad: en línea recta se notaría el borde.
-  for (const [t, k] of [[0, 1], [0.25, 0.8], [0.5, 0.42], [0.75, 0.13], [1, 0]]) g.addColorStop(t, tono(color, a * k));
-  c.fillStyle = g;
-  c.fillRect(-rx, -rx, rx * 2, rx * 2);
-  c.restore();
-}
-/** Tiñe la sala entera: el color y la fuerza en lo alto de la pared, a la altura del suelo y en el borde de abajo. */
-function velo({ c, W, H, P }: Pincel, arriba: [string, number], suelo: [string, number], abajo: [string, number]) {
-  const g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, tono(...arriba));
-  g.addColorStop(P / H, tono(...suelo));
-  g.addColorStop(1, tono(...abajo));
-  c.fillStyle = g;
-  c.fillRect(-W, 0, W * 3, H);
-}
-/** Brillo en el parqué, como en un suelo mojado: pinceladas cortas que se separan hacia quien mira. */
-function reflejo({ c, H, P }: Pincel, x: number, ancho: number, color: string, a: number, semilla: number, largo = 1) {
-  const n = 13;
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1);
-    const y = P + 5 + (H - P) * 0.86 * largo * t ** 1.25;
-    const w = ancho * (0.5 + 1.1 * t) * (0.55 + 0.8 * azar(i, semilla));
-    c.fillStyle = tono(color, a * (1 - t * 0.72) * (0.55 + 0.45 * azar(i, semilla + 1)));
-    c.beginPath();
-    c.ellipse(x + (azar(i, semilla + 2) - 0.5) * ancho * (0.4 + t), y, w / 2, 1.6 + 2.6 * t, 0, 0, 7);
-    c.fill();
-  }
-}
-
-/** Pinceladas sueltas que giran alrededor de un punto y se van apagando, como las del cielo de Van Gogh. */
-function remolino({ c }: Pincel, x: number, y: number, desde: number, hasta: number, colores: string[], a: number, semilla: number, achata = 1) {
-  c.lineCap = 'round';
-  const n = Math.round((hasta - desde) * 2.1);
-  for (let k = 0; k < n; k++) {
-    // Más juntas cerca del centro
-    const t = (k / n) ** 1.25;
-    const r = desde + (hasta - desde) * t;
-    const g = k * 2.4 + azar(k, semilla) * 0.9;
-    const arco = (16 + 30 * azar(k, semilla + 3)) / r;
-    c.strokeStyle = tono(colores[k % colores.length], a * (0.4 + 0.6 * azar(k, semilla + 1)) * (1 - t) ** 0.8);
-    c.lineWidth = 4 + 3 * azar(k, semilla + 2);
-    c.beginPath();
-    // Cada trazo se abre un poco hacia fuera: así se lee como un giro y no como un blanco de tiro.
-    c.ellipse(x, y, r * 1.04, r * achata, 0.25 + azar(k, semilla + 4) * 0.12, g, g + arco);
-    c.stroke();
-  }
-}
-/** Corriente que cruza la pared, hecha de trazos que siguen la misma ola. */
-function corriente({ c, W }: Pincel, y: number, alto: number, largo: number, colores: string[], a: number, semilla: number) {
-  c.lineCap = 'round';
-  const ola = (x: number) => Math.sin(x / largo + semilla) * alto;
-  const n = Math.round(W / 17);
-  for (let k = 0; k < n; k++) {
-    const x = W * (azar(k, semilla) * (1 + 2 * VUELO) - VUELO);
-    const dy = (azar(k, semilla + 1) - 0.5) * 46;
-    const paso = 12 + 22 * azar(k, semilla + 2);
-    c.strokeStyle = tono(colores[k % colores.length], a * (0.35 + 0.65 * azar(k, semilla + 3)) * (1 - Math.abs(dy) / 30));
-    c.lineWidth = 4 + 2.5 * azar(k, semilla + 4);
-    c.beginPath();
-    for (let i = 0; i <= 3; i++) c.lineTo(x + paso * i, y + dy + ola(x + paso * i));
-    c.stroke();
-  }
-}
-/** Franja que cruza toda la sala haciendo olas. */
-function onda({ c, W }: Pincel, y: number, alto: number, grueso: number, color: string, a: number, fase: number, largo = 260) {
-  c.strokeStyle = tono(color, a);
-  c.lineWidth = grueso;
-  c.beginPath();
-  for (let x = -W * VUELO; x <= W * (1 + VUELO); x += 14) c.lineTo(x, y + Math.sin(x / largo + fase) * alto + Math.sin(x / (largo * 0.43) + fase * 2.1) * alto * 0.4);
-  c.stroke();
-}
+/** Es luz, sin bordes: se pinta pequeña y se estira. Así ocupa muy poca memoria. Las que llevan pinceladas necesitan más puntos. */
+const detalleDe = (escena: Escena, ancho: number) => (escena in PINTORES ? (ancho > 900 ? 0.34 : 0.5) : 0.25);
 
 /** En el bar, lo que se separan del centro los focos del suelo: en el móvil van más juntos, para dejar sitio a la mesita. */
 const apartado = (W: number, obra: number) => obra * (W < 700 ? 0.145 : 0.3);
@@ -126,6 +23,7 @@ function globo(W: number, obra: number, arribaObra: number) {
 }
 
 const ESCENAS: Record<Escena, (p: Pincel) => void> = {
+  ...PINTORES,
   /** La cuna: luz blanca de ventana, tamizada por una cortina a la izquierda. */
   ventana: (p) => {
     const { c, W, H, P, o } = p;
@@ -311,81 +209,6 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, Math.max(o.w * 1.7, 300), 0.62, '#e9e6d6');
     mancha(p, W * 0.5, P + (H - P) * 0.35, W * 0.5, (H - P) * 0.5, '#a9b7b0', 0.2);
   },
-  /** La Grande Jatte: la pared y el parqué, hechos de puntos de colores contrarios. Al fondo da el sol; delante hay sombra. */
-  puntos: (p) => {
-    const { c, W, H, P } = p;
-    velo(p, ['#7d9cc4', 0.42], ['#b9c58a', 0.4], ['#23402c', 0.55]);
-    const [cielo, sol, sombra] = [['#8fb4e6', '#c3d4f2', '#f3b27a', '#b79fd8', '#f7e3a8'], ['#e9dc6a', '#b7d06a', '#f4a95c', '#f7efb0', '#86b45e'], ['#3f7a4a', '#2c4f86', '#7a4f8e', '#d9813f', '#5f9a58']];
-    const u = 14;
-    for (let y = 6, j = 0; y < H; y += u, j++)
-      for (let x = -W * VUELO, i = 0; x < W * (1 + VUELO); x += u, i++) {
-        const k = i + j * 97;
-        const franja = y < P * 0.86 ? cielo : y < P + (H - P) * 0.3 ? sol : sombra;
-        c.fillStyle = tono(franja[Math.floor(azar(k, 1) * 5)], 0.12 + 0.3 * azar(k, 2));
-        c.beginPath();
-        c.arc(x + azar(k, 3) * u, y + azar(k, 4) * u, 3.6 + 2.2 * azar(k, 5), 0, 7);
-        c.fill();
-      }
-    mancha(p, W * 0.32, P * 0.2, Math.max(W * 0.6, 380), P * 0.7, '#fff3cf', 0.36);
-  },
-  /** La montaña Sainte-Victoire: la sala levantada con planos de color, azules arriba y verdes y ocres abajo. */
-  provenza: (p) => {
-    const { c, W, H, P, o } = p;
-    velo(p, ['#8fb0d8', 0.46], ['#a8b98a', 0.4], ['#6d6a3c', 0.4]);
-    const tonos = [['#a9c6ea', '#c9b7dc', '#e6c8c4', '#7fa6d6'], ['#d9a878', '#8fa7c9', '#c7bfa0', '#7d9c8c'], ['#6f9a5e', '#c99a58', '#3f7a68', '#d8c48a']];
-    const u = Math.max(46, Math.min(70, W * 0.1));
-    for (let y = -u, j = 0; y < H + u; y += u * 0.52, j++)
-      for (let x = -W * VUELO - u, i = 0; x < W * (1 + VUELO) + u; x += u * 0.9, i++) {
-        const k = i + j * 61;
-        const t = tonos[y < P * 0.5 ? 0 : y < P * 0.86 ? 1 : 2];
-        c.save();
-        c.translate(x + azar(k, 1) * u * 0.5, y + azar(k, 2) * u * 0.3);
-        c.rotate(-0.7 + 0.5 * azar(k, 3));
-        // Manojos de tres o cuatro pinceladas paralelas, como los suyos
-        c.strokeStyle = tono(t[Math.floor(azar(k, 4) * 4)], 0.08 + 0.2 * azar(k, 5));
-        c.lineWidth = 8;
-        c.lineCap = 'round';
-        const largo = u * (0.35 + 0.5 * azar(k, 6));
-        for (let q = 0; q < 3 + (k % 2); q++) {
-          c.beginPath();
-          c.moveTo(q * 3, q * 8.5);
-          c.lineTo(q * 3 + largo * (0.8 + 0.3 * azar(k + q, 7)), q * 8.5);
-          c.stroke();
-        }
-        c.restore();
-      }
-    mancha(p, W * 1.02, 0, Math.max(W * 0.8, 420), P * 0.95, '#ffe9bd', 0.6);
-    p.haz(W / 2 + o.w * 0.36, 40, W / 2, o.y + o.h * 0.62, o.w * 1.15, 0.6, '#fff0cf');
-  },
-  /** Los girasoles: amarillo sobre amarillo, como en la habitación que Van Gogh preparó para Gauguin. */
-  amarillo: (p) => {
-    const { W, H, P, o } = p;
-    velo(p, ['#f0cd4e', 0.66], ['#e6b52c', 0.62], ['#a8740c', 0.5]);
-    mancha(p, W * 0.12, P * 0.08, Math.max(W * 0.9, 460), P * 0.95, '#fff6b8', 0.66);
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, o.w * 1.35, 0.7, '#fffbd6');
-    mancha(p, W * 0.5, P + (H - P) * 0.34, W * 0.66, (H - P) * 0.56, '#ffe36e', 0.5);
-  },
-  /** La noche estrellada: el cielo sale del cuadro, con sus remolinos, sus estrellas y la luna arriba a la derecha. */
-  estrellas: (p) => {
-    const { W, H, P, o } = p;
-    velo(p, ['#0c2068', 0.78], ['#17387c', 0.66], ['#060d2a', 0.6]);
-    const azules = ['#9cc4ee', '#5f8fd6', '#dfe9c8', '#2f58b4', '#7fb0e2'];
-    const u = Math.max(0.62, Math.min(1.25, P / 620));
-    // Corrientes que cruzan la pared
-    for (let i = 0; i < 8; i++) corriente(p, P * (0.08 + i * 0.125), 20 * u, 150 * u, azules, 0.6, 1 + i * 0.7);
-    remolino(p, W * 0.15, P * 0.32, 8, 150 * u, azules, 0.85, 3, 0.8);
-    remolino(p, W * 0.86, P * 0.66, 8, 120 * u, azules, 0.75, 9, 0.8);
-    for (const [x, y, r] of [[0.06, 0.09, 0.8], [0.33, 0.06, 0.7], [0.55, 0.045, 0.62], [0.95, 0.42, 0.75], [0.045, 0.6, 0.85], [0.7, 0.1, 0.55], [0.27, 0.8, 0.5]]) {
-      const [X, Y, R] = [W * x, P * y, 64 * r * u];
-      mancha(p, X, Y, R * 1.05, R * 1.05, '#fff0a0', 0.8, 0.06);
-      remolino(p, X, Y, R * 0.22, R * 1.1, ['#f7eda0', '#e9f0c0', '#b9d6e6'], 0.6, 20 + Math.round(x * 90));
-    }
-    const [lx, ly] = [W * 0.93, P * 0.13];
-    mancha(p, lx, ly, 96 * u, 96 * u, '#ffc93c', 0.9, 0.08);
-    remolino(p, lx, ly, 24 * u, 112 * u, ['#ffd75e', '#f7eda0', '#ffe9a0'], 0.6, 77);
-    mancha(p, W * 0.5, o.y + o.h * 0.5, o.w * 0.85, o.h * 0.85, '#8fb6ee', 0.34);
-    for (let i = 0; i < 7; i++) reflejo(p, W * (0.05 + i * 0.15), 30, i % 3 ? '#7fa8e6' : '#ffe58a', 0.26, 60 + i * 3);
-  },
   /** En el Moulin Rouge: penumbra verdosa, y la luz que sube desde abajo, naranja a un lado y verde al otro. */
   gas: (p) => {
     const { W, H, P, o } = p;
@@ -399,19 +222,6 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     mancha(p, 0, P * 0.8, Math.max(W * 0.4, 220), P * 0.5, '#c9772a', 0.34);
     for (const [x, t] of [[-1, '#ffb04e'], [1, '#8fe6b0']] as [number, string][]) reflejo(p, W / 2 + x * d, 40, t, 0.6, 12 + x);
   },
-  /** El grito: el cielo rojo en ondas y, más abajo, el azul oscuro del fiordo. */
-  ocaso: (p) => {
-    const { W, H, P, o } = p;
-    velo(p, ['#a5331a', 0.6], ['#22375c', 0.6], ['#1c120e', 0.5]);
-    mancha(p, W * 0.5, P * 0.26, W * 0.9, P * 0.42, '#e8702c', 0.42);
-    const u = Math.max(0.7, Math.min(1.4, P / 620));
-    // Cada ola lleva muchas pasadas finas que no van del todo juntas: se funden, como la pintura rebajada de Munch.
-    const rojos = ['#ff6a2a', '#ffb650', '#d8321a', '#f3cf7a', '#ff8436', '#b9241a'];
-    for (let i = 0; i < 26; i++) onda(p, P * (0.01 + 0.0225 * i) + 8 * azar(i, 2), (18 + 16 * azar(i, 1)) * u, (6 + 13 * azar(i, 3)) * u, rojos[i % 6], 0.15 + 0.22 * azar(i, 4), 0.4 + i * 0.11 + azar(i, 5) * 0.3, 190 * u);
-    for (let i = 0; i < 16; i++) onda(p, P * (0.6 + 0.026 * i), (14 + 12 * azar(i, 6)) * u, (5 + 9 * azar(i, 7)) * u, ['#4f7fb4', '#142544', '#7fa0b8', '#2c4f86'][i % 4], 0.14 + 0.2 * azar(i, 8), 2.6 + i * 0.15, 170 * u);
-    mancha(p, W * 0.5, o.y + o.h * 0.4, o.w * 1.1, o.h * 0.8, '#ffb070', 0.24);
-    for (let i = 0; i < 6; i++) reflejo(p, W * (0.08 + i * 0.17), 44, i % 2 ? '#ff7a3a' : '#ffb45e', 0.22, 30 + i * 3);
-  },
   /** Los jugadores de cartas: una taberna a oscuras y una sola lámpara encima de la mesa. */
   taberna: (p) => {
     const { W, H, P, o } = p;
@@ -419,54 +229,6 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     p.haz(W / 2, 40, W / 2, o.y + o.h * 0.8, o.w * 1.35, 0.95, '#ffbf6a');
     mancha(p, W / 2, o.y + o.h * 0.42, o.w * 0.95, o.h * 0.95, '#e08a3c', 0.42);
     mancha(p, W / 2, P + (H - P) * 0.3, o.w * 0.72, (H - P) * 0.42, '#d0622a', 0.5);
-  },
-  /** ¿De dónde venimos?: la noche azul del bosque, con el oro de las dos esquinas del cuadro. */
-  selva: (p) => {
-    const { c, W, H, P, o } = p;
-    velo(p, ['#0b4258', 0.72], ['#0d4a48', 0.6], ['#081c2a', 0.58]);
-    // Troncos y copas del bosque, solo como sombras y claros de azul
-    c.lineCap = 'round';
-    const n = Math.round(Math.max(5, W / 120));
-    for (let i = 0; i <= n; i++) {
-      const x = W * (i / n) + (azar(i, 1) - 0.5) * 70;
-      for (const k of [1, 0.6]) {
-        c.strokeStyle = tono('#04202c', 0.26);
-        c.lineWidth = (34 + 26 * azar(i, 2)) * k;
-        c.beginPath();
-        for (let y = 0; y <= P; y += 16) c.lineTo(x + Math.sin(y / (90 + 60 * azar(i, 3)) + i) * 20 + (azar(i, 4) - 0.5) * y * 0.4, y);
-        c.stroke();
-      }
-      mancha(p, x + 50, P * (0.25 + 0.6 * azar(i, 6)), 90, 60, '#2c93a8', 0.24);
-    }
-    for (const x of [0, W]) mancha(p, x, 0, Math.max(W * 0.34, 190), Math.max(P * 0.36, 150), '#ffc53a', 0.92);
-    mancha(p, W * 0.5, o.y + o.h * 0.55, o.w * 0.62, Math.max(o.h * 1.1, 180), '#e9a347', 0.42);
-    mancha(p, W * 0.5, P + (H - P) * 0.3, W * 0.5, (H - P) * 0.5, '#d98a34', 0.34);
-  },
-  /** El beso: penumbra de oro, con polvo dorado en la pared y las flores del prado en el suelo. */
-  oro: (p) => {
-    const { c, W, H, P, o } = p;
-    velo(p, ['#4a3510', 0.6], ['#6e4f14', 0.52], ['#241d08', 0.45]);
-    p.haz(W / 2, 40, W / 2, o.y + o.h * 0.7, o.w * 1.6, 0.8, '#ffe08a');
-    mancha(p, W / 2, o.y + o.h * 0.5, Math.max(o.w * 1.15, 320), o.h * 1.1, '#ffcf5a', 0.52);
-    // Polvo de oro muy fino, más espeso cerca del cuadro
-    const n = Math.round(Math.min(2600, (W * P) / 330));
-    for (let i = 0; i < n; i++) {
-      const x = W * (azar(i, 2) * (1 + 2 * VUELO) - VUELO);
-      const cerca = 1 - Math.min(1, Math.abs(x - W / 2) / (W * 0.62));
-      c.fillStyle = tono(i % 6 ? '#ffd865' : '#fff4c0', (0.1 + 0.42 * azar(i, 1) ** 2) * (0.35 + 0.65 * cerca));
-      c.beginPath();
-      c.arc(x, P * azar(i, 3), 1.4 + 1.5 * azar(i, 4) ** 2, 0, 7);
-      c.fill();
-    }
-    // En el suelo, el color de las flores, apenas insinuado
-    const m = Math.round(Math.min(900, W * 1.1));
-    for (let i = 0; i < m; i++) {
-      const t = azar(i, 6);
-      c.fillStyle = tono(['#8fbf4a', '#b07fd6', '#ffd23e', '#7f9fe6', '#f6f0e0', '#5f9a3a'][i % 6], 0.1 + 0.2 * azar(i, 7));
-      c.beginPath();
-      c.ellipse(W * (azar(i, 5) * (1 + 2 * VUELO) - VUELO), P + 10 + (H - P) * t, 4 + 6 * t, 1.6 + 2.4 * t, 0, 0, 7);
-      c.fill();
-    }
   },
 };
 
@@ -531,7 +293,8 @@ export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, 
     Promise.all([cargar(require('@/assets/ambiente/luz-cono.png')), cargar(require('@/assets/ambiente/luz-agua.png'))]).then(([cono, agua]) => {
       const c = lienzo.current?.getContext('2d');
       if (!vale || !c) return;
-      c.setTransform(DETALLE, 0, 0, DETALLE, w * VUELO * DETALLE, 0);
+      const d = detalleDe(escena, w);
+      c.setTransform(d, 0, 0, d, w * VUELO * d, 0);
       c.clearRect(-w, 0, w * 3, h);
       const tintado = document.createElement('canvas');
       const haz: Pincel['haz'] = (x0, y0, x1, y1, abre, fuerza, color = '#ffe9b8') => {
@@ -552,7 +315,7 @@ export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, 
         c.drawImage(tintado, -abre * 0.32, 0, abre * 0.64, largo * 0.8);
         c.restore();
       };
-      ESCENAS[escena]({ c, W: w, H: h, P: pared, o: { x: (w - ow) / 2, y: cy - oh / 2, w: ow, h: oh }, s: s ? { x: s.x, y: s.y, w: s.ancho, h: s.alto } : { x: w / 2, y: pared, w: 0, h: 0 }, haz, agua });
+      ESCENAS[escena]({ c, W: w, H: h, P: pared, o: { x: (w - ow) / 2, y: cy - oh / 2, w: ow, h: oh }, s: s ? { x: s.x, y: s.y, w: s.ancho, h: s.alto } : { x: w / 2, y: pared, w: 0, h: 0 }, haz, agua, ...superficies(c, w, h, pared) });
       // Fuera de la pantalla se deshace: al pasar, la luz de una obra se funde con la de la siguiente.
       const g = c.createLinearGradient(-w * VUELO, 0, w * (1 + VUELO), 0);
       const borde = VUELO / (1 + 2 * VUELO);
@@ -570,14 +333,15 @@ export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, 
     };
   }, [clave]);
   const ancho = W * (1 + 2 * VUELO);
+  const detalle = detalleDe(luz.escena, W);
   const bola = globo(W, anchoObra, centroY - altoObra / 2);
   return (
     <View style={estilos.todo}>
       {capa?.(
         <canvas
           ref={lienzo}
-          width={Math.ceil(ancho * DETALLE)}
-          height={Math.ceil(alto * DETALLE)}
+          width={Math.ceil(ancho * detalle)}
+          height={Math.ceil(alto * detalle)}
           style={{ display: 'block', width: '100%', height: '100%', pointerEvents: 'none' }}
         />,
         { position: 'absolute', left: -W * VUELO, top: 0, width: ancho, height: alto },

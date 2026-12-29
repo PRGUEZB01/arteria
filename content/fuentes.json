@@ -4310,5 +4310,979 @@
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Gustav_Klimt",
     "artista": "klimt"
+  },
+  {
+    "id": "obra-155-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Disrobing_of_Christ",
+    "obra": "obra-155",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-155-2",
+    "nombre": "Público, la restauración del Prado",
+    "url": "https://www.publico.es/culturas/prado-abrillanta-expolio-cristo-obra-clave-greco.html",
+    "obra": "obra-155",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-156-1",
+    "nombre": "National Galleries of Scotland",
+    "url": "https://www.nationalgalleries.org/art-and-artists/5531/old-woman-cooking-egg",
+    "obra": "obra-156",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-156-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Old_Woman_Frying_Eggs",
+    "obra": "obra-156",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-157-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/christ-embracing-saint-bernard/f878e05f-b1b9-4cb0-b182-152e611bcec5",
+    "obra": "obra-157",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "curiosidad"]
+  },
+  {
+    "id": "obra-157-2",
+    "nombre": "Museo del Prado, Francisco Ribalta",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/a2954442-f080-45d1-be5e-8367ffffb4e7",
+    "obra": "obra-157",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-157-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Christ_Embracing_Saint_Bernard",
+    "obra": "obra-157",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-158-1",
+    "nombre": "Universidad de Yale, MAVCOR",
+    "url": "https://mavcor.yale.edu/material-objects/martyrdom-saint-serapion",
+    "obra": "obra-158",
+    "respalda": ["fecha", "tecnica", "dimensiones"]
+  },
+  {
+    "id": "obra-158-2",
+    "nombre": "Universidad Estatal de Utah, historia del arte",
+    "url": "https://uen.pressbooks.pub/arth2720/chapter/francisco-zurbaran-st-serapion/",
+    "obra": "obra-158",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-158-3",
+    "nombre": "Museo Thyssen-Bornemisza",
+    "url": "https://www.museothyssen.org/en/node/15003",
+    "obra": "obra-158",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-158-4",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saint_Serapion_(Zurbar%C3%A1n)",
+    "obra": "obra-158",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-159-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-crucified-christ/72cbb57e-f622-4531-9b25-27ff0a9559d7",
+    "obra": "obra-159",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-159-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Christ_Crucified_(Vel%C3%A1zquez)",
+    "obra": "obra-159",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-160-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-miracle-of-the-well/c6452609-b56f-40ce-a056-b815481be789",
+    "obra": "obra-160",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-160-2",
+    "nombre": "Museo del Prado, Alonso Cano",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/850ee711-716e-4a02-8bda-cb0f3ed3b752",
+    "obra": "obra-160",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-161-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/diego-velazquez-the-toilet-of-venus-the-rokeby-venus",
+    "obra": "obra-161",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-161-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rokeby_Venus",
+    "obra": "obra-161",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-162-1",
+    "nombre": "Arte.it",
+    "url": "https://www.arte.it/work_of_art/portrait-of-pope-innocent-x-106",
+    "obra": "obra-162",
+    "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-162-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Portrait_of_Innocent_X",
+    "obra": "obra-162",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-163-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/817437",
+    "obra": "obra-163",
+    "respalda": ["fecha", "tecnica", "dimensiones"]
+  },
+  {
+    "id": "obra-163-2",
+    "nombre": "Biblioteca Nacional de España y Real Academia de San Fernando",
+    "url": "https://www.bne.es/es/Micrositios/Exposiciones/MiradasMuseos/resources/img/RABASF.pdf",
+    "obra": "obra-163",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-163-3",
+    "nombre": "Real Academia de Bellas Artes de San Fernando",
+    "url": "https://www.academiacolecciones.com/pinturas/informes/0639.pdf",
+    "obra": "obra-163",
+    "respalda": ["tecnica", "inventario"]
+  },
+  {
+    "id": "obra-164-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Juan_de_Pareja",
+    "obra": "obra-164",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-164-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/exhibitions/juan-de-pareja",
+    "obra": "obra-164",
+    "respalda": ["fecha", "tecnica", "dimensiones", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-164-3",
+    "nombre": "The Metropolitan Museum of Art, el retrato de Pareja",
+    "url": "https://www.metmuseum.org/art/collection/search/437869",
+    "obra": "obra-164",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-206-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-sacred-form/ad971ea3-12e1-4238-b081-8d2e0eb5e741",
+    "obra": "obra-206",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-206-2",
+    "nombre": "Museo del Prado, Claudio Coello",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/claudio-coello/fa684d8d-2031-400d-8be6-3efa6cddcca4",
+    "obra": "obra-206",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-206-3",
+    "nombre": "Universidad de Columbia",
+    "url": "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/coello.html",
+    "obra": "obra-206",
+    "respalda": ["curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-206-4",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Claudio_Coello",
+    "obra": "obra-206",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-165-1",
+    "nombre": "Ciudad de Gante, historia del retablo",
+    "url": "https://visit.gent.be/en/adventures-ghent-altarpiece",
+    "obra": "obra-165",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-165-2",
+    "nombre": "Ciudad de Gante, curiosidades del retablo",
+    "url": "https://visit.gent.be/en/things-you-did-not-know-about-ghent-altarpiece",
+    "obra": "obra-165",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-166-1",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/adoration-of-the-shepherds-with-angels-and-saints-recto-annunciation-verso",
+    "obra": "obra-166",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-166-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Portinari_Altarpiece",
+    "obra": "obra-166",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-166-3",
+    "nombre": "Wikipedia, Hugo van der Goes",
+    "url": "https://en.wikipedia.org/wiki/Hugo_van_der_Goes",
+    "obra": "obra-166",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "obra-167-1",
+    "nombre": "Kunsthistorisches Museum, Viena",
+    "url": "https://www.khm.at/en/artworks/the-tower-of-babel-323",
+    "obra": "obra-167",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable"]
+  },
+  {
+    "id": "obra-167-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Tower_of_Babel_(Bruegel)",
+    "obra": "obra-167",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-168-1",
+    "nombre": "Kunsthistorisches Museum, Viena",
+    "url": "https://www.khm.at/en/artworks/hunters-in-the-snow-winter-327",
+    "obra": "obra-168",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-168-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Hunters_in_the_Snow",
+    "obra": "obra-168",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-169-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Holy_Trinity_(Masaccio)",
+    "obra": "obra-169",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-169-2",
+    "nombre": "Finestre sull’Arte",
+    "url": "https://www.finestresullarte.info/arte-antica/concluso-dopo-tre-anni-restauro-trinita-masaccio",
+    "obra": "obra-169",
+    "respalda": ["tecnica"]
+  },
+  {
+    "id": "obra-170-1",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/botticelli-spring",
+    "obra": "obra-170",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-170-2",
+    "nombre": "Wikipedia, Botticelli",
+    "url": "https://en.wikipedia.org/wiki/Botticelli",
+    "obra": "obra-170",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-171-1",
+    "nombre": "Museo del Cenáculo, Milán",
+    "url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
+    "obra": "obra-171",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-171-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)",
+    "obra": "obra-171",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-172-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_School_of_Athens",
+    "obra": "obra-172",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-172-2",
+    "nombre": "Wikipedia, la Estancia de la Signatura",
+    "url": "https://en.wikipedia.org/wiki/Stanza_della_Segnatura",
+    "obra": "obra-172",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-173-1",
+    "nombre": "Galerías de la Academia, Venecia",
+    "url": "https://www.gallerieaccademia.it/en/hall-viii-0",
+    "obra": "obra-173",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-173-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Tempest_(Giorgione)",
+    "obra": "obra-173",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-173-3",
+    "nombre": "Wikipedia, Giorgione",
+    "url": "https://en.wikipedia.org/wiki/Giorgione",
+    "obra": "obra-173",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-174-1",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/venus-urbino-titian",
+    "obra": "obra-174",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-174-2",
+    "nombre": "Musée d’Orsay en Google Arts & Culture, Olympia",
+    "url": "https://artsandculture.google.com/asset/olympia/ywFEI4rxgCSO1Q?hl=en",
+    "obra": "obra-174",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-175-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors",
+    "obra": "obra-175",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-175-2",
+    "nombre": "Wikipedia, Hans Holbein",
+    "url": "https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger",
+    "obra": "obra-175",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-176-1",
+    "nombre": "Lumen Learning, historia del arte",
+    "url": "https://courses.lumenlearning.com/suny-arthistory2/chapter/caravaggios-calling-of-st-matthew/",
+    "obra": "obra-176",
+    "respalda": ["fecha", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-176-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Calling_of_Saint_Matthew",
+    "obra": "obra-176",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-177-1",
+    "nombre": "Smarthistory",
+    "url": "https://smarthistory.org/peter-paul-rubens-descent",
+    "obra": "obra-177",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-177-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_(Rubens,_1612%E2%80%931614)",
+    "obra": "obra-177",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-178-1",
+    "nombre": "Mauritshuis",
+    "url": "https://www.mauritshuis.nl/en/press-releases/time-travel-to-rembrandt-s-anatomy-lesson-with-the-mauritshuis-and-nationale-nederlanden",
+    "obra": "obra-178",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-178-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp",
+    "obra": "obra-178",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-179-1",
+    "nombre": "Rijksmuseum",
+    "url": "https://www.rijksmuseum.nl/en/collection/SK-A-2344",
+    "obra": "obra-179",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable"]
+  },
+  {
+    "id": "obra-179-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/johannes-vermeer-1632-1675-and-the-milkmaid",
+    "obra": "obra-179",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-180-1",
+    "nombre": "Alte Pinakothek, Múnich",
+    "url": "https://www.sammlung.pinakothek.de/en/artwork/Dj4mX97G5A",
+    "obra": "obra-180",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-180-2",
+    "nombre": "Wikipedia, François Boucher",
+    "url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Boucher",
+    "obra": "obra-180",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-181-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010062239",
+    "obra": "obra-181",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-181-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Oath_of_the_Horatii",
+    "obra": "obra-181",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-182-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/the-naked-maja/65953b93-323e-48fe-98cb-9d4b15852b18",
+    "obra": "obra-182",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-182-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/La_maja_desnuda",
+    "obra": "obra-182",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-183-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/coleccion/obra-de-arte/el-2-de-mayo-de-1808-en-madrid-o-la-lucha-con-los/3184bc36-2abb-4cea-b07b-def537bf897f",
+    "obra": "obra-183",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-183-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Second_of_May_1808",
+    "obra": "obra-183",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-184-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/saturn/18110a75-b0e7-430c-bc73-2a4d55893bd6",
+    "obra": "obra-184",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+  },
+  {
+    "id": "obra-184-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saturn_Devouring_His_Son",
+    "obra": "obra-184",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-185-1",
+    "nombre": "Musée du Louvre",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010065757",
+    "obra": "obra-185",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-185-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Death_of_Sardanapalus",
+    "obra": "obra-185",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-186-1",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Gleaners",
+    "obra": "obra-186",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-186-2",
+    "nombre": "The Metropolitan Museum of Art, el realismo francés",
+    "url": "https://metmuseum.org/TOAH/HD/rlsm/hd_rlsm.htm",
+    "obra": "obra-186",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "obra-187-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/436095",
+    "obra": "obra-187",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-187-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Third-Class_Carriage",
+    "obra": "obra-187",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-188-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/and-they-still-say-fish-is-expensive/a4fcf4c7-4d54-4e50-9255-25b44f0e0416",
+    "obra": "obra-188",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-188-2",
+    "nombre": "Wikipedia, Joaquín Sorolla",
+    "url": "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Sorolla",
+    "obra": "obra-188",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-189-1",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/luncheon-on-the-grass/twELHYoc3ID_VA?hl=en",
+    "obra": "obra-189",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-189-2",
+    "nombre": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "obra": "obra-189",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-190-1",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/olympia/ywFEI4rxgCSO1Q?hl=en",
+    "obra": "obra-190",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-190-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Olympia_(Manet)",
+    "obra": "obra-190",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-191-1",
+    "nombre": "The Art Institute of Chicago",
+    "url": "https://archive.artic.edu/500ways/artwork/20684",
+    "obra": "obra-191",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-191-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Paris_Street;_Rainy_Day",
+    "obra": "obra-191",
+    "respalda": ["inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-192-1",
+    "nombre": "The Phillips Collection",
+    "url": "https://www.phillipscollection.org/event/2017-10-06-renoir-and-friends-luncheon-boating-party",
+    "obra": "obra-192",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-192-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Luncheon_of_the_Boating_Party",
+    "obra": "obra-192",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-193-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/paintings/claude-monet-the-water-lily-pond",
+    "obra": "obra-193",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-193-2",
+    "nombre": "Wikipedia, Claude Monet",
+    "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+    "obra": "obra-193",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-194-1",
+    "nombre": "Museo Sorolla en Europeana",
+    "url": "https://www.europeana.eu/item/2063609/ES_280_012",
+    "obra": "obra-194",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable"]
+  },
+  {
+    "id": "obra-194-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Walk_on_the_Beach",
+    "obra": "obra-194",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-195-1",
+    "nombre": "Kröller-Müller Museum",
+    "url": "https://krollermuller.nl/en/vincent-van-gogh-terrace-of-a-cafe-at-night-place-du-forum-1",
+    "obra": "obra-195",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-195-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Caf%C3%A9_Terrace_at_Night",
+    "obra": "obra-195",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "obra-196-1",
+    "nombre": "Museo Van Gogh, los secretos del dormitorio",
+    "url": "http://slaapkamergeheimen.vangoghmuseum.nl/the-painting/?lang=en",
+    "obra": "obra-196",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-196-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bedroom_in_Arles",
+    "obra": "obra-196",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-197-1",
+    "nombre": "Neue Galerie, Nueva York",
+    "url": "https://www.neuegalerie.org/womaningold",
+    "obra": "obra-197",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-197-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Portrait_of_Adele_Bloch-Bauer_I",
+    "obra": "obra-197",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-198-1",
+    "nombre": "MoMA, Nueva York",
+    "url": "https://www.moma.org/visit/accessibility/meetme/modules/module_six.html",
+    "obra": "obra-198",
+    "respalda": ["fecha", "destacable"]
+  },
+  {
+    "id": "obra-198-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Sleeping_Gypsy",
+    "obra": "obra-198",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-198-3",
+    "nombre": "Wikipedia, Henri Rousseau",
+    "url": "https://en.wikipedia.org/wiki/Henri_Julien_Felix_Rousseau",
+    "obra": "obra-198",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "obra-199-1",
+    "nombre": "Opera di Santa Maria del Fiore, Florencia",
+    "url": "https://duomo.firenze.it/en/opera-magazine/post/5145/michelangelo-and-the-cathedral-of-florence-from-david-to-the-pieta-to-the-dome",
+    "obra": "obra-199",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-199-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+    "obra": "obra-199",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-200-1",
+    "nombre": "Museos Vaticanos",
+    "url": "https://m.museivaticani.va/content/dam/museivaticani/pdf/eventi_novita/iniziative/eventi/2023/139_scheda_opere_tre_pieta_en.pdf",
+    "obra": "obra-200",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-200-2",
+    "nombre": "Universidad de Columbia",
+    "url": "https://core100.columbia.edu/article/pieta-michelangelo-buonarrot",
+    "obra": "obra-200",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto"]
+  },
+  {
+    "id": "obra-201-1",
+    "nombre": "Galería Borghese",
+    "url": "https://www.collezionegalleriaborghese.it/en/opere/apollo-and-daphne",
+    "obra": "obra-201",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-201-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Apollo_and_Daphne_(Bernini)",
+    "obra": "obra-201",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-201-3",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/it/essays/gian-lorenzo-bernini-1598-1680",
+    "obra": "obra-201",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "obra-202-1",
+    "nombre": "Lumen Learning, historia del arte",
+    "url": "https://courses.lumenlearning.com/suny-arthistory2/chapter/berninis-ecstasy-of-st-teresa/",
+    "obra": "obra-202",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-202-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/it/essays/gian-lorenzo-bernini-1598-1680",
+    "obra": "obra-202",
+    "respalda": ["fecha", "destacable"]
+  },
+  {
+    "id": "obra-202-3",
+    "nombre": "Wikipedia, Santa Maria della Vittoria",
+    "url": "https://en.wikipedia.org/wiki/Santa_Maria_della_Vittoria,_Rome",
+    "obra": "obra-202",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-203-1",
+    "nombre": "Museo Nacional de Cracovia",
+    "url": "https://mnk.pl/en/collections/lady-with-an-ermine/",
+    "obra": "obra-203",
+    "respalda": ["fecha", "tecnica", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-203-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lady_with_an_Ermine",
+    "obra": "obra-203",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "obra-204-1",
+    "nombre": "Musée d’Orsay en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/self-portrait/9gFw_1Vou2CkwQ",
+    "obra": "obra-204",
+    "respalda": ["fecha", "tecnica", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-204-2",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/image/15458/self-portrait-by-van-gogh/",
+    "obra": "obra-204",
+    "respalda": ["fecha", "destacable", "interpretacion"]
+  },
+  {
+    "id": "obra-205-1",
+    "nombre": "Mauritshuis",
+    "url": "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft",
+    "obra": "obra-205",
+    "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "obra-205-2",
+    "nombre": "Essential Vermeer",
+    "url": "https://essentialvermeer.com/catalogue/view_of_delft.html",
+    "obra": "obra-205",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "artista-francisco-ribalta-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/a2954442-f080-45d1-be5e-8367ffffb4e7",
+    "artista": "francisco-ribalta"
+  },
+  {
+    "id": "artista-francisco-ribalta-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Francesc_Ribalta",
+    "artista": "francisco-ribalta"
+  },
+  {
+    "id": "artista-alonso-cano-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/850ee711-716e-4a02-8bda-cb0f3ed3b752",
+    "artista": "alonso-cano"
+  },
+  {
+    "id": "artista-alonso-cano-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alonso_Cano",
+    "artista": "alonso-cano"
+  },
+  {
+    "id": "artista-antonio-de-pereda-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/48c7665c-6bcd-4779-8674-e2b9f3d9f104",
+    "artista": "antonio-de-pereda"
+  },
+  {
+    "id": "artista-antonio-de-pereda-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Antonio_de_Pereda",
+    "artista": "antonio-de-pereda"
+  },
+  {
+    "id": "artista-juan-de-pareja-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/exhibitions/juan-de-pareja",
+    "artista": "juan-de-pareja"
+  },
+  {
+    "id": "artista-juan-de-pareja-2",
+    "nombre": "The Metropolitan Museum of Art, el retrato",
+    "url": "https://www.metmuseum.org/art/collection/search/437869",
+    "artista": "juan-de-pareja"
+  },
+  {
+    "id": "artista-juan-de-pareja-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Juan_de_Pareja",
+    "artista": "juan-de-pareja"
+  },
+  {
+    "id": "artista-claudio-coello-1",
+    "nombre": "Museo del Prado",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/claudio-coello/fa684d8d-2031-400d-8be6-3efa6cddcca4",
+    "artista": "claudio-coello"
+  },
+  {
+    "id": "artista-claudio-coello-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Claudio_Coello",
+    "artista": "claudio-coello"
+  },
+  {
+    "id": "artista-hugo-van-der-goes-1",
+    "nombre": "Galería Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/adoration-of-the-shepherds-with-angels-and-saints-recto-annunciation-verso",
+    "artista": "hugo-van-der-goes"
+  },
+  {
+    "id": "artista-hugo-van-der-goes-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hugo_van_der_Goes",
+    "artista": "hugo-van-der-goes"
+  },
+  {
+    "id": "artista-masaccio-1",
+    "nombre": "Arte.it",
+    "url": "https://www.arte.it/notizie/italia/masaccio-cenni-biografici-1055",
+    "artista": "masaccio"
+  },
+  {
+    "id": "artista-masaccio-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Masaccio",
+    "artista": "masaccio"
+  },
+  {
+    "id": "artista-giorgione-1",
+    "nombre": "Galerías de la Academia, Venecia",
+    "url": "https://www.gallerieaccademia.it/en/hall-viii-0",
+    "artista": "giorgione"
+  },
+  {
+    "id": "artista-giorgione-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Giorgione",
+    "artista": "giorgione"
+  },
+  {
+    "id": "artista-hans-holbein-1",
+    "nombre": "National Gallery, Londres",
+    "url": "https://www.nationalgallery.org.uk/artists/hans-holbein-the-younger",
+    "artista": "hans-holbein"
+  },
+  {
+    "id": "artista-hans-holbein-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger",
+    "artista": "hans-holbein"
+  },
+  {
+    "id": "artista-francois-boucher-1",
+    "nombre": "National Gallery of Art, Washington",
+    "url": "https://www.nga.gov/artists/996-francois-boucher",
+    "artista": "francois-boucher"
+  },
+  {
+    "id": "artista-francois-boucher-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Boucher",
+    "artista": "francois-boucher"
+  },
+  {
+    "id": "artista-honore-daumier-1",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/436095",
+    "artista": "honore-daumier"
+  },
+  {
+    "id": "artista-honore-daumier-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Honor%C3%A9_Daumier",
+    "artista": "honore-daumier"
+  },
+  {
+    "id": "artista-gustave-caillebotte-1",
+    "nombre": "The Art Institute of Chicago",
+    "url": "https://archive.artic.edu/500ways/artwork/20684",
+    "artista": "gustave-caillebotte"
+  },
+  {
+    "id": "artista-gustave-caillebotte-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gustave_Caillebotte",
+    "artista": "gustave-caillebotte"
+  },
+  {
+    "id": "artista-henri-rousseau-1",
+    "nombre": "MoMA, Nueva York",
+    "url": "https://www.moma.org/visit/accessibility/meetme/modules/module_six.html",
+    "artista": "henri-rousseau"
+  },
+  {
+    "id": "artista-henri-rousseau-2",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Henri_Julien_Felix_Rousseau",
+    "artista": "henri-rousseau"
   }
 ]

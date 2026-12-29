@@ -25,7 +25,7 @@ const POR_CSS =
 const web = (estilo: Record<string, unknown>) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
 
 /** Desde lejos en proporción al ancho: si no, en una pantalla ancha la obra de al lado se agranda tanto que asoma por el borde. */
-const giro = (d: number) => `transform:perspective(max(900px,230vw)) translateX(${d * 20}%) rotateY(${d * -48}deg) scale(${1 - Math.abs(d) * 0.2})`;
+const giro = (d: number) => `transform:perspective(max(900px,230vw)) translateX(calc(${d}*var(--acerca))) rotateY(${d * -48}deg) scale(${1 - Math.abs(d) * 0.2})`;
 const plano = (r: number, x: number) => `transform:perspective(420px) rotateX(${r}deg) translateX(${x}px)`;
 /** En las paradas, 0 % es la obra entrando por la derecha, 50 % en su sitio y 100 % saliendo por la izquierda. */
 const FOTOGRAMAS = {
@@ -40,7 +40,9 @@ const FOTOGRAMAS = {
 };
 if (POR_CSS) {
   const hoja = document.createElement('style');
-  hoja.textContent = Object.entries(FOTOGRAMAS)
+  // Tumbada, la pantalla lleva la cartela al lado de la obra: algo más lejos, para que tampoco asome.
+  const cerca = ':root{--acerca:20%}@media (orientation:landscape){:root{--acerca:16%}}';
+  hoja.textContent = cerca + Object.entries(FOTOGRAMAS)
     .map(([nombre, pasos]) => `@keyframes arteria-${nombre}{${pasos}}`)
     .join('');
   document.head.appendChild(hoja);

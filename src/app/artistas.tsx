@@ -34,7 +34,7 @@ export default function Artistas() {
               Artistas
             </Text>
             <Link href="/relaciones" style={estilos.relaciones}>
-              Ver cómo se relacionan entre ellos
+              Relaciones entre artistas
             </Link>
             <View style={estilos.rejilla}>
               {listaArtistas().map((a, i) => {

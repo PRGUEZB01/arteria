@@ -23,6 +23,10 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   ribera: 'placas',
   maino: 'placas',
   'valdes-leal': 'placas',
+  'francisco-ribalta': 'placas',
+  'alonso-cano': 'placas',
+  'antonio-de-pereda': 'placas',
+  'juan-de-pareja': 'placas',
   // Follaje dorado de las casas inglesas.
   constable: 'acanto',
   turner: 'acanto',
@@ -31,11 +35,13 @@ const POR_ARTISTA: Record<string, ModeloMarco> = {
   courbet: 'acanto',
   millet: 'acanto',
   corot: 'acanto',
+  'honore-daumier': 'acanto',
   // Los impresionistas discutieron mucho sus marcos. Unos los querían blancos y lisos; otros vendían con los dorados de siempre.
   morisot: 'canas',
   degas: 'canas',
   pissarro: 'canas',
   cassatt: 'canas',
+  'gustave-caillebotte': 'canas',
   // Seurat enseñó La Grande Jatte con un marco blanco.
   seurat: 'canas',
   // A Moreau lo premiaron en el Salón, y a Cézanne lo vendían con marcos franceses antiguos.

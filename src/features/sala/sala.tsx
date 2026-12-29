@@ -1,6 +1,6 @@
 import { useIsFocused, useRouter } from 'expo-router';
 import { memo, type ReactNode, startTransition, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { Extrapolation, interpolate, type SharedValue, useAnimatedRef, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,11 +17,12 @@ import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { Letrero } from '@/ui/letrero';
 import { useOrdenador } from '@/ui/ordenador';
 import { AMBITO, Capa, Recorrido } from '@/ui/recorrido';
-import { color, letra } from '@/ui/tema';
+import { color } from '@/ui/tema';
 import { Textura } from '@/ui/textura';
 
 import { Columnas, ParedFondo, Polvo, Tarima } from './ambiente';
-import { luzDe, sitioObjeto } from './luces';
+import { ElegirHoja } from './elegir-hoja';
+import { conVelas, luzDe, sitioObjeto } from './luces';
 import { LuzPropia } from './luz-propia';
 import { alturas, ANCHO_TRAMO, colocar, sitioLetrero } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
@@ -92,6 +93,8 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
       {luz}
     </Capa>
   );
+  // Los mismos valores que en `recorrido.tsx`. Con 0,2 la cartela de un cuadro muy ancho asomaba por el borde estando en la obra de al lado.
+  const acerca = vista > alto ? 0.16 : 0.2;
   const girar = (contenido: ReactNode, style?: ViewStyle) => (
     <Capa
       x={x}
@@ -103,7 +106,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
         return {
           transform: [
             { perspective: Math.max(900, vista * 2.3) },
-            { translateX: d * vista * 0.2 },
+            { translateX: d * vista * acerca },
             { rotateY: `${d * -48}deg` },
             { scale: 1 - Math.min(1, Math.abs(d)) * 0.2 },
           ],
@@ -205,6 +208,14 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
     return () => clearTimeout(t);
   }, [actual, montadas, vista, estancias]);
   const ir = (i: number) => lista.current?.scrollTo({ x: Math.max(0, Math.min(ultimo, i)) * vista, animated: true });
+
+  /** Va a una obra elegida en la lista. Si está lejos, sin recorrer las de en medio. */
+  const saltar = (i: number) => {
+    if (Math.abs(i - actual) <= 1) return ir(i);
+    indice.current = i;
+    alCambiar(i);
+    lista.current?.scrollTo({ x: i * vista, animated: false });
+  };
 
   const visible = useIsFocused();
   // Al volver de otra pantalla, la sala está donde se dejó, o en la última obra que se vio en el modo «solo la obra».
@@ -312,19 +323,15 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
           <Polvo ancho={vista} alto={alto} />
           {!ventanas?.pared && (
             <View style={estilos.fondo}>
-              <Columnas x={x} vista={vista} arriba={techo - 10} alto={alto - techo + 10 - altoSuelo * 0.34} paradas={estancias.length} ordenador={ordenador} />
+              <Columnas
+                velas={!estancias.some((e) => conVelas(e.obra)) ? 'ninguna' : conVelas(estancias[actual]?.obra) ? 'encendidas' : 'apagadas'}
+                x={x} vista={vista} arriba={techo - 10} alto={alto - techo + 10 - altoSuelo * 0.34} paradas={estancias.length} ordenador={ordenador} />
             </View>
           )}
 
           {obras.length > 0 ? (
             <>
-              <Text
-                style={[estilos.cuenta, { bottom: margen.bottom + 32 }]}
-                accessibilityLiveRegion="polite"
-                accessibilityLabel={`${actual + 1} de ${estancias.length}`}
-              >
-                {actual + 1} de {estancias.length}
-              </Text>
+              <ElegirHoja obras={obras} actual={actual} abajo={margen.bottom} alto={alto} alElegir={saltar} />
               <View style={[estilos.ojo, { top: margen.top + (alto < 480 ? -5 : 7) }]}>
                 <BotonContemplar obra={(estancias[actual].obra ?? obras[0]).id} sala={sala} />
               </View>
@@ -365,17 +372,6 @@ const estilos = StyleSheet.create({
   /** Deja pasar los toques a lo de detrás. Tiene que ir aquí: puesto en línea, el navegador no hace caso a `box-none`. */
   libre: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none' },
   quieta: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
-  cuenta: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    textAlign: 'center',
-    fontFamily: letra.texto,
-    fontSize: 17,
-    lineHeight: 22,
-    color: color.cal,
-    pointerEvents: 'none',
-  },
   puntos: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8, pointerEvents: 'none' },
   punto: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.cal, opacity: 0.35 },
   puntoActual: { opacity: 1 },

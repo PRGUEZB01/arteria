@@ -147,6 +147,8 @@ export interface Obra {
   titulo_corto?: string;
   artista: string;
   categoria: Categoria;
+  /** Otras salas en las que también cuelga, sin salir de la suya: Las meninas está en Pintura clásica y en el Siglo de Oro. */
+  tambien_en?: Categoria[];
   /** Tal como la da el museo: «1876», «hacia 1823». */
   fecha: string | null;
   tecnica: string | null;

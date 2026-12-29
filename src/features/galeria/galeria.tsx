@@ -4,11 +4,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedRef, useScrollViewOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { encontrarObras, listaArtistas, sugerir } from '@/data/catalogo';
+import { encontrarObras, sugerir } from '@/data/catalogo';
 import { filtrosDe, idDeLista } from '@/data/salas';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { Boton } from '@/ui/boton';
 import { Buscador } from '@/ui/buscador';
+import { Desplegable } from '@/ui/desplegable';
 import { useHueco } from '@/ui/hueco';
 import { Pared } from '@/ui/pared';
 import { color, letra } from '@/ui/tema';
@@ -60,7 +61,8 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
   const soloMenciones = !directas.length && mencionan.length > 0;
   const obras = conMenciones || soloMenciones ? [...directas, ...mencionan] : directas;
   const buscando = Boolean(texto.trim());
-  const filtrando = Object.values(filtros).some(Boolean);
+  const puestos = Object.values(filtros).filter(Boolean).length;
+  const filtrando = puestos > 0;
   const recorrido = buscando || filtrando ? idDeLista(obras) : todo ? 'todas' : id;
   const contenido = Math.min(hueco.ancho, 1240) - 40;
   const escribir = (t: string) => {
@@ -92,18 +94,25 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
                 <Buscador valor={texto} alEscribir={escribir} pista={todo ? 'Obra, artista, museo, época…' : 'Buscar aquí'} />
               )}
               {todo && <Sugerencias lista={sugerir(buscado, parecidos)} />}
-              {!pocas && <Selectores galeria={id} filtros={filtros} fijos={fijos} contenido={contenido} />}
+              {!pocas && (
+                <Desplegable titulo={puestos ? `Filtros (${puestos})` : 'Filtros'}>
+                  <Selectores galeria={id} filtros={filtros} fijos={fijos} contenido={contenido} />
+                </Desplegable>
+              )}
 
               <View style={estilos.resumen}>
-                <Text style={estilos.cuenta} accessibilityLiveRegion="polite">
-                  {cuantas(obras.length)}
-                </Text>
+                {/* En «Explorar», sin buscar nada, el número de obras no dice nada. */}
+                {(!todo || buscando || filtrando) && (
+                  <Text style={estilos.cuenta} accessibilityLiveRegion="polite">
+                    {cuantas(obras.length)}
+                  </Text>
+                )}
                 {filtrando && <Accion texto="Quitar filtros" alPulsar={() => cambiarBusqueda(id, { filtros: {} })} />}
                 {todo && !buscando && !filtrando
                   ? (
                       [
-                        [`Los ${listaArtistas().length} artistas`, '/artistas'],
-                        ['Relaciones', '/relaciones'],
+                        ['Los artistas', '/artistas'],
+                        ['Relaciones entre artistas', '/relaciones'],
                       ] as [string, Href][]
                     ).map(([t, href]) => (
                       <Link key={t} href={href} style={estilos.enlace}>

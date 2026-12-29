@@ -86,7 +86,17 @@ export const CATEGORIAS: DatosPuerta[] = [
 /** Todas las salas, en el orden en que se recorren. */
 export const SALAS: DatosPuerta[] = [...MOVIMIENTOS_EN_SALA, ...CATEGORIAS];
 
-export const obrasDe = (categoria: string) => obras.filter((o) => o.categoria === categoria);
+const estaEn = (o: ObraCompleta, sala: string) => o.categoria === sala || Boolean(o.tambien_en?.includes(sala as Categoria));
+/** Obras de una sala, en el orden en que se recorren. Las de los movimientos van por fecha; las demás, reunidas por artista. */
+const porSala = new Map(
+  SALAS.map(({ id }) => {
+    const suyas = obras.filter((o) => estaEn(o, id));
+    const artista = (o: ObraCompleta) => suyas.findIndex((x) => x.artista.id === o.artista.id);
+    const orden = CATEGORIAS.some((c) => c.id === id) ? artista : (o: ObraCompleta) => o.anio ?? 0;
+    return [id as string, suyas.sort((a, b) => orden(a) - orden(b))];
+  }),
+);
+export const obrasDe = (categoria: string) => porSala.get(categoria) ?? [];
 
 /** Las fechas que cubre una sala, contadas con sus propias obras: «Siglo XVII» y «De 1600 a 1665». */
 export function epocaDe(categoria: string) {
@@ -209,6 +219,8 @@ interface DatosCampo {
   /** Cómo se dice que no se filtra por este campo. */
   todos: string;
   de: (obra: ObraCompleta) => string | null | undefined;
+  /** Si una obra puede cumplir más de uno. */
+  cumple?: (obra: ObraCompleta, valor: string) => boolean;
   opciones: Opcion[];
 }
 
@@ -236,18 +248,20 @@ export const CAMPOS: Record<Campo, DatosCampo> = {
     nombre: 'Sala',
     todos: 'Todas las salas',
     de: (o) => o.categoria,
+    cumple: estaEn,
     opciones: SALAS.map((c) => ({ id: c.id, nombre: c.nombre })),
   },
 };
 export const ORDEN_CAMPOS = Object.keys(CAMPOS) as Campo[];
 
-const pasa = (o: ObraCompleta, f: Filtros) => ORDEN_CAMPOS.every((c) => !f[c] || CAMPOS[c].de(o) === f[c]);
+const cumple = (o: ObraCompleta, c: Campo, valor: string) => CAMPOS[c].cumple?.(o, valor) ?? CAMPOS[c].de(o) === valor;
+const pasa = (o: ObraCompleta, f: Filtros) => ORDEN_CAMPOS.every((c) => !f[c] || cumple(o, c, f[c]));
 
 /** Opciones de un campo que darían alguna obra con los demás filtros puestos, y cuántas. */
 export function opcionesDe(campo: Campo, f: Filtros) {
   const quedan = obras.filter((o) => pasa(o, { ...f, [campo]: undefined }));
   return CAMPOS[campo].opciones
-    .map((op) => ({ ...op, cuantas: quedan.filter((o) => CAMPOS[campo].de(o) === op.id).length }))
+    .map((op) => ({ ...op, cuantas: quedan.filter((o) => cumple(o, campo, op.id)).length }))
     .filter((op) => op.cuantas || op.id === f[campo]);
 }
 
