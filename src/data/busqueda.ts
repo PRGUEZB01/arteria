@@ -114,3 +114,22 @@ export function buscar(indice: Preparada[], consulta: string): Hallazgo {
   }
   return { ids: [], mencionan: [], parecidos: true };
 }
+
+/** Partículas y apodos que no cuentan como nombre: «Van Gogh» se busca por la G, y también por la V de Vincent. */
+const SOBRAN = new Set('de del la las los el van von der den da di do le y the joven viejo'.split(' '));
+
+/**
+ * Letras por las que se puede buscar a alguien: las de su nombre y las de sus apellidos. Así «Diego Velázquez» sale en la D
+ * y en la V. Las iniciales sueltas, como las de «J. M. W. Turner», solo cuentan la primera.
+ */
+export function iniciales(nombre: string) {
+  const palabras = nombre.split(/[\s-]+/).filter(Boolean);
+  return [
+    ...new Set(
+      palabras
+        .filter((p, i) => i === 0 || (!SOBRAN.has(llano(p)) && !/^.\.$/.test(p)))
+        .map((p) => llano(p).replace(/^[^a-z]+/, '')[0]?.toUpperCase())
+        .filter((l): l is string => Boolean(l)),
+    ),
+  ];
+}

@@ -73,8 +73,8 @@ const LISTA = '/para-guardar.json';
 writeFileSync(
   dist + LISTA,
   JSON.stringify({
-    salas: conPeso(fotos.filter((f) => !/\/(obras|medianas)\//.test(f))),
-    detalle: conPeso(fotos.filter((f) => f.includes('/obras/'))),
+    salas: conPeso(fotos.filter((f) => !/\/(obras|medianas|retratos)\//.test(f))),
+    detalle: conPeso(fotos.filter((f) => /\/(obras|retratos)\//.test(f))),
     musica: conPeso(canciones),
   }),
 );
@@ -123,14 +123,19 @@ const conPlazo = (p, ms) => Promise.race([fetch(p), new Promise((_, no) => setTi
 /** Cada foto está en cuatro tamaños. Sin internet, si falta el que se pide, vale otro que sí esté guardado. */
 const TAMANOS = ['medianas', 'salas', 'obras', 'miniaturas'];
 const POR_OBRA = {};
+/** De quién es la foto y en qué tamaño. La grande de un retrato está en su propia carpeta. */
+const deQuien = (n) => {
+  const m = /\\/(medianas|salas|obras|miniaturas|retratos)\\/([^/.]+)\\./.exec(n);
+  return m && (m[1] === 'retratos' ? ['obras', 'retrato-' + m[2]] : [m[1], m[2]]);
+};
 for (const f of VIGENTES) {
-  const m = /\\/(medianas|salas|obras|miniaturas)\\/([^/.]+)\\./.exec(f);
-  if (m) (POR_OBRA[m[2]] ??= {})[m[1]] = f;
+  const d = deQuien(f);
+  if (d) (POR_OBRA[d[1]] ??= {})[d[0]] = f;
 }
 const otroTamano = async (n) => {
-  const m = /\\/(?:medianas|salas|obras|miniaturas)\\/([^/.]+)\\./.exec(n);
-  for (const t of m ? TAMANOS : []) {
-    const f = POR_OBRA[m[1]]?.[t];
+  const d = deQuien(n);
+  for (const t of d ? TAMANOS : []) {
+    const f = POR_OBRA[d[1]]?.[t];
     const r = f && (await caches.match(f));
     if (r) return r;
   }

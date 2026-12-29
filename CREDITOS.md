@@ -2,7 +2,7 @@
 
 Archivo generado por `npm run validar`. Todo es de dominio público o tiene una licencia que permite compartirlo. El proyecto no es comercial.
 
-## Fotos (210)
+## Fotos (308)
 
 Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el fondo de la foto: cada recorte tiene la misma licencia que su foto.
 
@@ -212,10 +212,108 @@ Se ha reducido su tamaño. En la vista en 3D, las esculturas se muestran sin el 
 - La dama del armiño, de Leonardo da Vinci. [Original](https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato, de Vincent van Gogh. [Original](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Vista de Delft, de Johannes Vermeer. [Original](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Antonio Muñoz Degrain. [Original](https://commons.wikimedia.org/wiki/File:Mu%C3%B1oz_degrainret.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Lluís Rigalt. [Original](https://commons.wikimedia.org/wiki/File:Luis_Rigalt_y_Farriols.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - El pintor Carlos de Haes. [Original](https://commons.wikimedia.org/wiki/File:Federico_Madrazo_El_pintor_Carlos_de_Haes_1867.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Martín Rico. [Original](https://commons.wikimedia.org/wiki/File:Martin_Rico.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Jenaro Pérez Villaamil. [Original](https://commons.wikimedia.org/wiki/File:1923-06,_Revista_de_Bellas_Artes,_Retrato_de_Jenaro_P%C3%A9rez_Villamil,_Federico_de_Madrazo_(cropped).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El pintor Caspar David Friedrich. [Original](https://commons.wikimedia.org/wiki/File:Gerhard_von_K%C3%BCgelgen_portrait_of_Friedrich.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- John Constable. [Original](https://commons.wikimedia.org/wiki/File:John_Constable_by_Ramsay_Richard_Reinagle.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_auto-retrato.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_Autorretrato_45_x_38_cm_-_Colecci%C3%B3n_Real_Academia_de_Bellas_Artes_de_San_Carlos_-_Museo_de_Bellas_Artes_de_Valencia.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato. Foto: Museo del Prado. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_Goya_1815.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:(Castres)_Autoportrait_de_Frederico_de_Madrazo_y_Kunz_-_Mus%C3%A9e_Goya.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:(Sorolla_Museum)_-_Joaqu%C3%ADn_Sorolla_Self_portrait_1900.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Retrato de un anciano. Foto: The Metropolitan Museum of Art. [Original](https://commons.wikimedia.org/wiki/File:El_Greco_-_Portrait_of_a_Man_-_WGA10554.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Sir_Anthony_van_Dyck_-_Self-portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_de_Murillo.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- San Lucas como pintor ante la Crucifixión. [Original](https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Saint_Luke_as_a_Painter_before_Christ_on_the_Cross_-_WGA26077.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Ribera_-_Self-portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Portrait_of_the_Artist_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 - Autorretrato como pintor. [Original](https://commons.wikimedia.org/wiki/File:Antonio_Canova_Selfportrait_1792.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de Thorvaldsen. [Original](https://commons.wikimedia.org/wiki/File:Bertel_Thorvaldsen_by_Karl_Begas_1820.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Gregorio Fernández. [Original](https://commons.wikimedia.org/wiki/File:Retrato_de_Gregorio_Fernandez.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Miguel Ángel Buonarroti. [Original](https://commons.wikimedia.org/wiki/File:Michelangelo_Daniele_da_Volterra_(dettaglio).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Gian_Lorenzo_Bernini,_self-portrait,_c1623.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Auguste Rodin. [Original](https://commons.wikimedia.org/wiki/File:Sargent_-_Portrait_de_Rodin,_1884_vers,_P.07341.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Hombre con turbante rojo. [Original](https://commons.wikimedia.org/wiki/File:Jan_van_Eyck_-_Portrait_of_a_Man_(Self_Portrait%3F)_1433.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Rogier van der Weyden. [Original](https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_by_Jan_Wierix,_1572.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle del Tríptico Donne. Foto: Sailko. [Original](https://commons.wikimedia.org/wiki/File:Hans_Memling_-_Self-portrait.jpg). [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Berruguete-Pedro-selfportrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato del Bosco. [Original](https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_(cropped).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Joachim Patinir. [Original](https://commons.wikimedia.org/wiki/File:Joachim_Patinir_by_Aegidius_Sadeler_II.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El pintor y el comprador. [Original](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Painter_and_the_Buyer,_ca._1566_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de Los hechos del Anticristo. [Original](https://commons.wikimedia.org/wiki/File:Fra_Angelico_portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de La presentación en el Templo. [Original](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_049_detail_possible_self-portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de hombre. [Original](https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_Portrait_of_a_Man_-_National_Gallery_London.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de La Adoración de los Magos. [Original](https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_Self-portrait_ca_1475.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de Leonardo da Vinci. [Original](https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo.png). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Tintoretto_-_Autoportrait,_vers_1588,_INV_572_;_MR_495.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de La Santísima Trinidad. Foto: Sailko. [Original](https://commons.wikimedia.org/wiki/File:Alessandro_Allori,_santissima_trinit%C3%A0,_1567-1571_circa,_ritratto_dei_maestri,_bronzino_(cropped).jpg). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo_-_Self_Portrait_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato ante el caballete. [Original](https://commons.wikimedia.org/wiki/File:Sofonisba_Anguissola,_Selvportr%C3%A6t_ved_staffeliet,_1556,_Museum_Castle_in_%C5%81a%C5%84cut.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de La Adoración de los Magos. [Original](https://commons.wikimedia.org/wiki/File:Maino-adoracion_reyes_-detalle.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Valdes_leal-autorretrato.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de Caravaggio. [Original](https://commons.wikimedia.org/wiki/File:Bild-Ottavio_Leoni,_Caravaggio.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Supuesto autorretrato con bodegón de vanitas. [Original](https://commons.wikimedia.org/wiki/File:Clara_Peeters_-_Presumed_self-portrait_with_a_vanitas_still_life_and_flowers_in_a_glass_vase.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El pintor Jan Brueghel. [Original](https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_(possibly)_-_Portrait_of_Jan_Brueghel_the_Elder.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Self-portrait_2.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato como alegoría de la Pintura. [Original](https://commons.wikimedia.org/wiki/File:Self-portrait_as_the_Allegory_of_Painting_(La_Pittura)_-_Artemisia_Gentileschi.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Frans Hals. [Original](https://commons.wikimedia.org/wiki/File:Frans_Hals_(1582-83%E2%80%931666)_MET_DP251935.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Nicolas_Poussin_078.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Claudio de Lorena. [Original](https://commons.wikimedia.org/wiki/File:Claude_Lorrain.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Carel_Fabritius_-_Self-Portrait_-_Alte_Pinakothek.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de La alcahueta. [Original](https://commons.wikimedia.org/wiki/File:Cropped_version_of_Jan_Vermeer_van_Delft_002.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de Antoine Watteau. [Original](https://commons.wikimedia.org/wiki/File:Rosalba_Carriera_Portrait_Antoine_Watteau.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de Canaletto. [Original](https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con visera. [Original](https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Sim%C3%A9on_Chardin_023.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Thomas_Gainsborough_by_Thomas_Gainsborough.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9_Fragonard_-_Self-portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de los frescos de la escalera. [Original](https://commons.wikimedia.org/wiki/File:Tiepolo,_Giovanni_Battista_-_Fresken_Treppenhaus_des_W%C3%BCrzburger_Residenzschlosses,_Szenen_zur_Apotheose_des_F%C3%BCrstbischofs,_Detail_Giovanni_Battista_Tiepolo_-_1750-1753.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con un dibujo de academia. [Original](https://commons.wikimedia.org/wiki/File:Self-portrait_Holding_an_Academic_Study_by_Luis_Mel%C3%A9ndez.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato vestido de azul. [Original](https://commons.wikimedia.org/wiki/File:Luis_Paret_y_Alc%C3%A1zar_-_Autorretrato_vestido_de_azul.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Autoportrait_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3705_;_MN_102.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato a los veinticuatro años. [Original](https://commons.wikimedia.org/wiki/File:Jean-Auguste-Dominique_Ingres_-_Autoportrait_%C3%A0_vingt-quatre_ans_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Théodore Géricault. [Original](https://commons.wikimedia.org/wiki/File:Horace_Vernet,_Jean-Louis-Andr%C3%A9-Th%C3%A9odore_Gericault,_probably_1822_or_1823,_1998.84,_MET.jpg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Autorretrato con chaleco verde. [Original](https://commons.wikimedia.org/wiki/File:Autoportrait_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_25.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_de_Antonio_Mar%C3%ADa_Esquivel_(Museo_del_Prado).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Millais_-_Self-Portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato a los 57 años. [Original](https://commons.wikimedia.org/wiki/File:Autoritratto_a_57_anni_by_Francesco_Hayez.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El desesperado. [Original](https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Le_D%C3%A9sesp%C3%A9r%C3%A9_(1843).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Self-Portrait_-_93.154_-_Museum_of_Fine_Arts.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Camille_Corot_-_autoportrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- El pintor Eduardo Rosales. [Original](https://commons.wikimedia.org/wiki/File:Eduardo_Rosales_por_Federico_de_Madrazo.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:REPIN_portret_REPIN.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Mari%C3%A0_Fortuny_-_Self-portrait_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Autorretrato_de_Francisco_Pradilla.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Rosa Bonheur. [Original](https://commons.wikimedia.org/wiki/File:Rosa_Bonheur_with_Bull_,_by_E_L_Dubufe.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Antonio Gisbert. [Original](https://commons.wikimedia.org/wiki/File:Don_Antonio_Gisbert,_en_El_Museo_Universal.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Luis Jiménez Aranda. [Original](https://commons.wikimedia.org/wiki/File:Luis_Jim%C3%A9nez_Aranda2.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Berthe_Morisot_-_Autoportrait_-_Mus%C3%A9e_Marmottan-Monet.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con boina. [Original](https://commons.wikimedia.org/wiki/File:Autoportret_Claude_Monet.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Edgar_Germain_Hilaire_Degas_061.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Self-Portrait_-_1951.61_-_Fogg_Museum.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con paleta. [Original](https://commons.wikimedia.org/wiki/File:%C3%89douard_Manet_-_Self-Portrait_with_Palette.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Sargent,_John_SInger_(1856-1925)_-_Self-Portrait_1907_b.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de la artista. [Original](https://commons.wikimedia.org/wiki/File:Portrait_of_the_Artist_MET_DT89.jpg). [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Pissarro,_Camille_-_Autoportrait_1873_040.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_Autoportrait.JPG). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Georges Seurat. [Original](https://commons.wikimedia.org/wiki/File:Georges_Seurat_1888_(cropped).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato sobre fondo rosa. [Original](https://commons.wikimedia.org/wiki/File:Portrait_de_l%27artiste_au_fond_rose,_par_Paul_C%C3%A9zanne.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato ante un espejo. [Original](https://commons.wikimedia.org/wiki/File:(Albi)_Auto-portrait_devant_un_miroir_-_1882_Toulouse-Lautrec_-_MLT.20.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con cigarrillo. [Original](https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Self-Portrait_with_Cigarette_-_NG.M.00470_-_National_Museum_of_Art,_Architecture_and_Design.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato con el Cristo amarillo. [Original](https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Portrait_of_the_Artist_with_the_Yellow_Christ_(1890-91).jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Gustav Klimt. [Original](https://commons.wikimedia.org/wiki/File:Klimt.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Alonso Cano. [Original](https://commons.wikimedia.org/wiki/File:Alonso_Cano.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Claudio_Coello_-_Self-Portrait_-_WGA5134.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Detalle de los frescos de la capilla Brancacci. [Original](https://commons.wikimedia.org/wiki/File:Masaccio_Self_Portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato como David. [Original](https://commons.wikimedia.org/wiki/File:Giorgione_059.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger,_self-portrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Retrato de François Boucher. [Original](https://commons.wikimedia.org/wiki/File:Boucher_par_Gustav_Lundberg_1741.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Honoré Daumier. [Original](https://commons.wikimedia.org/wiki/File:Charles-Fran%C3%A7ois_Daubigny_-_Honor%C3%A9_Daumier.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Autorretrato. [Original](https://commons.wikimedia.org/wiki/File:Caillebotteautoportrait.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
+- Yo mismo. Retrato-paisaje. [Original](https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Myself-_Portrait_%E2%80%93_Landscape_-_Google_Art_Project.jpg). [Dominio público](https://creativecommons.org/publicdomain/mark/1.0/).
 
 ## Música (23)
 

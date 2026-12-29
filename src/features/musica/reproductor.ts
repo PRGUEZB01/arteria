@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { crearAlmacen } from '@/data/almacen';
-import { compositorDe, piezaPorId, piezas, tramo, vecina } from '@/data/musica';
+import { barajar, compositorDe, piezaPorId, piezas, tramo, vecina } from '@/data/musica';
 import { MUSICA } from '@/data/musica-archivos';
 import { avisar } from '@/ui/aviso';
 
@@ -13,14 +13,18 @@ interface Estado {
   suena: boolean;
   cargando: boolean;
   segundo: number;
+  /** Suenan todas seguidas en un orden al azar, sin parar. */
+  aleatorio: boolean;
 }
 
 /** Solo se recuerda qué pieza fue la última. La música nunca empieza sola. */
 const CLAVE = 'arteria.musica';
-const almacen = crearAlmacen<Estado>({ pieza: null, suena: false, cargando: false, segundo: 0 });
+const almacen = crearAlmacen<Estado>({ pieza: null, suena: false, cargando: false, segundo: 0, aleatorio: false });
 export const useMusica = almacen.useDato;
 
 let puesta: string | null = null;
+/** El orden al azar que está sonando. */
+let orden: string[] = [];
 const anotar = (n: Partial<Estado>) => {
   const antes = almacen.leer();
   if (Object.entries(n).some(([k, v]) => antes[k as keyof Estado] !== v)) almacen.poner({ ...antes, ...n });
@@ -42,7 +46,7 @@ const motor = crearMotor(({ suena, cargando, segundo, fin, fallo }) => {
     });
 });
 
-export function tocar(id: string, desde?: number) {
+function poner(id: string, desde?: number) {
   const p = piezaPorId(id);
   if (!p) return;
   const inicio = desde ?? tramo(p).desde;
@@ -57,6 +61,17 @@ export function tocar(id: string, desde?: number) {
   motor.poner(MUSICA[id], inicio, { titulo: `${p.obra}. ${p.parte}`, autor: `${compositorDe(p).corto}. ${p.interprete}` });
   AsyncStorage.setItem(CLAVE, id).catch(() => {});
 }
+/** Toca la pieza elegida. Después siguen las demás en su orden. */
+export function tocar(id: string) {
+  anotar({ aleatorio: false });
+  poner(id);
+}
+/** Todas las piezas seguidas, cada vez en otro orden. Al acabar la vuelta se barajan otra vez. */
+export function tocarAlAzar() {
+  orden = barajar(almacen.leer().pieza);
+  anotar({ aleatorio: true });
+  poner(orden[0]);
+}
 /** Pausa y sigue. Si aún no ha sonado nada, empieza por la última que se escuchó. */
 export function alternar() {
   const { pieza, suena } = almacen.leer();
@@ -64,15 +79,19 @@ export function alternar() {
     anotar({ suena: false });
     motor.pausar();
   } else if (puesta) motor.sonar();
-  else tocar(pieza ?? piezas[0].id);
+  else poner(pieza ?? piezas[0].id);
 }
 export function saltar(paso: -1 | 1) {
-  const { pieza } = almacen.leer();
-  if (pieza) tocar(vecina(pieza, paso).id);
+  const { pieza, aleatorio } = almacen.leer();
+  if (!pieza) return;
+  if (!aleatorio) return poner(vecina(pieza, paso).id);
+  const i = orden.indexOf(pieza) + paso;
+  if (i >= orden.length) orden = barajar(pieza);
+  poner(orden[i >= orden.length ? 0 : Math.max(0, i)]);
 }
 export function irA(segundo: number) {
   const { pieza } = almacen.leer();
-  if (pieza) tocar(pieza, segundo);
+  if (pieza) poner(pieza, segundo);
 }
 
 motor.mandos({ alternar, saltar });

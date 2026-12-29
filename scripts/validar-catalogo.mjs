@@ -2,7 +2,7 @@
 // Uso: npm run validar
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { revisar, revisarArtista, revisarGrupos, revisarImagen, revisarPieza, revisarRelaciones } from './reglas.mjs';
+import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarGrupos, revisarImagen, revisarPieza, revisarRelaciones } from './reglas.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const leer = (n) => JSON.parse(readFileSync(`${raiz}content/${n}.json`, 'utf8'));
@@ -47,7 +47,7 @@ for (const a of conFicha) {
   if (a.retrato) {
     const imagen = imagenes.get(a.retrato.imagen);
     if (!imagen) errores.push('el retrato no tiene imagen registrada');
-    else errores.push(...revisarImagen(imagen));
+    else errores.push(...revisarImagen(imagen, false, a.retrato.obra ? undefined : LADO_MINIMO_RETRATO));
     if (imagen) errores.push(...faltan(imagen));
   }
   if (errores.length) {
@@ -83,7 +83,7 @@ if (fallos) {
 }
 
 // Solo llegan a la app las obras cuyos datos están contrastados con el museo.
-const fotos = [...listas.map((o) => o.imagen), ...conFicha.flatMap((a) => a.retrato?.imagen ?? [])];
+const fotos = [...listas.map((o) => o.imagen), ...conFicha.flatMap((a) => (a.retrato && !a.retrato.obra ? a.retrato.imagen : []))];
 const lista = (ruta) => fotos.map((id) => `  '${id}': require('@/${ruta(id)}'),`).join('\n');
 writeFileSync(
   `${raiz}src/data/imagenes.ts`,

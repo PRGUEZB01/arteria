@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { recorridoCompleto } from '@/data/catalogo';
+import { listaArtistas, recorridoCompleto, retratoDe } from '@/data/catalogo';
 import { compositorDe, piezas } from '@/data/musica';
 import { Pagina, personalEstilos } from '@/features/personal/pagina';
 import { EnlaceWeb } from '@/ui/enlace-web';
@@ -53,6 +53,21 @@ export default function Creditos() {
             <Text style={personalEstilos.subtitulo} accessibilityRole="header">
               Fotógrafos
             </Text>
+            {listaArtistas().flatMap((a) => {
+              const r = retratoDe(a);
+              return r?.derechos.autor_fotografia && !r.obra ? (
+                <Credito
+                  key={a.id}
+                  titulo={`Retrato de ${a.nombre}`}
+                  quien={r.derechos.autor_fotografia}
+                  origen={r.derechos.web_origen}
+                  licencia={r.derechos.licencia}
+                  licenciaUrl={r.derechos.url_licencia}
+                />
+              ) : (
+                []
+              );
+            })}
             {recorridoCompleto().flatMap((o) =>
               o.derechos.autor_fotografia ? (
                 <Credito

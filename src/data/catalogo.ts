@@ -10,7 +10,7 @@ import museosJson from '../../content/museos.json';
 import nombres from '../../content/nombres.json';
 import previasJson from '../../content/previas.json';
 
-import { buscar, type Entrada, type Hallazgo, preparar } from './busqueda';
+import { buscar, type Entrada, type Hallazgo, iniciales, preparar } from './busqueda';
 import { IMAGENES, DE_SALA, MEDIANAS, MINIATURAS } from './imagenes';
 import { marcoDe } from './marcos';
 import type {
@@ -162,6 +162,19 @@ export function retratoDe(artista: Artista) {
   return { ...retrato, derechos, pieza };
 }
 
+const HECHO = { grabado: 'Retrato en grabado', fotografia: 'Fotografía', dibujo: 'Retrato', fresco: 'Retrato' };
+/** Qué se ve en la imagen de un artista: su autorretrato, un retrato que le hizo otro o, si no hay, una de sus obras. */
+export function queEs(a: Artista) {
+  const r = a.retrato;
+  if (!r) return { corto: `Obra: ${caraDe(a).titulo}`, largo: `${caraDe(a).titulo}, una de sus obras` };
+  const fecha = r.fecha ? `, ${r.fecha}` : '';
+  if (r.posible) return { corto: 'Posible autorretrato', largo: `Posible autorretrato${fecha}` };
+  if (r.autor === a.nombre) return { corto: 'Autorretrato', largo: `Autorretrato${fecha}` };
+  const que = r.clase ? HECHO[r.clase] : 'Retrato';
+  const autor = r.autor.startsWith('Copia') || r.autor.startsWith('Autor') ? '' : ` ${r.clase === 'fotografia' ? 'de' : 'por'} ${r.autor}`;
+  return { corto: r.clase === 'fotografia' ? 'Su fotografía' : 'Su retrato', largo: `${que}${autor}${fecha}` };
+}
+
 /** Años de vida. Si el nacimiento es aproximado, se dice. */
 export const aniosDe = ({ nacimiento: n, fallecimiento: m }: Artista) =>
   `${n.fecha?.startsWith('hacia') ? 'Hacia ' : ''}${n.anio}-${m.fecha?.startsWith('después') ? 'después de ' : ''}${m.anio}`;
@@ -182,13 +195,13 @@ export function paraVisor(id: string) {
       fichaMuseo: obra.ficha_museo,
       ficha: { pathname: '/obra/[id]', params: { id } } as const,
     };
-  const artista = visibles.find((a) => a.retrato?.imagen === id);
+  const artista = visibles.find((a) => a.retrato?.imagen === id && !a.retrato.obra);
   const retrato = artista && retratoDe(artista);
   if (!retrato) return null;
   return {
     pieza: retrato.pieza,
-    autor: `${retrato.autor}, ${retrato.fecha}`,
-    lineas: [retrato.museo, retrato.nota ?? ''],
+    autor: [retrato.autor, retrato.fecha].filter(Boolean).join(', '),
+    lineas: [retrato.museo ?? '', retrato.nota ?? ''],
     derechos: retrato.derechos,
     fichaMuseo: retrato.ficha_museo ?? null,
     ficha: { pathname: '/artista/[id]', params: { id: artista.id } } as const,
@@ -370,6 +383,20 @@ const indiceArtistas = preparar(
     m.artistas.map((a): Entrada => ({ id: a.id, campos: [a.nombre, `${a.nombre_completo ?? ''} ${OTROS.artistas[a.id] ?? ''}`, m.nombre, a.nacionalidad ?? '', oficio(a)] })),
   ),
 );
+/** Cada artista con lo que sirve para filtrarlo. Los siglos son los de sus obras en la app. */
+export const ARTISTAS_PARA_FILTRAR = visibles.map((artista) => ({
+  artista,
+  letra: iniciales(artista.nombre),
+  siglo: [...new Set(obrasDeArtista(artista.id).map(sigloDe))].filter((s) => s !== null),
+  movimiento: ARTISTAS_POR_MOVIMIENTO.filter((m) => m.artistas.includes(artista)).map((m) => m.id),
+}));
+export type FiltrosArtista = Partial<Record<'letra' | 'siglo' | 'movimiento', string>>;
+/** Artistas que cumplen todos los filtros. `salvo` deja uno sin mirar, para saber qué opciones suyas dan resultado. */
+export const filtrarArtistas = (f: FiltrosArtista, salvo?: keyof FiltrosArtista) =>
+  ARTISTAS_PARA_FILTRAR.filter((a) => (['letra', 'siglo', 'movimiento'] as const).every((c) => c === salvo || !f[c] || (a[c] as string[]).includes(f[c]))).map(
+    (a) => a.artista,
+  );
+
 /** Artistas por su nombre, su movimiento, su país o su oficio. */
 export function buscarArtistas(texto: string) {
   const { ids, parecidos } = buscar(indiceArtistas, texto);

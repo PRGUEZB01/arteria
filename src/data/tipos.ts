@@ -47,11 +47,18 @@ export interface Retrato {
   imagen: string;
   titulo: string;
   autor: string;
-  fecha: string;
-  museo: string;
+  /** Falta si no se conoce. */
+  fecha?: string;
+  museo?: string;
   inventario?: string;
   ficha_museo?: string;
   nota?: string;
+  /** No es seguro que sea él o ella. La nota dice por qué. */
+  posible?: boolean;
+  /** Si es una obra de la app, su ficha. */
+  obra?: string;
+  /** Cómo está hecho, si no es una pintura. */
+  clase?: 'grabado' | 'fotografia' | 'dibujo' | 'fresco';
   /** La pintura es ovalada y la foto trae las esquinas en blanco. */
   ovalo?: Ovalo;
 }

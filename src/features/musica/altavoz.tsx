@@ -1,91 +1,115 @@
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
-import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Animated, { type SharedValue } from 'react-native-reanimated';
+import Svg, { Ellipse, Path } from 'react-native-svg';
 
 import { useAmbiental } from '@/ui/ambiental';
-import { useIdentificador } from '@/ui/identificador';
+import { Capa } from '@/ui/recorrido';
 import { color } from '@/ui/tema';
+import { Textura } from '@/ui/textura';
 
+import DIBUJO from './altavoz.json';
 import { useMusica } from './reproductor';
 
-const ANCHO = 44;
-const ALTO = 66;
-/** Centro y radio del cono grande, dentro del dibujo. */
-const CONO = { x: 22, y: 40, r: 13 };
-
-function Cono({ id }: { id: string }) {
-  return (
-    <Svg width={CONO.r * 2} height={CONO.r * 2} viewBox="0 0 26 26">
-      <Defs>
-        <RadialGradient id={id} cx="42%" cy="36%" r="70%">
-          <Stop offset="0" stopColor="#57493a" />
-          <Stop offset="0.55" stopColor="#251d16" />
-          <Stop offset="1" stopColor="#0d0a08" />
-        </RadialGradient>
-      </Defs>
-      <Circle cx={13} cy={13} r={12} fill={`url(#${id})`} stroke={color.oro} strokeWidth={1.5} />
-      <Circle cx={13} cy={13} r={8} fill="none" stroke="#6d5a3f" strokeWidth={0.8} />
-      <Circle cx={13} cy={13} r={3.8} fill={color.oro} />
-      <Circle cx={12} cy={12} r={1.5} fill={color.oroClaro} />
-    </Svg>
-  );
+interface Hueco {
+  alto: number;
+  altoSuelo: number;
+  /** Espacio de abajo que ocupa el propio móvil. */
+  abajo: number;
+  ancha: boolean;
+  /** Ancho de las paredes laterales, en la sala que las tiene. */
+  lateral?: number;
 }
 
-/** Altavoz de madera apoyado en el suelo de la sala. Al tocarlo se elige la música. */
-export function Altavoz({ alto, altoSuelo, abajo, ancha }: { alto: number; altoSuelo: number; abajo: number; ancha: boolean }) {
+/** Dónde se apoya en el suelo, a la izquierda de la obra: medidas de la caja y distancia de sus patas al borde de abajo. */
+export function sitioAltavoz({ alto, altoSuelo, abajo, ancha, lateral = 0 }: Hueco) {
+  // En pantallas bajas no cabe entre el suelo y los botones: se pone al lado.
+  const baja = alto < 430;
+  const pie = baja ? abajo + 16 : Math.max(abajo + 76, altoSuelo - (ancha ? 88 : 80));
+  // De pie no sube más allá del rodapié: con poco suelo, tapaba la cartela.
+  const altura = Math.round(baja ? 74 : ancha ? 118 : Math.min(96, Math.max(64, altoSuelo + 26 - pie)));
+  return {
+    izquierda: baja ? 78 : ancha ? 40 : Math.max(20, lateral - 10),
+    abajo: pie,
+    ancho: Math.round(altura * 0.5),
+    alto: altura,
+  };
+}
+
+interface Props extends Hueco {
+  x: SharedValue<number>;
+  indice: number;
+  vista: number;
+  activa: boolean;
+  /** El altavoz ya se ve en 3D: aquí solo queda la zona que se toca y lo que se enciende con la música. */
+  soloToque: boolean;
+}
+
+/**
+ * Altavoz de suelo. Al tocarlo se elige la música. Son dibujos del mismo modelo en 3D visto en veintiuna posturas
+ * (`scripts/altavoz`): al pasar de obra se va girando, como si se pasara por delante. Cuando suena, los conos laten.
+ */
+export function Altavoz({ x, indice, vista, activa, soloToque, ...hueco }: Props) {
   const router = useRouter();
-  const suena = useMusica((m) => m.suena);
+  const suena = useMusica((m) => m.suena) && activa;
   const cono = useAmbiental('cono');
   const nota = useAmbiental('nota');
-  const id = useIdentificador();
-  // En pantallas bajas no cabe entre el suelo y los botones: se pone al lado.
-  const baja = alto < 480;
-  const sitio = baja ? { left: 74, bottom: abajo + 14 } : { left: ancha ? 34 : 18, bottom: Math.max(abajo + 74, altoSuelo - ALTO + 4) };
+  const sitio = sitioAltavoz(hueco);
+  const k = sitio.alto / DIBUJO.altavoz;
+  const [w, h] = [DIBUJO.ancho * k, DIBUJO.alto * k];
+  const n = DIBUJO.dibujos;
+  // La caja del dibujo es mayor que el altavoz, para que quepan su sombra y sus giros.
+  const caja = { left: (sitio.ancho - w) / 2, bottom: -DIBUJO.pie * k, width: w, height: h };
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={suena ? 'Música: está sonando. Abrir' : 'Poner música'}
+      // Los de las otras obras no cuentan: solo se toca el que se tiene delante.
+      aria-hidden={!activa}
+      tabIndex={activa ? 0 : -1}
+      disabled={!activa}
       onPress={() => router.push('/musica')}
       hitSlop={6}
-      style={({ pressed }) => [estilos.altavoz, sitio, pressed && { opacity: 0.8 }]}>
-      <Svg width={ANCHO + 16} height={ALTO + 8} viewBox={`-8 0 ${ANCHO + 16} ${ALTO + 8}`} style={estilos.dibujo}>
-        <Defs>
-          <LinearGradient id={`${id}m`} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor="#9a6a3d" />
-            <Stop offset="0.45" stopColor="#6a4224" />
-            <Stop offset="1" stopColor="#3a2112" />
-          </LinearGradient>
-        </Defs>
-        <Ellipse cx={22} cy={66} rx={28} ry={5} fill="#000" opacity={0.42} />
-        <Rect x={2} y={1} width={40} height={62} rx={3} fill={`url(#${id}m)`} />
-        <Path d="M2.8 62V4Q2.8 1.8 5 1.8H41" fill="none" stroke="#d0a067" strokeWidth={0.8} opacity={0.8} />
-        <Rect x={5.5} y={4.5} width={33} height={55} rx={2} fill="#17110c" stroke={color.oroOscuro} strokeWidth={0.8} />
-        <Circle cx={22} cy={15} r={6} fill="#0d0a08" stroke={color.oro} strokeWidth={1.2} />
-        <Circle cx={22} cy={15} r={2.4} fill={color.oro} />
-        <Path d="M6 63V66M38 63V66" stroke={color.oroOscuro} strokeWidth={4} />
-      </Svg>
-      <Animated.View style={[estilos.cono, suena && cono]}>
-        <Cono id={`${id}c`} />
-      </Animated.View>
-      {suena && (
-        <Animated.View style={[estilos.nota, nota]}>
-          <Svg width={16} height={18} viewBox="0 0 16 18">
-            <Ellipse cx={4.6} cy={14} rx={3.6} ry={2.8} fill={color.oroClaro} />
-            <Path d="M7.6 14V2.5Q9 5.5 13 6.5" fill="none" stroke={color.oroClaro} strokeWidth={1.6} strokeLinecap="round" />
-          </Svg>
+      style={({ pressed }) => [estilos.altavoz, { left: sitio.izquierda, bottom: sitio.abajo, width: sitio.ancho, height: sitio.alto }, pressed && !soloToque && { opacity: 0.85 }]}>
+      {!soloToque && (
+        <View style={[estilos.dibujo, caja]}>
+          <Capa
+            x={x}
+            mueve="altavoz"
+            segun="parada"
+            calcular={(v) => {
+              'worklet';
+              const i = Math.min(n - 1, Math.max(0, Math.round((v / vista - indice + 1) * ((n - 1) / 2))));
+              return { transform: [{ translateX: -w * i }] };
+            }}
+            style={{ width: w * n, height: h }}>
+            <Textura fuente={require('@/assets/ambiente/altavoz.webp')} />
+          </Capa>
+        </View>
+      )}
+      {suena && !soloToque && (
+        <Animated.View style={[estilos.dibujo, caja, cono]}>
+          <Textura fuente={require('@/assets/ambiente/altavoz-golpe.webp')} />
         </Animated.View>
       )}
-      <View style={[estilos.piloto, suena && estilos.encendido]} />
+      {suena && (
+        <>
+          <Animated.View style={[estilos.nota, nota]}>
+            <Svg width={16} height={18} viewBox="0 0 16 18">
+              <Ellipse cx={4.6} cy={14} rx={3.6} ry={2.8} fill={color.oroClaro} />
+              <Path d="M7.6 14V2.5Q9 5.5 13 6.5" fill="none" stroke={color.oroClaro} strokeWidth={1.6} strokeLinecap="round" />
+            </Svg>
+          </Animated.View>
+          <View style={[estilos.piloto, { left: caja.left + DIBUJO.piloto.x * k - 1.5, top: sitio.alto + DIBUJO.pie * k - h + DIBUJO.piloto.y * k - 1.5 }]} />
+        </>
+      )}
     </Pressable>
   );
 }
 
 const estilos = StyleSheet.create({
-  altavoz: { position: 'absolute', width: ANCHO, height: ALTO },
-  dibujo: { position: 'absolute', left: -8, top: 0 },
-  cono: { position: 'absolute', left: CONO.x - CONO.r, top: CONO.y - CONO.r },
-  nota: { position: 'absolute', left: 30, top: -12 },
-  piloto: { position: 'absolute', left: 31, top: 7, width: 4, height: 4, borderRadius: 2, backgroundColor: '#5c4a2c' },
-  encendido: { backgroundColor: color.luz, boxShadow: '0px 0px 6px 2px rgba(255, 223, 159, 0.8)' },
+  altavoz: { position: 'absolute' },
+  dibujo: { position: 'absolute', overflow: 'hidden', pointerEvents: 'none' },
+  nota: { position: 'absolute', right: -8, top: -16 },
+  piloto: { position: 'absolute', width: 3, height: 3, borderRadius: 2, backgroundColor: color.luz, boxShadow: '0px 0px 6px 2px rgba(255, 223, 159, 0.8)' },
 });

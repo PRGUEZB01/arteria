@@ -3,6 +3,8 @@ export const LICENCIAS = ['Dominio público', 'CC0', 'CC BY 3.0', 'CC BY 4.0', '
 export const SALAS_MOVIMIENTO = ['primitivos-flamencos', 'renacimiento-manierismo', 'siglo-de-oro', 'barroco-europeo', 'rococo-neoclasicismo', 'goya-romanticismo', 'realismo-historia', 'impresionismo-luz', 'postimpresionismo-simbolismo'];
 export const CATEGORIAS = ['retratos', 'paisajismo', 'esculturas', 'pintura-clasica', ...SALAS_MOVIMIENTO];
 const LADO_MINIMO = 700;
+/** De algunos artistas solo queda un retrato pequeño. Se enseña a poco tamaño, así que basta con menos. */
+export const LADO_MINIMO_RETRATO = 280;
 
 const esWeb = (u) => typeof u === 'string' && u.startsWith('https://');
 
@@ -42,7 +44,7 @@ export function revisarDestacable(texto) {
 }
 
 /** Derechos y calidad de una fotografía, sea de una obra o del retrato de un artista. */
-export function revisarImagen(imagen, pideFotografo = false) {
+export function revisarImagen(imagen, pideFotografo = false, ladoMinimo = LADO_MINIMO) {
   const e = [];
   if (imagen.origen !== 'obra autentica') e.push('la imagen no es una reproducción de la obra auténtica');
   if (!LICENCIAS.includes(imagen.licencia)) e.push(`licencia no admitida: ${imagen.licencia ?? 'sin licencia'}`);
@@ -50,7 +52,7 @@ export function revisarImagen(imagen, pideFotografo = false) {
   if (!esWeb(imagen.web_origen)) e.push('falta la web de origen de la foto');
   if (!imagen.fecha_verificacion) e.push('falta la fecha de verificación');
   if ((imagen.licencia?.startsWith('CC BY') || pideFotografo) && !imagen.autor_fotografia) e.push('falta el autor de la fotografía');
-  if (Math.min(imagen.ancho ?? 0, imagen.alto ?? 0) < LADO_MINIMO) e.push('la imagen es demasiado pequeña');
+  if (Math.min(imagen.ancho ?? 0, imagen.alto ?? 0) < ladoMinimo) e.push('la imagen es demasiado pequeña');
   return e;
 }
 

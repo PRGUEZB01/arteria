@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { buscar, distancia, preparar } from '../src/data/busqueda.ts';
+import { buscar, distancia, iniciales, preparar } from '../src/data/busqueda.ts';
 
 const indice = preparar([
   {
@@ -63,4 +63,12 @@ test('los otros nombres apuntan a obras y artistas que existen', () => {
   const deArtista = new Set(leer('artistas').map((a) => a.id));
   assert.deepEqual(Object.keys(obras).filter((id) => !deObra.has(id)), []);
   assert.deepEqual(Object.keys(artistas).filter((id) => !deArtista.has(id)), []);
+});
+test('un artista sale por la letra de su nombre y por la de sus apellidos', () => {
+  assert.deepEqual(iniciales('Diego Velázquez'), ['D', 'V']);
+  assert.deepEqual(iniciales('Vincent van Gogh'), ['V', 'G']);
+  assert.deepEqual(iniciales('El Greco'), ['E', 'G']);
+  assert.deepEqual(iniciales('J. M. W. Turner'), ['J', 'T']);
+  assert.deepEqual(iniciales('Élisabeth Vigée Le Brun'), ['E', 'V', 'B']);
+  assert.deepEqual(iniciales('Pieter Bruegel el Viejo'), ['P', 'B']);
 });

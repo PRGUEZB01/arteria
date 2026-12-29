@@ -49,7 +49,8 @@ const MOVIMIENTOS = {
   lluviaJunta: lluvia(390),
   llama: vaiven(parpadeo(llama), 1040),
   halo: vaiven(parpadeo(halo), 1040),
-  cono: vaiven({ from: { transform: [{ scale: 0.95 }] }, to: { transform: [{ scale: 1.06 }] } }, 460),
+  /** Los conos del altavoz, que salen y entran con la música. */
+  cono: vaiven({ from: { opacity: 0 }, to: { opacity: 1 } }, 230),
   nota: {
     animationName: {
       '0%': { opacity: 0, transform: [{ translateX: 0 }, { translateY: 6 }] },

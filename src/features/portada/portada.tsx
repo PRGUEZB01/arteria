@@ -3,7 +3,7 @@ import { type ComponentRef, useEffect, useLayoutEffect, useRef, useState } from 
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { CATEGORIAS, type DatosPuerta, epocaDe, MOVIMIENTOS_EN_SALA, obraPorId, obrasDe, piezaDeObra } from '@/data/catalogo';
+import { CATEGORIAS, type DatosPuerta, epocaDe, MOVIMIENTOS_EN_SALA, obraPorId, piezaDeObra } from '@/data/catalogo';
 import type { Pieza } from '@/data/tipos';
 import type { HuecoSala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
@@ -31,12 +31,12 @@ interface PuertaProps {
   orden: number;
   /** Ancho de la pantalla, para saber qué foto habrá que tener lista al entrar. */
   ancho: number;
-  /** Líneas de texto bajo el nombre: tres si hay sitio (siglo, años y obras), dos (años y obras) o solo los años. */
+  /** Líneas de texto bajo el nombre: dos si hay sitio (siglo y años) o solo los años. */
   lineas?: number;
 }
 
-/** La puerta de una sala: una de sus obras, su nombre, las fechas que cubre y cuántas tiene. */
-function Puerta({ sala, w, h, orden, ancho, lineas = 3 }: PuertaProps) {
+/** La puerta de una sala: una de sus obras, su nombre y las fechas que cubre. */
+function Puerta({ sala, w, h, orden, ancho, lineas = 2 }: PuertaProps) {
   const obra = obraPorId(sala.portada);
   const { siglos, anios } = epocaDe(sala.id);
   return (
@@ -51,7 +51,7 @@ function Puerta({ sala, w, h, orden, ancho, lineas = 3 }: PuertaProps) {
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.categoria, w < 156 && { fontSize: 19 }]}>
             {sala.nombre.replace('Siglo de Oro', 'Siglo\u00a0de\u00a0Oro')}
           </Text>
-          {lineas > 2 && (
+          {lineas > 1 && (
             <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.epoca}>
               {siglos}
             </Text>
@@ -59,11 +59,6 @@ function Puerta({ sala, w, h, orden, ancho, lineas = 3 }: PuertaProps) {
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.epoca}>
             {anios}
           </Text>
-          {lineas > 1 && (
-            <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.texto}>
-              {obrasDe(sala.id).length} obras
-            </Text>
-          )}
         </Pressable>
       </Link>
     </Animated.View>
@@ -175,8 +170,8 @@ export function Portada({ ancho, alto, altoPared }: HuecoSala) {
   const altoUtil = apaisado ? alto - 158 : altoPared - FOCO - RODAPIE - 22;
   const hueco = altoUtil / Math.ceil(CATEGORIAS.length / columnas);
   const texto = (n: number) => 43 + 19 * n;
-  // En pantallas bajas se quitan líneas antes que encoger las obras.
-  const lineas = [3, 2].find((n) => hueco - texto(n) >= Math.min(w * 1.05, 150)) ?? 1;
+  // En pantallas bajas se quita una línea antes que encoger las obras.
+  const lineas = hueco - texto(2) >= Math.min(w * 1.05, 150) ? 2 : 1;
   const h = Math.max(70, Math.min(w * 1.25, hueco - texto(lineas)));
   return (
     <View style={apaisado ? estilos.centro : [estilos.colgadas, { height: altoPared }]}>
@@ -219,7 +214,6 @@ const estilos = StyleSheet.create({
   categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10, textAlign: 'center' },
   aviso: { position: 'absolute', left: 0, right: 0, bottom: 114, fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center', pointerEvents: 'none' },
   epoca: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.oroClaro, textAlign: 'center' },
-  texto: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center' },
   lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 18, backgroundColor: color.hoja },
   seccion: { fontFamily: letra.titulo, fontSize: 38, lineHeight: 39, letterSpacing: -1, color: color.cal, textAlign: 'center' },
   pronto: { fontFamily: letra.texto, fontSize: 19, lineHeight: 26, color: color.bruma, textAlign: 'center' },

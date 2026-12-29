@@ -20,7 +20,15 @@
     "movimiento": "Pintura española del siglo XIX",
     "periodo": "Siglos XIX y XX",
     "resumen": "Pintor valenciano, hijo de un relojero. Vivió en Málaga, viajó por Italia con una beca y enseñó paisaje en la Academia de San Fernando, que dirigió hasta 1912.",
-    "importancia": "El Prado lo presenta como uno de los pintores españoles más originales del siglo XIX. Para él, un paisaje era una evocación y un recuerdo, no la copia exacta de un lugar."
+    "importancia": "El Prado lo presenta como uno de los pintores españoles más originales del siglo XIX. Para él, un paisaje era una evocación y un recuerdo, no la copia exacta de un lugar.",
+    "retrato": {
+      "imagen": "retrato-munoz-degrain",
+      "titulo": "Antonio Muñoz Degrain",
+      "autor": "Joaquín Sorolla",
+      "fecha": "1898",
+      "museo": "Museo de Málaga",
+      "inventario": "BA/CE00421"
+    }
   },
   {
     "id": "rigalt",
@@ -41,7 +49,12 @@
     "movimiento": "Romanticismo",
     "periodo": "Siglo XIX",
     "resumen": "Pintor barcelonés, hijo del pintor Pau Rigalt. Fue profesor de perspectiva y paisaje en la Escuela de la Llotja y la dirigió entre 1877 y 1887.",
-    "importancia": "Sus dibujos son lo más valorado de su obra. Muchos recogen monumentos y rincones de Barcelona que desaparecieron con las reformas de la ciudad."
+    "importancia": "Sus dibujos son lo más valorado de su obra. Muchos recogen monumentos y rincones de Barcelona que desaparecieron con las reformas de la ciudad.",
+    "retrato": {
+      "imagen": "retrato-rigalt",
+      "titulo": "Lluís Rigalt",
+      "autor": "Ramon Vives Ayné"
+    }
   },
   {
     "id": "haes",
@@ -99,7 +112,13 @@
     "periodo": "Siglo XIX",
     "resumen": "Paisajista que vivió en París y pintó Granada y Venecia. Trabajó junto a Mariano Fortuny, que cambió su manera de pintar.",
     "importancia": "El Prado lo considera el paisajista más importante del círculo de Fortuny. Sus vistas de Venecia se vendieron muy bien en Europa y en Estados Unidos.",
-    "nota": "El Museo Carmen Thyssen Málaga sitúa su nacimiento en El Escorial. Aquí se sigue al Prado, que lo sitúa en Madrid."
+    "nota": "El Museo Carmen Thyssen Málaga sitúa su nacimiento en El Escorial. Aquí se sigue al Prado, que lo sitúa en Madrid.",
+    "retrato": {
+      "imagen": "retrato-rico",
+      "titulo": "Martín Rico",
+      "autor": "A. Sorgato",
+      "clase": "fotografia"
+    }
   },
   {
     "id": "perez-villaamil",
@@ -123,7 +142,13 @@
     "periodo": "Siglo XIX",
     "resumen": "Pintor gallego que dejó la carrera militar. Viajó por Puerto Rico, España, Bélgica, Holanda y Francia, y enseñó paisaje en la Academia de San Fernando.",
     "importancia": "Su visión grandiosa de castillos, ciudades y ruinas marcó el paisaje romántico español. Con España artística y monumental dio a conocer los monumentos del país en estampas.",
-    "portada": "obra-010"
+    "portada": "obra-010",
+    "retrato": {
+      "imagen": "retrato-perez-villaamil",
+      "titulo": "Jenaro Pérez Villaamil",
+      "autor": "Federico de Madrazo",
+      "nota": "La imagen sale de una revista de 1923."
+    }
   },
   {
     "id": "friedrich",
@@ -145,7 +170,15 @@
     "movimiento": "Romanticismo",
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Pintor alemán que trabajó en Dresde, donde fue miembro y profesor de la Academia. Empezó como dibujante y hacia 1807 se volcó en el óleo.",
-    "importancia": "Creó un lenguaje romántico que une la naturaleza con el mundo interior. Según el Metropolitan, todavía influye en nuestra forma de mirar el paisaje."
+    "importancia": "Creó un lenguaje romántico que une la naturaleza con el mundo interior. Según el Metropolitan, todavía influye en nuestra forma de mirar el paisaje.",
+    "retrato": {
+      "imagen": "retrato-friedrich",
+      "titulo": "El pintor Caspar David Friedrich",
+      "autor": "Gerhard von Kügelgen",
+      "fecha": "hacia 1808",
+      "museo": "Hamburger Kunsthalle",
+      "inventario": "HK-2670"
+    }
   },
   {
     "id": "constable",
@@ -166,7 +199,14 @@
     "movimiento": "Romanticismo",
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Pintor inglés, hijo de un molinero y comerciante de grano. Pintó una y otra vez los campos de Suffolk en los que creció.",
-    "importancia": "Suele considerarse, junto a Turner, uno de los mayores paisajistas ingleses. Defendió que el campo trabajado merecía cuadros tan grandes como los temas de historia."
+    "importancia": "Suele considerarse, junto a Turner, uno de los mayores paisajistas ingleses. Defendió que el campo trabajado merecía cuadros tan grandes como los temas de historia.",
+    "retrato": {
+      "imagen": "retrato-constable",
+      "titulo": "John Constable",
+      "autor": "Ramsay Richard Reinagle",
+      "fecha": "hacia 1799",
+      "museo": "National Portrait Gallery, Londres"
+    }
   },
   {
     "id": "turner",
@@ -189,7 +229,15 @@
     "movimiento": "Romanticismo",
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Pintor londinense que entró en la escuela de la Royal Academy en 1789. Fue académico desde 1802 y profesor de perspectiva durante casi treinta años.",
-    "importancia": "Se le conoce como «el pintor de la luz». Legó gran parte de su obra a su país, y la mayoría de sus cuadros está hoy en la Tate Britain."
+    "importancia": "Se le conoce como «el pintor de la luz». Legó gran parte de su obra a su país, y la mayoría de sus cuadros está hoy en la Tate Britain.",
+    "retrato": {
+      "imagen": "retrato-turner",
+      "titulo": "Autorretrato",
+      "autor": "J. M. W. Turner",
+      "fecha": "hacia 1799",
+      "museo": "Tate Britain, Londres",
+      "inventario": "N00458"
+    }
   },
   {
     "id": "velazquez",
@@ -212,7 +260,15 @@
     "periodo": "Siglo XVII",
     "resumen": "Pintor sevillano, discípulo y yerno de Francisco Pacheco. Fue pintor de cámara de Felipe IV desde 1623 y viajó dos veces a Italia.",
     "importancia": "Unió naturalismo, retrato de corte y una pincelada muy libre. El Prado señala que esa pincelada anuncia a Manet y a otros pintores del siglo XIX.",
-    "portada": "obra-057"
+    "portada": "obra-057",
+    "retrato": {
+      "imagen": "retrato-velazquez",
+      "titulo": "Autorretrato",
+      "autor": "Diego Velázquez",
+      "fecha": "hacia 1650",
+      "museo": "Museo de Bellas Artes de Valencia",
+      "inventario": "572"
+    }
   },
   {
     "id": "goya",
@@ -267,7 +323,15 @@
     "movimiento": "Romanticismo",
     "periodo": "Siglo XIX",
     "resumen": "Hijo del pintor José de Madrazo. Se formó en Madrid, París y Roma, y fue el retratista oficial de Isabel II. Dirigió el Museo del Prado y la Academia de San Fernando.",
-    "importancia": "Es uno de los grandes retratistas españoles del siglo XIX. Destacó al pintar telas y ambientes, y su forma de retratar fue muy imitada."
+    "importancia": "Es uno de los grandes retratistas españoles del siglo XIX. Destacó al pintar telas y ambientes, y su forma de retratar fue muy imitada.",
+    "retrato": {
+      "imagen": "retrato-madrazo",
+      "titulo": "Autorretrato",
+      "autor": "Federico de Madrazo",
+      "fecha": "1837",
+      "museo": "Musée Goya, Castres",
+      "inventario": "91-8-1"
+    }
   },
   {
     "id": "sorolla",
@@ -290,7 +354,14 @@
     "movimiento": "Realismo y pintura al aire libre",
     "periodo": "Siglos XIX y XX",
     "resumen": "Pintor valenciano, huérfano desde los dos años. Vivió en Madrid y volvió cada año a las playas de Valencia para pintar la luz del Mediterráneo.",
-    "importancia": "Hacia 1900 se le consideraba el pintor español vivo más famoso, según la National Gallery. Triunfó en París y en Nueva York."
+    "importancia": "Hacia 1900 se le consideraba el pintor español vivo más famoso, según la National Gallery. Triunfó en París y en Nueva York.",
+    "retrato": {
+      "imagen": "retrato-sorolla",
+      "titulo": "Autorretrato",
+      "autor": "Joaquín Sorolla",
+      "fecha": "1900",
+      "museo": "Museo Sorolla, Madrid"
+    }
   },
   {
     "id": "el-greco",
@@ -321,7 +392,8 @@
       "museo": "The Metropolitan Museum of Art",
       "inventario": "24.197.1",
       "ficha_museo": "https://www.metmuseum.org/art/collection/search/436574",
-      "nota": "Podría ser un autorretrato. El museo lo considera muy posible, pero imposible de confirmar."
+      "nota": "Podría ser un autorretrato. El museo lo considera muy posible, pero imposible de confirmar.",
+      "posible": true
     }
   },
   {
@@ -347,7 +419,16 @@
     "resumen": "Pintor nacido al pie de los Dolomitas y formado en Venecia con los Bellini y con Giorgione. Trabajó para duques italianos, para el papa Pablo III, para Carlos V y para Felipe II.",
     "importancia": "La National Gallery lo considera el mayor pintor de la Venecia del siglo XVI. Su manera de usar el color influyó en Rubens, Velázquez y Van Dyck.",
     "portada": "obra-026",
-    "nota": "No se conserva ningún documento de su nacimiento. La National Gallery lo sitúa hacia 1490, y el Metropolitan, entre 1485 y 1490."
+    "nota": "No se conserva ningún documento de su nacimiento. La National Gallery lo sitúa hacia 1490, y el Metropolitan, entre 1485 y 1490.",
+    "retrato": {
+      "imagen": "obra-026",
+      "titulo": "Autorretrato",
+      "autor": "Tiziano",
+      "fecha": "hacia 1562",
+      "museo": "Museo del Prado",
+      "ficha_museo": "https://www.museodelprado.es/coleccion/obra-de-arte/autorretrato/abc62514-eb24-4c67-9843-8a8505fe1b61",
+      "obra": "obra-026"
+    }
   },
   {
     "id": "rembrandt",
@@ -369,7 +450,16 @@
     "periodo": "Siglo XVII",
     "resumen": "Pintor nacido en Leiden y alumno de Pieter Lastman. Se instaló en Ámsterdam en 1632, donde fue un retratista muy solicitado. En 1656 se declaró insolvente.",
     "importancia": "El Metropolitan lo llama el mayor artista del Siglo de Oro holandés y el grabador más innovador del XVII, con unos 350 aguafuertes.",
-    "portada": "obra-028"
+    "portada": "obra-028",
+    "retrato": {
+      "imagen": "obra-027",
+      "titulo": "Autorretrato",
+      "autor": "Rembrandt",
+      "fecha": "1660",
+      "museo": "The Metropolitan Museum of Art",
+      "ficha_museo": "https://www.metmuseum.org/art/collection/search/437397",
+      "obra": "obra-027"
+    }
   },
   {
     "id": "van-dyck",
@@ -393,7 +483,16 @@
     "periodo": "Siglo XVII",
     "resumen": "Pintor de Amberes que colaboró con Rubens desde muy joven. Pasó unos seis años en Italia y terminó su carrera en Londres, como pintor de Carlos I.",
     "importancia": "Dio al retrato una elegancia que marcó la pintura inglesa durante unos ciento cincuenta años, según el Metropolitan.",
-    "portada": "obra-029"
+    "portada": "obra-029",
+    "retrato": {
+      "imagen": "retrato-van-dyck",
+      "titulo": "Autorretrato",
+      "autor": "Anton van Dyck",
+      "fecha": "hacia 1640",
+      "museo": "National Portrait Gallery, Londres",
+      "inventario": "NPG 6987",
+      "ovalo": true
+    }
   },
   {
     "id": "murillo",
@@ -416,7 +515,15 @@
     "periodo": "Siglo XVII",
     "resumen": "Pintor sevillano, el menor de catorce hermanos y huérfano desde los nueve años. Vivió casi siempre en Sevilla, donde fue el pintor más prestigioso de su época.",
     "importancia": "Fue uno de los artistas españoles más celebrados fuera de su país ya en vida. Sus Inmaculadas y sus Niños se copiaron durante siglos.",
-    "nota": "Fue bautizado el 1 de enero de 1618. Por eso algunas fuentes dan ese año como el de su nacimiento."
+    "nota": "Fue bautizado el 1 de enero de 1618. Por eso algunas fuentes dan ese año como el de su nacimiento.",
+    "retrato": {
+      "imagen": "retrato-murillo",
+      "titulo": "Autorretrato",
+      "autor": "Bartolomé Esteban Murillo",
+      "fecha": "entre 1668 y 1670",
+      "museo": "National Gallery, Londres",
+      "inventario": "NG6153"
+    }
   },
   {
     "id": "zurbaran",
@@ -438,7 +545,17 @@
     "movimiento": "Barroco",
     "periodo": "Siglo XVII",
     "resumen": "Pintor extremeño que trabajó para los conventos de Sevilla, Jerez y Guadalupe. También pintó para Felipe IV y vendió cuadros a América.",
-    "importancia": "Unió una gran sencillez con un dominio extraordinario de las telas y de los blancos. El historiador Jonathan Brown señala que fue un modelo para Millet y Courbet."
+    "importancia": "Unió una gran sencillez con un dominio extraordinario de las telas y de los blancos. El historiador Jonathan Brown señala que fue un modelo para Millet y Courbet.",
+    "retrato": {
+      "imagen": "retrato-zurbaran",
+      "titulo": "San Lucas como pintor ante la Crucifixión",
+      "autor": "Francisco de Zurbarán",
+      "fecha": "hacia 1660",
+      "museo": "Museo del Prado",
+      "inventario": "P002594",
+      "nota": "Muchos creen que Zurbarán se pintó a sí mismo en la figura de san Lucas, pero no es seguro.",
+      "posible": true
+    }
   },
   {
     "id": "ribera",
@@ -459,7 +576,17 @@
     "movimiento": "Barroco",
     "periodo": "Siglo XVII",
     "resumen": "Pintor nacido en Játiva que pasó casi toda su vida en Nápoles, entonces bajo dominio español. Los virreyes enviaron sus cuadros a la corte.",
-    "importancia": "Llevó al extremo el naturalismo de Caravaggio. Felipe IV tuvo cerca de cien pinturas suyas, más que de ningún otro artista español."
+    "importancia": "Llevó al extremo el naturalismo de Caravaggio. Felipe IV tuvo cerca de cien pinturas suyas, más que de ningún otro artista español.",
+    "retrato": {
+      "imagen": "retrato-ribera",
+      "titulo": "Autorretrato",
+      "autor": "José de Ribera",
+      "fecha": "hacia 1630",
+      "museo": "Galería de los Uffizi, Florencia",
+      "inventario": "1666",
+      "nota": "Se conoce como su autorretrato, aunque no es seguro que lo sea.",
+      "posible": true
+    }
   },
   {
     "id": "rubens",
@@ -482,7 +609,15 @@
     "movimiento": "Barroco",
     "periodo": "Siglos XVI y XVII",
     "resumen": "Pintor flamenco que pasó unos ocho años en Italia y dirigió en Amberes un gran taller, en el que trabajó Van Dyck. También fue diplomático entre España, Flandes e Inglaterra.",
-    "importancia": "Marcó la pintura de las cortes europeas. Felipe IV de España y Carlos I de Inglaterra lo nombraron caballero. El Prado tiene la mayor colección de sus cuadros."
+    "importancia": "Marcó la pintura de las cortes europeas. Felipe IV de España y Carlos I de Inglaterra lo nombraron caballero. El Prado tiene la mayor colección de sus cuadros.",
+    "retrato": {
+      "imagen": "retrato-rubens",
+      "titulo": "Autorretrato",
+      "autor": "Pedro Pablo Rubens",
+      "fecha": "1623",
+      "museo": "Royal Collection, Reino Unido",
+      "inventario": "RCIN 400156"
+    }
   },
   {
     "id": "rafael",
@@ -505,7 +640,15 @@
     "movimiento": "Alto Renacimiento",
     "periodo": "Siglos XV y XVI",
     "resumen": "Hijo del pintor Giovanni Santi. Trabajó en Urbino y Florencia hasta que Julio II lo llamó a Roma en 1508 para decorar sus estancias. Murió a los 37 años.",
-    "importancia": "Destacó como pintor, dibujante y arquitecto, y dirigió las obras de San Pedro. Está enterrado en el Panteón de Roma."
+    "importancia": "Destacó como pintor, dibujante y arquitecto, y dirigió las obras de San Pedro. Está enterrado en el Panteón de Roma.",
+    "retrato": {
+      "imagen": "retrato-rafael",
+      "titulo": "Autorretrato",
+      "autor": "Rafael",
+      "fecha": "entre 1504 y 1506",
+      "museo": "Galería de los Uffizi, Florencia",
+      "inventario": "1706"
+    }
   },
   {
     "id": "canova",
@@ -559,7 +702,15 @@
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Escultor danés, hijo de un tallista islandés. Llegó a Roma en 1797 y trabajó allí unos cuarenta años.",
     "importancia": "Fue, junto a Canova, uno de los escultores más solicitados de Roma. Copenhague le dedicó un museo entero, abierto en 1848.",
-    "nota": "Algunas fuentes dan otras fechas de nacimiento. Aquí se sigue la de su museo."
+    "nota": "Algunas fuentes dan otras fechas de nacimiento. Aquí se sigue la de su museo.",
+    "retrato": {
+      "imagen": "retrato-thorvaldsen",
+      "titulo": "Retrato de Thorvaldsen",
+      "autor": "Karl Begas",
+      "fecha": "hacia 1820",
+      "museo": "Museo del Hermitage, San Petersburgo",
+      "inventario": "ГЭ-5761"
+    }
   },
   {
     "id": "juan-de-juni",
@@ -606,7 +757,15 @@
     "movimiento": "Barroco",
     "periodo": "Siglos XVI y XVII",
     "resumen": "Escultor gallego que llegó a Valladolid en 1605 y se formó con Francisco del Rincón. Trabajó para el duque de Lerma, Felipe III y Felipe IV.",
-    "importancia": "Su escuela se extendió por Castilla, el norte de España, Galicia y Extremadura."
+    "importancia": "Su escuela se extendió por Castilla, el norte de España, Galicia y Extremadura.",
+    "retrato": {
+      "imagen": "retrato-gregorio-fernandez",
+      "titulo": "Gregorio Fernández",
+      "autor": "Diego Valentín Díaz",
+      "fecha": "hacia 1630",
+      "museo": "Museo Nacional de Escultura, Valladolid",
+      "inventario": "CE0990"
+    }
   },
   {
     "id": "berruguete",
@@ -653,7 +812,16 @@
     "periodo": "Siglos XV y XVI",
     "resumen": "Artista florentino que trabajó para los Médici y para varios papas. Esculpió la Piedad y el David, pintó la Capilla Sixtina y dirigió las obras de San Pedro.",
     "importancia": "Vasari lo presentó en 1550 como la cumbre del arte florentino. Su manera de representar el cuerpo humano ha guiado a escultores y pintores hasta Rodin.",
-    "portada": "obra-041"
+    "portada": "obra-041",
+    "retrato": {
+      "imagen": "retrato-miguel-angel",
+      "titulo": "Miguel Ángel Buonarroti",
+      "autor": "Daniele da Volterra",
+      "fecha": "hacia 1545",
+      "museo": "The Metropolitan Museum of Art",
+      "inventario": "1977.384.1",
+      "nota": "El retrato se atribuye a su amigo y discípulo Daniele da Volterra."
+    }
   },
   {
     "id": "bernini",
@@ -676,7 +844,15 @@
     "movimiento": "Barroco",
     "periodo": "Siglo XVII",
     "resumen": "Se formó en Roma en el taller de su padre, Pietro. Trabajó para el cardenal Scipione Borghese, para los papas y, durante un viaje a Francia, para Luis XIV.",
-    "importancia": "Ayudó a definir el lenguaje dramático del Barroco y unió escultura, arquitectura y pintura. Suya es la plaza de San Pedro del Vaticano."
+    "importancia": "Ayudó a definir el lenguaje dramático del Barroco y unió escultura, arquitectura y pintura. Suya es la plaza de San Pedro del Vaticano.",
+    "retrato": {
+      "imagen": "retrato-bernini",
+      "titulo": "Autorretrato",
+      "autor": "Gian Lorenzo Bernini",
+      "fecha": "1623",
+      "museo": "Galería Borghese, Roma",
+      "inventario": "554"
+    }
   },
   {
     "id": "rodin",
@@ -699,7 +875,15 @@
     "movimiento": "Escultura moderna",
     "periodo": "Siglos XIX y XX",
     "resumen": "Escultor parisino al que rechazó la Escuela de Bellas Artes. Un viaje a Italia en 1876 le descubrió a Miguel Ángel. En 1880 recibió el encargo de La puerta del Infierno.",
-    "importancia": "Apartó el monumento público de las alegorías y le dio posturas y gestos personales. En 1916 donó su colección a Francia, origen del Museo Rodin."
+    "importancia": "Apartó el monumento público de las alegorías y le dio posturas y gestos personales. En 1916 donó su colección a Francia, origen del Museo Rodin.",
+    "retrato": {
+      "imagen": "retrato-rodin",
+      "titulo": "Auguste Rodin",
+      "autor": "John Singer Sargent",
+      "fecha": "hacia 1884",
+      "museo": "Musée Rodin, París",
+      "inventario": "P.07341"
+    }
   },
   {
     "id": "van-eyck",
@@ -720,7 +904,17 @@
     "periodo": "Siglos XIV y XV",
     "resumen": "Trabajó en La Haya, Lille y Brujas, y fue pintor de Felipe el Bueno, duque de Borgoña, que lo envió a Portugal en 1428. De su juventud se sabe muy poco.",
     "importancia": "La National Gallery lo considera el iniciador de una pintura que imita al detalle la luz y la superficie de cada cosa. La logró con el óleo, en capas finas y transparentes.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-van-eyck",
+      "titulo": "Hombre con turbante rojo",
+      "autor": "Jan van Eyck",
+      "fecha": "1433",
+      "museo": "National Gallery, Londres",
+      "inventario": "NG222",
+      "nota": "Podría ser un autorretrato. La National Gallery lo cree posible, pero no seguro.",
+      "posible": true
+    }
   },
   {
     "id": "van-der-weyden",
@@ -741,7 +935,15 @@
     "periodo": "Siglo XV",
     "resumen": "Aprendió con Robert Campin en Tournai y desde 1435 fue el pintor oficial de Bruselas. Trabajó para el duque de Borgoña, para la Iglesia y para príncipes de otros países.",
     "importancia": "Unió el detalle de los flamencos con una gran intensidad en los gestos. Sus modelos se copiaron en los Países Bajos, en España y hasta en Italia durante más de un siglo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-van-der-weyden",
+      "titulo": "Rogier van der Weyden",
+      "autor": "Johannes Wierix",
+      "fecha": "1572",
+      "nota": "Es un grabado hecho más de cien años después de su muerte.",
+      "clase": "grabado"
+    }
   },
   {
     "id": "christus",
@@ -786,7 +988,17 @@
     "resumen": "Nació en Alemania y se hizo ciudadano de Brujas en 1465. Allí dirigió un taller muy activo, con clientes de la ciudad y muchos comerciantes italianos y españoles.",
     "importancia": "Continuó el trabajo de Van Eyck y Van der Weyden con figuras más humanas y serenas. Fue de los primeros en poner un paisaje detrás de los retratados.",
     "nota": "Su nacimiento no está documentado. Las fuentes consultadas lo sitúan entre 1433 y 1440.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-memling",
+      "titulo": "Detalle del Tríptico Donne",
+      "autor": "Hans Memling",
+      "fecha": "hacia 1480",
+      "museo": "National Gallery, Londres",
+      "inventario": "NG6275",
+      "nota": "Se cree que es él, asomado detrás de una columna, pero no está demostrado.",
+      "posible": true
+    }
   },
   {
     "id": "bermejo",
@@ -831,7 +1043,17 @@
     "resumen": "Pintor castellano y padre del escultor Alonso Berruguete. Trabajó en Italia, probablemente para el duque de Urbino, y volvió a Castilla para pintar grandes retablos.",
     "importancia": "Mezcló el detalle flamenco con lo que vio en Italia, sobre todo los cuerpos en movimiento. Es uno de los que llevaron el Renacimiento a la pintura castellana.",
     "nota": "El Prado sitúa su nacimiento entre 1445 y 1450 y su muerte en diciembre de 1503. Otras fuentes la dan ya en 1504.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-pedro-berruguete",
+      "titulo": "Autorretrato",
+      "autor": "Pedro Berruguete",
+      "fecha": "hacia 1480",
+      "museo": "Museo Lázaro Galdiano, Madrid",
+      "inventario": "03024",
+      "nota": "Se le atribuye como autorretrato, pero no es seguro.",
+      "posible": true
+    }
   },
   {
     "id": "bosco",
@@ -854,7 +1076,16 @@
     "portada": "obra-067",
     "resumen": "Venía de una familia de pintores. Nació y murió en Bolduque, la ciudad de la que tomó el nombre. Desde 1486 perteneció a la cofradía de Nuestra Señora.",
     "importancia": "Creó un mundo propio, lleno de criaturas imposibles, para hablar del pecado y de la condición humana. Felipe II lo admiró tanto que España conserva el mayor grupo de originales suyos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-bosco",
+      "titulo": "Retrato del Bosco",
+      "autor": "Jacques Le Boucq",
+      "fecha": "hacia 1550",
+      "museo": "Biblioteca Municipal de Arras",
+      "nota": "El dibujo se hizo unos treinta años después de su muerte.",
+      "clase": "dibujo"
+    }
   },
   {
     "id": "patinir",
@@ -875,7 +1106,15 @@
     "periodo": "Siglos XV y XVI",
     "resumen": "En 1515 ya era maestro en Amberes. Fue amigo de Alberto Durero, que lo retrató, y de Quentin Massys, que pintó las figuras de algunos de sus cuadros.",
     "importancia": "El Prado lo presenta como el primer pintor flamenco de paisajes. En sus cuadros, las historias religiosas o mitológicas son casi una excusa para pintar la naturaleza.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-patinir",
+      "titulo": "Joachim Patinir",
+      "autor": "Aegidius Sadeler",
+      "fecha": "hacia 1590",
+      "nota": "El grabado copia un dibujo que le hizo su amigo Durero.",
+      "clase": "grabado"
+    }
   },
   {
     "id": "bruegel",
@@ -897,7 +1136,18 @@
     "resumen": "Aprendió con Pieter Coecke y viajó por Italia entre 1552 y 1554. Vivió en Amberes, donde dibujó más de cuarenta grabados, y después en Bruselas, su época más productiva.",
     "importancia": "Pintó la vida de la gente corriente y convirtió el paisaje en su gran novedad, según el Metropolitan. Fundó una familia de pintores: sus hijos Pieter y Jan siguieron su oficio.",
     "nota": "No se sabe con seguridad cuándo ni dónde nació. Las fuentes consultadas dan entre 1525 y 1530.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-bruegel",
+      "titulo": "El pintor y el comprador",
+      "autor": "Pieter Bruegel el Viejo",
+      "fecha": "hacia 1566",
+      "museo": "Albertina, Viena",
+      "inventario": "7500",
+      "nota": "Muchos ven en el pintor al propio Bruegel, pero nadie puede demostrarlo.",
+      "posible": true,
+      "clase": "dibujo"
+    }
   },
   {
     "id": "fra-angelico",
@@ -919,7 +1169,16 @@
     "resumen": "Ya era pintor cuando entró en el convento de Santo Domingo de Fiesole, del que llegó a ser prior. Pintó los frescos del convento de San Marco, en Florencia, su obra más conocida.",
     "importancia": "Fue uno de los principales pintores del primer Renacimiento en Florencia. Usó la perspectiva y el volumen, que eran lo más nuevo, para hacer imágenes serenas y pensadas para rezar.",
     "nota": "No se sabe la fecha exacta de su nacimiento. La primera noticia suya como pintor es de 1417.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-fra-angelico",
+      "titulo": "Detalle de Los hechos del Anticristo",
+      "autor": "Luca Signorelli",
+      "fecha": "hacia 1500",
+      "museo": "Catedral de Orvieto",
+      "nota": "Signorelli lo pintó unos cincuenta años después de su muerte.",
+      "clase": "fresco"
+    }
   },
   {
     "id": "mantegna",
@@ -940,7 +1199,17 @@
     "periodo": "Siglos XV y XVI",
     "resumen": "Aprendió en Padua con Squarcione y se casó con una hija de la familia Bellini, pintores de Venecia. En 1460 se instaló en Mantua como pintor de corte de los Gonzaga, y allí se quedó.",
     "importancia": "Le apasionaba la Antigüedad, y sus figuras parecen a veces esculturas romanas. Sus grabados llevaron su estilo fuera de Italia; Durero fue uno de los que aprendieron de él.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-mantegna",
+      "titulo": "Detalle de La presentación en el Templo",
+      "autor": "Andrea Mantegna",
+      "fecha": "hacia 1465",
+      "museo": "Gemäldegalerie, Berlín",
+      "inventario": "29",
+      "nota": "Se cree que el joven que asoma a la derecha del cuadro es él.",
+      "posible": true
+    }
   },
   {
     "id": "antonello",
@@ -962,7 +1231,17 @@
     "periodo": "Siglo XV",
     "resumen": "Se formó en Nápoles, donde conoció la pintura flamenca. Tuvo taller en Mesina y pasó por Venecia entre 1475 y 1476, los años de sus obras más conocidas.",
     "importancia": "Se le considera uno de los pioneros de la pintura al óleo en Italia. Unió el detalle de los flamencos con el volumen italiano, y su paso por Venecia dejó mucha huella en los retratos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-antonello",
+      "titulo": "Retrato de hombre",
+      "autor": "Antonello da Messina",
+      "fecha": "hacia 1475",
+      "museo": "National Gallery, Londres",
+      "inventario": "NG1141",
+      "nota": "Podría ser un autorretrato, pero no está demostrado.",
+      "posible": true
+    }
   },
   {
     "id": "botticelli",
@@ -984,7 +1263,17 @@
     "resumen": "Hijo de un curtidor, aprendió con Filippo Lippi y en 1470 ya tenía taller propio. Trabajó para los Médici y en 1481 pintó en Roma, en las paredes de la Capilla Sixtina.",
     "importancia": "Fue de los pintores más estimados de Italia, con un estilo de líneas elegantes. Después quedó casi olvidado y no volvió a admirarse hasta finales del siglo XIX.",
     "nota": "Botticelli es un apodo. Viene de «botticello», que significa tonelito.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-botticelli",
+      "titulo": "Detalle de La Adoración de los Magos",
+      "autor": "Sandro Botticelli",
+      "fecha": "hacia 1475",
+      "museo": "Galería de los Uffizi, Florencia",
+      "inventario": "882",
+      "nota": "Se cree que se pintó a sí mismo en un extremo del cuadro, mirándonos.",
+      "posible": true
+    }
   },
   {
     "id": "durero",
@@ -1005,7 +1294,16 @@
     "periodo": "Siglos XV y XVI",
     "resumen": "Hijo de un orfebre, aprendió pintura y grabado en su ciudad. Viajó a Italia dos veces, entre 1494 y 1495 y entre 1505 y 1507, y trabajó para los emperadores Maximiliano I y Carlos V.",
     "importancia": "Convirtió el grabado en un arte por derecho propio, y sus estampas influyeron en toda Europa, también en Italia. Escribió además libros sobre la proporción y la perspectiva.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "obra-075",
+      "titulo": "Autorretrato",
+      "autor": "Alberto Durero",
+      "fecha": "1498",
+      "museo": "Museo del Prado",
+      "ficha_museo": "https://www.museodelprado.es/en/the-collection/art-work/self-portrait/8417d190-eb9d-4c52-9c89-dcdcd0109b5b",
+      "obra": "obra-075"
+    }
   },
   {
     "id": "leonardo",
@@ -1025,7 +1323,17 @@
     "periodo": "Siglos XV y XVI",
     "resumen": "Se formó en Florencia con Verrocchio. Vivió en Florencia, Milán y Roma, y pasó sus últimos años en Francia, invitado por el rey.",
     "importancia": "Quiso entender todo lo que veía: el cuerpo, el agua, los pájaros, las máquinas. Pintó muy poco, pero cambió la pintura. La National Gallery lo llama todavía «genio universal».",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-leonardo",
+      "titulo": "Retrato de Leonardo da Vinci",
+      "autor": "Francesco Melzi",
+      "fecha": "hacia 1515-1517",
+      "museo": "Royal Collection, Reino Unido",
+      "inventario": "RCIN 912726",
+      "nota": "El dibujo se atribuye a su discípulo Francesco Melzi.",
+      "clase": "dibujo"
+    }
   },
   {
     "id": "tintoretto",
@@ -1047,7 +1355,15 @@
     "resumen": "Hijo de un tintorero, y de ahí su apodo. Trabajó casi siempre en Venecia: solo consta un viaje fuera, a Mantua, en 1580. Tuvo un taller muy grande, con tres de sus hijos.",
     "importancia": "Quiso juntar el color de Tiziano con la fuerza de los cuerpos de Miguel Ángel. Sus cuadros enormes tienen luces de teatro y gestos rápidos, y todo está al servicio de la historia que cuentan.",
     "nota": "El Museo Thyssen da 1519 como año de nacimiento y la National Gallery, hacia 1518. Algunas fuentes le dan el apellido Comin.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-tintoretto",
+      "titulo": "Autorretrato",
+      "autor": "Tintoretto",
+      "fecha": "hacia 1588",
+      "museo": "Musée du Louvre",
+      "inventario": "INV 572"
+    }
   },
   {
     "id": "bronzino",
@@ -1067,7 +1383,16 @@
     "periodo": "Siglo XVI",
     "resumen": "Aprendió con Pontormo, que lo retrató de niño en uno de sus cuadros. Fue el pintor de la corte de Cosme I de Médici, en Florencia, y también escribió poemas.",
     "importancia": "Fijó el modelo del retrato de corte: distante, impecable y lujoso. Sus retratos de los Médici son lo más conocido de su obra.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-bronzino",
+      "titulo": "Detalle de La Santísima Trinidad",
+      "autor": "Alessandro Allori",
+      "fecha": "hacia 1567-1571",
+      "museo": "Basílica de la Santísima Anunciación, Florencia",
+      "nota": "Allori, que fue su discípulo, lo retrató en este fresco.",
+      "clase": "fresco"
+    }
   },
   {
     "id": "arcimboldo",
@@ -1089,7 +1414,16 @@
     "periodo": "Siglo XVI",
     "resumen": "Empezó con su padre en la catedral de Milán. En 1562 entró en la corte de los Habsburgo, primero en Viena y después en Praga. Volvió a Milán en 1587.",
     "importancia": "Inventó las cabezas hechas de frutas, flores, animales o libros. Los surrealistas lo recuperaron en el siglo XX como uno de los suyos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-arcimboldo",
+      "titulo": "Autorretrato",
+      "autor": "Giuseppe Arcimboldo",
+      "fecha": "hacia 1570",
+      "museo": "Galería Nacional de Praga",
+      "inventario": "K 58115",
+      "clase": "dibujo"
+    }
   },
   {
     "id": "anguissola",
@@ -1111,7 +1445,14 @@
     "resumen": "De familia noble, su padre quiso que ella y sus hermanas estudiaran pintura. En 1559 vino a Madrid como dama de Isabel de Valois. Después vivió en Sicilia y en Génova.",
     "importancia": "Fue una de las primeras pintoras con fama internacional. Miguel Ángel conoció sus dibujos, y Van Dyck la visitó en 1624 y la dibujó en su cuaderno, ya muy anciana.",
     "nota": "Las fuentes consultadas sitúan su nacimiento hacia 1532 o hacia 1535.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-anguissola",
+      "titulo": "Autorretrato ante el caballete",
+      "autor": "Sofonisba Anguissola",
+      "fecha": "1556",
+      "museo": "Castillo de Łańcut, Polonia"
+    }
   },
   {
     "id": "sanchez-cotan",
@@ -1153,7 +1494,17 @@
     "periodo": "Siglos XVI y XVII",
     "resumen": "Hijo de un comerciante de telas de Milán y de una portuguesa, pasó unos años en Roma. En 1613 se hizo dominico, y después enseñó a dibujar al futuro Felipe IV.",
     "importancia": "Trajo a España lo que había aprendido de Caravaggio, pero con mucho más color. En 1627 formó parte del jurado que dio a Velázquez su primer gran premio en la corte.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-maino",
+      "titulo": "Detalle de La Adoración de los Magos",
+      "autor": "Juan Bautista Maíno",
+      "fecha": "1612-1614",
+      "museo": "Museo del Prado",
+      "inventario": "P000886",
+      "nota": "Se cree que se pintó a sí mismo en este joven.",
+      "posible": true
+    }
   },
   {
     "id": "van-der-hamen",
@@ -1195,7 +1546,14 @@
     "periodo": "Siglo XVII",
     "resumen": "Trabajó en Córdoba y desde 1656 en Sevilla, donde fue el gran rival de Murillo. Con él fundó en 1660 la academia de dibujo de la ciudad.",
     "importancia": "Su pintura es dramática y rápida, lo contrario de la calma de Murillo. Sus dos cuadros sobre la muerte del Hospital de la Caridad son de los más impresionantes del Barroco español.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-valdes-leal",
+      "titulo": "Autorretrato",
+      "autor": "Juan de Valdés Leal",
+      "fecha": "hacia 1660",
+      "clase": "grabado"
+    }
   },
   {
     "id": "caravaggio",
@@ -1218,7 +1576,16 @@
     "resumen": "Se hizo famoso en Roma con cuadros religiosos llenos de gente corriente. En 1606 mató a un hombre en una pelea y pasó el resto de su vida huyendo. Murió a los 38 años.",
     "importancia": "Pintó a los santos como personas de la calle y los iluminó con una luz fuerte en medio de la oscuridad. Le siguieron pintores de toda Europa, y se nota en Ribera y en Velázquez.",
     "nota": "Caravaggio es el pueblo de su familia. Algunas fuentes lo dan también como lugar de nacimiento.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-caravaggio",
+      "titulo": "Retrato de Caravaggio",
+      "autor": "Ottavio Leoni",
+      "fecha": "hacia 1621",
+      "museo": "Biblioteca Marucelliana, Florencia",
+      "nota": "El dibujo se hizo unos diez años después de su muerte, por un pintor que lo había conocido.",
+      "clase": "dibujo"
+    }
   },
   {
     "id": "clara-peeters",
@@ -1241,7 +1608,16 @@
     "resumen": "Casi todo lo que se sabe de ella está en sus cuadros. Sus primeras obras con fecha son de 1607 y 1608, y no hay nada seguro después de 1621. Se conservan unas cuarenta.",
     "importancia": "Fue de las primeras personas en dedicarse al bodegón y la primera en hacer del pescado el protagonista. En al menos ocho cuadros se pintó a sí misma, diminuta, en los reflejos.",
     "nota": "No se conocen las fechas de su nacimiento ni de su muerte. No consta que pintara después de 1621.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-clara-peeters",
+      "titulo": "Supuesto autorretrato con bodegón de vanitas",
+      "autor": "Clara Peeters",
+      "fecha": "entre 1615 y 1621",
+      "museo": "Colección privada",
+      "nota": "Se supone que es ella, pero no está demostrado.",
+      "posible": true
+    }
   },
   {
     "id": "jan-brueghel",
@@ -1261,7 +1637,14 @@
     "periodo": "Siglos XVI y XVII",
     "resumen": "Hijo de Pieter Bruegel el Viejo, aprendió con su abuela, que también pintaba. Pasó unos años en Italia, y desde 1606 fue pintor de los archiduques que gobernaban Flandes.",
     "importancia": "Pintaba flores, paisajes y objetos con un detalle asombroso, y lo apodaban «de Terciopelo». Trabajó muchas veces a medias con otros pintores, sobre todo con Rubens.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-jan-brueghel",
+      "titulo": "El pintor Jan Brueghel",
+      "autor": "Taller de Anton van Dyck",
+      "museo": "Colecciones de Pintura del Estado de Baviera",
+      "inventario": "428"
+    }
   },
   {
     "id": "guido-reni",
@@ -1281,7 +1664,13 @@
     "periodo": "Siglos XVI y XVII",
     "resumen": "Aprendió en Bolonia, primero con Denys Calvaert y después en el círculo de los Carracci. Pasó unos diez años en Roma y volvió a su ciudad, donde dirigió un taller muy activo.",
     "importancia": "Defendió una pintura serena y elegante cuando triunfaba la crudeza de Caravaggio, con quien se dice que llegó a discutir. Su fresco de La Aurora, en Roma, es de lo más conocido de su obra.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-guido-reni",
+      "titulo": "Autorretrato",
+      "autor": "Guido Reni",
+      "fecha": "hacia 1602"
+    }
   },
   {
     "id": "artemisia-gentileschi",
@@ -1303,7 +1692,15 @@
     "resumen": "Aprendió con su padre, el pintor Orazio Gentileschi. Trabajó en Roma, Florencia, Venecia, Nápoles y Londres, y entre sus clientes estuvieron los Médici y Felipe IV.",
     "importancia": "En 1616 fue una de las primeras mujeres en entrar en la Academia del Dibujo de Florencia. Pintó heroínas fuertes y creíbles, y se ganó la vida con ello en un oficio de hombres.",
     "nota": "Se desconoce la fecha de su muerte. La última noticia es de agosto de 1654, cuando seguía en Nápoles.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-artemisia-gentileschi",
+      "titulo": "Autorretrato como alegoría de la Pintura",
+      "autor": "Artemisia Gentileschi",
+      "fecha": "1638-1639",
+      "museo": "Royal Collection, Reino Unido",
+      "inventario": "RCIN 405551"
+    }
   },
   {
     "id": "frans-hals",
@@ -1324,7 +1721,16 @@
     "periodo": "Siglo XVII",
     "resumen": "Su familia dejó Amberes cuando era niño y se instaló en Haarlem. Allí retrató durante más de cincuenta años a comerciantes, familias y compañías de la milicia.",
     "importancia": "Sus pinceladas sueltas hacían que los retratados parecieran moverse. En el siglo XIX pintores como Manet y Van Gogh viajaron para ver sus cuadros y aprender de él.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-frans-hals",
+      "titulo": "Frans Hals",
+      "autor": "Copia de Frans Hals",
+      "fecha": "hacia 1650",
+      "museo": "The Metropolitan Museum of Art",
+      "inventario": "32.100.8",
+      "nota": "Es una copia antigua de un autorretrato que se ha perdido."
+    }
   },
   {
     "id": "nicolas-poussin",
@@ -1344,7 +1750,15 @@
     "periodo": "Siglo XVII",
     "resumen": "Llegó a Roma en 1624 y allí se quedó, salvo dos años en París al servicio de Luis XIII. Pintó mitos, historias antiguas, escenas religiosas y, al final, grandes paisajes.",
     "importancia": "Quiso una pintura clara, ordenada y pensada, inspirada en la Antigüedad y en Rafael. Es el gran modelo del clasicismo francés.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-nicolas-poussin",
+      "titulo": "Autorretrato",
+      "autor": "Nicolas Poussin",
+      "fecha": "1650",
+      "museo": "Musée du Louvre",
+      "inventario": "INV 7302"
+    }
   },
   {
     "id": "claudio-de-lorena",
@@ -1366,7 +1780,14 @@
     "resumen": "Nació en Lorena, que entonces era un ducado independiente, y se quedó huérfano pronto. Se formó en Italia y vivió en Roma casi toda su vida.",
     "importancia": "Hizo del paisaje un tema por sí mismo y de la luz del sol, su protagonista. Su huella llega hasta Turner y Monet.",
     "nota": "La fecha de nacimiento no es segura: el Prado la sitúa hacia 1600 y el Metropolitan, en 1604 o 1605.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-claudio-de-lorena",
+      "titulo": "Claudio de Lorena",
+      "autor": "Autor desconocido",
+      "clase": "grabado",
+      "ovalo": true
+    }
   },
   {
     "id": "georges-de-la-tour",
@@ -1410,7 +1831,15 @@
     "periodo": "Siglo XVII",
     "resumen": "Aprendió con Rembrandt en Ámsterdam y desde 1650 vivió en Delft. Murió allí a los 32 años, cuando estalló el polvorín de la ciudad.",
     "importancia": "Dejó los fondos oscuros de su maestro por paredes claras y luz de día. Quedan una docena de cuadros suyos, y durante años algunos se vendieron como si fueran de Rembrandt.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-carel-fabritius",
+      "titulo": "Autorretrato",
+      "autor": "Carel Fabritius",
+      "fecha": "hacia 1645",
+      "museo": "Alte Pinakothek, Múnich",
+      "inventario": "2080"
+    }
   },
   {
     "id": "johannes-vermeer",
@@ -1431,7 +1860,17 @@
     "periodo": "Siglo XVII",
     "resumen": "Vivió siempre en Delft. Vendía también cuadros de otros, y el gremio de pintores lo eligió dos veces como jefe. Tuvo once hijos y murió lleno de deudas.",
     "importancia": "Pintó escenas de casa con una luz y una calma muy suyas. Solo se conocen 36 cuadros. Casi olvidado, lo recuperó en el siglo XIX el crítico Théophile Thoré.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-johannes-vermeer",
+      "titulo": "Detalle de La alcahueta",
+      "autor": "Johannes Vermeer",
+      "fecha": "1656",
+      "museo": "Gemäldegalerie Alte Meister, Dresde",
+      "inventario": "1335",
+      "nota": "Algunos creen que es él. No se conoce ningún retrato seguro de Vermeer.",
+      "posible": true
+    }
   },
   {
     "id": "antoine-watteau",
@@ -1451,7 +1890,14 @@
     "periodo": "Siglos XVII y XVIII",
     "resumen": "Llegó a París muy joven y trabajó con Claude Gillot, que pintaba escenas de teatro. Estudió a Rubens en el palacio del Luxemburgo. Murió a los 36 años.",
     "importancia": "Inventó la «fiesta galante», escenas de gente elegante al aire libre con un punto de melancolía. Con él empieza el Rococó en la pintura francesa.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-antoine-watteau",
+      "titulo": "Retrato de Antoine Watteau",
+      "autor": "Rosalba Carriera",
+      "fecha": "1721",
+      "museo": "Museo Civico Luigi Bailo, Treviso"
+    }
   },
   {
     "id": "canaletto",
@@ -1471,7 +1917,14 @@
     "periodo": "Siglos XVII y XVIII",
     "resumen": "Empezó pintando decorados de teatro con su padre. Desde los años veinte se dedicó a las vistas de Venecia, y entre 1746 y 1756 vivió en Inglaterra, donde tenía sus mejores clientes.",
     "importancia": "Es el pintor más conocido de «vedute», las vistas de ciudades. Sus cuadros fijaron la imagen de Venecia que Europa entera tiene en la cabeza.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-canaletto",
+      "titulo": "Retrato de Canaletto",
+      "autor": "Antonio Visentini",
+      "fecha": "1754",
+      "clase": "grabado"
+    }
   },
   {
     "id": "chardin",
@@ -1491,7 +1944,15 @@
     "periodo": "Siglo XVIII",
     "resumen": "Hijo de un ebanista de París. La Academia lo admitió en 1728 como pintor de animales y frutas. Después pintó escenas de casa y, cuando le falló la vista, retratos al pastel.",
     "importancia": "Dio a una cocina o a un niño jugando la importancia que otros reservaban a los dioses. Cézanne, Matisse y Picasso aprendieron de sus bodegones.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-chardin",
+      "titulo": "Autorretrato con visera",
+      "autor": "Jean Siméon Chardin",
+      "fecha": "1775",
+      "museo": "Musée du Louvre",
+      "inventario": "INV 25207"
+    }
   },
   {
     "id": "thomas-gainsborough",
@@ -1513,7 +1974,15 @@
     "periodo": "Siglo XVIII",
     "resumen": "El menor de nueve hermanos, se formó en Londres y trabajó en Ipswich y en Bath. En 1774 se instaló en Londres, donde fue el pintor preferido de la familia real.",
     "importancia": "Fue uno de los grandes retratistas ingleses y a la vez un paisajista de verdad. En 1768 estuvo entre los fundadores de la Royal Academy.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-thomas-gainsborough",
+      "titulo": "Autorretrato",
+      "autor": "Thomas Gainsborough",
+      "fecha": "hacia 1758-1759",
+      "museo": "National Portrait Gallery, Londres",
+      "inventario": "NPG 4446"
+    }
   },
   {
     "id": "fragonard",
@@ -1533,7 +2002,15 @@
     "periodo": "Siglo XVIII",
     "resumen": "Aprendió con Chardin y con Boucher, y en 1752 ganó el Premio de Roma. Pintó para nobles y coleccionistas, casi siempre por encargo privado. La Revolución lo dejó sin clientes.",
     "importancia": "Es el pintor más alegre y más suelto del Rococó. Sus cuadros parecen hechos de una vez, con pinceladas rápidas y colores claros.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-fragonard",
+      "titulo": "Autorretrato",
+      "autor": "Jean-Honoré Fragonard",
+      "fecha": "hacia 1800-1806",
+      "museo": "Musée du Louvre",
+      "inventario": "RF 422"
+    }
   },
   {
     "id": "tiepolo",
@@ -1554,7 +2031,15 @@
     "periodo": "Siglo XVIII",
     "resumen": "Trabajó en Venecia y en otras ciudades de Italia, y entre 1750 y 1753 en Würzburg, Alemania. Carlos III lo llamó a Madrid, donde pasó sus últimos ocho años con dos de sus hijos.",
     "importancia": "Fue el gran pintor de techos de su siglo: cielos enormes, llenos de luz, por los que las figuras parecen volar. Pintó los del Palacio Real de Madrid.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-tiepolo",
+      "titulo": "Detalle de los frescos de la escalera",
+      "autor": "Giambattista Tiepolo",
+      "fecha": "1750-1753",
+      "museo": "Residencia de Wurzburgo",
+      "clase": "fresco"
+    }
   },
   {
     "id": "luis-melendez",
@@ -1574,7 +2059,15 @@
     "periodo": "Siglo XVIII",
     "resumen": "De familia asturiana, nació en Nápoles y se formó en Madrid. Aprendió con su padre, pintor de miniaturas, y dejó la Academia tras un conflicto. Después se dedicó al bodegón.",
     "importancia": "Pintó la despensa española con una exactitud enorme: panes, frutas, barro y cobre vistos de muy cerca. Su gran serie, para el futuro Carlos IV, está en el Prado.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-luis-melendez",
+      "titulo": "Autorretrato con un dibujo de academia",
+      "autor": "Luis Meléndez",
+      "fecha": "1746",
+      "museo": "Musée du Louvre",
+      "inventario": "RF 2537"
+    }
   },
   {
     "id": "luis-paret",
@@ -1594,7 +2087,14 @@
     "periodo": "Siglo XVIII",
     "resumen": "De padre francés, estudió en la Academia de San Fernando y pasó tres años en Roma. En 1775 lo desterraron a Puerto Rico por encubrir las aventuras del infante don Luis. Volvió en 1778.",
     "importancia": "Pintó la vida elegante de su tiempo en cuadros pequeños, llenos de figuras y de color. Tenía la misma edad que Goya, y es difícil imaginar dos pintores más distintos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-luis-paret",
+      "titulo": "Autorretrato vestido de azul",
+      "autor": "Luis Paret",
+      "fecha": "hacia 1779",
+      "museo": "Colección privada"
+    }
   },
   {
     "id": "vigee-le-brun",
@@ -1614,7 +2114,16 @@
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Hija de un pintor de pasteles, de adolescente ya vivía de sus retratos. Desde 1778 pintó a María Antonieta. Huyó de la Revolución y trabajó en Roma, Nápoles, Viena y San Petersburgo.",
     "importancia": "Fue una de las retratistas más buscadas de Europa, dentro y fuera de Francia. De mayor contó su vida en unas memorias, los Souvenirs.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "obra-113",
+      "titulo": "Autorretrato con sombrero de paja",
+      "autor": "Élisabeth Vigée Le Brun",
+      "fecha": "1782",
+      "museo": "National Gallery, Londres",
+      "ficha_museo": "https://www.nationalgallery.org.uk/paintings/elisabeth-louise-vigee-le-brun-self-portrait-in-a-straw-hat",
+      "obra": "obra-113"
+    }
   },
   {
     "id": "jacques-louis-david",
@@ -1636,7 +2145,15 @@
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Se formó en París y en Roma. Fue diputado durante la Revolución y después primer pintor de Napoleón. Al volver los reyes tuvo que exiliarse en Bruselas.",
     "importancia": "Es el gran pintor del Neoclasicismo: figuras firmes, pocas cosas y una idea clara. Usó la pintura para hablar de política, y su taller marcó el arte francés durante décadas.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-jacques-louis-david",
+      "titulo": "Autorretrato",
+      "autor": "Jacques-Louis David",
+      "fecha": "1794",
+      "museo": "Musée du Louvre",
+      "inventario": "INV 3705"
+    }
   },
   {
     "id": "ingres",
@@ -1658,7 +2175,15 @@
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Fue alumno de David y pasó dieciocho años en Italia, casi todos en Roma. Volvió a París en 1824, convertido en el gran defensor de la pintura clásica.",
     "importancia": "Para él lo primero era el dibujo. Sus retratos son de una precisión casi increíble, y en los desnudos cambiaba el cuerpo a su gusto para que la línea fuera perfecta.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-ingres",
+      "titulo": "Autorretrato a los veinticuatro años",
+      "autor": "Ingres",
+      "fecha": "1804",
+      "museo": "Musée Condé, Chantilly",
+      "inventario": "PE 430"
+    }
   },
   {
     "id": "gericault",
@@ -1680,7 +2205,15 @@
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Le apasionaban los caballos y aprendió con un pintor especializado en ellos, Carle Vernet. Viajó a Italia y a Inglaterra. Murió con 32 años, después de varias caídas a caballo.",
     "importancia": "Con La balsa de la Medusa llevó una noticia de su tiempo al tamaño de los grandes cuadros de historia. Abrió el camino del Romanticismo francés y marcó a Delacroix.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-gericault",
+      "titulo": "Théodore Géricault",
+      "autor": "Horace Vernet",
+      "fecha": "1822-1823",
+      "museo": "The Metropolitan Museum of Art",
+      "inventario": "1998.84"
+    }
   },
   {
     "id": "delacroix",
@@ -1702,7 +2235,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Se quedó huérfano a los dieciséis años. Se dio a conocer en 1822 y pintó escenas de la historia, de los libros que leía y de un viaje a Marruecos que recordó toda su vida.",
     "importancia": "Es el gran pintor del Romanticismo francés. Usó el color y la pincelada para transmitir emoción, y los impresionistas aprendieron mucho de él.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-delacroix",
+      "titulo": "Autorretrato con chaleco verde",
+      "autor": "Eugène Delacroix",
+      "fecha": "1837",
+      "museo": "Musée du Louvre",
+      "inventario": "RF 25"
+    }
   },
   {
     "id": "esquivel",
@@ -1724,7 +2265,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Se formó en Sevilla y se instaló en Madrid en 1831. Seis años después ayudó a fundar el Liceo, donde se reunían los artistas y los escritores del momento.",
     "importancia": "Retrató a la sociedad de su tiempo, de Isabel II a Espronceda, y pintó también cuadros religiosos. Fue profesor de anatomía y escribió un tratado para pintores.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-esquivel",
+      "titulo": "Autorretrato",
+      "autor": "Antonio María Esquivel",
+      "fecha": "hacia 1856",
+      "museo": "Museo del Prado",
+      "inventario": "P004297"
+    }
   },
   {
     "id": "millais",
@@ -1744,7 +2293,14 @@
     "periodo": "Siglo XIX",
     "resumen": "Entró en la escuela de la Royal Academy en 1840, a los once años, y fue su alumno más joven. Terminó de presidente de esa misma academia, en 1896, y murió pocos meses después.",
     "importancia": "En 1848 fundó con William Holman Hunt y Dante Gabriel Rossetti la Hermandad Prerrafaelita, que quería pintar con sinceridad y mirando la naturaleza.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-millais",
+      "titulo": "Autorretrato",
+      "autor": "John Everett Millais",
+      "fecha": "1880",
+      "museo": "Galería de los Uffizi, Florencia"
+    }
   },
   {
     "id": "hayez",
@@ -1766,7 +2322,15 @@
     "resumen": "Lo crió en Venecia un tío que vendía antigüedades. Estudió en Roma con la ayuda de Canova y acabó en Milán, donde fue profesor muchos años. Murió con más de noventa.",
     "importancia": "Es el gran pintor del Romanticismo italiano. Contaba historias de la Edad Media, pero su público entendía que hablaban de la Italia que quería unirse.",
     "nota": "Murió en 1882. El día cambia de unas fuentes a otras: unas dan el 12 de febrero y otras, el 21 de diciembre.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-hayez",
+      "titulo": "Autorretrato a los 57 años",
+      "autor": "Francesco Hayez",
+      "fecha": "1848",
+      "museo": "Pinacoteca de Brera, Milán",
+      "inventario": "6333"
+    }
   },
   {
     "id": "courbet",
@@ -1788,7 +2352,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Hijo de propietarios de tierras, llegó a París a los veinte años y aprendió copiando en el Louvre. Participó en la Comuna de 1871, estuvo en la cárcel y murió exiliado en Suiza.",
     "importancia": "Defendió que la vida corriente era tan digna de un gran cuadro como la historia o los mitos. Con él el Realismo se convirtió en un movimiento, y Manet y Monet aprendieron de él.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-courbet",
+      "titulo": "El desesperado",
+      "autor": "Gustave Courbet",
+      "fecha": "entre 1843 y 1845",
+      "museo": "Musée d’Orsay, París",
+      "inventario": "DO 2025 2"
+    }
   },
   {
     "id": "millet",
@@ -1810,7 +2382,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Nació en una familia de campesinos y se formó en Cherburgo y en París. A mediados de siglo se instaló en Barbizon, junto al bosque de Fontainebleau, con su mujer y sus nueve hijos.",
     "importancia": "Dio a los trabajadores del campo la grandeza que antes tenían los héroes. Van Gogh lo admiró muchísimo y aprendió de sus temas y de sus figuras.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-millet",
+      "titulo": "Autorretrato",
+      "autor": "Jean-François Millet",
+      "fecha": "hacia 1840-1841",
+      "museo": "Museum of Fine Arts, Boston",
+      "inventario": "93.154"
+    }
   },
   {
     "id": "corot",
@@ -1832,7 +2412,15 @@
     "periodo": "Siglos XVIII y XIX",
     "resumen": "Sus padres tenían una tienda de sombreros en París. Probó como comerciante de telas y hasta los 26 años no pudo dedicarse a pintar. Viajó tres veces a Italia y por media Europa.",
     "importancia": "Empezó con paisajes ordenados, a la manera clásica, y acabó con otros suaves y grises, hechos de luz y de aire. Monet lo consideraba el maestro de todos ellos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-corot",
+      "titulo": "Autorretrato",
+      "autor": "Camille Corot",
+      "fecha": "hacia 1835",
+      "museo": "Galería de los Uffizi, Florencia",
+      "inventario": "00124079"
+    }
   },
   {
     "id": "rosales",
@@ -1854,7 +2442,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Estudió en la Academia de San Fernando, en Madrid, y pasó buena parte de su carrera en Italia. Pasó largas temporadas enfermo y murió a los 36 años.",
     "importancia": "Cambió la pintura de historia en España: menos teatro y más verdad, con una pincelada ancha que venía de Velázquez. Muchos pintores jóvenes siguieron su camino.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-rosales",
+      "titulo": "El pintor Eduardo Rosales",
+      "autor": "Federico de Madrazo",
+      "fecha": "1867",
+      "museo": "Museo del Prado",
+      "inventario": "P004461"
+    }
   },
   {
     "id": "repin",
@@ -1877,7 +2473,15 @@
     "resumen": "Empezó pintando iconos y a los diecinueve años se marchó a San Petersburgo para entrar en la Academia. Pasó temporadas en Italia y en París, y sus últimos treinta años en Kuokkala.",
     "importancia": "Es el pintor realista ruso más conocido. Retrató al pueblo y también a los grandes nombres de su época, como el escritor Tolstói.",
     "nota": "Chuhúiv pertenecía entonces al Imperio ruso. Kuokkala está hoy en Rusia y se llama Répino en su honor.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-repin",
+      "titulo": "Autorretrato",
+      "autor": "Iliá Repin",
+      "fecha": "1878",
+      "museo": "Museo Estatal Ruso, San Petersburgo",
+      "inventario": "Ж-4063"
+    }
   },
   {
     "id": "fortuny",
@@ -1899,7 +2503,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Se quedó huérfano de niño y lo crió su abuelo, que era artesano. Una beca lo llevó a Roma y un encargo, a Marruecos. Murió a los 36 años, cuando era uno de los pintores mejor pagados.",
     "importancia": "Pocos han pintado la luz con tanta habilidad. Se lo disputaban los coleccionistas de Europa y de Estados Unidos, y su manera de pintar tuvo imitadores por toda Europa.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-fortuny",
+      "titulo": "Autorretrato",
+      "autor": "Mariano Fortuny",
+      "fecha": "hacia 1858",
+      "museo": "Museu Nacional d’Art de Catalunya",
+      "inventario": "008173-000"
+    }
   },
   {
     "id": "pradilla",
@@ -1922,7 +2534,15 @@
     "resumen": "Aprendió en Zaragoza y en Madrid, y fue uno de los primeros becados de la Academia de España en Roma, que después dirigió. En 1896 lo nombraron director del Museo del Prado.",
     "importancia": "Con Doña Juana la Loca y La rendición de Granada creó dos de las imágenes más conocidas de la historia de España, que se han copiado y reproducido sin parar.",
     "nota": "Hay fuentes que lo hacen nacer el 24 de junio de 1848 y no el 24 de julio.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-pradilla",
+      "titulo": "Autorretrato",
+      "autor": "Francisco Pradilla",
+      "fecha": "1917",
+      "museo": "Museo del Prado",
+      "inventario": "P004586"
+    }
   },
   {
     "id": "bonheur",
@@ -1944,7 +2564,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Aprendió con su padre, que era pintor. El mercado de caballos, de 1853, la hizo famosa en Francia, Inglaterra y Estados Unidos. En 1859 se compró un castillo y vivió allí con sus animales.",
     "importancia": "Se especializó en pintar animales y los trató con el mismo respeto que a las personas. En 1865 fue la primera mujer artista que recibió la Legión de Honor.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-bonheur",
+      "titulo": "Rosa Bonheur",
+      "autor": "Édouard Louis Dubufe",
+      "fecha": "1857",
+      "museo": "Palacio de Versalles",
+      "nota": "El toro lo pintó ella misma."
+    }
   },
   {
     "id": "gisbert",
@@ -1966,7 +2594,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Estudió en Madrid, en la Academia de San Fernando. Dirigió el Museo del Prado entre 1868 y 1873. Dejó el cargo por la política y se marchó a París, donde vivió hasta su muerte.",
     "importancia": "Fue el pintor de los liberales españoles. Contó la historia de España a través de quienes se enfrentaron al poder, como los comuneros de Castilla y Torrijos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-gisbert",
+      "titulo": "Antonio Gisbert",
+      "autor": "Autor desconocido",
+      "fecha": "1860",
+      "nota": "Se publicó en la revista El Museo Universal.",
+      "clase": "grabado"
+    }
   },
   {
     "id": "jimenez-aranda",
@@ -1988,7 +2624,14 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Aprendió con su hermano José, también pintor, y vivió varios años en Roma, donde trató a Fortuny y a Rosales. Después se instaló en Francia, en Pontoise, y se hizo francés.",
     "importancia": "Fue de los primeros españoles que pintaron la vida moderna tal como era, sin adornos. La visita al hospital abrió el camino a la pintura social de fin de siglo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-jimenez-aranda",
+      "titulo": "Luis Jiménez Aranda",
+      "autor": "Joaquín Diéguez",
+      "fecha": "antes de 1900",
+      "clase": "grabado"
+    }
   },
   {
     "id": "morisot",
@@ -2009,7 +2652,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Aprendió de joven junto a su hermana Edma, y Corot las animó a pintar al aire libre. Fue amiga de Manet, posó para él y se casó con su hermano Eugène en 1874.",
     "importancia": "Fue la primera mujer del grupo impresionista y expuso en casi todas sus muestras. Pintó la vida de cada día con una pincelada muy libre y muy clara.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-morisot",
+      "titulo": "Autorretrato",
+      "autor": "Berthe Morisot",
+      "fecha": "1885",
+      "museo": "Musée Marmottan Monet, París",
+      "inventario": "6022"
+    }
   },
   {
     "id": "monet",
@@ -2031,7 +2682,14 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Creció en El Havre, junto al mar, y de joven vendía caricaturas. Pasó años con muy poco dinero. Desde 1883 vivió en Giverny, donde hizo el jardín que pintó hasta el final.",
     "importancia": "Es el pintor que mejor representa el impresionismo. Pintó lo mismo una y otra vez, con luces distintas, porque lo que buscaba no eran las cosas sino la luz.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-monet",
+      "titulo": "Autorretrato con boina",
+      "autor": "Claude Monet",
+      "fecha": "1886",
+      "museo": "Colección privada"
+    }
   },
   {
     "id": "degas",
@@ -2051,7 +2709,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Era hijo de un banquero. Pasó tres años en Italia copiando a los maestros. Participó en casi todas las exposiciones impresionistas, y al final de su vida casi no veía.",
     "importancia": "Pintó bailarinas, lavanderas y carreras de caballos con encuadres que nadie había usado. Prefería el dibujo y el taller a salir a pintar al campo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-degas",
+      "titulo": "Autorretrato",
+      "autor": "Edgar Degas",
+      "fecha": "1855",
+      "museo": "Musée d’Orsay, París",
+      "inventario": "RF 2649"
+    }
   },
   {
     "id": "renoir",
@@ -2073,7 +2739,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Empezó de niño decorando porcelana. En el taller de Gleyre conoció a Monet. De mayor tuvo una artritis muy fuerte en las manos, y aun así siguió pintando hasta el final.",
     "importancia": "Es el pintor de la alegría: bailes, meriendas, amigos y niños. Junto a Monet aprendió a pintar la luz a manchas, y él la puso sobre la gente.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-renoir",
+      "titulo": "Autorretrato",
+      "autor": "Auguste Renoir",
+      "fecha": "1876",
+      "museo": "Harvard Art Museums",
+      "inventario": "1951.61"
+    }
   },
   {
     "id": "manet",
@@ -2095,7 +2769,14 @@
     "periodo": "Siglo XIX",
     "resumen": "Hijo de un juez, quiso ser marino antes que pintor. Olympia y El almuerzo sobre la hierba fueron dos escándalos. Murió a los 51 años, tras una larga enfermedad.",
     "importancia": "Está en el comienzo de la pintura moderna. Llevó la vida de su tiempo a cuadros grandes, sin adornarla, y los impresionistas lo tuvieron por su guía.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-manet",
+      "titulo": "Autorretrato con paleta",
+      "autor": "Édouard Manet",
+      "fecha": "1879",
+      "museo": "Colección privada"
+    }
   },
   {
     "id": "sargent",
@@ -2115,7 +2796,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Sus padres eran estadounidenses y viajaban sin parar por Europa. Se formó en París con Carolus-Duran. El escándalo de Madame X lo llevó a vivir a Inglaterra.",
     "importancia": "Fue el retratista más buscado de su tiempo a los dos lados del Atlántico. Además pintó acuarelas y escenas al aire libre con una soltura asombrosa.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-sargent",
+      "titulo": "Autorretrato",
+      "autor": "John Singer Sargent",
+      "fecha": "1907",
+      "museo": "Galería de los Uffizi, Florencia",
+      "inventario": "3351"
+    }
   },
   {
     "id": "cassatt",
@@ -2135,7 +2824,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Estudió en Filadelfia y se instaló en París. Degas la invitó a exponer con los impresionistas, y fue la única estadounidense del grupo. Al final perdió la vista.",
     "importancia": "Pintó a las mujeres y a los niños sin cursilería, con mucho respeto. También aconsejó a coleccionistas de su país, que así compraron obras impresionistas.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-cassatt",
+      "titulo": "Retrato de la artista",
+      "autor": "Mary Cassatt",
+      "fecha": "1878",
+      "museo": "The Metropolitan Museum of Art",
+      "inventario": "1975.319.1"
+    }
   },
   {
     "id": "pissarro",
@@ -2157,7 +2854,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Nació en una isla del Caribe que era danesa y a los 25 años se marchó a París. Tuvo ocho hijos y pocos ingresos. Una enfermedad de los ojos lo obligó a pintar desde las ventanas.",
     "importancia": "Fue el único que participó en las ocho exposiciones impresionistas. Era el mayor de todos y un gran maestro: Cézanne se llamaba a sí mismo alumno suyo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-pissarro",
+      "titulo": "Autorretrato",
+      "autor": "Camille Pissarro",
+      "fecha": "1873",
+      "museo": "Musée d’Orsay, París",
+      "inventario": "RF 2837"
+    }
   },
   {
     "id": "gustave-moreau",
@@ -2179,7 +2884,16 @@
     "periodo": "Siglo XIX",
     "resumen": "Hijo de un arquitecto, vivió siempre en París, casi encerrado en su taller. Se hizo famoso en 1864 con Edipo y la Esfinge. Al final fue profesor de Matisse y de Rouault.",
     "importancia": "Pintó mitos y sueños cuando los demás pintaban la calle. Los simbolistas y, mucho después, los surrealistas lo tuvieron por uno de los suyos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-gustave-moreau",
+      "titulo": "Autorretrato",
+      "autor": "Gustave Moreau",
+      "fecha": "entre 1872 y 1875",
+      "museo": "Musée Gustave Moreau, París",
+      "inventario": "Cat. 234",
+      "clase": "dibujo"
+    }
   },
   {
     "id": "seurat",
@@ -2201,7 +2915,14 @@
     "periodo": "Siglo XIX",
     "resumen": "Estudió en la Escuela de Bellas Artes y leyó a fondo a los científicos del color. Trabajaba despacio y en secreto. Murió de repente, a los 31 años.",
     "importancia": "Inventó la pintura de puntos: colores puros, uno al lado de otro, que se mezclan en el ojo. Con muy pocos cuadros cambió la manera de pensar el color.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-seurat",
+      "titulo": "Georges Seurat",
+      "autor": "Autor desconocido",
+      "fecha": "1888",
+      "clase": "fotografia"
+    }
   },
   {
     "id": "cezanne",
@@ -2223,7 +2944,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Hijo de un banquero de Provenza y amigo de la infancia de Zola. Expuso con los impresionistas y luego se retiró a su tierra. Su primera exposición propia llegó a los 56 años.",
     "importancia": "Quiso que la pintura volviera a tener peso y orden, y la construyó con planos de color. Picasso dijo que era el padre de todos ellos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-cezanne",
+      "titulo": "Autorretrato sobre fondo rosa",
+      "autor": "Paul Cézanne",
+      "fecha": "hacia 1875",
+      "museo": "Musée d’Orsay, París",
+      "inventario": "RF 2000 14"
+    }
   },
   {
     "id": "van-gogh",
@@ -2245,7 +2974,16 @@
     "periodo": "Siglo XIX",
     "resumen": "Fue vendedor de arte y predicador antes de ponerse a pintar, a los 27 años. Lo mantuvo su hermano Theo. En solo diez años hizo unos 900 cuadros, y murió casi desconocido.",
     "importancia": "Usó el color y la pincelada para contar lo que sentía, no solo lo que veía. De él aprendieron los expresionistas, y hoy es uno de los pintores más queridos del mundo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "obra-204",
+      "titulo": "Autorretrato",
+      "autor": "Vincent van Gogh",
+      "fecha": "1889",
+      "museo": "Musée d'Orsay",
+      "ficha_museo": "https://artsandculture.google.com/asset/self-portrait/9gFw_1Vou2CkwQ",
+      "obra": "obra-204"
+    }
   },
   {
     "id": "toulouse-lautrec",
@@ -2267,7 +3005,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Era hijo de condes. De niño se rompió las dos piernas y dejaron de crecerle. Se instaló en Montmartre, y pintó sus cabarets, sus circos y a la gente de la noche.",
     "importancia": "Convirtió el cartel de calle en arte. Con líneas muy marcadas y colores planos retrató a los artistas de cabaret como nadie, y sin burlarse de ellos.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-toulouse-lautrec",
+      "titulo": "Autorretrato ante un espejo",
+      "autor": "Toulouse-Lautrec",
+      "fecha": "1882",
+      "museo": "Musée Toulouse-Lautrec, Albi",
+      "inventario": "MTL.20"
+    }
   },
   {
     "id": "munch",
@@ -2289,7 +3035,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Perdió de niño a su madre y a su hermana Sophie, por la tuberculosis. En 1892 una exposición suya en Berlín fue un escándalo que lo hizo famoso. Dejó casi toda su obra a Oslo.",
     "importancia": "Pintó el miedo, los celos, el amor y la enfermedad, cosas que antes no tenían imagen. Es uno de los padres del expresionismo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-munch",
+      "titulo": "Autorretrato con cigarrillo",
+      "autor": "Edvard Munch",
+      "fecha": "1895",
+      "museo": "Nasjonalmuseet, Oslo",
+      "inventario": "NG.M.00470"
+    }
   },
   {
     "id": "gauguin",
@@ -2311,7 +3065,15 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Fue marino y agente de bolsa, y lo dejó todo por la pintura. Vivió nueve semanas con Van Gogh en Arlés. En 1891 se marchó a Tahití, y murió en las islas Marquesas.",
     "importancia": "Pintó con colores planos e inventados, buscando la emoción y no el parecido. De él partieron Matisse y muchos pintores del siglo XX.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-gauguin",
+      "titulo": "Autorretrato con el Cristo amarillo",
+      "autor": "Paul Gauguin",
+      "fecha": "1890-1891",
+      "museo": "Musée d’Orsay, París",
+      "inventario": "RF 1994 2"
+    }
   },
   {
     "id": "klimt",
@@ -2333,7 +3095,14 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Hijo de un grabador de oro, empezó pintando techos de teatros. En 1897 fundó con otros la Secesión de Viena y fue su primer presidente. Murió en 1918, el mismo año que Schiele.",
     "importancia": "Mezcló la pintura con el oro y con los dibujos de los tejidos. Es el gran nombre del modernismo en Viena.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-klimt",
+      "titulo": "Gustav Klimt",
+      "autor": "Anton Josef Trčka",
+      "fecha": "1914",
+      "clase": "fotografia"
+    }
   },
   {
     "id": "francisco-ribalta",
@@ -2373,7 +3142,15 @@
     "periodo": "Siglo XVII",
     "resumen": "Aprendió a pintar en Sevilla, junto a Velázquez. Trabajó en la corte de Madrid y terminó en Granada, donde diseñó la fachada de la catedral.",
     "importancia": "Es el único artista español de su siglo que fue de los mejores en las tres artes: pintura, escultura y arquitectura.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-alonso-cano",
+      "titulo": "Alonso Cano",
+      "autor": "José Vázquez",
+      "fecha": "1796",
+      "nota": "El grabado se hizo más de cien años después de su muerte, para un libro de españoles ilustres.",
+      "clase": "grabado"
+    }
   },
   {
     "id": "antonio-de-pereda",
@@ -2414,7 +3191,16 @@
     "periodo": "Siglo XVII",
     "resumen": "Fue esclavo y ayudante de Velázquez durante unos veinte años. En 1650 consiguió su carta de libertad, y después trabajó como pintor en Madrid.",
     "importancia": "Pasó de moler los colores de otro a firmar sus propios cuadros. Su historia obliga a mirar de otra manera los talleres del Siglo de Oro.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "obra-016",
+      "titulo": "Juan de Pareja",
+      "autor": "Diego Velázquez",
+      "fecha": "1650",
+      "museo": "The Metropolitan Museum of Art",
+      "ficha_museo": "https://www.metmuseum.org/art/collection/search/437869",
+      "obra": "obra-016"
+    }
   },
   {
     "id": "claudio-coello",
@@ -2435,7 +3221,17 @@
     "periodo": "Siglo XVII",
     "resumen": "Hijo de un broncista portugués, fue pintor de Carlos II. Dedicó años a un solo cuadro, La Sagrada Forma, que sigue en El Escorial.",
     "importancia": "Es el último gran pintor del Siglo de Oro. En su obra se juntan el espacio de Velázquez y el color de Venecia y de Flandes.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-claudio-coello",
+      "titulo": "Autorretrato",
+      "autor": "Claudio Coello",
+      "fecha": "década de 1680",
+      "museo": "Museo del Hermitage, San Petersburgo",
+      "inventario": "ГЭ-365",
+      "nota": "Se conoce como su autorretrato, pero algunos especialistas lo ponen en duda.",
+      "posible": true
+    }
   },
   {
     "id": "hugo-van-der-goes",
@@ -2476,7 +3272,17 @@
     "periodo": "Siglo XV",
     "resumen": "Vivió 26 años y trabajó menos de diez. Le bastaron para dar un vuelco a la pintura de Florencia.",
     "importancia": "Fue el primero que aplicó a la pintura la perspectiva y una luz que viene de un solo sitio. Todos los que vinieron después fueron a copiarlo.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-masaccio",
+      "titulo": "Detalle de los frescos de la capilla Brancacci",
+      "autor": "Masaccio",
+      "fecha": "hacia 1425",
+      "museo": "Santa Maria del Carmine, Florencia",
+      "nota": "Se cree que se pintó a sí mismo entre los personajes del fresco.",
+      "posible": true,
+      "clase": "fresco"
+    }
   },
   {
     "id": "giorgione",
@@ -2497,7 +3303,15 @@
     "periodo": "Siglos XV y XVI",
     "resumen": "Trabajó en Venecia poco más de diez años y murió de peste. Se conservan muy pocos cuadros suyos, y casi todos tienen algo de misterio.",
     "importancia": "Hizo que el paisaje y el ambiente contaran tanto como las figuras. De él salió Tiziano, y con él toda la pintura veneciana.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-giorgione",
+      "titulo": "Autorretrato como David",
+      "autor": "Giorgione",
+      "fecha": "hacia 1508",
+      "museo": "Herzog Anton Ulrich-Museum, Brunswick",
+      "inventario": "GG454"
+    }
   },
   {
     "id": "hans-holbein",
@@ -2517,7 +3331,15 @@
     "periodo": "Siglo XVI",
     "resumen": "Hijo de pintor, trabajó en Basilea y después en Londres, donde fue pintor de Enrique VIII.",
     "importancia": "Es uno de los mejores retratistas de la historia. Si sabemos qué cara tenían Enrique VIII, Tomás Moro o Erasmo, es por él.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-hans-holbein",
+      "titulo": "Autorretrato",
+      "autor": "Hans Holbein el Joven",
+      "fecha": "hacia 1542-1543",
+      "museo": "Galería de los Uffizi, Florencia",
+      "inventario": "1630"
+    }
   },
   {
     "id": "francois-boucher",
@@ -2539,7 +3361,15 @@
     "periodo": "Siglo XVIII",
     "resumen": "Fue el pintor preferido de Madame de Pompadour y primer pintor del rey. Hizo cuadros, tapices, decorados y dibujos para porcelana.",
     "importancia": "Dio al rococó su cara más conocida: rosas, sedas, nubes y diosas. Durante treinta años media Europa quiso vivir dentro de sus cuadros.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-francois-boucher",
+      "titulo": "Retrato de François Boucher",
+      "autor": "Gustaf Lundberg",
+      "fecha": "1741",
+      "museo": "Musée du Louvre",
+      "inventario": "INV 30868"
+    }
   },
   {
     "id": "honore-daumier",
@@ -2560,7 +3390,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Se hizo famoso con sus caricaturas en los periódicos. Una de ellas, contra el rey, lo llevó a la cárcel. De sus cuadros casi nadie se enteró hasta el final.",
     "importancia": "Hizo unas 4.000 litografías que cuentan Francia entera. Como pintor, miró a la gente corriente con una seriedad que admiraron Degas y Van Gogh.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-honore-daumier",
+      "titulo": "Honoré Daumier",
+      "autor": "Charles-François Daubigny",
+      "fecha": "entre 1870 y 1876",
+      "museo": "Hugh Lane Gallery, Dublín",
+      "inventario": "3245"
+    }
   },
   {
     "id": "gustave-caillebotte",
@@ -2582,7 +3420,15 @@
     "periodo": "Siglo XIX",
     "resumen": "Heredó una fortuna y la usó para pintar y para ayudar a sus amigos impresionistas. También diseñaba barcos, cultivaba orquídeas y coleccionaba sellos.",
     "importancia": "Pintó el París nuevo con encuadres de fotógrafo. Y dejó al Estado su colección, que hoy es el corazón del Museo de Orsay.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-gustave-caillebotte",
+      "titulo": "Autorretrato",
+      "autor": "Gustave Caillebotte",
+      "fecha": "hacia 1892",
+      "museo": "Musée d’Orsay, París",
+      "inventario": "RF 1971 14"
+    }
   },
   {
     "id": "henri-rousseau",
@@ -2603,6 +3449,14 @@
     "periodo": "Siglos XIX y XX",
     "resumen": "Cobraba impuestos a las puertas de París y empezó a pintar en serio con más de cuarenta años. Aprendió solo. Nunca salió de Francia.",
     "importancia": "Demostró que se puede ser un gran pintor sin haber ido a la escuela. Picasso y los surrealistas lo tuvieron por un maestro.",
-    "estado": "contrastado con el museo"
+    "estado": "contrastado con el museo",
+    "retrato": {
+      "imagen": "retrato-henri-rousseau",
+      "titulo": "Yo mismo. Retrato-paisaje",
+      "autor": "Henri Rousseau",
+      "fecha": "1890",
+      "museo": "Galería Nacional de Praga",
+      "inventario": "O 3221"
+    }
   }
 ]

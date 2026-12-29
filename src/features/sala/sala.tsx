@@ -8,10 +8,11 @@ import type { ObraCompleta } from '@/data/tipos';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { consultar, olvidar, recordar } from '@/features/contemplar/memoria';
 import { BotonInstalar } from '@/features/instalar/boton-instalar';
-import { Altavoz } from '@/features/musica/altavoz';
+import { Altavoz, sitioAltavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
+import { EN_3D, Mobiliario } from '@/features/sala3d/mobiliario';
 import { BotonRedondo } from '@/ui/boton-redondo';
-import { Foco } from '@/ui/foco';
+import { escalaLampara, Foco } from '@/ui/foco';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { Letrero } from '@/ui/letrero';
@@ -71,11 +72,15 @@ interface PaginaProps {
   /** La que se está viendo: las demás no reciben toques, porque giradas pueden quedar por delante de ella sin que se vea. */
   activa: boolean;
   nombre?: string;
+  /** Los muebles se ven en 3D, así que aquí no se dibujan. */
+  en3D: boolean;
+  /** Espacio de abajo que ocupa el propio móvil. */
+  abajo: number;
   alAbrir: Abrir;
 }
 
 /** Una parada del recorrido: gira y se aleja al salir, y su foco se enciende al llegar. */
-const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, ordenador, activa, nombre, alAbrir }: PaginaProps) {
+const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPared, lateral, ordenador, activa, nombre, en3D, abajo, alAbrir }: PaginaProps) {
   const { obra } = estancia;
   const sitio = obra && colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto, altoPared, lateral, ordenador });
   const encendida = (luz: ReactNode, style: ViewStyle, clave: string) => (
@@ -129,7 +134,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
   return (
     <>
       <View style={[estilos.luces, !sitio && { opacity: 0.5 }]}>
-        {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} />}
+        {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} soloLuz={en3D} />}
       </View>
       {propia?.objeto && objeto && (
         <View style={[{ position: 'absolute', left: objeto.izquierda, top: objeto.arriba, width: objeto.ancho, height: objeto.alto, pointerEvents: 'none' }, SUELTA]}>
@@ -155,6 +160,8 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
           <Letrero nombre={nombre} {...sitioLetrero({ ancho: vista, alto, altoPared, lateral })} />
         </View>
       )}
+      {/* Apoyado en el suelo de cada parada: pasa con ella, y se ve por un lado o por otro según dónde esté. */}
+      <Altavoz x={x} indice={indice} vista={vista} alto={alto} altoSuelo={alto - altoPared} abajo={abajo} ancha={vista >= 900} lateral={lateral} activa={activa} soloToque={en3D} />
     </>
   );
 });
@@ -192,6 +199,23 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
       <Ventanas x={x} m={ventanas} vista={vista} altoPared={altoPared} altoSala={altoSala} arriba={techo} paradas={estancias.length} />
     </View>
   );
+
+  // En la sala de prueba, columnas, focos, candelabros y altavoz son de verdad en tres dimensiones. Hasta que cargan se ven los de siempre.
+  const [en3D, setEn3D] = useState(false);
+  const deAltavoz = sitioAltavoz({ alto: altoSala, altoSuelo, abajo: margen.bottom, ancha: vista >= 900 });
+  const medidas3D = {
+    vista,
+    alto,
+    techo,
+    altoPared,
+    altoSuelo,
+    ordenador,
+    focos: obras.map((obra) => {
+      const { luz } = colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto: altoSala, altoPared, lateral, ordenador });
+      return escalaLampara(luz.centroY, luz.alto);
+    }),
+    altavoz: { x: deAltavoz.izquierda + deAltavoz.ancho / 2, pie: alto - deAltavoz.abajo, alto: deAltavoz.alto },
+  };
 
   const alCambiar = (i: number) => {
     setActual(i);
@@ -311,6 +335,8 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
                     ordenador={ordenador}
                     activa={i === actual}
                     nombre={nombre}
+                    en3D={en3D}
+                    abajo={margen.bottom}
                     alAbrir={alAbrir}
                   />
                 </View>
@@ -321,7 +347,10 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
           {/* Las paredes laterales están más cerca que los cuadros: al deslizar, pasan por delante. */}
           {ventanas?.pared && verVentanas}
           <Polvo ancho={vista} alto={alto} />
-          {!ventanas?.pared && (
+          {EN_3D.includes(sala) && (
+            <Mobiliario medidas={medidas3D} lista={lista} velas={conVelas(estancias[actual]?.obra)} alEstar={setEn3D} />
+          )}
+          {!ventanas?.pared && !en3D && (
             <View style={estilos.fondo}>
               <Columnas
                 velas={!estancias.some((e) => conVelas(e.obra)) ? 'ninguna' : conVelas(estancias[actual]?.obra) ? 'encendidas' : 'apagadas'}
@@ -347,7 +376,6 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
               {actual === 0 && <BotonInstalar arriba={margen.top + (alto < 480 ? -12 : 0)} />}
             </>
           )}
-          <Altavoz alto={alto} altoSuelo={altoSuelo} abajo={margen.bottom} ancha={vista >= 900} />
           <AccionesObra obra={estancias[actual]?.obra} juntas={vista >= 900} abajo={margen.bottom + 21} />
           {vista >= 900 && (
             <View style={estilos.mandos}>

@@ -1,5 +1,5 @@
-/** Lo que ocupa el texto de una puerta: su nombre en dos líneas, el siglo, los años y cuántas obras tiene. */
-const TEXTO = 120;
+/** Lo que ocupa el texto de una puerta: su nombre en dos líneas, el siglo y los años. */
+const TEXTO = 101;
 const RODAPIE = 28;
 
 /**

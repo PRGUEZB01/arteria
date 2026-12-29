@@ -145,6 +145,12 @@ export const IconoPausa = (p: Props) => (
     <Path d="M6.5 5H10V19H6.5ZM14 5H17.5V19H14Z" fill={p.tinta} />
   </Icono>
 );
+/** Dos caminos que se cruzan: en orden al azar. */
+export const IconoAleatorio = (p: Props) => (
+  <Icono {...p}>
+    <Path d="M3 7H6.5C12 7 12 17 17.5 17H21M3 17H6.5C8.6 17 9.9 15.6 11 13.8M13 10.2C14.1 8.4 15.4 7 17.5 7H21M18.2 4.2L21 7L18.2 9.8M18.2 14.2L21 17L18.2 19.8" />
+  </Icono>
+);
 export const IconoPiezaAnterior = (p: Props) => (
   <Icono {...p}>
     <Path d="M18.5 5.5V18.5L8.5 12Z" fill={p.tinta} />

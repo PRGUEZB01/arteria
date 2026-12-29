@@ -27,6 +27,8 @@ const web = (estilo: Record<string, unknown>) => (Platform.OS === 'web' ? (estil
 /** Desde lejos en proporción al ancho: si no, en una pantalla ancha la obra de al lado se agranda tanto que asoma por el borde. */
 const giro = (d: number) => `transform:perspective(max(900px,230vw)) translateX(calc(${d}*var(--acerca))) rotateY(${d * -48}deg) scale(${1 - Math.abs(d) * 0.2})`;
 const plano = (r: number, x: number) => `transform:perspective(420px) rotateX(${r}deg) translateX(${x}px)`;
+/** Dibujos del altavoz en `altavoz.webp`, de cuando entra por la derecha a cuando sale por la izquierda. */
+const POSTURAS = 21;
 /** En las paradas, 0 % es la obra entrando por la derecha, 50 % en su sitio y 100 % saliendo por la izquierda. */
 const FOTOGRAMAS = {
   giro: `0%{${giro(-1)}}50%{${giro(0)}}100%{${giro(1)}}`,
@@ -37,6 +39,11 @@ const FOTOGRAMAS = {
   suelo: `from{${plano(64, 360)}}to{${plano(64, -360)}}`,
   techo: `from{${plano(-64, 360)}}to{${plano(-64, -360)}}`,
   columnas: 'from{transform:translateX(0)}to{transform:translateX(-100%)}',
+  altavoz: Array.from({ length: POSTURAS }, (_, i) => {
+    // Cada postura dura lo mismo, y la del medio cae justo con la obra en su sitio.
+    const desde = Math.max(0, ((i - 0.5) / (POSTURAS - 1)) * 100);
+    return `${desde.toFixed(2)}%{transform:translateX(${((-100 * i) / POSTURAS).toFixed(4)}%);animation-timing-function:step-end}`;
+  }).join(''),
 };
 if (POR_CSS) {
   const hoja = document.createElement('style');

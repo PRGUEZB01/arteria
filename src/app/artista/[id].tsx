@@ -9,6 +9,7 @@ import {
   fuentesDeArtista,
   movimientoDeTexto,
   obrasDeArtista,
+  queEs,
   retratoDe,
 } from '@/data/catalogo';
 import { idDeGrupo } from '@/data/salas';
@@ -174,7 +175,9 @@ function Contenido({ artista }: { artista: Artista }) {
       {retrato ? (
         <>
           <Text style={[ficha.nota, { marginTop: 30, marginBottom: -14 }]}>
-            Retrato: {retrato.titulo}, de {retrato.autor}, {retrato.fecha}. {retrato.museo}.{retrato.nota ? ` ${retrato.nota}` : ''}
+            Su imagen: {[retrato.titulo, retrato.autor === artista.nombre ? '' : `de ${retrato.autor}`, retrato.fecha].filter(Boolean).join(', ')}.
+            {retrato.museo ? ` ${retrato.museo}.` : ''}
+            {retrato.nota ? ` ${retrato.nota}` : ''}
           </Text>
           <SaberMas derechos={retrato.derechos} fichaMuseo={retrato.ficha_museo ?? null} fuentes={fuentesDeArtista(artista.id)} />
         </>
@@ -192,15 +195,8 @@ export default function FichaArtista() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const artista = artistaPorId(id);
   if (!artista) return <Redirect href="/artistas" />;
-  const retrato = retratoDe(artista);
   const cara = caraDe(artista);
-  const pie = !retrato
-    ? `${cara.titulo}, una de sus obras`
-    : retrato.autor === artista.nombre && !retrato.nota
-      ? `${retrato.titulo}, ${retrato.fecha}`
-      : retrato.nota
-        ? `Posible autorretrato, ${retrato.fecha}`
-        : `Retrato por ${retrato.autor}, ${retrato.fecha}`;
+  const pie = queEs(artista).largo;
   return (
     <HojaFicha titulo={artista.nombre} escenario={(hueco) => <Escenario pieza={cara} pie={pie} {...hueco} />}>
       <Contenido artista={artista} />
