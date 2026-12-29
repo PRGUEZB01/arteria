@@ -97,7 +97,8 @@ export interface Biografia {
   creencias: { consta: string; evidencias: string[]; obra: string | null };
   legado: string;
   donde: string;
-  reconocimientos: string;
+  /** Solo si las fuentes hablan de premios o cargos. */
+  reconocimientos?: string;
   hitos: Hito[];
   relaciones: Relacion[];
 }

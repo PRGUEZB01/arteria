@@ -119,7 +119,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, vista, alto, altoPare
     : { centroY: alto * 0.42, anchoObra: Math.min(vista * 0.9, 900), altoObra: alto * 0.56 };
   // Algunas obras tienen su propia luz y, en el suelo, un objeto que sale en ellas.
   const propia = sitio && luzDe(obra);
-  const objeto = propia && sitioObjeto(propia.objeto, sitio, { ancho: vista, alto, altoPared, ordenador });
+  const objeto = propia && sitioObjeto(propia.objeto, sitio, { obra, ancho: vista, alto, altoPared, ordenador });
   const luz = { x: vista / 2, alto, ...zona, sueloY: sitio ? altoPared : undefined, capa: encendida };
   const toques = activa ? estilos.libre : estilos.quieta;
   const propio = <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared, girar })}</View>;

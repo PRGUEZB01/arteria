@@ -1,4 +1,5 @@
-import type { Colocacion } from './medidas';
+import { huecoCartela, type Colocacion } from './medidas';
+import type { ObraCompleta } from '@/data/tipos';
 
 /**
  * Salas en las que cada cuadro tiene su propia luz: la que está pintada en él. Llega desde donde llega en la obra, a la hora
@@ -24,16 +25,16 @@ export interface LuzDeObra {
 }
 
 const LUCES: Record<string, LuzDeObra> = {
-  'obra-135': { escena: 'ventana', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/cuna.webp'), proporcion: 1.08, alto: 1, pie: 0.89 } },
-  'obra-136': { escena: 'amanecer', objeto: { dibujo: require('@/assets/ambiente/objetos/barca.webp'), proporcion: 3.09, alto: 0.44, pie: 0.77 } },
-  'obra-137': { escena: 'ensayo', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/regadera.webp'), proporcion: 1.42, alto: 0.76, pie: 0.84 } },
-  'obra-138': { escena: 'mediodia', foco: 'derecha', objeto: { dibujo: require('@/assets/ambiente/objetos/sombrilla.webp'), proporcion: 1.23, alto: 0.96, pie: 0.84 } },
-  'obra-139': { escena: 'arboleda', objeto: { dibujo: require('@/assets/ambiente/objetos/sombrero.webp'), proporcion: 2.35, alto: 0.4, pie: 0.74 } },
-  'obra-140': { escena: 'cabaret', foco: 'suelo', objeto: { dibujo: require('@/assets/ambiente/objetos/compotera.webp'), proporcion: 0.74, alto: 1, pie: 0.94 } },
-  'obra-141': { escena: 'farolillos', objeto: { dibujo: require('@/assets/ambiente/objetos/farolillos.webp'), proporcion: 1.50, alto: 0.78, pie: 0.93 } },
-  'obra-142': { escena: 'agua', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/jarra.webp'), proporcion: 1.65, alto: 0.72, pie: 0.86 } },
-  'obra-143': { escena: 'noche', objeto: { dibujo: require('@/assets/ambiente/objetos/farola.webp'), proporcion: 0.44, alto: 1, pie: 0.92 } },
-  'obra-144': { escena: 'playa', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/caracola.webp'), proporcion: 3.29, alto: 0.5, pie: 0.73 } },
+  'obra-135': { escena: 'ventana', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/cuna.webp'), proporcion: 0.94, alto: 1, pie: 0.90 } },
+  'obra-136': { escena: 'amanecer', objeto: { dibujo: require('@/assets/ambiente/objetos/barca.webp'), proporcion: 2.60, alto: 0.62, pie: 0.77 } },
+  'obra-137': { escena: 'ensayo', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/regadera.webp'), proporcion: 1.37, alto: 0.72, pie: 0.85 } },
+  'obra-138': { escena: 'mediodia', foco: 'derecha', objeto: { dibujo: require('@/assets/ambiente/objetos/sombrilla.webp'), proporcion: 1.21, alto: 0.95, pie: 0.86 } },
+  'obra-139': { escena: 'arboleda', objeto: { dibujo: require('@/assets/ambiente/objetos/sombrero.webp'), proporcion: 0.76, alto: 1, pie: 0.92 } },
+  'obra-140': { escena: 'cabaret', foco: 'suelo', objeto: { dibujo: require('@/assets/ambiente/objetos/compotera.webp'), proporcion: 0.77, alto: 0.94, pie: 0.92 } },
+  'obra-141': { escena: 'farolillos', objeto: { dibujo: require('@/assets/ambiente/objetos/farolillos.webp'), proporcion: 1.02, alto: 1, pie: 0.95 } },
+  'obra-142': { escena: 'agua', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/jarra.webp'), proporcion: 1.12, alto: 0.94, pie: 0.88 } },
+  'obra-143': { escena: 'noche', objeto: { dibujo: require('@/assets/ambiente/objetos/farola.webp'), proporcion: 0.74, alto: 0.8, pie: 0.86 } },
+  'obra-144': { escena: 'playa', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/caracola.webp'), proporcion: 1.26, alto: 0.76, pie: 0.82 } },
 };
 export const luzDe = (obra?: { id: string }): LuzDeObra | undefined => obra && LUCES[obra.id];
 
@@ -47,19 +48,25 @@ export interface SitioObjeto {
   y: number;
 }
 interface Hueco {
+  obra: ObraCompleta;
   ancho: number;
   alto: number;
   altoPared: number;
   ordenador: boolean;
 }
 /** El objeto se deja en el suelo, a un lado: a la derecha en el móvil y bajo la cartela en el ordenador, donde está el letrero al otro lado. */
-export function sitioObjeto({ proporcion, alto: parte, pie }: Objeto, sitio: Colocacion, { ancho, alto, altoPared, ordenador }: Hueco): SitioObjeto {
+export function sitioObjeto({ proporcion, alto: parte, pie }: Objeto, sitio: Colocacion, { obra, ancho, alto, altoPared, ordenador }: Hueco): SitioObjeto {
   const suelo = alto - altoPared;
   const bajo = altoPared < 330;
   const y = Math.round(altoPared + suelo * (ordenador ? 0.44 : bajo ? 0.42 : 0.36));
-  // Lo que se levanta sobre el rodapié sin llegar a la cartela.
-  const tope = ordenador ? Math.min(168, Math.max(96, altoPared * 0.19)) : bajo ? 74 : y - altoPared + 32;
-  const h = Math.min(tope * parte, (ordenador ? 190 : bajo ? 130 : 128) / proporcion);
+  // Lo que puede levantarse sin llegar a la cartela.
+  const debajo = sitio.luz.centroY + sitio.luz.alto / 2 + huecoCartela(obra, sitio.luz.ancho) - 30;
+  const tope = ordenador
+    ? Math.min(215, Math.max(100, altoPared * 0.235))
+    : bajo
+      ? 84
+      : Math.min(ancho < 600 ? 134 : 180, Math.max(y - altoPared + 32, y - debajo - 8));
+  const h = Math.min(tope * parte, (ordenador ? 215 : bajo ? 130 : ancho < 600 ? 136 : 180) / proporcion);
   const w = h * proporcion;
   let x = ancho * 0.885 - w / 2;
   if (ordenador) x = Math.max(118 + w / 2, ancho / 2 - sitio.luz.ancho / 2 - (sitio.amplia?.calle ?? 30) - sitio.anchoCartela / 2);

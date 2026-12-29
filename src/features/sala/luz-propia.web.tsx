@@ -75,7 +75,7 @@ function reflejo({ c, H, P }: Pincel, x: number, ancho: number, color: string, a
 }
 
 /** En el bar, lo que se separan del centro los focos del suelo: en el móvil van más juntos, para dejar sitio a la mesita. */
-const apartado = (W: number, obra: number) => obra * (W < 700 ? 0.17 : 0.3);
+const apartado = (W: number, obra: number) => obra * (W < 700 ? 0.145 : 0.3);
 /** Los globos eléctricos del bar, como los que se ven en su espejo: cuelgan del techo sobre el cuadro o, si no caben, a sus lados. */
 function globo(W: number, obra: number, arribaObra: number) {
   if (arribaObra >= 100) return { x: Math.max(obra * 0.36, 76), y: Math.max(70, arribaObra * 0.62), r: Math.min(15, arribaObra * 0.1) };
@@ -191,10 +191,11 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
   farolillos: (p) => {
     const { W, H, P, s } = p;
     velo(p, ['#1a1747', 0.6], ['#241c4c', 0.46], ['#0d0a20', 0.46]);
-    const r = Math.max(s.h * 3.4, 230);
-    mancha(p, s.x, s.y - s.h * 0.5, r * 1.25, r, '#ff9a5a', 0.62);
-    mancha(p, s.x, s.y - s.h * 0.45, s.h * 1.25, s.h * 1.05, '#ffd9a0', 0.6);
-    mancha(p, s.x, s.y + 6, r * 0.8, (H - P) * 0.36, '#ff9a50', 0.42);
+    const r = Math.max(s.h * 2.7, 230);
+    const x0 = s.x + s.w * 0.2;
+    mancha(p, x0, s.y - s.h * 0.4, r * 1.25, r, '#ff9a5a', 0.62);
+    mancha(p, x0, s.y - s.h * 0.35, s.h * 1.05, s.h * 0.95, '#ffd9a0', 0.55);
+    mancha(p, x0, s.y + 6, r * 0.8, (H - P) * 0.36, '#ff9a50', 0.42);
     // Otros más lejos, entre las flores
     for (const [x, y, k] of [[0.9, 0.14, 1], [0.08, 0.2, 0.8], [0.7, 0.05, 0.6]]) mancha(p, W * (s.x < W / 2 ? x : 1 - x), P * y, 120 * k, 105 * k, '#ff8f86', 0.36);
   },
@@ -205,7 +206,7 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     mancha(p, W * 0.2, 0, W * 0.9, P * 0.9, '#f7f3df', 0.46);
     p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, o.w * 1.3, 0.55, '#fff3d6');
     // La red de luz se recorta con un óvalo que se deshace
-    const [ax, ay, rx, ry] = [s.x, P * 0.86, Math.max(150, s.w * 1.3), Math.max(110, P * 0.24)];
+    const [ax, ay, rx, ry] = [s.x + s.w * 0.1, P * 0.82, Math.max(150, s.w * 1.1), Math.max(110, P * 0.24)];
     const lienzo = document.createElement('canvas');
     lienzo.width = lienzo.height = 160;
     const q = lienzo.getContext('2d')!;
@@ -224,9 +225,9 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
   noche: (p) => {
     const { W, H, P, s } = p;
     velo(p, ['#0a0d30', 0.72], ['#12123a', 0.54], ['#070720', 0.5]);
-    const y = s.y - s.h * 0.72;
-    mancha(p, s.x, y, Math.max(260, s.h * 2.5), Math.max(230, s.h * 2.2), '#ffdf9c', 0.5);
-    mancha(p, s.x, y, s.h * 0.62, s.h * 0.62, '#fff2cc', 0.75);
+    const y = s.y - s.h * 0.3;
+    mancha(p, s.x, y, Math.max(260, s.h * 2.3), Math.max(230, s.h * 2), '#ffdf9c', 0.5);
+    mancha(p, s.x, y, s.h * 0.85, s.h * 0.85, '#ffe9b8', 0.6);
     // Los escaparates, muy abajo, como al fondo de la calle
     for (let i = 0; i < 16; i++) mancha(p, W * (i / 15), P - 14 - 12 * azar(i, 2), 34, 24, ['#ffce6b', '#ffb04a', '#ffe9b0'][i % 3], 0.32);
     const n = Math.round(Math.max(9, W / 70));

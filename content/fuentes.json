@@ -4,7 +4,7 @@
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-mancorbo-pass-in-picos-de-europa/f1ffd402-ad09-40f5-82e6-5fe0929bddb1",
     "obra": "obra-005",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion", "destacable"]
   },
   {
     "id": "hispanopedia-haes",
@@ -32,49 +32,49 @@
     "nombre": "Fundación Banco Santander",
     "url": "https://www.fundacionbancosantander.com/en/culture/art/banco-santander-collection/landscape-with-ruins",
     "obra": "obra-003",
-    "respalda": ["interpretacion"]
+    "respalda": ["interpretacion", "destacable"]
   },
   {
     "id": "prado-cristo",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/recumbent-christ/d44dce28-7d9b-402a-bd43-b713a3c5742b",
     "obra": "obra-037",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion", "destacable"]
   },
   {
     "id": "ace-cristo",
     "nombre": "Acción Cultural Española",
     "url": "https://www.accioncultural.es/media/DefaultFiles/flipbook/NadaTemas/files/basic-html/page150.html",
     "obra": "obra-037",
-    "respalda": ["interpretacion", "curiosidad"]
+    "respalda": ["interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "ng-turner",
     "nombre": "National Gallery, Londres",
     "url": "https://nationalgallery.org.uk/paintings/NG538",
     "obra": "obra-015",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "met-perseo",
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/204758",
     "obra": "obra-032",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "met-bacanal",
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/206399",
     "obra": "obra-042",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "met-mano",
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/191046",
     "obra": "obra-045",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "cma-pensador",
@@ -88,91 +88,91 @@
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/437869",
     "obra": "obra-016",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-018",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-countess-of-chinchon/bce64b6f-4648-42c0-9883-b08b20c6bf9a",
     "obra": "obra-018",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-020",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/amalia-de-llano-y-dotres-condesa-de-vilches/5aa9dcdd-3e53-40bd-84f4-d5afad8cbfdd",
     "obra": "obra-020",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-024",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-Work/the-nobleman-with-his-hand-on-his-chest/9cb73bdf-66e8-4826-a79c-5de2b15a1da6",
     "obra": "obra-024",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-046",
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/436575",
     "obra": "obra-046",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-054",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/three-graces/145eadd9-0b54-4b2d-affe-09af370b6932",
     "obra": "obra-054",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-012",
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/438417",
     "obra": "obra-012",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-027",
     "nombre": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/437397",
     "obra": "obra-027",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-059",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/4c01eae6-feed-4135-88d9-6736140212fb",
     "obra": "obra-059",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-057",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/whats-on/multimedia/las-meninas-diego-velazquez/c43f1c8d-e6c9-a8c2-44dc-0c9be2e10177",
     "obra": "obra-057",
-    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-058",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/whats-on/multimedia/the-lances-or-the-surrender-of-breda-velazquez/927265db-4827-b737-08c0-6c2bf722764b",
     "obra": "obra-058",
-    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "museo-obra-052",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/whats-on/multimedia/jacobs-dream-jusepe-de-ribera/05b9379d-0e43-99fa-02d6-b27d562974cc",
     "obra": "obra-052",
-    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad"]
+    "respalda": ["fecha", "descripcion", "contexto", "interpretacion", "curiosidad", "destacable"]
   },
   {
     "id": "cma-rodin",
     "nombre": "Cleveland Museum of Art, «Rodin: 100 Years»",
     "url": "https://clevelandart.org/articles/rodin-100-years",
     "obra": "obra-044",
-    "respalda": ["fecha", "contexto", "interpretacion"]
+    "respalda": ["fecha", "contexto", "interpretacion", "destacable"]
   },
   {
     "id": "clevelandhistorical",
@@ -3937,5 +3937,95 @@
     "nombre": "World History Encyclopedia",
     "url": "https://www.worldhistory.org/Camille_Pissarro",
     "artista": "pissarro"
+  },
+  {
+    "id": "artista-patinir-3",
+    "nombre": "National Gallery, Londres",
+    "url": "https://nationalgallery.org.uk/artists/joachim-patinir",
+    "artista": "patinir"
+  },
+  {
+    "id": "artista-patinir-4",
+    "nombre": "Museo Thyssen",
+    "url": "https://www.museothyssen.org/en/node/14804",
+    "artista": "patinir"
+  },
+  {
+    "id": "artista-degas-2",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Edgar_Degas/",
+    "artista": "degas"
+  },
+  {
+    "id": "artista-renoir-2",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/essays/auguste-renoir-1841-1919",
+    "artista": "renoir"
+  },
+  {
+    "id": "artista-cassatt-2",
+    "nombre": "Smithsonian American Art Museum",
+    "url": "https://americanart.si.edu/node/2061",
+    "artista": "cassatt"
+  },
+  {
+    "id": "artista-sargent-2",
+    "nombre": "Royal Academy of Arts",
+    "url": "https://royalacademy.org.uk/art-artists/name/john-singer-sargent-ra",
+    "artista": "sargent"
+  },
+  {
+    "id": "artista-luis-melendez-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Luis_Egidio_Mel%C3%A9ndez",
+    "artista": "luis-melendez"
+  },
+  {
+    "id": "artista-morisot-3",
+    "nombre": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Berthe_Morisot/",
+    "artista": "morisot"
+  },
+  {
+    "id": "artista-fragonard-3",
+    "nombre": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/es/essays/jean-honore-fragonard",
+    "artista": "fragonard"
+  },
+  {
+    "id": "artista-artemisia-gentileschi-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Artemisia_Gentileschi",
+    "artista": "artemisia-gentileschi"
+  },
+  {
+    "id": "artista-bonheur-3",
+    "nombre": "Royal Collection Trust",
+    "url": "https://www.rct.uk/collection/stories/rosa-bonheur",
+    "artista": "bonheur"
+  },
+  {
+    "id": "artista-rosales-3",
+    "nombre": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eduardo_Rosales",
+    "artista": "rosales"
+  },
+  {
+    "id": "artista-luis-paret-3",
+    "nombre": "Museo del Prado, exposición Paret",
+    "url": "https://www.museodelprado.es/en/whats-on/exhibition/paret/82198750-bba4-5183-9321-4e08538f7808",
+    "artista": "luis-paret"
+  },
+  {
+    "id": "artista-gisbert-3",
+    "nombre": "Biografías y Vidas",
+    "url": "https://www.biografiasyvidas.com/biografia/g/gisbert.htm",
+    "artista": "gisbert"
+  },
+  {
+    "id": "artista-gisbert-4",
+    "nombre": "Wikipedia, Los comuneros de Castilla",
+    "url": "https://en.wikipedia.org/wiki/The_Execution_of_the_Comuneros_of_Castile",
+    "artista": "gisbert"
   }
 ]

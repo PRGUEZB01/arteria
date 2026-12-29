@@ -151,9 +151,11 @@ function Contenido({ artista }: { artista: Artista }) {
               <Text style={ficha.texto}>{bio.epoca}</Text>
             </Desplegable>
             <Creencias creencias={bio.creencias} />
-            <Desplegable titulo="Reconocimientos">
-              <Text style={ficha.texto}>{bio.reconocimientos}</Text>
-            </Desplegable>
+            {!!bio.reconocimientos && (
+              <Desplegable titulo="Reconocimientos">
+                <Text style={ficha.texto}>{bio.reconocimientos}</Text>
+              </Desplegable>
+            )}
             <Desplegable titulo="Legado">
               <Text style={ficha.texto}>{bio.legado}</Text>
               <Text style={estilos.rotulo}>Dónde ver su obra</Text>

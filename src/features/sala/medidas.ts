@@ -41,7 +41,7 @@ export const enCartela = ({ titulo, titulo_corto }: ObraCompleta, anchoCartela =
 /** Lo mismo con el autor: si es obra de su taller o de dos pintores, la cartela también lo dice. */
 export const autorEnCartela = ({ atribucion: a, artista }: ObraCompleta) => (a && !a.startsWith('Atribuida') ? a : artista.nombre);
 /** De la obra al suelo: la separación, la cartela con las líneas que vaya a tener y el rodapié, que siempre se ve. */
-function huecoCartela(obra: ObraCompleta, ancho: number) {
+export function huecoCartela(obra: ObraCompleta, ancho: number) {
   const cartela = Math.min(300, Math.max(200, ancho - 20));
   const letra = cartela - 38;
   const titulo = enCartela(obra, cartela).length * 9.4 > letra ? 2 : 1;
