@@ -1,8 +1,8 @@
 import { Image } from 'expo-image';
 import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
-import { GestureDetector, usePinchGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDecay, withTiming } from 'react-native-reanimated';
 
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Arco } from '@/ui/foto';
@@ -26,8 +26,8 @@ interface Props {
 }
 
 /**
- * Foto fija que se amplía con dos dedos, doble toque, rueda del ratón o botones. No se puede arrastrar: se queda siempre en su
- * sitio, y para ver otra zona se amplía sobre ella.
+ * Foto que se amplía con dos dedos, doble toque, rueda del ratón o botones. Ampliada, se recorre arrastrándola con el dedo o con el
+ * ratón, sin pasar de sus bordes. Entera, se queda quieta en su sitio.
  */
 export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, arco }: Props) {
   const caja = useRef<ComponentRef<typeof View>>(null);
@@ -36,6 +36,7 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
   const escala = useSharedValue(1);
   const x = useSharedValue(0);
   const y = useSharedValue(0);
+  const ultimo = useSharedValue(0);
 
   const ancho = Math.min(hueco.ancho, hueco.alto * proporcion);
   const alto = proporcion ? ancho / proporcion : 0;
@@ -55,6 +56,32 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
     y.set(anima ? withTiming(ny, { duration: 240 }) : ny);
   };
 
+  const arrastre = usePanGesture({
+    minDistance: 4,
+    onBegin: () => {
+      'worklet';
+      // Un dedo en la foto detiene lo que aún se deslizara.
+      x.set(x.get());
+      y.set(y.get());
+    },
+    onUpdate: (e) => {
+      'worklet';
+      const s = escala.get();
+      x.set(limitar(x.get() + e.changeX, Math.max(0, (ancho * s - hueco.ancho) / 2)));
+      y.set(limitar(y.get() + e.changeY, Math.max(0, (alto * s - hueco.alto) / 2)));
+      ultimo.set(Date.now());
+    },
+    onDeactivate: (e) => {
+      'worklet';
+      // Solo sigue deslizándose si se suelta en marcha; si antes se ha parado, se queda donde está.
+      if (sinMovimiento || Date.now() - ultimo.get() > 70) return;
+      const s = escala.get();
+      const topeX = Math.max(0, (ancho * s - hueco.ancho) / 2);
+      const topeY = Math.max(0, (alto * s - hueco.alto) / 2);
+      x.set(withDecay({ velocity: e.velocityX, deceleration: 0.994, clamp: [-topeX, topeX] }));
+      y.set(withDecay({ velocity: e.velocityY, deceleration: 0.994, clamp: [-topeY, topeY] }));
+    },
+  });
   const pellizco = usePinchGesture({
     onUpdate: (e) => {
       'worklet';
@@ -68,7 +95,7 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
       ampliar(escala.get() > 1.05 ? 1 : 2.6, e.x - hueco.ancho / 2, e.y - hueco.alto / 2, true);
     },
   });
-  const gestos = useSimultaneousGestures(pellizco, dobleToque);
+  const gestos = useSimultaneousGestures(arrastre, pellizco, dobleToque);
 
   // La rueda del ratón solo existe en el navegador.
   const conRueda = useRef(ampliar);
@@ -91,13 +118,16 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
     transform: [{ translateX: x.get() }, { translateY: y.get() }, { scale: escala.get() }],
   }));
 
+  // Con el ratón, la mano avisa de que la foto se puede mover.
+  const mano = useAnimatedStyle(() => (Platform.OS === 'web' ? { cursor: escala.get() > 1.01 ? 'grab' : 'auto' } : {}) as ViewStyle);
+
   return (
     <View style={estilos.zona}>
       <GestureDetector gesture={gestos}>
-        <View
+        <Animated.View
           ref={caja}
           collapsable={false}
-          style={estilos.caja}
+          style={[estilos.caja, mano]}
           onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}
         >
           <Animated.View style={[estilos.foto, { width: ancho, height: alto }, estilo]}>
@@ -112,7 +142,7 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
             />
             {arco && ancho > 0 && <Arco medidas={arco} ancho={ancho} alto={alto} />}
           </Animated.View>
-        </View>
+        </Animated.View>
       </GestureDetector>
       <View style={estilos.botones}>
         <BotonRedondo sobreFoto etiqueta="Ampliar" alPulsar={() => ampliar(escala.get() * 1.7, 0, 0, true)}>
