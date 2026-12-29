@@ -1,20 +1,18 @@
 import { Link } from 'expo-router';
-import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Extrapolation,
   interpolate,
   type SharedValue,
-  useAnimatedReaction,
   useAnimatedStyle,
   useReducedMotion,
 } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
 
 import { piezaDeObra } from '@/data/catalogo';
 import type { ObraCompleta } from '@/data/tipos';
 import { Corazon } from '@/features/personal/corazon';
 import { enCartela } from '@/features/sala/medidas';
+import { useCerca } from '@/ui/cerca';
 import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
@@ -22,8 +20,6 @@ import { color, letra, mayuscula, TOPE_LETRA } from '@/ui/tema';
 const GROSOR = 13;
 const PIE = 146;
 const HUECO = 20;
-/** Cada cuánto desplazamiento se revisa qué tarjetas están cerca. */
-const PASO = 300;
 
 interface Colgado {
   obra: ObraCompleta;
@@ -107,25 +103,14 @@ interface Props {
 
 /** Obras colgadas en columnas, cada una entera y con su proporción. */
 export function Muro({ obras, contenido, scroll, arriba, vista }: Props) {
-  const [tramo, setTramo] = useState(0);
-  useAnimatedReaction(
-    () => Math.floor(scroll.get() / PASO),
-    (n, antes) => {
-      if (n !== antes) scheduleOnRN(setTramo, n);
-    },
-  );
-  /** Solo se montan las tarjetas a menos de una pantalla de distancia. */
-  const cerca = ({ y, alto }: Colgado) => {
-    const desde = tramo * PASO - arriba;
-    return y + alto + PIE > desde - vista && y < desde + PASO + vista * 2;
-  };
+  const cerca = useCerca(scroll, arriba, vista);
   const columnas = contenido >= 970 ? 4 : contenido >= 610 ? 3 : 2;
   const ancho = Math.floor((contenido - HUECO * (columnas - 1)) / columnas);
   return (
     <View style={{ flexDirection: 'row', gap: HUECO }}>
       {repartir(obras, columnas, ancho).map((pila, i) => (
         <View key={i} style={{ width: ancho, height: pila.alto }}>
-          {pila.obras.filter(cerca).map((c) => (
+          {pila.obras.filter((c) => cerca(c.y, c.alto + PIE)).map((c) => (
             <Tarjeta key={c.obra.id} colgado={c} ancho={ancho} scroll={scroll} arriba={arriba} vista={vista} />
           ))}
         </View>

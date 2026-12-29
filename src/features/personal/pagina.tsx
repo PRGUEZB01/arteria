@@ -22,7 +22,7 @@ export interface Hueco {
 interface Props {
   titulo: string;
   /** Pantalla a la que se vuelve si no hay ninguna anterior. Sin ella no hay botón de volver. */
-  volverA?: '/coleccion' | '/favoritos' | '/artistas';
+  volverA?: '/coleccion' | '/favoritos' | '/explorar' | '/relaciones';
   derecha?: ReactNode;
   /** Va entre el título y el contenido, y cuenta para medir dónde empieza el muro. */
   cabecera?: (contenido: number) => ReactNode;

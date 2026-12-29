@@ -1,6 +1,6 @@
 import { type Href, Link, useRouter } from 'expo-router';
 import { type ReactNode, useDeferredValue, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedRef, useScrollViewOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,9 +8,8 @@ import { encontrarObras, listaArtistas, sugerir } from '@/data/catalogo';
 import { filtrosDe, idDeLista } from '@/data/salas';
 import { BotonContemplar } from '@/features/contemplar/boton-contemplar';
 import { Boton } from '@/ui/boton';
+import { Buscador } from '@/ui/buscador';
 import { useHueco } from '@/ui/hueco';
-import { SIN_BORDE } from '@/ui/entrada';
-import { IconoCerrar, IconoExplorar } from '@/ui/iconos';
 import { Pared } from '@/ui/pared';
 import { color, letra } from '@/ui/tema';
 
@@ -45,7 +44,6 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
   const scroll = useScrollViewOffset(lista);
   const [hueco, medir] = useHueco();
   const [cabecera, setCabecera] = useState(240);
-  const [escribiendo, setEscribiendo] = useState(false);
   const [conMenciones, setConMenciones] = useState(false);
   const { texto, filtros } = useBusqueda(id);
   // La lista espera un instante a que se termine de escribir, para que el teclado no se atasque.
@@ -91,32 +89,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
               {detalle && <Text style={estilos.detalle}>{detalle}</Text>}
 
               {!pocas && (
-                <View style={[estilos.caja, escribiendo && { borderBottomColor: color.cal }]}>
-                  <View style={estilos.lupa}>
-                    <IconoExplorar tinta={color.bruma} medida={20} />
-                  </View>
-                  <TextInput
-                    value={texto}
-                    onChangeText={escribir}
-                    onFocus={() => setEscribiendo(true)}
-                    onBlur={() => setEscribiendo(false)}
-                    placeholder={todo ? 'Obra, artista, museo, época…' : 'Buscar aquí'}
-                    placeholderTextColor={color.bruma}
-                    accessibilityLabel="Buscar"
-                    autoCorrect={false}
-                    returnKeyType="search"
-                    style={[estilos.entrada, SIN_BORDE]}
-                  />
-                  {texto !== '' && (
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel="Borrar lo escrito"
-                      onPress={() => escribir('')}
-                      style={estilos.borrar}>
-                      <IconoCerrar tinta={color.bruma} medida={18} />
-                    </Pressable>
-                  )}
-                </View>
+                <Buscador valor={texto} alEscribir={escribir} pista={todo ? 'Obra, artista, museo, época…' : 'Buscar aquí'} />
               )}
               {todo && <Sugerencias lista={sugerir(buscado, parecidos)} />}
               {!pocas && <Selectores galeria={id} filtros={filtros} fijos={fijos} contenido={contenido} />}
@@ -130,7 +103,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
                   ? (
                       [
                         [`Los ${listaArtistas().length} artistas`, '/artistas'],
-                        ['Relaciones', { pathname: '/relaciones/[id]', params: { id: 'velazquez' } }],
+                        ['Relaciones', '/relaciones'],
                       ] as [string, Href][]
                     ).map(([t, href]) => (
                       <Link key={t} href={href} style={estilos.enlace}>
@@ -182,10 +155,6 @@ const estilos = StyleSheet.create({
   volver: { marginLeft: -12 },
   titulo: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 44, letterSpacing: -1.2, color: color.cal, marginTop: 6, textAlign: 'center' },
   detalle: { fontFamily: letra.texto, fontSize: 17, lineHeight: 23, color: color.bruma, marginTop: 4, textAlign: 'center' },
-  caja: { justifyContent: 'center', minHeight: 54, marginTop: 14, borderBottomWidth: 2, borderBottomColor: color.bruma },
-  lupa: { position: 'absolute', left: 0 },
-  entrada: { height: 50, paddingHorizontal: 44, minWidth: 0, fontFamily: letra.titulo, fontSize: 21, letterSpacing: -0.3, color: color.cal, textAlign: 'center' },
-  borrar: { position: 'absolute', right: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   resumen: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 22, marginTop: 10, marginBottom: 10 },
   enlace: { fontFamily: letra.textoFuerte, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.cal, textDecorationLine: 'underline', textAlign: 'center' },
   cuenta: { fontFamily: letra.texto, fontSize: 16, lineHeight: 21, paddingVertical: 11, color: color.bruma, textAlign: 'center' },

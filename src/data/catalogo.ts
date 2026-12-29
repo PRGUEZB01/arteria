@@ -333,6 +333,23 @@ export function sugerir(texto: string, conErratas: boolean): Sugerencia[] {
   return parecidos && !conErratas ? [] : ids.map((i) => SUGERENCIAS[Number(i)]);
 }
 
+/** Los artistas reunidos por movimiento, cada uno en el de su primera obra de la app y por orden de nacimiento. */
+export const ARTISTAS_POR_MOVIMIENTO = MOVIMIENTOS.map((m) => ({
+  ...m,
+  artistas: visibles.filter((a) => movimientoDe(obrasDeArtista(a.id)[0])?.id === m.id),
+})).filter((m) => m.artistas.length > 0);
+
+const indiceArtistas = preparar(
+  ARTISTAS_POR_MOVIMIENTO.flatMap((m) =>
+    m.artistas.map((a): Entrada => ({ id: a.id, campos: [a.nombre, a.nombre_completo ?? '', m.nombre, a.nacionalidad ?? '', a.profesion ?? ''] })),
+  ),
+);
+/** Artistas por su nombre, su movimiento, su país o su oficio. */
+export function buscarArtistas(texto: string) {
+  const { ids, parecidos } = buscar(indiceArtistas, texto);
+  return { artistas: ids.map((id) => artistas.get(id)!), parecidos };
+}
+
 // ---------------------------------------------------------------- Conexiones
 
 const LAZO: Record<Relacion['tipo'], string> = {

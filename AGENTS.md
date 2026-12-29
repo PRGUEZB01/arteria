@@ -56,6 +56,7 @@
 - Para pasar otra escultura a este formato: foto con licencia que permita recortarla (las CC BY-SA obligan a decirlo en Créditos), entera por abajo y con el fondo separable.
 - Las sombras se calculan una sola vez al colocar la obra. Calcularlas en cada dibujo daba tirones. Todas las esculturas comparten un motor 3D (`taller.ts`), y al deslizar se dibuja con menos puntos.
 - three.js solo se descarga al acercarse a una escultura que lo usa, y se guarda entonces para verla sin conexión. El lienzo de cada obra se suelta al alejarse. Nunca gira sola: solo cuando se desliza la sala o se arrastra.
+- Relaciones: «Relaciones» abre siempre la lista de artistas (`/relaciones`), reunidos por movimiento y con buscador; al tocar uno se abre su árbol. Desde la ficha de una obra o de un artista se va directo al árbol de ese artista. Solo se montan las filas cercanas a la vista (`useCerca`).
 - Árbol de relaciones: si un grupo no cabe en una fila, sale de un tronco central con ramas a los lados. Ninguna línea se sale de la pantalla ni cruza a otra persona: lo comprueba `scripts/relaciones.test.mjs`.
 - Accesibilidad: una ventana flotante usa `useDialogo`. Lo que se pulsa se llama como el texto que se ve. Las fotos que ya van con su título no se describen dos veces. Los textos dentro de piezas de tamaño fijo llevan `maxFontSizeMultiplier={TOPE_LETRA}`.
 - Los enlaces a páginas de fuera van con `EnlaceWeb` o `Link`, nunca con `Linking.openURL`: dentro de otra página el navegador lo bloquea.

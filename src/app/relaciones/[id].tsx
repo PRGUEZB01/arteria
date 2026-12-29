@@ -75,12 +75,20 @@ export default function Relaciones() {
   const router = useRouter();
   const [elegida, setElegida] = useState<Relacion | null>(null);
   const artista = artistaPorId(id);
-  if (!artista) return <Redirect href="/artistas" />;
+  if (!artista) return <Redirect href="/relaciones" />;
   const cercanos = deSuTiempo(id).slice(0, 10);
   const irAFicha = () => router.push({ pathname: '/artista/[id]', params: { id } });
   return (
     <View style={{ flex: 1 }}>
-      <Pagina titulo="Relaciones" volverA="/artistas">
+      <Pagina
+        titulo="Relaciones"
+        volverA="/relaciones"
+        // Vuelve a la lista de artistas aunque se hayan visto varios árboles seguidos.
+        derecha={
+          <View style={{ paddingRight: 10 }}>
+            <Boton texto="Elegir otro artista" alPulsar={() => router.dismissTo('/relaciones')} />
+          </View>
+        }>
         {({ contenido }) => (
           <View style={{ gap: 34, paddingBottom: elegida ? 170 : 0 }}>
             <View>

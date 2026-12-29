@@ -33,7 +33,7 @@ export default function Artistas() {
             <Text style={estilos.titulo} accessibilityRole="header">
               Artistas
             </Text>
-            <Link href={{ pathname: '/relaciones/[id]', params: { id: 'velazquez' } }} style={estilos.relaciones}>
+            <Link href="/relaciones" style={estilos.relaciones}>
               Ver cómo se relacionan entre ellos
             </Link>
             <View style={estilos.rejilla}>
