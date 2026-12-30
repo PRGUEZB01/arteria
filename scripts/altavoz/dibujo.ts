@@ -20,10 +20,10 @@ import {
 import { ALTAVOZ, altavoz, materiales, reflejos, sombraDeSuelo } from './piezas';
 
 /**
- * Grados que se ve girado en cada dibujo: llegando desde el fondo, en su sitio (el del medio) y yéndose por la izquierda. En su
- * sitio mira hacia la derecha, al centro de la sala. Salen de andar por el pasillo de `src/ui/geometria.ts` junto a él.
+ * Grados que se ve girado en cada dibujo: llegando por la derecha, en su sitio (el del medio) y yéndose por la izquierda. En su
+ * sitio mira hacia la derecha, al centro de la sala. Salen de pasar de lado por delante de él (`src/ui/geometria.ts`).
  */
-const GIROS = [80, 78, 71, 60, 46, 30, 14, 0, -12, -20, -26];
+const GIROS = [80, 80, 72, 59, 44, 30, 18, 8, 0, -6, -11];
 const ESCALA = 3;
 /** Caja de cada dibujo, en unidades del altavoz: sobra sitio para girar y para la sombra. */
 const CAJA = { ancho: 84, alto: 124, pie: 13 };

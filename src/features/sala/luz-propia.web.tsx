@@ -321,12 +321,6 @@ export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, 
     c.globalCompositeOperation = 'destination-in';
     c.fillStyle = g;
     c.fillRect(-w * VUELO, 0, w * (1 + 2 * VUELO), h);
-    // Por abajo también: vista desde lejos, su pared no llega al borde de la pantalla.
-    const bajo = c.createLinearGradient(0, pared + (h - pared) * 0.45, 0, h);
-    bajo.addColorStop(0, '#000');
-    bajo.addColorStop(1, 'rgba(0,0,0,0)');
-    c.fillStyle = bajo;
-    c.fillRect(-w * VUELO, 0, w * (1 + 2 * VUELO), h);
     c.globalCompositeOperation = 'source-over';
   };
   const ancho = W * (1 + 2 * VUELO);

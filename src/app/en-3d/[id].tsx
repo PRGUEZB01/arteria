@@ -7,7 +7,7 @@ import { obraPorId } from '@/data/catalogo';
 import { EsculturaGirable } from '@/features/escultura/girable';
 import { type Bulto, bultoDe, modeloDe } from '@/features/escultura/modelos';
 import { Rodeable } from '@/features/escultura/rodeable';
-import { Columnas, Pared, Polvo, SueloYTecho } from '@/features/sala/ambiente';
+import { Columna, Pared, Polvo, SueloYTecho } from '@/features/sala/ambiente';
 import { alturas, colocarEnPeana } from '@/features/sala/medidas';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Foco } from '@/ui/foco';
@@ -43,7 +43,9 @@ function EnSala({ bulto, titulo, detalle, vista, alto, margenArriba }: EscenaPro
       </View>
       <Polvo ancho={vista} alto={alto} />
       <View style={[estilos.fondo, { top: techo }]}>
-        <Columnas g={g} velas fuego />
+        {[-1, 1].map((lado) => (
+          <Columna key={lado} g={g} centro={(vista + lado * g.paso) / 2} velas="encendidas" fuego />
+        ))}
       </View>
     </>
   );

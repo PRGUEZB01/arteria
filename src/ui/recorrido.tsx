@@ -27,30 +27,24 @@ export const POR_CSS =
 export const web = (estilo: Record<string, unknown>) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
 
 /**
- * Un pasillo: al deslizar se anda hacia delante y a la derecha. La obra que se deja crece y se va por la izquierda; la siguiente
- * estaba más al fondo y se acerca hasta quedar de frente. Nada gira. Las medidas las da `geometria.ts`.
- *
- * Lo que va en la lista se movería dos veces, con ella y al andar: primero se le quita lo que la lista lo ha movido. `cerca` es a
- * qué distancia está, comparada con la de la pared: lo que está de pie en el suelo está más cerca, y pasa más deprisa.
+ * Al deslizar se pasa de lado, sin girar ni acercarse. La pared, con sus obras y sus luces, es lo que mueve la lista: va
+ * toda junta y no necesita nada más. Lo que está más cerca que ella pasa más deprisa, como al mirar por la ventana de un tren:
+ * `--cerca` es a qué distancia está, comparada con la de la pared.
  */
-const andado = (d: number, cerca: string) =>
-  `transform:translateX(calc(${d}*var(--vista))) perspective(calc(var(--lejos)*${cerca})) translate3d(calc(${-d}*var(--paso)/${cerca}),0,calc(${d}*var(--hondo)))`;
+const deLado = (d: number) => `transform:translateX(calc(${d}*(var(--vista) - var(--vista)/var(--cerca))))`;
 /** El suelo y el techo se dibujan más pequeños y se agrandan: tumbados no se nota, y ocupan la mitad de memoria. */
 export const AHORRO = 1.5;
-/** El suelo y el techo son dos planos sin fin: en cada paso avanzan lo justo para que su dibujo encaje consigo mismo. */
+/** El suelo y el techo van con la pared por su borde de lejos, y más deprisa cuanto más cerca. Su dibujo encaja consigo mismo en cada paso. */
 const plano = (f: number, techo: boolean) =>
   `transform:perspective(var(--lejos)) ${techo ? 'translateY(calc(-1*var(--arriba))) rotateX(-90deg)' : 'translateY(var(--abajo)) rotateX(90deg)'} ` +
-  `translate(calc(${0.5 - f}*var(--paso)),calc(${techo ? 1 - f : f - 1}*var(--hondo))) scale(${AHORRO})`;
+  `translateX(calc(${0.5 - f}*var(--vista))) scale(${AHORRO})`;
 /** Dibujos del altavoz en `altavoz.webp`, de cuando entra por la derecha a cuando sale por la izquierda. */
 const POSTURAS = 11;
 /** En las paradas, 0 % es la obra entrando por la derecha, 50 % en su sitio y 100 % saliendo por la izquierda. */
 const FOTOGRAMAS = {
-  pasillo: `0%{${andado(-1, '1')}}100%{${andado(1, '1')}}`,
-  suelto: `0%{${andado(-1, 'var(--cerca)')}}100%{${andado(1, 'var(--cerca)')}}`,
+  cerca: `0%{${deLado(-1)}}100%{${deLado(1)}}`,
   suelo: `0%{${plano(0, false)}}100%{${plano(1, false)}}`,
   techo: `0%{${plano(0, true)}}100%{${plano(1, true)}}`,
-  /** Lo que está al fondo está en penumbra, y se aclara al acercarse. */
-  penumbra: '0%{opacity:.8}25%{opacity:.42}50%,100%{opacity:0}',
   encender:
     '0%{opacity:0;transform:scale(.9)}15%{opacity:0}37.5%{opacity:.8}50%{opacity:1;transform:scale(1)}62.5%{opacity:.8}85%{opacity:0}100%{opacity:0;transform:scale(.9)}',
   altavoz: Array.from({ length: POSTURAS }, (_, i) => {
@@ -68,8 +62,8 @@ if (POR_CSS) {
 }
 
 /** Va en el contenedor común de la lista y de las capas que se mueven con ella, con las medidas de la sala. */
-export const ambito = ({ vista, lejos, paso, hondo, arriba, abajo }: Geometria) =>
-  web({ timelineScope: '--sala', ...Object.fromEntries(Object.entries({ vista, lejos, paso, hondo, arriba, abajo }).map(([k, v]) => [`--${k}`, `${v}px`])) });
+export const ambito = ({ vista, lejos, arriba, abajo }: Geometria) =>
+  web({ timelineScope: '--sala', ...Object.fromEntries(Object.entries({ vista, lejos, arriba, abajo }).map(([k, v]) => [`--${k}`, `${v}px`])) });
 
 interface CapaProps {
   x: SharedValue<number>;
@@ -225,7 +219,7 @@ export function Recorrido({ lista, x, total, vista, alto, actual, tapado, alCamb
       style={[style, LINEA]}>
       {Array.from({ length: total }, (_, i) => (
         // El hueco de cada obra es fijo: si se cambiara, el deslizamiento se cortaría.
-        // Cada una queda por delante de la siguiente, que está más al fondo.
+        // Cada una por encima de la siguiente: la columna que las separa es de la primera.
         <View key={i} style={[{ width: vista, height: alto, zIndex: total - i }, PARADA]}>
           {children(i)}
         </View>
