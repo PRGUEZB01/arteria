@@ -3,7 +3,7 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Bar } from '@/features/bar/bar';
-import { BotonSonido } from '@/features/musica/boton-sonido';
+import { BotonSonidoBar } from '@/features/bar/boton-sonido-bar';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { IconoAnterior } from '@/ui/iconos';
 import { color } from '@/ui/tema';
@@ -24,7 +24,7 @@ export default function PantallaBar() {
         <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
           <IconoAnterior tinta={color.cal} />
         </BotonRedondo>
-        <BotonSonido />
+        <BotonSonidoBar />
       </View>
     </View>
   );

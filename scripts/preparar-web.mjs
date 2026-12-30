@@ -65,8 +65,8 @@ const EN_3D = /\/escena-.*\.js$|\/modelos\//;
 const armazon = archivos
   .filter((f) => /\.(js|ttf)$/.test(f) && f !== '/sin-conexion.js' && !EN_3D.test(f))
   .concat(archivos.filter((f) => f.includes('/ambiente/')));
-const fotos = archivos.filter((f) => (/\/assets\/.*\.(jpg|png)$|\/bar\/.*\.webp$/.test(f) || EN_3D.test(f)) && !armazon.includes(f));
-const canciones = archivos.filter((f) => f.endsWith('.mp3'));
+const fotos = archivos.filter((f) => (/\/assets\/.*\.(jpg|png)$|\/bar\/.*\.(webp|mp3)$/.test(f) || EN_3D.test(f)) && !armazon.includes(f));
+const canciones = archivos.filter((f) => f.endsWith('.mp3') && !f.includes('/bar/'));
 // Lo que se puede guardar entero desde «Verlo sin internet» (`src/features/sin-internet`), con su peso.
 const conPeso = (lista) => lista.map((f) => [base + f, statSync(dist + f).size]);
 const LISTA = '/para-guardar.json';
@@ -165,7 +165,8 @@ addEventListener('fetch', (e) => {
   const { request: p } = e;
   const u = new URL(p.url);
   if (p.method !== 'GET' || u.origin !== location.origin || p.headers.has('x-guardar')) return;
-  if (u.pathname.endsWith('.mp3')) {
+  // El sonido del bar se pide entero y se guarda como los dibujos.
+  if (u.pathname.endsWith('.mp3') && !u.pathname.includes('/bar/')) {
     // La app añade «?guardada» solo a la que ya está en el aparato. Las demás van a la red sin pasar por aquí.
     if (u.search === '?guardada') e.respondWith(cancion(p));
     return;

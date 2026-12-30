@@ -1,7 +1,7 @@
 [
   {
     "id": "quien",
-    "titulo": "Quién soy",
+    "titulo": "Quién eres",
     "rie": true,
     "dice": [
       "¡Hombre! Por mí no pregunta casi nadie. Víctor Quintanar, para servirle: natural de Zaragoza, magistrado y regente jubilado de la Audiencia de Vetusta. Que suena a mucho, y consistía sobre todo en firmar.",
@@ -19,7 +19,7 @@
   },
   {
     "id": "manias",
-    "titulo": "Mis manías",
+    "titulo": "Tus manías",
     "rie": true,
     "dice": [
       "¿Mis manías? Póngase cómodo. Cazador, botánico, pajarero, inventor, ebanista… Todo lo empezaba con un entusiasmo tremendo. Lo de acabarlo ya lo llevaba peor.",

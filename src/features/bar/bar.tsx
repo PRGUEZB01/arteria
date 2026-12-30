@@ -1,6 +1,6 @@
 import { Asset } from 'expo-asset';
 import { useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Dimensions, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,16 +15,17 @@ import { TOPE_LETRA } from '@/ui/tema';
 import { Textura } from '@/ui/textura';
 
 import { Bocadillo, NOMBRE, type Opcion } from './bocadillo';
-import { Comentarios, Cuenta, type Sitio, Taza } from './cafe';
-import { AZUCARES, CAFES, colorDe, comentarios, LECHES, type Pedido, QUE_CAFE, queToca, type Toca } from './comanda';
+import { type Aviso, Comentarios, Cuenta, type Sitio, Taza } from './cafe';
+import { AZUCARES, CAFES, colorDe, comentarios, LECHES, type Pedido, QUE_CAFE, queToca, SORBOS, type Toca } from './comanda';
 import DIBUJO from './dibujo.json';
 import { BARRA, FONDO, pedirBar } from './dibujos';
-import { DE_MI, ensena, MAS_DE_MI, queMas, saludo, TODO_DE_MI, trasElCafe, VUELTA } from './frases';
+import { DE_MI, ensena, MAS_DE_MI, otraIgual, queMas, saludo, TODO_DE_MI, trasElCafe, vacia, VUELTA } from './frases';
 import { Muestra, Terrones } from './muestras';
 import { bocadillo, encuadrar } from './medidas';
 import { apuntarVida, comentados, otraHistoria, vidaOida } from './memoria';
 import { estilosPapel, papel } from './papel';
 import { Reloj } from './reloj';
+import { callarBar, useMurmullo } from './sonido';
 import { parlamentos } from './turno';
 import { Vapor } from './vapor';
 import { type Gesto, Victor } from './victor';
@@ -40,7 +41,7 @@ type Momento =
   | { es: 'menu'; texto: string }
   | { es: 'historia'; dice: string[]; va: number; obras: string[] }
   | { es: 'pide'; pedido: Partial<Pedido> }
-  | { es: 'cafe'; pedido: Pedido; toca: Toca | null; dice: string[] }
+  | { es: 'cafe'; pedido: Pedido; sorbos: number; taza: number; toca: Toca | null; dice: string[]; aviso?: Aviso }
   | { es: 'vida'; texto: string }
   | { es: 'parte'; cual: number; va: number };
 
@@ -54,6 +55,9 @@ export function Bar() {
   const visible = useIsFocused();
   const [momento, setMomento] = useState<Momento>({ es: 'nada' });
   const [callado, setCallado] = useState(false);
+  /** La música del café, mientras dura: con otra taza sigue la misma. */
+  const suena = useRef<{ toca: Toca; dice: string[] } | null>(null);
+  useMurmullo(visible);
   const alAcabar = useCallback(() => setCallado(true), []);
 
   const { k, x, y, movil } = encuadrar({ ancho, alto, margen: margen.top });
@@ -91,22 +95,48 @@ export function Bar() {
     const obras = historia.obras ?? [];
     pasar({ es: 'historia', dice: [...(vuelta ? [VUELTA] : []), ...parlamentos(historia), ...(obras.length ? [ensena(obras.length)] : [])], va: 0, obras });
   };
-  const servir = (pedido: Pedido) => {
+  /** Pone una pieza al azar. Al acabar, se acaba el café; si no llega a sonar, se queda sin música. */
+  const ponerMusica = () => {
     // Sin conexión, solo vale lo que esté guardado en el aparato.
-    const id = barajar(anterior).find((p) => sePuedeOir(Asset.fromModule(MUSICA[p]).uri));
-    const pieza = piezaPorId(id);
-    const toca = pieza ? queToca(pieza) : null;
-    const dice = [AZUCARES[pedido.azucar].dice, ...(toca ? comentarios(toca, compositorDe(toca.pieza), DETALLES, comentados) : [])];
-    if (toca) {
-      anterior = toca.pieza.id;
-      tocarTrozo(toca.pieza.id, toca.desde, toca.hasta, (entero) => (entero ? menu(trasElCafe(true)) : setMomento({ es: 'cafe', pedido, toca: null, dice: dice.slice(0, 1) })));
-    }
-    pasar({ es: 'cafe', pedido, toca, dice });
+    const pieza = piezaPorId(barajar(anterior).find((p) => sePuedeOir(Asset.fromModule(MUSICA[p]).uri)));
+    if (!pieza) return null;
+    const toca = queToca(pieza);
+    anterior = pieza.id;
+    callarBar(false);
+    tocarTrozo(pieza.id, toca.desde, toca.hasta, (entero) => {
+      suena.current = null;
+      setMomento((m) => (m.es !== 'cafe' ? m : entero ? { es: 'menu', texto: trasElCafe(true) } : { ...m, toca: null, dice: m.dice.slice(0, 1) }));
+    });
+    return { toca, dice: ['', ...comentarios(toca, compositorDe(pieza), DETALLES, comentados)] };
+  };
+  const servir = (pedido: Pedido) => {
+    suena.current ??= ponerMusica();
+    const { toca, dice } = suena.current ?? { toca: null, dice: [''] };
+    pasar({ es: 'cafe', pedido, sorbos: 0, taza: 0, toca, dice, aviso: { texto: AZUCARES[pedido.azucar].dice } });
+  };
+  const beber = () =>
+    setMomento((m) => {
+      if (m.es !== 'cafe') return m;
+      const sorbos = m.sorbos + 1;
+      return { ...m, sorbos, aviso: sorbos === SORBOS ? { texto: vacia() } : m.aviso };
+    });
+  const callar = () => {
+    suena.current = null;
+    dejarTrozo();
   };
   const terminar = () => {
-    dejarTrozo();
+    callar();
     menu(trasElCafe(false));
   };
+  /** Con la taza vacía se puede repetir. La música no se corta. */
+  const trasLaTaza: Opcion[] =
+    cafe && cafe.sorbos >= SORBOS
+      ? [
+          { texto: 'Otra igual', alPulsar: () => setMomento({ ...cafe, sorbos: 0, taza: cafe.taza + 1, aviso: { texto: otraIgual() } }) },
+          { texto: 'Otra distinta', alPulsar: () => pasar({ es: 'pide', pedido: {} }) },
+          { texto: 'Terminar', claro: true, alPulsar: terminar },
+        ]
+      : [{ texto: 'Terminar', alPulsar: terminar }];
   const deVida = () => pasar({ es: 'vida', texto: vidaOida().length === 0 ? DE_MI : vidaOida().length < VIDA.length ? MAS_DE_MI : TODO_DE_MI });
   const abrirParte = (cual: number) => {
     apuntarVida(VIDA[cual].id);
@@ -194,7 +224,7 @@ export function Bar() {
         {DIBUJO.tazas.map((t, i) => (
           <Vapor key={i} {...en(t)} k={k * 0.62} fuerza={0.75} retraso={900 + i * 700} />
         ))}
-        {cafe && <Taza x={x + 1400 * k} y={y + 1572 * k} k={k * 0.86} pedido={cafe.pedido} toca={cafe.toca} />}
+        {cafe && <Taza key={cafe.taza} x={x + 1400 * k} y={y + 1572 * k} k={k * 0.86} pedido={cafe.pedido} sorbos={cafe.sorbos} alBeber={beber} />}
         {!charla && !cafe && (
           <Pressable
             accessibilityRole="button"
@@ -222,8 +252,8 @@ export function Bar() {
       )}
       {cafe && (
         <>
-          <Comentarios dice={cafe.dice} toca={cafe.toca} sitios={sitios} sube={Math.min(150, alto * 0.16)} alHablar={alHablar} alDecir={alDecir} />
-          <Cuenta toca={cafe.toca} ancho={ancho} abajo={abajo} bajo={alto < 480} alTerminar={terminar} />
+          <Comentarios dice={cafe.dice} toca={cafe.toca} aviso={cafe.aviso} sitios={sitios} sube={Math.min(150, alto * 0.16)} alHablar={alHablar} alDecir={alDecir} />
+          <Cuenta toca={cafe.toca} ancho={ancho} abajo={abajo} bajo={alto < 480} opciones={trasLaTaza} />
         </>
       )}
       {hoja && (
@@ -236,7 +266,10 @@ export function Bar() {
           medidas={panel}
           abajo={abajo}
           alAcabar={alAcabar}
-          alCerrar={() => setMomento({ es: 'nada' })}
+          alCerrar={() => {
+            callar();
+            setMomento({ es: 'nada' });
+          }}
         />
       )}
     </View>

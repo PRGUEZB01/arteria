@@ -100,6 +100,8 @@ export function dejarTrozo() {
   if (trozo) trozo.alFin = () => {};
   acabarTrozo(false);
 }
+/** Si hay una pieza a medias, parada. */
+export const enPausa = () => puesta !== null && !almacen.leer().suena;
 /** Pausa y sigue. Si aún no ha sonado nada, empieza por la última que se escuchó. */
 export function alternar() {
   const { pieza, suena } = almacen.leer();

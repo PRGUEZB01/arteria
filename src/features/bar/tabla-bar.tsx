@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { DelFoco } from '@/features/sala/sala';
 import { Textura } from '@/ui/textura';
 
+import { despertar } from './ambiente';
 import { pedirBar } from './dibujos';
 
 /** Medidas de `scripts/bar/tabla.py`, en puntos del dibujo de `Lampara`. `arriba`: la altura de los tornillos de los que cuelga. */
@@ -27,7 +28,10 @@ export function TablaBar({ x, escala: k, activa }: DelFoco) {
         tabIndex={activa ? 0 : -1}
         disabled={!activa}
         onPressIn={() => pedirBar({ ancho: width, alto: height })}
-        onPress={() => router.push('/bar')}
+        onPress={() => {
+          despertar();
+          router.push('/bar');
+        }}
         hitSlop={8}
         style={{ position: 'absolute', left: tabla.izquierda * k, top: tabla.arriba * k, width: tabla.ancho * k, height: tabla.alto * k }}
       />

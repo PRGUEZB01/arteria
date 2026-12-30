@@ -52,3 +52,7 @@ export const DE_MI = '¿De mí? ¡Qué compromiso! A estas alturas ya no tengo s
 export const MAS_DE_MI = '¿Qué más quiere que le cuente?';
 /** Cuando ya ha contado todo lo suyo. */
 export const TODO_DE_MI = 'Pues ya me conoce usted mejor que muchos en Vetusta. Si quiere, le repito lo que más le gustara.';
+
+/** Al acabarse la taza y al servir otra igual. */
+export const vacia = (azar = Math.random) => una(['¡Hasta el fondo! ¿Le pongo otra?', 'Ni una gota. Eso a un camarero le llega al alma. ¿Otra?', 'Se la ha terminado. ¿Le sirvo otra, o ya le late el corazón en verso?'], azar);
+export const otraIgual = (azar = Math.random) => una(['Marchando otra igual.', 'Lo mismo de lo mismo. Así da gusto.', 'Otra. La casa invita, como siempre.'], azar);

@@ -388,8 +388,8 @@ De dónde sale lo que cuenta don Víctor.
 
 Lo que cuenta de su vida sale de la novela; el bar al que llega después, y lo que opina ahora, es invención de esta app.
 
-- Quién soy. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos I y III, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
-- Mis manías. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III y X, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- Quién eres. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos I y III, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- Tus manías. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III y X, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
 - El teatro. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III, V, XVI y XIX, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
 - Un tal Rojas. [Fernando de Rojas, en la Biblioteca Virtual Miguel de Cervantes](https://www.cervantesvirtual.com/portales/la_celestina/el_autor/). [Biografías y Vidas](https://www.biografiasyvidas.com/biografia/r/rojas_fernando.htm).
 - Ana. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III, V, XIX y XXIX, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).

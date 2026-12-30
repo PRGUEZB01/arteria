@@ -21,11 +21,13 @@ export const LECHES = [
   { nombre: 'Mucha', cuanta: 0.8, dice: 'Eso ya es leche con recuerdos de café. ¿Y de azúcar?' },
 ];
 export const AZUCARES = [
-  { nombre: 'Sin azúcar', dice: 'Sin azúcar. ¡Qué entereza! Aquí lo tiene.' },
-  { nombre: 'Un terrón', dice: 'Un terrón, lo justo. Aquí lo tiene, recién hecho.' },
-  { nombre: 'Dos terrones', dice: 'Dos terrones: hoy toca darse un gusto. Aquí lo tiene.' },
-  { nombre: 'Tres terrones', dice: '¡Tres! Le he puesto también el café, que quedaba un hueco.' },
+  { nombre: 'Sin azúcar', dice: 'Sin azúcar. ¡Qué entereza! Toque la taza para dar un sorbo.' },
+  { nombre: 'Un terrón', dice: 'Un terrón, lo justo. Toque la taza y dele un sorbo, que está recién hecho.' },
+  { nombre: 'Dos terrones', dice: 'Dos terrones: hoy toca darse un gusto. Toque la taza para dar un sorbo.' },
+  { nombre: 'Tres terrones', dice: '¡Tres! Le he puesto también el café, que quedaba un hueco. Toque la taza para beber.' },
 ];
+/** Lo que da de sí una taza. */
+export const SORBOS = 6;
 export const QUE_CAFE = '¡Marchando! ¿De cuál se lo pongo?';
 
 const mezcla = (a: string, b: string, t: number) => {

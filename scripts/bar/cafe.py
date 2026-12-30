@@ -1,6 +1,6 @@
 """
-La taza del que se toma un café en el bar, a tinta como don Víctor, y su terrón: `python cafe.py CARPETA` los deja en assets/bar.
-La taza va vacía: el café lo pinta la app, del color que se pida, y baja a la vez que avanza la música.
+La taza del que se toma un café en el bar, a tinta como don Víctor, con su platillo aparte, para poder levantarla, y su terrón: `python cafe.py CARPETA` los deja en assets/bar.
+La taza va vacía: el café lo pinta la app, del color que se pida, y baja a cada sorbo.
 Las medidas que usa `cafe.tsx` son las de este lienzo (400 x 260).
 """
 import os, sys
@@ -17,11 +17,16 @@ arco = lambda x, y, rx, ry, a, b, n=40: np.array([(x + rx * np.cos(t), y + ry * 
 def filete(q, g, c=OCRE): return f'<path d="{d(q, False)}" stroke="{c}" stroke-width="{g}" fill="none" stroke-linecap="round"/>'
 
 
-def taza():
+def platillo():
     h = Hoja(); h += f'<ellipse cx="206" cy="228" rx="172" ry="25" fill="#2a0f08" opacity=".30"/>'
     # Platillo: canto, plato y el hundido donde descansa la taza.
     h.forma(elipse(200, 207, 172, 38), '#d9c194', '#a98a5c', g=6.5, suelta=True, mueve=(-9, -8))
     h.forma(elipse(200, 199, 170, 36), LOZA, LOZA_S, g=5, suelta=True, mueve=(-10, -5), dentro=filete(elipse(200, 199, 156, 31.5), 4.5) + filete(elipse(200, 199, 148, 29), 2) + '<ellipse cx="208" cy="203" rx="92" ry="19" fill="#b8996a" opacity=".55"/>')
+    return h
+
+
+def taza():
+    h = Hoja()
     # Asa.
     h.forma([(294, 88), (326, 80), (350, 96), (352, 124), (334, 148), (296, 162), (262, 172), (268, 150), (310, 138), (328, 122), (326, 106), (310, 102), (293, 108)], LOZA, LOZA_S, g=6.5, mueve=(-7, -6))
     # Cuerpo: del borde al pie, de una pieza.
@@ -47,7 +52,7 @@ def main(carpeta):
     os.makedirs(carpeta, exist_ok=True); r = np.random.default_rng(8)
     with sync_playwright() as p:
         nav = p.chromium.launch()
-        for n, h, w, a in (('cafe-taza', taza(), W, H), ('cafe-terron', terron(), 96, 72)):
+        for n, h, w, a in (('cafe-platillo', platillo(), W, H), ('cafe-taza', taza(), W, H), ('cafe-terron', terron(), 96, 72)):
             pag = nav.new_page(viewport={'width': w, 'height': a}, device_scale_factor=K); pag.set_content(f'<body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{a}" viewBox="0 0 {w} {a}">{"".join(h.t)}</svg>'); pag.screenshot(path=f'{carpeta}/{n}.png', omit_background=True); pag.close()
             i = cv2.imread(f'{carpeta}/{n}.png', cv2.IMREAD_UNCHANGED).astype(np.float32); b, c = i.shape[:2]; nube = lambda e: cv2.resize(r.normal(size=(b // e + 3, c // e + 3)).astype(np.float32), (c, b), interpolation=cv2.INTER_CUBIC)
             luz = 1 + nube(120) * .022 + nube(8) * .010 + r.normal(size=(b, c)) * .012; i[..., :3] = np.clip(i[..., :3] * luz[..., None] * np.array([.955, .985, 1.0]), 0, 255)
