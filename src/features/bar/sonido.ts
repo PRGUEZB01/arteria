@@ -31,7 +31,7 @@ export function alternarBar(suena: boolean) {
 }
 
 /** Murmullo de fondo mientras se está en el bar, y más bajo cuando hay música. */
-const VOLUMEN = { solo: 0.6, conMusica: 0.34 };
+const VOLUMEN = { solo: 0.7, conMusica: 0.38 };
 export function useMurmullo(visible: boolean) {
   const callado = useBarCallado();
   const suena = useMusica((m) => m.suena);

@@ -1,0 +1,52 @@
+[
+ {
+  "es": "remover",
+  "desde": 0.1,
+  "dura": 7.5
+ },
+ {
+  "es": "remover",
+  "desde": 7.75,
+  "dura": 7.5
+ },
+ {
+  "es": "tilin",
+  "desde": 15.4,
+  "dura": 2.2
+ },
+ {
+  "es": "tilin",
+  "desde": 17.75,
+  "dura": 2.2
+ },
+ {
+  "es": "tilin",
+  "desde": 20.1,
+  "dura": 2.2
+ },
+ {
+  "es": "posar",
+  "desde": 22.45,
+  "dura": 2.0
+ },
+ {
+  "es": "posar",
+  "desde": 24.6,
+  "dura": 2.0
+ },
+ {
+  "es": "posar",
+  "desde": 26.75,
+  "dura": 2.0
+ },
+ {
+  "es": "al_plato",
+  "desde": 28.9,
+  "dura": 2.0
+ },
+ {
+  "es": "al_plato",
+  "desde": 31.05,
+  "dura": 2.0
+ }
+]

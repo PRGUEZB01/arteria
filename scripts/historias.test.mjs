@@ -91,3 +91,8 @@ test('don Víctor cuenta su vida por partes, y en una habla de Rojas sin dejar d
   const rojas = vida.find((p) => p.id === 'rojas').dice.join(' ');
   for (const t of ['Celestina', 'Calderón', 'buenísima']) assert.ok(rojas.includes(t));
 });
+test('hay loza para elegir, cada una en su trozo del archivo', () => {
+  const tazas = JSON.parse(readFileSync(new URL('../src/features/bar/tazas.json', import.meta.url), 'utf8'));
+  assert.deepEqual([...new Set(tazas.map((t) => t.es))].sort(), ['al_plato', 'posar', 'remover', 'tilin']);
+  for (let i = 1; i < tazas.length; i++) assert.ok(tazas[i].desde >= tazas[i - 1].desde + tazas[i - 1].dura);
+});

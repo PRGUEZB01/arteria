@@ -1,29 +1,51 @@
 import { type AudioPlayer, createAudioPlayer } from 'expo-audio';
 
-let fondo: AudioPlayer | undefined;
-let golpe: AudioPlayer | undefined;
+import { EN_SU_SITIO, loza } from './loza';
 
-/** El sonido del bar en la app instalada: el murmullo de la gente y la taza al posarla. La versión de la web está en `ambiente.web.ts`. */
+let fondo: AudioPlayer | undefined;
+let piezas: AudioPlayer | undefined;
+let espera: ReturnType<typeof setTimeout> | undefined;
+let corte: ReturnType<typeof setTimeout> | undefined;
+let cual = -1;
+
+function tocar(i: number, volumen: number) {
+  piezas ??= createAudioPlayer(require('@/assets/bar/tazas.mp3'));
+  const { desde, dura } = loza.piezas[i];
+  clearTimeout(corte);
+  piezas.volume = volumen;
+  piezas
+    .seekTo(desde)
+    .then(() => piezas?.play())
+    .catch(() => {});
+  corte = setTimeout(() => piezas?.pause(), dura * 1000);
+}
+
+/** El sonido del bar en la app instalada: la gente y, de vez en cuando, la loza. La versión de la web está en `ambiente.web.ts`. */
 export function despertar() {}
 
-/** El murmullo, a ese volumen (de 0 a 1). Con 0 se calla. */
+/** El sonido del bar, a ese volumen (de 0 a 1). Con 0 se calla. */
 export function ambientar(volumen: number) {
+  clearTimeout(espera);
   if (!volumen) {
     fondo?.pause();
+    piezas?.pause();
     return;
   }
   if (!fondo) {
     fondo = createAudioPlayer(require('@/assets/bar/murmullo.mp3'));
     fondo.loop = true;
   }
-  fondo.volume = volumen;
+  fondo.volume = volumen * EN_SU_SITIO * 1.4;
   fondo.play();
+  const citar = () => {
+    espera = setTimeout(() => {
+      cual = loza.otra(cual);
+      tocar(cual, volumen * EN_SU_SITIO);
+      citar();
+    }, loza.pausa());
+  };
+  citar();
 }
 
 /** La taza al dejarla en el platillo. */
-export function posarTaza() {
-  golpe ??= createAudioPlayer(require('@/assets/bar/taza.mp3'));
-  golpe.volume = 0.35;
-  golpe.seekTo(0);
-  golpe.play();
-}
+export const posarTaza = () => tocar(loza.alPosar(), EN_SU_SITIO * 0.62);
