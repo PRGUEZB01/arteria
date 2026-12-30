@@ -384,6 +384,82 @@ De dónde sale lo que cuenta don Víctor.
 - «¿Y si le digo que el Museo del Prado no se hizo para los cuadros? Se hizo para los minerales.» [Museo de Historia de Madrid](https://madrid.es/UnidadesDescentralizadas/MuseosMunicipales/MuseoDeHistoriaDeMadrid/EspecialInformativo/COLECCIONES/LaPiezaDelMes/Rotonda%20Museo%20del%20Prado/ficheros/Rotonda_WEB3.pdf). [Universidad Complutense de Madrid](https://www.ucm.es/data/cont/docs/1609-2020-04-21-Sab%C3%ADas%20que...%20Bicentenario%20de%20la%20inauguraci%C3%B3n%20del%20Museo%20del%20Prado.pdf). [Museo Nacional de Ciencias Naturales](https://www.mncn.csic.es/sites/default/files/2019-12/12Prado.pdf).
 - «Esta es de mi tierra. ¿Sabía usted que a Vetusta la riñó un obispo?» [Gazeta de Antropología, Universidad de Granada](https://www.ugr.es/~pwlac/G04_07JoseManuel_Gomez_Tabanera.html). [Encyclopedia.com](https://encyclopedia.com/arts/culture-magazines/la-regenta-judges-wife).
 
+## Don Víctor Quintanar
+
+Lo que cuenta de su vida sale de la novela; el bar al que llega después, y lo que opina ahora, es invención de esta app.
+
+- Quién soy. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos I y III, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- Mis manías. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III y X, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- El teatro. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III, V, XVI y XIX, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- Un tal Rojas. [Fernando de Rojas, en la Biblioteca Virtual Miguel de Cervantes](https://www.cervantesvirtual.com/portales/la_celestina/el_autor/). [Biografías y Vidas](https://www.biografiasyvidas.com/biografia/r/rojas_fernando.htm).
+- Ana. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos III, V, XIX y XXIX, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- El duelo. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulos XXIX y XXX, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+- Este lugar. [«La Regenta», de Leopoldo Alas «Clarín» (1884-1885), capítulo XXX, en Proyecto Gutenberg](https://www.gutenberg.org/files/17073/17073-h/17073-h.htm).
+
+## Comentarios del café (61)
+
+- «Bach escribió una cantata sobre una muchacha que no quería dejar el café. ¡Y su padre, desesperado!» [Biblioteca del Congreso de Estados Unidos](https://blogs.loc.gov/nls-music-notes/2019/03/bach-and-the-coffee-cantata/).
+- «Dirigía conciertos en un café de Leipzig, el de Zimmermann. Lo que yo le diga: todo lo bueno pasa en una barra.» [Biblioteca del Congreso de Estados Unidos](https://blogs.loc.gov/nls-music-notes/2019/03/bach-and-the-coffee-cantata/).
+- «Con veinte años se fue andando hasta Lübeck, más de cuatrocientos kilómetros, para oír tocar a un organista.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-johann-sebastian-bach).
+- «Tuvo veinte hijos. ¡Veinte! Y aún le quedaba un rato para componer.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-johann-sebastian-bach).
+- «Un duque lo tuvo un mes en la cárcel porque quería cambiar de trabajo. Yo ahí habría votado en contra.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-johann-sebastian-bach).
+- «Cuentan que estas variaciones eran para un conde que no podía dormir. Lo cuentan, ¿eh? Hay quien no se lo cree.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-johann-sebastian-bach).
+- «La pianista grabó las Goldberg y las regaló: desde 2012 son de todo el mundo, como el aire.» [Bach Cantatas Website](https://bach-cantatas.com/Bio/Ishizaka-Kimiko.htm).
+- «La que toca, Kimiko Ishizaka, además de pianista ha competido levantando pesas. Un respeto.» [Bach Cantatas Website](https://bach-cantatas.com/Bio/Ishizaka-Kimiko.htm).
+- «Pasó casi treinta años al servicio de la misma familia, los Esterházy. Eso es saber llevar a un jefe.» [Bachtrack](https://bachtrack.com/haydn-trivia).
+- «Parte del sueldo se lo pagaban en vino. No me parece mal sistema.» [Bachtrack](https://bachtrack.com/haydn-trivia).
+- «Su padre hacía ruedas de carro. Él guardó toda la vida un martillo suyo.» [Bachtrack](https://bachtrack.com/haydn-trivia).
+- «Después de muerto le robaron la cabeza para estudiarla. Tardó casi siglo y medio en volver a su sitio.» [Interlude](https://interlude.hk/haydn-facts-13-facts-you-didnt-know-about-the-great-composer/).
+- «Cuando Napoleón tomó Viena, mandó poner una guardia de honor en su puerta.» [Interlude](https://interlude.hk/haydn-facts-13-facts-you-didnt-know-about-the-great-composer/).
+- «A este cuarteto lo llaman «La alondra», por cómo canta el primer violín. Y de pájaros entiendo un rato.» [Earsense](https://www.earsense.org/chamber-music/Joseph-Haydn-String-Quartet-in-D-major-Op-64-No-5-HobIII_63-Lark/).
+- «Es el cuarteto de «La alondra». El pájaro cantaba en el primer movimiento; en este, descansa.» [Earsense](https://www.earsense.org/chamber-music/Joseph-Haydn-String-Quartet-in-D-major-Op-64-No-5-HobIII_63-Lark/).
+- «Lo escribió para un amigo que tocaba una trompeta nueva, con llaves. No se publicó hasta 1931.» [Orquesta de Cleveland](https://www.clevelandorchestra.com/works/trumpet-concerto-haydn).
+- «Tenía un estornino que cantaba un trozo de un concierto suyo. Yo tuve un tordo, pero iba más a su aire.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-wolfgang-amadeus-mozart).
+- «Con cuatro años se aprendía una pieza en media hora. A mí me costó más aprender el dominó.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-wolfgang-amadeus-mozart).
+- «A los once años escribió su primera ópera. Hay gente que no sabe esperar.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-wolfgang-amadeus-mozart).
+- «Le dedicó seis cuartetos a su amigo Haydn. Entre genios también hay buena gente.» [Interlude](https://interlude.hk/?p=150055).
+- «Murió con treinta y cinco años y dejó más de seiscientas obras. Eche usted la cuenta.» [Mental Floss](https://www.mentalfloss.com/entertainment/music/facts-about-wolfgang-amadeus-mozart).
+- «Esta obertura la terminó dos días antes del estreno. A mí me da un vahído solo de pensarlo.» [Orquesta Sinfónica de Indianápolis](https://www.indianapolissymphony.org/backstage/program-notes/mozart-overture-to-le-nozze-di-figaro/).
+- «Esta sinfonía, la anterior y la siguiente salieron todas en un verano, el de 1788. En seis semanas.» [Interlude](https://interlude.hk/?p=150055).
+- «Lo estrenó su amigo Stadler, un clarinetista estupendo. De los que piden dinero prestado y se les olvida.» [Filarmónica de Los Ángeles, Hollywood Bowl](https://www.hollywoodbowl.com/works/clarinet-quintet-in-a-major-k-581).
+- «El del clarinete, William McColl, fabricaba él mismo copias de instrumentos antiguos. Un manitas, como yo. A él le funcionaban.» [Universidad de Washington](https://music.washington.edu/news/2024/01/18/passages-william-mccoll-longtime-former-school-music-clarinet-professor).
+- «La flauta no la soportaba: se lo escribió a su padre en una carta. Y mire usted lo que le salió.» [Filarmónica de Los Ángeles, Hollywood Bowl](https://www.hollywoodbowl.com/works/concerto-for-flute-and-harp).
+- «Lo escribió en París, en 1778, pensando en un duque que tocaba la flauta y en su hija, que tocaba el arpa.» [Filarmónica de Los Ángeles, Hollywood Bowl](https://www.hollywoodbowl.com/works/concerto-for-flute-and-harp).
+- «El de la flauta, Alexander Murray, fue once años primera flauta de la Sinfónica de Londres.» [Orquesta Sinfónica de Londres](https://www.lso.co.uk/obituary-alexander-murray-1929-2026/).
+- «Un amigo suyo contaba que echaba sesenta granos justos en cada taza de café. No sé si creerlo, pero me cae bien.» [Barista Hustle](https://www.baristahustle.com/research-papers/beating-the-beat-on-beethovens-coffee-habits-part-2/).
+- «Este trío lo escribió en unas tres semanas, en marzo de 1811.» [Interlude](https://interlude.hk/on-this-day-11-april-beethoven-archduke-trio-was-premiered/).
+- «Lo estrenó él mismo al piano, ya casi sordo. Fue de las últimas veces que tocó en público.» [Interlude](https://interlude.hk/on-this-day-11-april-beethoven-archduke-trio-was-premiered/).
+- «Lleva el nombre de un archiduque, Rodolfo, que le pasaba una renta para que compusiera tranquilo.» [Interlude](https://interlude.hk/on-this-day-11-april-beethoven-archduke-trio-was-premiered/).
+- «Un violinista que lo vio ensayar contó que el piano estaba desafinadísimo. Y que Beethoven aporreaba tan feliz.» [Interlude](https://interlude.hk/on-this-day-11-april-beethoven-archduke-trio-was-premiered/).
+- «De los tres que tocan, dos son hermanas gemelas: Emily y Julia Bruskin. A ver quién se equivoca ahí.» [The Phillips Collection](https://www.phillipscollection.org/event/2019-12-14-claremont-trio).
+- «Quería ser pianista, pero se estropeó una mano. Así que se puso a escribir lo que ya no podía tocar.» [San Francisco Classical Voice](https://sfcv.org/learn/composer-gallery/robert-schumann).
+- «Estudió leyes, como yo. Él tuvo el buen juicio de dejarlas.» [San Francisco Classical Voice](https://sfcv.org/learn/composer-gallery/robert-schumann).
+- «Para casarse con Clara tuvo que llevar a su suegro a los tribunales. Y ganó el pleito. ¡Bien sentenciado!» [San Francisco Classical Voice](https://sfcv.org/learn/composer-gallery/robert-schumann).
+- «El año de su boda escribió unas ciento cuarenta canciones. Un hombre enamorado y con papel es un peligro.» [San Francisco Classical Voice](https://sfcv.org/learn/composer-gallery/robert-schumann).
+- «En sus artículos discutían dos personajes inventados: Florestán, el fogoso, y Eusebio, el soñador. Los dos eran él.» [San Francisco Classical Voice](https://sfcv.org/learn/composer-gallery/robert-schumann).
+- «Le contó a Clara que había escrito unas treinta piececitas y que había escogido solo las mejores. Esta abre el libro.» [Prólogo de Ernst Herttrich, editorial Henle](https://www.henle.de/media/66/7d/8a/1690886059/0044-1690886059-sync.pdf).
+- «Esta la compuso el 24 de febrero de 1838. Lo apuntó en su diario, como quien apunta el tiempo que hace.» [Prólogo de Ernst Herttrich, editorial Henle](https://www.henle.de/media/66/7d/8a/1690886059/0044-1690886059-sync.pdf).
+- «Cuando Clara recibió estas piezas le contestó que eran él, enteramente él.» [Prólogo de Ernst Herttrich, editorial Henle](https://www.henle.de/media/66/7d/8a/1690886059/0044-1690886059-sync.pdf).
+- «La escribió en Viena, en una temporada en que no le salía nada a derechas. Esto, ya ve, sí.» [Prólogo de Ernst Herttrich, editorial Henle](https://www.henle.de/media/8f/d9/c0/1690886056/0084-1690886056-sync.pdf).
+- «Dio unos treinta conciertos en toda su vida. Prefería tocar en un salón, para los amigos.» [BBC Music Magazine](https://www.classical-music.com/features/composers/frederic-chopin).
+- «Murió en París, y su hermana se llevó su corazón a Varsovia, en un frasco, escondido bajo la capa.» [Smithsonian Magazine](https://www.smithsonianmag.com/smart-news/chopins-preserved-heart-may-offer-clues-about-his-death-180967168/).
+- «No escribió ni una ópera ni una sinfonía. Casi todo, para el piano. Para qué más.» [BBC Music Magazine](https://www.classical-music.com/features/composers/frederic-chopin).
+- «A los siete años ya componía polonesas.» [BBC Music Magazine](https://www.classical-music.com/features/composers/frederic-chopin).
+- «Para un concierto en París no quería ni carteles, ni programas, ni mucha gente. Casi no quería ni concierto.» [BBC Music Magazine](https://www.classical-music.com/features/composers/frederic-chopin).
+- «Este nocturno fue un regalo de boda para su hermana mayor, Ludwika. A mí me habría dado por regalarle una jaula.» [Apple Music Classical](https://classical.music.apple.com/us/work/frederic-chopin-1810-pp144).
+- «Es de hacia 1847, cuando ya estaba enfermo. Un vals, sí, pero mire qué tristeza tan bien educada.» [Apple Music Classical](https://classical.music.apple.com/ag/work/frederic-chopin-1810-pp208).
+- «Schumann le dijo que esta era la que más le gustaba de sus obras. Chopin le contestó que a él también.» [Filarmónica de Los Ángeles, The Ford](https://www.theford.com/musicdb/pieces/1072/ballade-no-1).
+- «El pianista, Frank Lévy, ha grabado las obras completas de Chopin. Todas. Y yo sin acabar de secar esta taza.» [Frank Lévy](https://www.franklevy.com/bio).
+- «Una señora muy rica le pagó un sueldo durante trece años con una condición: no verse nunca. Se escribían cartas.» [Filarmónica de Berlín](https://www.berliner-philharmoniker.de/en/stories/what-you-might-not-know-about-pyotr-ilych-tchaikovsky/).
+- «Trabajaba en el Ministerio de Justicia y lo dejó por la música. ¡Otro que se escapó a tiempo!» [Filarmónica de Berlín](https://www.berliner-philharmoniker.de/en/stories/what-you-might-not-know-about-pyotr-ilych-tchaikovsky/).
+- «En 1891 cruzó el océano para dirigir el concierto que inauguró el Carnegie Hall de Nueva York.» [Filarmónica de Berlín](https://www.berliner-philharmoniker.de/en/stories/what-you-might-not-know-about-pyotr-ilych-tchaikovsky/).
+- «De pequeño, su institutriz lo llamaba «el niño de porcelana», de lo sensible que era.» [Filarmónica de Berlín](https://www.berliner-philharmoniker.de/en/stories/what-you-might-not-know-about-pyotr-ilych-tchaikovsky/).
+- «Esta melodía se la oyó cantar a un carpintero, en el campo, el verano de 1869.» [Tchaikovsky Research](https://en.tchaikovsky-research.net/pages/1st_Quartet).
+- «La tocaron en Moscú en una velada para Tolstói, y el escritor se emocionó muchísimo. A mí me pasa igual.» [Tchaikovsky Research](https://en.tchaikovsky-research.net/pages/1st_Quartet).
+- «Para «El cascanueces» encontró en París un instrumento nuevo, la celesta, y pidió que le guardaran el secreto.» [BBC Music Magazine](https://www.classical-music.com/features/works/the-nutcracker).
+- «Cuente los pasos: este vals va en cinco tiempos, y no en tres. No hay quien lo baile.» [Orquesta Sinfónica de Boston](https://www.bso.org/works/tchaikovsky-symphony-no-6).
+- «El estreno de esta sinfonía lo dirigió él mismo, en San Petersburgo, nueve días antes de morir.» [Orquesta Sinfónica de Boston](https://www.bso.org/works/tchaikovsky-symphony-no-6).
+
 ## Letras
 
 Familjen Grotesk, con licencia SIL Open Font 1.1.

@@ -25,6 +25,8 @@ export const useMusica = almacen.useDato;
 let puesta: string | null = null;
 /** El orden al azar que está sonando. */
 let orden: string[] = [];
+/** Cuando se ha pedido un solo trozo: dónde acaba y a quién se avisa, con `false` si no ha podido sonar. */
+let trozo: { hasta: number; alFin: (entera: boolean) => void } | null = null;
 const anotar = (n: Partial<Estado>) => {
   const antes = almacen.leer();
   if (Object.entries(n).some(([k, v]) => antes[k as keyof Estado] !== v)) almacen.poner({ ...antes, ...n });
@@ -37,14 +39,27 @@ const motor = crearMotor(({ suena, cargando, segundo, fin, fallo }) => {
     anotar({ suena: false, cargando: false });
     puesta = null;
     avisar('No se ha podido cargar la música. Comprueba la conexión.');
-  } else if (fin || (segundo !== undefined && segundo >= tramo(p).hasta)) saltar(1);
-  else
+    acabarTrozo(false);
+  } else if (fin || (segundo !== undefined && segundo >= (trozo?.hasta ?? tramo(p).hasta))) {
+    if (trozo) acabarTrozo(true);
+    else saltar(1);
+  } else
     anotar({
       ...(suena !== undefined && { suena }),
       ...(cargando !== undefined && { cargando }),
       ...(segundo !== undefined && { segundo: Math.floor(segundo) }),
     });
 });
+
+function acabarTrozo(entera: boolean) {
+  const t = trozo;
+  if (!t) return;
+  trozo = null;
+  puesta = null;
+  motor.pausar();
+  anotar({ suena: false, cargando: false });
+  t.alFin(entera);
+}
 
 function poner(id: string, desde?: number) {
   const p = piezaPorId(id);
@@ -63,14 +78,27 @@ function poner(id: string, desde?: number) {
 }
 /** Toca la pieza elegida. Después siguen las demás en su orden. */
 export function tocar(id: string) {
+  trozo = null;
   anotar({ aleatorio: false });
   poner(id);
 }
 /** Todas las piezas seguidas, cada vez en otro orden. Al acabar la vuelta se barajan otra vez. */
 export function tocarAlAzar() {
+  trozo = null;
   orden = barajar(almacen.leer().pieza);
   anotar({ aleatorio: true });
   poner(orden[0]);
+}
+/** Toca un solo trozo y, al acabar, avisa en vez de pasar a la pieza siguiente. */
+export function tocarTrozo(id: string, desde: number, hasta: number, alFin: (entera: boolean) => void) {
+  trozo = { hasta, alFin };
+  anotar({ aleatorio: false });
+  poner(id, desde);
+}
+/** Corta el trozo que esté sonando, sin avisar. */
+export function dejarTrozo() {
+  if (trozo) trozo.alFin = () => {};
+  acabarTrozo(false);
 }
 /** Pausa y sigue. Si aún no ha sonado nada, empieza por la última que se escuchó. */
 export function alternar() {
@@ -82,6 +110,7 @@ export function alternar() {
   else poner(pieza ?? piezas[0].id);
 }
 export function saltar(paso: -1 | 1) {
+  if (trozo) return;
   const { pieza, aleatorio } = almacen.leer();
   if (!pieza) return;
   if (!aleatorio) return poner(vecina(pieza, paso).id);

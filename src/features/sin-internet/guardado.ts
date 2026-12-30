@@ -77,6 +77,9 @@ export async function mirar() {
 /** Si la pieza está guardada, su dirección para pedírsela al service worker. Si no, la de siempre. */
 export const musicaGuardada = (uri: string) => (sePuedeGuardar && tiene.has(nombre(uri)) ? `${uri}?guardada` : uri);
 
+/** Si se puede oír ahora mismo: hay conexión o ya está guardada. */
+export const sePuedeOir = (uri: string) => Platform.OS !== 'web' || navigator.onLine || tiene.has(nombre(uri));
+
 /** Con la pantalla apagada, el móvil deja la descarga a medias. */
 const pantallaEncendida = async () => {
   try {

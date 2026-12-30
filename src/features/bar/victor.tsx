@@ -23,21 +23,15 @@ const HOMBRO = { x: 1556, y: 1050 };
 
 const sinFin = (animationName: object, animationDuration: number, animationTimingFunction = 'ease-in-out', animationDirection = 'normal') =>
   ({ animationName, animationDuration, animationTimingFunction, animationDirection, animationIterationCount: 'infinite' }) as object;
-/** Encendido o apagado a golpes, como los dibujos de una película. `tramos`: de qué parte a qué parte del ciclo se ve. */
+/** Encendido o apagado de golpe, como los dibujos de una película. `tramos`: de qué parte a qué parte del ciclo se ve. */
 function golpes(tramos: [number, number][], ciclo: number) {
-  const pasos: Record<string, object> = {};
-  const poner = (p: number, opacity: number) => (pasos[`${+p.toFixed(2)}%`] = { opacity });
-  poner(0, tramos.some(([a]) => a === 0) ? 1 : 0);
+  const pasos: Record<string, object> = { '0%': { opacity: 0 }, '100%': { opacity: 0 } };
+  // Si uno empieza donde acaba el anterior, manda el que empieza.
   for (const [a, b] of tramos) {
-    if (a > 0) {
-      poner(a - 0.02, 0);
-      poner(a, 1);
-    }
-    poner(b - 0.02, 1);
-    poner(b, 0);
+    pasos[`${+a.toFixed(2)}%`] = { opacity: 1 };
+    pasos[`${+b.toFixed(2)}%`] = { opacity: 0 };
   }
-  if (!pasos['100%']) poner(100, tramos.some(([a]) => a === 0) ? 1 : 0);
-  return sinFin(pasos, ciclo, 'linear');
+  return sinFin(pasos, ciclo, 'step-end');
 }
 /** Qué boca toca en cada momento mientras habla. Dura un número raro de tiempo para que no se note que se repite. */
 const DICE = [1, 2, 1, 0, 2, 1, 2, 0, 1, 0, 2, 2, 1, 0];

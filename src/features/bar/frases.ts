@@ -37,3 +37,18 @@ export function ensena(cuantas: number, azar = Math.random) {
   const lista = ENSENA[cuantas > 1 ? 'varias' : 'una'];
   return lista[Math.floor(azar() * lista.length)] as string;
 }
+
+const una = (lista: string[], azar: () => number) => lista[Math.floor(azar() * lista.length)] as string;
+
+/** Al volver a las opciones, sin saludar otra vez. */
+export const queMas = (azar = Math.random) => una(['¿Qué más le apetece?', 'Usted dirá. Yo de aquí no me muevo.', '¿Y ahora? Prisa no tenemos ninguna.'], azar);
+/** Al dejar el café: porque ha acabado la música o porque se levanta antes. */
+export const trasElCafe = (entero: boolean, azar = Math.random) =>
+  entero
+    ? una(['Se acabó la música y se acabó el café. Eso es puntería. ¿Qué más le apetece?', '¿Ve? Un café dura justo lo que dura una buena pieza. ¿Le apetece algo más?'], azar)
+    : una(['¿Ya? Se lo guardo, que aquí el café no se enfría. ¿Le apetece otra cosa?', 'Muy bien. Vuelva a por él cuando quiera. ¿Alguna cosa más?'], azar);
+
+export const DE_MI = '¿De mí? ¡Qué compromiso! A estas alturas ya no tengo secretos. ¿Por dónde empezamos?';
+export const MAS_DE_MI = '¿Qué más quiere que le cuente?';
+/** Cuando ya ha contado todo lo suyo. */
+export const TODO_DE_MI = 'Pues ya me conoce usted mejor que muchos en Vetusta. Si quiere, le repito lo que más le gustara.';

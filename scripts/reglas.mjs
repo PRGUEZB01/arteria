@@ -177,3 +177,24 @@ export function revisarHistoria(h, conFuentes) {
   if (!h.obras?.length && !h.fuentes?.some((f) => !f.url.includes('wikipedia.org'))) e.push('necesita una fuente que no sea Wikipedia');
   return e;
 }
+
+/** Una parte de lo que cuenta don Víctor de sí mismo. */
+export function revisarParte(p) {
+  const e = [];
+  if (!p.titulo?.trim()) e.push('falta el título');
+  if (!p.dice?.length) e.push('no dice nada');
+  for (const t of p.dice ?? []) if (t.length > LARGO_PARLAMENTO) e.push(`parlamento de ${t.length} letras; caben ${LARGO_PARLAMENTO}: «${t.slice(0, 40)}…»`);
+  if (!p.fuentes?.some((f) => f.nombre && esWeb(f.url) && !f.url.includes('wikipedia.org'))) e.push('necesita una fuente que no sea Wikipedia');
+  return e;
+}
+/** Lo que cabe en un comentario de los que se van flotando mientras se toma el café. */
+export const LARGO_COMENTARIO = 135;
+/** Un detalle de quien suena: de un compositor, de una pieza o de quien la toca. */
+export function revisarDetalle(d, musica) {
+  const e = [];
+  if (![...musica.compositores.map((c) => c.id), ...musica.piezas.map((p) => p.id)].includes(d.de) && !musica.piezas.some((p) => p.interprete.includes(d.de))) e.push(`habla de alguien que no suena: ${d.de}`);
+  if (!d.dice?.trim()) e.push('no dice nada');
+  if (d.dice?.length > LARGO_COMENTARIO) e.push(`comentario de ${d.dice.length} letras; caben ${LARGO_COMENTARIO}`);
+  if (!d.fuente?.nombre || !esWeb(d.fuente.url) || d.fuente.url.includes('wikipedia.org')) e.push('necesita una fuente que no sea Wikipedia');
+  return e;
+}

@@ -14,6 +14,24 @@ AsyncStorage.getItem(CLAVE)
   })
   .catch(() => {});
 
+/** Las partes de su vida que ya ha contado. */
+const CLAVE_VIDA = 'arteria.bar.vida';
+let oidas: string[] = [];
+AsyncStorage.getItem(CLAVE_VIDA)
+  .then((t) => {
+    oidas = leerContadas(t);
+  })
+  .catch(() => {});
+export const vidaOida = () => oidas;
+export function apuntarVida(id: string) {
+  if (oidas.includes(id)) return;
+  oidas = [...oidas, id];
+  AsyncStorage.setItem(CLAVE_VIDA, JSON.stringify(oidas)).catch(() => {});
+}
+
+/** Los detalles de músicos que ya han salido hoy en algún café. */
+export const comentados = new Set<string>();
+
 /** La siguiente historia. Queda apuntada para no repetirla hasta haberlas contado todas. */
 export function otraHistoria() {
   const s = siguiente(contadas, HISTORIAS);

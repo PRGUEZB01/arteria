@@ -2,7 +2,7 @@
 // Uso: npm run validar
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarGrupos, revisarHistoria, revisarImagen, revisarPieza, revisarRelaciones } from './reglas.mjs';
+import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarDetalle, revisarGrupos, revisarHistoria, revisarImagen, revisarParte, revisarPieza, revisarRelaciones } from './reglas.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const leer = (n) => JSON.parse(readFileSync(`${raiz}content/${n}.json`, 'utf8'));
@@ -84,6 +84,8 @@ for (const p of musica.piezas) {
   if (musica.piezas.filter((q) => q.id === p.id).length > 1) errores.push('identificador repetido');
   deConjunto.push(...errores.map((e) => `${p.id}: ${e}`));
 }
+const [vida, detalles] = [leer('victor'), leer('musicos')];
+deConjunto.push(...vida.flatMap((p) => revisarParte(p).map((e) => `don Víctor, «${p.titulo}»: ${e}`)), ...detalles.flatMap((d) => revisarDetalle(d, musica).map((e) => `comentario «${d.dice?.slice(0, 40)}…»: ${e}`)));
 fallos += deConjunto.length;
 for (const e of deConjunto) console.error(`✗ ${e}`);
 if (fallos) {
@@ -149,6 +151,16 @@ ${historias
     return `- «${h.introduccion}» ${[...propias, ...deObras].join('. ')}.`;
   })
   .join('\n')}
+
+## Don Víctor Quintanar
+
+Lo que cuenta de su vida sale de la novela; el bar al que llega después, y lo que opina ahora, es invención de esta app.
+
+${vida.map((p) => `- ${p.titulo}. ${p.fuentes.map((f) => enlace(f.nombre, f.url)).join('. ')}.`).join('\n')}
+
+## Comentarios del café (${detalles.length})
+
+${detalles.map((d) => `- «${d.dice}» ${enlace(d.fuente.nombre, d.fuente.url)}.`).join('\n')}
 
 ## Letras
 

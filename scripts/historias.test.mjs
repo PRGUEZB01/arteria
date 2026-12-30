@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { AZUCARES, CAFES, colorDe, comentarios, CUANDO, LECHES, queToca } from '../src/features/bar/comanda.ts';
 import { leerContadas, parlamentos, siguiente } from '../src/features/bar/turno.ts';
 
 const lista = JSON.parse(readFileSync(new URL('../content/historias.json', import.meta.url), 'utf8'));
@@ -57,4 +58,36 @@ test('cada historia se cuenta entera y en orden', () => {
     assert.equal(p.at(-1), h.cierre);
     assert.ok(p.length >= 5 && p.every(Boolean));
   }
+});
+
+const musica = JSON.parse(readFileSync(new URL('../content/musica.json', import.meta.url), 'utf8'));
+const detalles = JSON.parse(readFileSync(new URL('../content/musicos.json', import.meta.url), 'utf8'));
+const vida = JSON.parse(readFileSync(new URL('../content/victor.json', import.meta.url), 'utf8'));
+test('con cada pieza hay algo que contar, y primero lo que no se ha oído', () => {
+  for (const pieza of musica.piezas) {
+    const compositor = musica.compositores.find((c) => c.id === pieza.compositor);
+    const toca = queToca(pieza, dado(9));
+    assert.ok(toca.hasta > toca.desde && toca.hasta <= pieza.segundos, pieza.id);
+    const dice = comentarios(toca, compositor, detalles, new Set(), dado(3));
+    assert.ok(dice.length >= 5 && dice.length <= CUANDO.length, pieza.id);
+    assert.equal(new Set(dice).size, dice.length);
+    const otra = comentarios(toca, compositor, detalles, new Set([dice[1]]), dado(3));
+    assert.equal(otra.at(-1), dice[1]);
+  }
+});
+test('el café de una pieza muy larga es uno de sus movimientos', () => {
+  const trio = musica.piezas.find((p) => p.partes);
+  const vistas = new Set(Array.from({ length: 30 }, (_, i) => queToca(trio, dado(i * 7919 + 1)).parte));
+  assert.equal(vistas.size, trio.partes.length);
+  for (let i = 0; i < 30; i++) assert.ok(queToca(trio, dado(i + 1)).hasta - queToca(trio, dado(i + 1)).desde < 900);
+});
+test('cuanta más leche, más claro', () => {
+  const luz = (h) => parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16);
+  for (let c = 0; c < CAFES.length; c++) for (let l = 1; l < LECHES.length; l++) assert.ok(luz(colorDe(c, l)) > luz(colorDe(c, l - 1)));
+  assert.equal(AZUCARES.length, 4);
+});
+test('don Víctor cuenta su vida por partes, y en una habla de Rojas sin dejar de preferir a Calderón', () => {
+  assert.equal(new Set(vida.map((p) => p.id)).size, vida.length);
+  const rojas = vida.find((p) => p.id === 'rojas').dice.join(' ');
+  for (const t of ['Celestina', 'Calderón', 'buenísima']) assert.ok(rojas.includes(t));
 });

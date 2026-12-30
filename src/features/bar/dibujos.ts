@@ -5,6 +5,8 @@ import { encuadrar } from './medidas';
 export const FONDO = { ancho: require('@/assets/bar/fondo.webp'), movil: require('@/assets/bar/fondo-movil.webp') };
 export const BARRA = { ancho: require('@/assets/bar/barra.webp'), movil: require('@/assets/bar/barra-movil.webp') };
 export const VOLUTAS = [require('@/assets/bar/vapor-0.webp'), require('@/assets/bar/vapor-1.webp'), require('@/assets/bar/vapor-2.webp')];
+export const TAZA = require('@/assets/bar/cafe-taza.webp');
+export const TERRON = require('@/assets/bar/cafe-terron.webp');
 /** Las piezas de don Víctor. Dónde va cada una lo dice `dibujo.json`. */
 export const PIEZAS = {
   cuerpo: require('@/assets/bar/victor-cuerpo.webp'),
@@ -24,5 +26,5 @@ export const PIEZAS = {
 /** Todo lo que hace falta para enseñar el bar en esta pantalla. Se cumple cuando ya ha llegado. */
 export function pedirBar(hueco: { ancho: number; alto: number }) {
   const cual = encuadrar(hueco).movil ? 'movil' : 'ancho';
-  return pedirDibujos([FONDO[cual], BARRA[cual], ...Object.values(PIEZAS), ...VOLUTAS]);
+  return pedirDibujos([FONDO[cual], BARRA[cual], ...Object.values(PIEZAS), ...VOLUTAS, TAZA, TERRON]);
 }

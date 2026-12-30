@@ -10,6 +10,7 @@ import { useDialogo } from '@/ui/dialogo';
 import { IconoCerrar } from '@/ui/iconos';
 import { TOPE_LETRA } from '@/ui/tema';
 
+import { Boton } from './boton';
 import { estilosPapel, papel } from './papel';
 
 export const NOMBRE = 'Don Víctor Quintanar';
@@ -75,6 +76,15 @@ function Obras({ ids, medidas }: { ids: string[]; medidas: { ancho: number; altu
   );
 }
 
+/** Lo que se le puede contestar. `claro`: menos importante, o ya visto. */
+export interface Opcion {
+  texto: string;
+  alPulsar: () => void;
+  claro?: boolean;
+  icono?: ReactNode;
+  etiqueta?: string;
+}
+
 interface Props {
   texto: string;
   /** Obras de la app que se enseñan debajo de lo que dice. */
@@ -84,15 +94,14 @@ interface Props {
   atento: boolean;
   /** Por qué parte de la historia va. Sin él, aún no ha empezado ninguna. */
   parte?: { va: number; de: number };
-  boton: string;
+  opciones: Opcion[];
   abajo: number;
-  alPulsar: () => void;
   alAcabar: () => void;
   alCerrar: () => void;
 }
 
-/** El bocadillo de don Víctor: su nombre, lo que cuenta y un botón para seguir. */
-export function Bocadillo({ texto, obras, atento, medidas, parte, boton, abajo, alPulsar, alAcabar, alCerrar }: Props) {
+/** El bocadillo de don Víctor: su nombre, lo que cuenta y lo que se le puede contestar. */
+export function Bocadillo({ texto, obras, atento, medidas, parte, opciones, abajo, alAcabar, alCerrar }: Props) {
   const dialogo = useDialogo(`Conversación con ${NOMBRE}`, alCerrar, atento);
   const bajo = medidas.altura < 260;
   const cuerpo = bajo ? 16 : medidas.ancho > 800 ? 24 : medidas.ancho > 600 ? 20 : 18.5;
@@ -127,11 +136,11 @@ export function Bocadillo({ texto, obras, atento, medidas, parte, boton, abajo, 
             ))}
           </View>
         )}
-        <Pressable accessibilityRole="button" onPress={alPulsar} style={({ pressed }) => [estilos.boton, pressed && { transform: [{ translateY: 2 }], opacity: 0.9 }]}>
-          <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilosPapel.fuerte, { fontSize: 17, lineHeight: 22 }]}>
-            {boton}
-          </Text>
-        </Pressable>
+        <View style={estilos.opciones}>
+          {opciones.map((o) => (
+            <Boton key={o.texto} {...o} menudo={opciones.length > 5 && medidas.altura < 340 && medidas.ancho < 600} />
+          ))}
+        </View>
       </View>
     </Animated.View>
   );
@@ -166,17 +175,5 @@ const estilos = StyleSheet.create({
   pie: { alignItems: 'center', gap: 9, paddingTop: 6, paddingBottom: 15 },
   puntos: { flexDirection: 'row', gap: 7 },
   punto: { width: 7, height: 7, borderRadius: 4, backgroundColor: 'rgba(43, 19, 10, 0.22)' },
-  boton: {
-    minHeight: 44,
-    justifyContent: 'center',
-    paddingHorizontal: 22,
-    backgroundColor: papel.ocre,
-    borderWidth: 2.5,
-    borderColor: papel.tinta,
-    borderTopLeftRadius: 15,
-    borderTopRightRadius: 11,
-    borderBottomLeftRadius: 12,
-    borderBottomRightRadius: 17,
-    boxShadow: '0px 3px 0px #2b130a',
-  },
+  opciones: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 9, paddingHorizontal: 10 },
 });
