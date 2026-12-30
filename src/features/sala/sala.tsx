@@ -12,7 +12,7 @@ import { Altavoz, sitioAltavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { deslizar } from '@/ui/deslizar';
-import { Foco } from '@/ui/foco';
+import { escalaFoco, Foco } from '@/ui/foco';
 import { cercania, geometriaDe, type Geometria } from '@/ui/geometria';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
@@ -46,11 +46,10 @@ export interface HuecoSala {
   /** Desde el techo hasta el suelo. */
   altoPared: number;
 }
-/** Dónde se apoya algo en el suelo del inicio, enfrente del altavoz y a su misma altura. */
-export interface EnSuelo {
+/** El foco del que cuelga algo: su centro y su tamaño (1 es el del dibujo de `Lampara`). */
+export interface DelFoco {
   x: number;
-  pie: number;
-  alto: number;
+  escala: number;
   activa: boolean;
 }
 
@@ -59,8 +58,8 @@ export interface Estancia {
   obra?: ObraCompleta;
   /** Contenido propio, como la portada. Recibe el hueco disponible. */
   contenido?: (hueco: HuecoSala) => ReactNode;
-  /** Algo de pie en el suelo, a la derecha. Solo en el inicio, donde está el altavoz. */
-  suelo?: (sitio: EnSuelo) => ReactNode;
+  /** Algo que cuelga del foco, por delante de lo que hay en la pared. */
+  cuelga?: (foco: DelFoco) => ReactNode;
 }
 
 type Abrir = (que: 'visor' | 'obra') => void;
@@ -131,6 +130,7 @@ const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas,
         ) : (
           <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared })}</View>
         )}
+        {estancia.cuelga?.({ x: vista / 2, escala: escalaFoco(zona.centroY, zona.altoObra), activa })}
         {ventanas && (ventanas.pared || vecina) && <Ventanas m={ventanas} altoPared={altoPared} altoSala={alto} />}
       </View>
       {/* En Retratos, entre obra y obra está el muro de las ventanas. */}
@@ -149,13 +149,6 @@ const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas,
       {/* De pie en el suelo, a la derecha, donde no llega ninguna obra. */}
       {ordenador && nombre && enSuelo(<Letrero nombre={nombre} {...sitioLetrero({ ancho: vista, alto, altoPared, lateral })} />, sitioLetrero({ ancho: vista, alto, altoPared, lateral }).pie)}
       {/* El altavoz solo está en el menú principal: en las salas, la música se enciende y se apaga arriba. */}
-      {deAltavoz &&
-        estancia.suelo &&
-        enSuelo(
-          estancia.suelo({ x: vista - deAltavoz.izquierda - deAltavoz.ancho / 2, pie: alto - deAltavoz.abajo, alto: deAltavoz.alto, activa }),
-          alto - deAltavoz.abajo,
-          toques,
-        )}
       {deAltavoz && enSuelo(<Altavoz x={x} indice={indice} vista={vista} sitio={deAltavoz} activa={activa} />, alto - deAltavoz.abajo, toques)}
     </>
   );

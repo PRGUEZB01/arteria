@@ -51,7 +51,7 @@ def madera(nombre, claro, oscuro, eje='x', brillo=.32, veta=1., capa=.35):
     m = mat(nombre, Roughness=brillo, Coat_Weight=capa, Coat_Roughness=.16); k = Nudos(m)
     c = k.n('TexCoord'); e = {'x': (.7, 11, 11), 'y': (11, .7, 11), 'z': (11, 11, .7)}[eje]
     mp = k.n('Mapping'); mp.inputs['Scale'].default_value = [v * veta for v in e]; k.une(c, 'Object', mp, 'Vector')
-    a = k.n('TexNoise', Scale=2.6, Detail=9., Roughness=.62, Distortion=1.1); k.une(mp, 'Vector', a, 'Vector')
+    a = k.n('TexNoise', Scale=2.6, Detail=9., Roughness=.62, Distortion=.18); k.une(mp, 'Vector', a, 'Vector')
     f = k.n('TexNoise', Scale=26., Detail=4., Roughness=.7); k.une(mp, 'Vector', f, 'Vector')
     r = k.rampa((.30, oscuro), (.50, tuple((p + q) / 2 for p, q in zip(claro, oscuro))), (.68, claro)); k.une(a, 'Fac', r, 'Fac')
     r2 = k.rampa((.36, (.55, .5, .45)), (.56, (1, 1, 1))); k.une(f, 'Fac', r2, 'Fac')
@@ -93,7 +93,7 @@ def objeto(nombre, v, caras, m, suave=True, bisel=0., n=2):
     me = D.meshes.new(nombre); me.from_pydata([tuple(map(float, p)) for p in v] if len(v) < 5000 else [], [], [tuple(map(int, c)) for c in caras] if len(v) < 5000 else [])
     if len(v) >= 5000:
         me.vertices.add(len(v)); me.vertices.foreach_set('co', np.asarray(v, np.float32).ravel()); t = np.asarray(caras, np.int32)
-        me.loops.add(t.size); me.loops.foreach_set('vertex_index', t.ravel()); me.polygons.add(len(t)); me.polygons.foreach_set('loop_start', np.arange(0, t.size, 3)); me.update(calc_edges=True)
+        me.loops.add(t.size); me.loops.foreach_set('vertex_index', t.ravel()); me.polygons.add(len(t)); me.polygons.foreach_set('loop_start', np.arange(0, t.size, t.shape[1])); me.update(calc_edges=True)
     me.materials.append(m); o = D.objects.new(nombre, me); esc.collection.objects.link(o)
     if suave: me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
     if bisel: b = o.modifiers.new('b', 'BEVEL'); b.width = bisel; b.segments = n; b.limit_method = 'ANGLE'; b.harden_normals = False
@@ -103,12 +103,11 @@ def caja(x0, x1, y0, y1, z0, z1, m, bisel=.003):
     v = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
     return objeto('caja', v, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)], m, False, bisel)
 
-TORCIDO = [0., 0.]   # cuánto se inclina lo que se está haciendo, y desde qué altura
 def torno(perfil, c, m, n=64, eje='z', esc_=(1, 1)):
     """Gira un perfil (radio, altura) alrededor de un eje."""
     p = np.array(perfil, float); a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     x = np.outer(p[:, 0], np.cos(a)) * esc_[0]; y = np.outer(p[:, 0], np.sin(a)) * esc_[1]; z = np.repeat(p[:, 1:2], n, 1)
-    v = np.stack([x, y, z] if eje == 'z' else [x, -z, y] if eje == 'y' else [z, x, y], -1).reshape(-1, 3) + V(*c); v[:, 0] += TORCIDO[0] * (v[:, 2] - TORCIDO[1]); f = []
+    v = np.stack([x, y, z] if eje == 'z' else [x, -z, y] if eje == 'y' else [z, x, y], -1).reshape(-1, 3) + V(*c); f = []
     for i in range(len(p) - 1):
         for j in range(n): q = (j + 1) % n; f.append((i * n + j, i * n + q, (i + 1) * n + q, (i + 1) * n + j))
     return objeto('torno', v, f, m)
@@ -119,6 +118,12 @@ def redondo(pts, r=.0015):
     for a, b, c in zip(p, p[1:], p[2:]):
         u, w = a - b, c - b; lu, lw = np.linalg.norm(u), np.linalg.norm(w); q = min(r, lu / 2.2, lw / 2.2); f += [b + u / lu * q, b + (u / lu + w / lw) * q * .3, b + w / lw * q]
     return f + [p[-1]]
+
+def suave(pts, n=7):
+    """Curva que pasa por los puntos, para globos, cúpulas y botellas."""
+    p = np.array(pts, float); q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); t = np.linspace(0, 1, n, endpoint=False)[:, None]
+    f = [.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3) for a, b, c, d in zip(q, q[1:], q[2:], q[3:])]
+    return np.vstack([*f, p[-1:]])
 
 def tubo(pts, r, m, ciclo=False, orden=3):
     cu = D.curves.new('tubo', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 4; s = cu.splines.new('NURBS'); s.points.add(len(pts) - 1)
@@ -149,12 +154,11 @@ BOTELLAS = [[(0, 0), (.036, 0), (.038, .004), (.038, .17), (.030, .20), (.0135, 
             [(0, 0), (.042, 0), (.044, .005), (.044, .12), (.034, .155), (.014, .18), (.013, .225), (.017, .227), (.017, .237), (0, .238)],
             [(0, 0), (.030, 0), (.032, .004), (.032, .20), (.022, .225), (.011, .24), (.011, .31), (.014, .312), (.014, .321), (0, .322)]]
 def botella(x, y, z, i, m, etiqueta=True, e=1.):
-    TORCIDO[:] = rng.uniform(-.07, .07), z
-    p = [(r * e, h * e) for r, h in BOTELLAS[i]]; torno(redondo(p, .004), (x, y, z), m, 40); r = p[2][0]; h = p[3][1]
+    p = [(r * e, h * e) for r, h in BOTELLAS[i]]; torno(redondo(p, .016), (x, y, z), m, 56); r = p[2][0]; h = p[3][1]
     if etiqueta:
-        a = np.linspace(-2.45, -.69, 14); v = [(x + TORCIDO[0] * q + (r + .0006) * math.cos(t), y + (r + .0006) * math.sin(t), z + q) for q in (h * .25, h * .72) for t in a]
+        a = np.linspace(-2.45, -.69, 14); v = [(x + (r + .0006) * math.cos(t), y + (r + .0006) * math.sin(t), z + q) for q in (h * .25, h * .72) for t in a]
         objeto('etiqueta', v, [(j, j + 1, j + 15, j + 14) for j in range(13)], PAPEL)
-    top = p[-1][1]; torno([(0, top - .002), (.009, top - .002), (.0095, top + .013), (0, top + .014)], (x, y, z), RAIZ, 20); TORCIDO[:] = 0., 0.
+    top = p[-1][1]; torno([(0, top - .002), (.009, top - .002), (.0095, top + .013), (0, top + .014)], (x, y, z), RAIZ, 20)
 
 def libros(x, y, z, n, alto=.17, ancho_max=1.):
     tonos = [(.16, .030, .024), (.035, .060, .045), (.10, .055, .022), (.030, .035, .075), (.20, .13, .06)]
@@ -177,14 +181,13 @@ caja(-.34, .34, 1.550, 1.566, 1.10, 1.905, ESPEJO, 0)
 def marco_(x0, x1, z0, z1, g, y, m, f=.022):
     caja(x0 - g, x0, y - f, y + .02, z0 - g, z1 + g, m, .006); caja(x1, x1 + g, y - f, y + .02, z0 - g, z1 + g, m, .006); caja(x0, x1, y - f, y + .02, z1, z1 + g, m, .006); caja(x0, x1, y - f, y + .02, z0 - g, z0, m, .006)
 marco_(-.34, .34, 1.10, 1.905, .040, 1.556, RAIZ); marco_(-.335, .335, 1.105, 1.900, .006, 1.540, ORO, .010)
-FUSTE = [(.030, 0), (.032, .0), (.032, .02), (.026, .028), (.030, .04), (.022, .055), (.0245, .12), (.0225, .60), (.021, .70), (.027, .715), (.022, .73), (.030, .75), (.034, .80), (.034, .82)]
 for x in (-.445, .445, -1.30, 1.30):
-    caja(x - .040, x + .040, 1.505, 1.6, 1.02, 1.10, NOGAL_V, .004); torno(redondo(FUSTE, .003), (x, 1.535, 1.10), NOGAL_V, 48)
-    for z in (1.128, 1.815): torno([(.0265, 0), (.0315, .003), (.0315, .008), (.0265, .011)], (x, 1.535, z), ORO, 48)
-    caja(x - .042, x + .042, 1.495, 1.6, 1.92, 1.965, NOGAL_V, .004)
+    caja(x - .040, x + .040, 1.500, 1.6, 1.02, 1.115, NOGAL_V, .004); caja(x - .036, x + .036, 1.505, 1.6, 1.115, 1.124, ORO, .001)
+    caja(x - .030, x + .030, 1.512, 1.6, 1.124, 1.850, NOGAL_V, .003); caja(x - .012, x + .012, 1.506, 1.52, 1.160, 1.815, RAIZ, .002)
+    caja(x - .036, x + .036, 1.505, 1.6, 1.850, 1.859, ORO, .001); caja(x - .042, x + .042, 1.495, 1.6, 1.859, 1.965, NOGAL_V, .004)
 # Cornisa y remate central con el reloj.
 for z0, z1, y, m in ((1.965, 1.985, 1.480, NOGAL), (1.985, 1.992, 1.470, ORO), (1.992, 2.018, 1.455, NOGAL)): 
-    for a, b in ((-1.37, -.20), (.20, 1.37)): caja(a, b, y, 1.6, z0, z1, m, .004)
+    for a, b in ((-1.37, -.262), (.262, 1.37)): caja(a, b, y, 1.6, z0, z1, m, .004)
 rx, ry, rz, rr = RELOJ
 torno(redondo([(rr + .058, .10), (rr + .058, .030), (rr + .050, .014), (rr + .040, .010), (rr + .034, .000), (rr + .020, -.010), (rr + .010, -.008), (rr + .004, .012), (rr + .004, .02)], .004), (rx, ry - .02 + .0, rz), RAIZ, 96, 'y')
 torno(redondo([(rr + .004, -.004), (rr + .010, -.012), (rr + .014, -.006), (rr + .014, .004)], .002), (rx, ry - .018, rz), LATON, 96, 'y')
@@ -195,10 +198,9 @@ for h in range(12):
 for i in range(60):
     a = math.radians(6 * i); q = .012 if i % 5 == 0 else .006; u = V(math.sin(a), 0, math.cos(a)); w = V(math.cos(a), 0, -math.sin(a)) * (.0011 if i % 5 == 0 else .0005); p0 = V(rx, ry - .0330, rz) + u * (rr * .985); p1 = p0 - u * q
     objeto('raya', [p0 - w, p0 + w, p1 + w, p1 - w], [(0, 1, 2, 3)], TINTA, False)
-for s in (-1, 1):   # volutas a los lados del reloj
-    pts = [(s * (.205 + .13 * t + .012 * math.sin(6 * t)), 1.535, 2.030 + .135 * (1 - t) ** 1.7) for t in np.linspace(0, 1, 9)]; tubo(pts, .017, RAIZ)
-    tubo([(s * (.345 + .020 * math.cos(t) * (1 - t / 9)), 1.535, 2.044 + .020 * math.sin(t) * (1 - t / 9)) for t in np.linspace(-1.5, 6.5, 22)], .0085, RAIZ); esfera((s * .345, 1.522, 2.044), .008, ORO)
-    caja(min(s * .02, s * .34), max(s * .02, s * .34), 1.555, 1.6, 1.96, 2.07, NOGAL, .002)
+# Un cajón recto detrás del reloj, con su moldura.
+caja(-.250, .250, 1.540, 1.6, 1.950, 2.420, NOGAL_V, .003); marco_(-.222, .222, 1.978, 2.392, .010, 1.536, RAIZ, .008)
+caja(-.262, .262, 1.500, 1.6, 1.940, 1.965, NOGAL, .003); caja(-.274, .274, 1.480, 1.6, 2.420, 2.446, NOGAL, .003); caja(-.262, .262, 1.500, 1.6, 2.411, 2.420, ORO, .001)
 # Baldas a los lados.
 for s in (-1, 1):
     a, b = sorted((s * .490, s * 1.255))
@@ -214,7 +216,7 @@ for i, x in enumerate(np.arange(-.87, -.50, .094)):
 APLIQUES = [(-.875, 1.44, 2.12), (.875, 1.44, 2.12)]
 for x, y, z in APLIQUES:
     tubo([(x, 1.56, z - .06), (x, 1.50, z - .10), (x, 1.45, z - .10), (x, y, z - .062)], .006, LATON); torno([(.004, -.07), (.020, -.062), (.026, -.052), (.022, -.048)], (x, y, z), LATON, 40)
-    torno([(.020, -.052), (.045, -.034), (.058, 0), (.050, .032), (.028, .052), (.024, .064), (.030, .070)], (x, y, z), OPAL, 48)
+    torno(suave([(.020, -.052), (.045, -.036), (.058, 0), (.050, .032), (.028, .052), (.024, .064), (.030, .070)]), (x, y, z), OPAL, 72)
 # A los lados del aparador: un cartel de comedia y un cuadro con el sombrero al lado.
 def cartel(x, z, w, h, lineas):
     marco_(x - w / 2, x + w / 2, z - h / 2, z + h / 2, .028, 1.585, NOGAL_V, .024); caja(x - w / 2, x + w / 2, 1.588, 1.595, z - h / 2, z + h / 2, PAPEL, 0)
@@ -229,7 +231,7 @@ cx, cy, cz = CAFETERA = (.415, 1.33, 1.02)
 torno(redondo([(0, 0), (.115, 0), (.120, .006), (.118, .022), (.100, .034), (.094, .052), (.100, .060)], .003), (cx, cy, cz), LATON, 72)
 torno(redondo([(.098, .056), (.104, .070), (.106, .20), (.106, .36), (.102, .385), (.108, .392), (.108, .404)], .003), (cx, cy, cz), COBRE, 72)
 for z in (.066, .215, .388): torno(redondo([(.104, 0), (.112, .002), (.113, .010), (.112, .018), (.104, .020)], .002), (cx, cy, cz + z), LATON, 72)
-torno(redondo([(.108, .404), (.098, .430), (.075, .462), (.042, .484), (.022, .490), (.020, .505), (.028, .512), (.022, .522), (.010, .530), (.014, .545), (.012, .562), (.004, .580), (0, .583)], .003), (cx, cy, cz), LATON, 72)
+torno(redondo([*map(tuple, suave([(.108, .404), (.099, .432), (.075, .462), (.042, .482), (.022, .490)])), (.020, .505), (.028, .512), (.022, .522), (.010, .530), (.014, .545), (.012, .562), (.004, .580), (0, .583)], .003), (cx, cy, cz), LATON, 72)
 torno(redondo([(.034, .0), (.034, .012), (.030, .016), (.028, .012), (.0, .011)], .002), (cx, cy - .104, cz + .300), LATON, 48, 'y'); torno([(.029, .0125), (0, .0125)], (cx, cy - .104, cz + .300), ESFERA, 48, 'y')
 tubo([(cx, cy - .118, cz + .300), (cx + .014, cy - .118, cz + .316)], .0012, TINTA, orden=2)
 for s in (-1, 1):
@@ -244,7 +246,7 @@ for j in range(4): torno(redondo([(.012, 0), (.030, .002), (.062, .010), (.064, 
 # Al otro lado, un quinqué encendido y un molinillo.
 qx, qy, qz = QUINQUE = (-.415, 1.30, 1.02)
 torno(redondo([(0, 0), (.062, 0), (.064, .008), (.040, .020), (.020, .034), (.016, .070), (.024, .080), (.052, .098), (.062, .126), (.054, .152), (.026, .166), (.024, .184), (.034, .188), (.034, .194), (.020, .198)], .003), (qx, qy, qz), LATON, 64)
-torno([(.034, .194), (.070, .214), (.082, .255), (.070, .296), (.040, .314), (.034, .330)], (qx, qy, qz), OPAL, 64); torno([(.022, .20), (.024, .33), (.019, .37), (.019, .455), (.0178, .455), (.0178, .37)], (qx, qy, qz), VIDRIO, 48)
+torno(suave([(.034, .194), (.068, .212), (.082, .255), (.068, .298), (.040, .318), (.034, .332)]), (qx, qy, qz), OPAL, 72); torno([(.022, .20), (.024, .33), (.019, .37), (.019, .455), (.0178, .455), (.0178, .37)], (qx, qy, qz), VIDRIO, 48)
 mx = -.70; caja(mx - .055, mx + .055, 1.24, 1.35, 1.02, 1.13, RAIZ, .004); torno([(.045, 0), (.05, .01), (.056, .05), (.052, .052), (.03, .02), (0, .02)], (mx, 1.295, 1.13), LATON, 40)
 tubo([(mx, 1.295, 1.18), (mx, 1.295, 1.215), (mx + .085, 1.27, 1.215)], .004, NEGRO, orden=2); esfera((mx + .085, 1.27, 1.232), .012, RAIZ); esfera((mx, 1.235, 1.06), .007, LATON)
 libros(-1.12, 1.28, 1.02, 7, .18)
@@ -256,12 +258,9 @@ def barra():
     caja(-2.5, 2.5, -.262, .30, 1.080, 1.120, TAPA, .012); caja(-2.5, 2.5, -.246, -.236, 1.066, 1.081, LATON, .002)
     caja(-2.5, 2.5, -.215, .26, .20, 1.066, NOGAL, 0); caja(-2.5, 2.5, -.238, -.20, 1.012, 1.066, NOGAL, .006); caja(-2.5, 2.5, -.231, -.20, 1.000, 1.012, RAIZ, .003)
     for i in range(-4, 4):
-        x = i * .70 + .35; caja(x - .040, x + .040, -.232, -.20, .30, 1.0, NOGAL_V, .005); torno(redondo([(.012, 0), (.016, .01), (.014, .05), (.017, .30), (.014, .55), (.017, .60), (.012, .61)], .003), (x, -.232, .36), RAIZ, 32)
+        x = i * .70 + .35; caja(x - .030, x + .030, -.232, -.20, .30, 1.0, NOGAL_V, .003); caja(x - .013, x + .013, -.238, -.225, .36, .955, RAIZ, .002)
     for i in range(-3, 4):
-        x = i * .70; marco_(x - .255, x + .255, .42, .945, .012, -.215, RAIZ, .010); caja(x - .245, x + .245, -.221, -.21, .43, .935, RAIZ, .012)
-    letrero('CAFÉ', (0, -.224, .800), .080, ORO, 'LiberationSerif-Bold', .003, 1.5); letrero('VETUSTA', (0, -.224, .690), .098, ORO, 'LiberationSerif-Bold', .003, 1.10)
-    for s in (-1, 1): tubo([(s * .125, -.224, .800), (s * .165, -.224, .812), (s * .205, -.224, .800), (s * .170, -.224, .790)], .0035, ORO)
-    tubo([(-.19, -.224, .615), (-.09, -.224, .600), (0, -.224, .612), (.09, -.224, .600), (.19, -.224, .615)], .0032, ORO)
+        x = i * .70; marco_(x - .288, x + .288, .42, .945, .010, -.215, RAIZ, .010); caja(x - .278, x + .278, -.221, -.21, .43, .935, RAIZ, .010)
     taza(-.262, -.02, 1.120, .048, True, 2.5); tubo([(-.30, -.082, 1.137), (-.27, -.086, 1.136), (-.225, -.078, 1.138)], .0016, LATON); torno([(0, 0), (.009, .001), (.010, .003), (0, .002)], (-.312, -.080, 1.134), LATON, 24, esc_=(1.5, 1))
     torno(redondo([(0, 0), (.026, 0), (.030, .004), (.024, .012), (.040, .030), (.048, .055), (.044, .078), (.046, .084), (.044, .087), (.040, .092), (.024, .108), (.008, .114), (.006, .120), (.011, .126), (.010, .134), (0, .138)], .003), (.262, .075, 1.120), LOZA)
     for z, r in ((.056, .0488), (.085, .0468)): tubo([(.262 + r * math.cos(a), .075 + r * math.sin(a), 1.12 + z) for a in np.linspace(0, 6.283, 28, False)], .001, ORO, True)
@@ -314,4 +313,4 @@ cy = esc.cycles; cy.samples = muestras; cy.use_adaptive_sampling = True; cy.adap
 esc.view_settings.view_transform = 'AgX'; esc.view_settings.look = 'AgX - Medium High Contrast'; esc.view_settings.exposure = float(os.environ.get('BAR_EXPO', 0)); r.threads_mode = 'AUTO'
 if __name__ == '__main__':
     r.filepath = os.path.abspath(salida); bpy.ops.render.render(write_still=True)
-    json.dump({'materiales': [q.name for q in D.materials], 'ancho': ANCHO, 'alto': ALTO, 'horizonte': HORIZONTE, 'reloj': [*px(rx, ry - .034, rz), rr * FOCO / (ry - .034 + 2.4)], 'vapor': [px(*p) for p in VAPOR], 'tazas': [px(*p) for p in VAPOR_TAZA], 'cabeza': px(0, .545, 1.625), 'cuello': px(0, .56, 1.47), 'canto': px(0, -.262, 1.12)[1]}, open(os.path.splitext(salida)[0] + '.json', 'w'))
+    json.dump({'materiales': [q.name for q in D.materials], 'ancho': ANCHO, 'alto': ALTO, 'horizonte': HORIZONTE, 'reloj': [*px(rx, ry - .034, rz), rr * FOCO / (ry - .034 + 2.4)], 'vapor': [px(*p) for p in VAPOR], 'tazas': [px(*p) for p in VAPOR_TAZA], 'cabeza': px(0, .545, 1.625), 'cuello': px(0, .56, 1.47), 'canto': px(0, -.262, 1.12)[1], 'cafe': [*px(0, -.221, .810), .058 * FOCO / 2.179], 'vetusta': [*px(0, -.221, .712), .066 * FOCO / 2.179]}, open(os.path.splitext(salida)[0] + '.json', 'w'))

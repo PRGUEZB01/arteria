@@ -447,6 +447,9 @@
     "conexion": "Es el teatro mirándose al espejo: un público inventándose la obra. Velázquez también jugó a eso en Las meninas, donde lo más importante está fuera del cuadro y lo pone uno.",
     "dato": "Andersen publicó El traje nuevo del emperador en 1837, y era un hombre honrado: avisó de que la idea se la debía a un príncipe español, don Juan Manuel.",
     "cierre": "Por cierto, ¿ve usted ese cuadro tan bueno que tengo ahí, a su espalda? ¿No? Uy. Yo no digo nada.",
+    "obras": [
+      "obra-057"
+    ],
     "fuentes": [
       {
         "nombre": "Revista Impossibilia, Universidad de Granada",
@@ -649,6 +652,9 @@
     "conexion": "Es lo mismo que buscaba el teatro. Calderón escribía para la plaza autos sobre el alma y la muerte, con carros y tramoyas. Uno usaba versos, el otro madera pintada, y los dos trabajaban con lo mismo: que se le olvide a usted que es mentira.",
     "dato": "Y casi nunca lo hacía uno solo. El escultor tallaba y luego llegaba otro maestro, el pintor, a darle carne y sangre. Las figuras tenían, digamos, autor y maquillador.",
     "cierre": "Ahí está la magia, amigo mío. Un poco de madera, un poco de vidrio, y a uno se le quitan las ganas de hablar. Con lo que me cuesta a mí callarme.",
+    "obras": [
+      "obra-037"
+    ],
     "fuentes": [
       {
         "nombre": "Museo del Prado",
@@ -725,7 +731,9 @@
     "dato": "Meses después de aquel retrato, Velázquez firmó su carta de libertad, que se haría efectiva en 1654. Y Pareja fue pintor, con su nombre y con cuadros suyos en el Prado.",
     "cierre": "Hay cuadros que le hacen a uno preguntas. Este lleva casi cuatro siglos esperando que contestemos.",
     "obras": [
-      "obra-016"
+      "obra-016",
+      "obra-162",
+      "obra-164"
     ],
     "fuentes": []
   },
@@ -778,7 +786,8 @@
     "dato": "¿Quién era ella? La leyenda dice que la duquesa de Alba, y es una leyenda preciosa. Otros piensan en Pepita Tudó, la amante de Godoy. Saber, saber, no se sabe.",
     "cierre": "Al Prado llegó en 1901. Casi un siglo guardada por mirar de frente. ¡Caramba con las miradas!",
     "obras": [
-      "obra-182"
+      "obra-182",
+      "obra-161"
     ],
     "fuentes": [
       {
@@ -804,7 +813,8 @@
     "dato": "¿Y la Quinta del Sordo? Todo el mundo cree que se llama así por él. Pues no: ya se llamaba así antes, por otro dueño que tampoco oía. Es la única casualidad que me hace gracia en toda esta historia.",
     "cierre": "Qué quiere que le diga, yo en el comedor tengo un calendario. Pero duermo de un tirón.",
     "obras": [
-      "obra-184"
+      "obra-184",
+      "obra-119"
     ],
     "fuentes": []
   },

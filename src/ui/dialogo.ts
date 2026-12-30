@@ -5,9 +5,9 @@ const ALCANZABLES = 'a[href],button,input,[tabindex="0"]';
 
 /**
  * Lo que necesita una ventana flotante. En el navegador, Escape la cierra, el teclado se queda dentro mientras está
- * abierta y al cerrarla vuelve a donde estaba.
+ * abierta y al cerrarla vuelve a donde estaba. Sin `atento` no hace caso al teclado: es para cuando otra pantalla la tapa.
  */
-export function useDialogo(titulo: string, cerrar: () => void) {
+export function useDialogo(titulo: string, cerrar: () => void, atento = true) {
   const hoja = useRef<ComponentRef<typeof View>>(null);
   useEffect(() => {
     if (Platform.OS !== 'web') return;
@@ -16,7 +16,7 @@ export function useDialogo(titulo: string, cerrar: () => void) {
     return () => antes?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
-    if (Platform.OS !== 'web') return;
+    if (Platform.OS !== 'web' || !atento) return;
     const tecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') cerrar();
       const caja = hoja.current as unknown as HTMLElement | null;

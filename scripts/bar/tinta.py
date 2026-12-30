@@ -1,9 +1,10 @@
 """
-Convierte la escena en dibujo: colores planos con aguada, línea de tinta de grosor desigual y pulso de mano.
+Convierte la escena en dibujo: colores planos con aguada y línea de tinta limpia. Lo recto queda recto. También talla el rótulo de la barra.
 `python tinta.py ESCENA.exr SALIDA.png [escala]`. Necesita `pip install numpy opencv-python-headless OpenEXR`.
 """
 import sys, json, os
 import numpy as np, cv2, OpenEXR
+from PIL import Image, ImageDraw, ImageFont
 
 ruta, salida = sys.argv[1:3]
 partes = {k: c.pixels for p in OpenEXR.File(ruta).parts for k, c in p.channels.items()}
@@ -68,10 +69,23 @@ nada = cv2.dilate(fino.astype(np.uint8), np.ones((3, 3))) > 0; poco = cv2.dilate
 fuerte = (corte > .013) & ~nada; media = (otro > 0) & ~nada & ~poco; leve = (giro > .16) & ~nada
 pulso = nube(70, 5) * .5; cerca = np.clip(3.3 / np.maximum(z, 1.6), .7, 1.5)
 def trazo(m, g):
-    d = cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 5) / E; w = g * cerca * (1 + .45 * pulso); return np.clip((w - d) * E + .5, 0, 1)
-linea = np.maximum.reduce([trazo(fuerte, 2.9), trazo(media, 1.9) * .92, trazo(leve, 1.1) * (.62 + .25 * np.clip(pulso, -1, 1))])
+    d = cv2.distanceTransform((~m).astype(np.uint8), cv2.DIST_L2, 5) / E; w = g * cerca * (1 + .10 * pulso)
+    # El borde sale a escalones de la escena: se suaviza y se vuelve a cortar limpio.
+    return np.clip((cv2.GaussianBlur(np.clip((w - d) * E + .5, 0, 1), (0, 0), 1.5 * E) - .5) * 1.9 + .5, 0, 1)
+linea = np.maximum.reduce([trazo(fuerte, 2.8), trazo(media, 2.0) * .92, trazo(leve, 1.5) * .72])
 rgb_l = C('2b130a'); halo = borroso(linea, 7) * .20; color *= (1 - halo)[..., None]
 color = color * (1 - linea[..., None] * .95) + rgb_l * linea[..., None] * .95
+
+# El rótulo, grabado en la madera: un rebaje oscuro y plano, con la sombra del borde de arriba y un hilo de luz en el de abajo.
+def tallar(texto, centro, alto_, abre):
+    f = ImageFont.truetype(os.environ.get('LETRA_ROTULO', '/usr/share/fonts/truetype/google-fonts/ofl/cardo/Cardo-Bold.ttf'), int(alto_ * E * 1.47 * 3)); im = Image.new('L', (W * 3, int(alto_ * E * 2) * 3)); dr = ImageDraw.Draw(im)
+    anchos = [f.getlength(t) + abre * E * 3 for t in texto]; x = (W * 3 - sum(anchos) + abre * E * 3) / 2
+    for t, a in zip(texto, anchos): dr.text((x, im.height * .8), t, font=f, fill=255, anchor='ls'); x += a
+    m = np.array(im.resize((W, im.height // 3), Image.LANCZOS), np.float32) / 255; h = m.shape[0]; y0 = int(centro[1] * E + alto_ * E * .5 - h * .8); z_ = color[y0:y0 + h]
+    corre = lambda a, y, x: np.roll(a, (round(y * E), round(x * E)), (0, 1)); sombra = m * borroso(corre(1 - m, 4, 3), 1.6); luz = np.clip(borroso(corre(m, 2.2, 1.6), .7) - m, 0, 1)
+    fondo_ = z_ * .36 * (1 - .62 * sombra[..., None]); z_ = z_ + (C('dfa15a') - z_) * (.50 * luz)[..., None]; color[y0:y0 + h] = z_ * (1 - m[..., None]) + fondo_ * m[..., None]
+if 'barra' in salida or 'todo' in salida:
+    tallar('CAFÉ', datos['cafe'], datos['cafe'][2] * .90, 30); tallar('VETUSTA', datos['vetusta'], datos['vetusta'][2] * .86, 12)
 
 # Luz de los quinqués y viñeta.
 if 'todo' in salida or 'fondo' in salida:
@@ -80,10 +94,7 @@ if 'todo' in salida or 'fondo' in salida:
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx / W - .5) / .62, (yy / E - 900) / 1700); v = np.clip((d - .52) / .75, 0, 1) ** 1.4; color = color * (1 - .62 * v)[..., None] + C('2a0f08') * (.35 * v)[..., None]
 color *= (1 + (rng.normal(size=(H, W)).astype(np.float32) * .016 + nube(5, 9, 1) * .010))[..., None]
 
-# Pulso: el dibujo entero tiembla un poco, menos alrededor del reloj.
-rx, ry, rr = [q * E for q in datos['reloj']]; quieto = np.clip((np.hypot(xx - rx, yy - ry) / rr - 1.1) / 1.2, 0, 1)
-mx = xx + (nube(330, 21, 2) * 6 + nube(90, 22, 1) * 1.6) * E * quieto; my = yy + (nube(330, 23, 2) * 5 + nube(90, 24, 1) * 1.6) * E * quieto
-bor = cv2.BORDER_REFLECT; color = cv2.remap(np.clip(color, 0, 1), mx, my, cv2.INTER_CUBIC, borderMode=bor); alfa = cv2.remap(np.maximum(alfa, linea * (cv2.dilate((alfa > .5).astype(np.uint8), np.ones((3, 3))) > 0)), mx, my, cv2.INTER_LINEAR, borderMode=bor)
+color = np.clip(color, 0, 1); alfa = np.maximum(alfa, linea * (cv2.dilate((alfa > .5).astype(np.uint8), np.ones((3, 3))) > 0))
 sal = np.dstack([color[..., ::-1], alfa]); sal = (np.clip(sal, 0, 1) * 255 + .5).astype(np.uint8)
 if alfa.min() > .999: sal = sal[..., :3]
 cv2.imwrite(salida, sal)

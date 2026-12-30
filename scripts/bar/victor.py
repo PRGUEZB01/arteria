@@ -1,5 +1,5 @@
 """
-Don Víctor Quintanar, dibujado a tinta. `python victor.py CARPETA SALIDA` deja sus piezas por separado (cuerpo, brazos, cabeza,
+Don Víctor Quintanar, dibujado a tinta. `python victor.py CARPETA SALIDA` deja sus piezas por separado (cuerpo, brazos con su manga, cabeza,
 ojos, cejas y tres bocas) y sus medidas en victor.json: así puede respirar, parpadear y hablar.
 Las medidas son puntos del lienzo del bar (2800 x 2350), contados desde ORIGEN. Usa el Chromium de Playwright para pintar.
 """
@@ -62,9 +62,7 @@ LOZA, LOZA_S = '#fbf0d6', '#d6bd92'
 
 def cuerpo():
     h = Hoja(); h.forma([(384, 370), (384, 470), (450, 500), (516, 470), (516, 370)], PIEL_S, '#a9683f', g=6)
-    # Manga y tronco de camisa.
-    h.forma([(330, 462), (262, 492), (212, 560), (176, 660), (160, 760), (186, 822), (246, 836), (300, 800), (330, 700)], CAMISA, CAMISA_S, dentro=L([(214, 640), (236, 664), (268, 672)], 4) + L([(196, 748), (226, 758), (262, 748)], 4) + L([(204, 790), (232, 794), (258, 784)], 3.5))
-    h.forma(ESP([(330, 462), (262, 492), (212, 560), (176, 660), (160, 760), (186, 822), (246, 836), (300, 800), (330, 700)]), CAMISA, CAMISA_S, dentro=L([(686, 640), (664, 664), (632, 672)], 4) + L([(704, 748), (674, 758), (638, 748)], 4))
+    # Tronco de camisa. Las mangas van enteras, de hombro a puño, con su brazo.
     h.forma([(352, 440), (300, 474), (276, 560), (268, 700), (262, 900, 1), (638, 900, 1), (632, 700), (624, 560), (600, 474), (548, 440), (450, 428)], CAMISA, CAMISA_S, mueve=(-22, -4), dentro=L([(450, 520), (449, 600), (450, 640)], 3.5) + L([(398, 520), (404, 566), (418, 604)], 3) + L([(500, 520), (494, 566), (482, 604)], 3))
     # Chaleco, con cuello vuelto, botones y leontina.
     rayas = ''.join(f'<path d="M{x} 430L{x - 6} 900" stroke="{VERDE_L}" stroke-width="3" opacity=".38"/>' for x in range(250, 660, 24))
@@ -76,8 +74,6 @@ def cuerpo():
     for y in (706, 768, 830): h.forma([(438, y), (426, y - 12), (438, y - 24), (450, y - 12)], '#efc25c', OCRE_S, g=4.5, mueve=(-5, -4))
     h += '<path d="M428 712C400 770 350 780 316 752" fill="none" stroke="#2b130a" stroke-width="9"/><path d="M428 712C400 770 350 780 316 752" fill="none" stroke="#f0c45e" stroke-width="5" stroke-dasharray="9 3"/>'
     h.forma([(292, 742, 1), (350, 748, 1), (348, 760, 1), (291, 754, 1)], VERDE_L, VERDE, g=5)
-    # Ligas de las mangas.
-    for q in ([(196, 604), (226, 626), (262, 640)], [(704, 604), (674, 626), (638, 640)]): h += trazo(curva(q), 15, punta=False) + trazo(curva(q), 6, punta=False, color='#8c4a2a')
     # Cuello de pajarita y corbata de lazo.
     h.forma([(366, 410), (360, 452), (396, 492, 1), (440, 462, 1), (440, 420)], BLANCO, BLANCO_S, g=6); h.forma([(534, 410), (540, 452), (504, 492, 1), (460, 462, 1), (460, 420)], BLANCO, BLANCO_S, g=6)
     h.forma([(446, 470, 1), (410, 446), (372, 446), (362, 474), (372, 502), (410, 502)], OCRE, OCRE_S, g=6.5, dentro=L([(436, 472), (410, 468), (392, 470)], 4) + L([(436, 480), (414, 486)], 3.5))
@@ -86,31 +82,56 @@ def cuerpo():
     return h
 
 
-def brazo_taza():
-    """El que sujeta la taza: antebrazo, puño y mano."""
-    h = Hoja()
-    h.forma([(166, 716), (152, 776), (168, 828), (214, 850), (270, 824), (344, 764), (330, 704), (268, 712), (212, 700)], CAMISA, CAMISA_S, mueve=(-8, -15), dentro=L([(204, 742), (226, 770), (220, 800)], 4) + L([(262, 730), (276, 752), (272, 778)], 4))
-    h.forma([(318, 694, 1), (352, 690, 1), (372, 762, 1), (336, 774, 1)], BLANCO, BLANCO_S, g=6.5); h += '<circle cx="348" cy="748" r="6" fill="#f0c45e" stroke="#2b130a" stroke-width="3.5"/>'
-    # La taza, boca arriba, y la mano que la abraza.
-    h.forma([(392, 664, 1), (396, 712), (418, 752), (462, 752), (486, 712), (490, 664, 1)], LOZA, LOZA_S, mueve=(-14, -4), dentro=f'<path d="M392 688Q441 702 490 688" stroke="{OCRE}" stroke-width="7" fill="none"/>')
-    h.forma([(392, 664), (441, 650), (490, 664), (441, 680)], '#e7d2a6', '#b8996a', g=5.5, mueve=(6, 6))
-    dedos = [[(356, 700), (388, 690), (424, 692), (444, 698), (446, 714), (424, 718), (384, 718)], [(356, 722), (388, 714), (428, 716), (448, 722), (449, 738), (426, 742), (384, 740)], [(360, 744), (392, 738), (424, 740), (440, 746), (440, 760), (420, 764), (388, 762)]]
-    h.forma([(350, 700), (372, 682), (404, 690), (412, 730), (398, 768), (366, 770), (348, 748)], PIEL, PIEL_S, g=6.5)
-    for q in dedos: h.forma(q, PIEL, PIEL_S, g=6, mueve=(-3, -7))
-    h += F([(362, 706), (380, 698), (396, 708), (398, 752), (380, 762), (362, 752)], PIEL); h.forma([(352, 698), (364, 668), (384, 650), (402, 652), (402, 670), (388, 688), (378, 706)], PIEL, PIEL_S, g=6, mueve=(-6, -4))
-    return h
+MANGA = [(318, 456, 1), (290, 468), (256, 496), (222, 552), (194, 628), (176, 706), (170, 772), (184, 822), (222, 842), (268, 830), (312, 802), (352, 776, 1), (330, 708, 1), (296, 718), (272, 712), (274, 672), (284, 612), (290, 556), (296, 508)]
+
+
+def manga(h, lado):
+    """Una sola pieza, de hombro a puño: el codo se dobla sin cortes y las arrugas nacen de la curva."""
+    e = (lambda q: q) if lado == 'izq' else ESP
+    arr = [([(272, 712), (250, 722), (226, 716)], 4.5), ([(270, 700), (244, 700), (222, 688)], 3.5), ([(196, 790), (222, 800), (250, 794)], 4), ([(206, 812), (236, 820), (262, 812)], 3.2), ([(292, 730), (300, 752), (298, 776)], 3.5), ([(300, 484), (280, 512), (268, 546)], 3.5), ([(262, 508), (246, 534), (238, 560)], 3)]
+    h.forma(e(MANGA), CAMISA, CAMISA_S, mueve=(-9, -13) if lado == 'izq' else (-13, -11), dentro=''.join(L(e(q), g) for q, g in arr))
+    # Liga: una cinta que rodea el brazo, metida en la manga.
+    a, b = curva(e([(213, 576), (242, 598), (286, 606)])), curva(e([(209, 592), (240, 615), (284, 623)])); cinta = np.vstack([a, b[::-1]])
+    h += f'<path d="{d(cinta)}" fill="#8c4a2a"/>' + trazo(a, 4.5, punta=False) + trazo(b, 4.5, punta=False)
+    h.forma(e([(326, 704, 1), (354, 696, 1), (378, 772, 1), (350, 784, 1)]), BLANCO, BLANCO_S, g=6, mueve=(-7, -6)); x, y = e([(359, 762)])[0]
+    h += f'<circle cx="{x}" cy="{y}" r="5.5" fill="#f0c45e" stroke="{INK}" stroke-width="3.2"/>'
+
+
+def mano(h, pts, rayas, nudos, luz):
+    """Una mano pintada de una vez: un contorno y, dentro, las líneas que separan los dedos."""
+    h.forma(pts, PIEL, PIEL_S, g=6.5, mueve=(-7, -9), dentro=luz + ''.join(L(q, 4.6) for q in rayas) + ''.join(L(q, 3, '#b5693f') for q in nudos))
+
+
+TAZA = [(362, 672, 1), (365, 714), (378, 752), (400, 786, 1), (450, 786, 1), (472, 752), (485, 714), (488, 672, 1), (457, 685), (425, 689), (393, 685)]
+
+
+def taza_dentro():
+    """La boca de la taza. Va detrás del paño, que entra en ella."""
+    h = Hoja(); h.forma([(362, 672), (380, 660), (425, 655), (470, 660), (488, 672), (470, 684), (425, 689), (380, 684)], '#d9bf8f', '#a98a5c', g=6, mueve=(5, 7)); return h
 
 
 def brazo_pano():
-    """El que seca, con el paño metido en la taza. Va suelto: se mueve un poco."""
+    """El que seca. Primero el paño y encima la mano que lo sujeta. Gira un poco desde el hombro."""
     h = Hoja()
-    h.forma([(734, 716), (748, 776), (732, 828), (686, 850), (630, 822), (560, 748), (576, 690), (634, 706), (688, 700)], CAMISA, CAMISA_S, mueve=(-10, -15), dentro=L([(696, 742), (674, 770), (680, 800)], 4) + L([(638, 728), (624, 750), (630, 778)], 4))
-    h.forma([(582, 682, 1), (550, 676, 1), (528, 744, 1), (562, 760, 1)], BLANCO, BLANCO_S, g=6.5)
-    # Paño por detrás, que cuelga.
-    h.forma([(470, 640), (520, 628), (560, 660), (566, 720), (586, 790), (578, 846), (548, 836), (526, 850), (502, 832), (478, 842), (474, 780), (486, 716)], '#fdf4de', '#d3c09a', mueve=(-12, -5), dentro=L([(512, 700), (508, 770), (502, 826)], 4.5) + L([(540, 710), (544, 780), (548, 830)], 4.5) + f'<path d="M474 806Q530 826 584 804" stroke="#b5502c" stroke-width="7" fill="none" opacity=".75"/><path d="M476 822Q530 842 582 820" stroke="#b5502c" stroke-width="3.5" fill="none" opacity=".75"/>')
-    h.forma([(452, 660), (470, 626), (512, 618), (546, 640), (552, 680), (520, 700), (484, 690), (462, 682)], '#fdf4de', '#d3c09a', mueve=(-10, -8), dentro=L([(478, 640), (490, 660), (488, 684)], 4) + L([(516, 634), (520, 658), (510, 690)], 4))
-    for q in ([(552, 676), (524, 662), (498, 660), (492, 674), (508, 684), (540, 696)], [(550, 700), (522, 688), (498, 686), (493, 700), (510, 710), (540, 718)], [(546, 722), (522, 712), (504, 712), (501, 725), (516, 733), (540, 738)]): h.forma(q, PIEL, PIEL_S, g=6, mueve=(-3, -6))
-    h += F([(548, 682), (534, 682), (528, 722), (546, 728)], PIEL)
+    pano_ = [(414, 690), (412, 662), (430, 630), (464, 612), (502, 614), (536, 636), (560, 676), (574, 730), (580, 790), (588, 846), (566, 838), (548, 852), (528, 838), (508, 848), (506, 800), (510, 756), (490, 722), (456, 706)]
+    h.forma(pano_, '#fdf4de', '#d6c39d', g=6.5, mueve=(-11, -7), dentro=L([(432, 690), (444, 656), (474, 634)], 4) + L([(462, 700), (470, 668), (490, 648)], 4) + L([(534, 786), (534, 812), (530, 832)], 4) + L([(556, 782), (560, 810), (562, 832)], 4) + '<path d="M500 812Q546 824 592 810" stroke="#b5502c" stroke-width="6.5" fill="none" opacity=".72"/><path d="M500 825Q546 838 592 824" stroke="#b5502c" stroke-width="3" fill="none" opacity=".72"/>')
+    manga(h, 'der')
+    mano(h, [(556, 782, 1), (530, 790), (506, 787), (494, 777), (497, 766), (486, 758), (481, 746), (488, 736), (477, 727), (475, 714), (485, 704), (477, 694), (481, 681), (497, 676), (514, 679), (504, 666), (490, 654), (488, 641), (501, 634), (519, 643), (537, 662), (554, 684), (570, 700, 1)],
+         [[(486, 704), (510, 704), (532, 700)], [(489, 736), (513, 736), (536, 731)], [(498, 766), (518, 765), (537, 760)], [(514, 679), (529, 684), (541, 693)]], [[(537, 711), (542, 719)], [(541, 741), (545, 749)]],
+         '<path d="M494 686Q518 684 534 693" stroke="#fbd3a6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M499 646Q508 648 516 657" stroke="#fbd3a6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>')
+    # El puño, otra vez por encima: la muñeca entra en él.
+    q = ESP([(326, 704, 1), (354, 696, 1), (378, 772, 1), (350, 784, 1)]); h.forma(q, BLANCO, BLANCO_S, g=6, mueve=(-7, -6)); h += f'<circle cx="541" cy="762" r="5.5" fill="#f0c45e" stroke="{INK}" stroke-width="3.2"/>'
+    return h
+
+
+def brazo_taza():
+    """El que sujeta la taza, con la mano abrazándola por delante."""
+    h = Hoja(); manga(h, 'izq')
+    h.forma(TAZA, LOZA, LOZA_S, g=6.5, mueve=(-13, -5), dentro=f'<path d="M363 696Q425 726 487 696" stroke="{OCRE}" stroke-width="7" fill="none"/><path d="M364 708Q425 738 486 708" stroke="{OCRE}" stroke-width="2.6" fill="none"/>')
+    mano(h, [(350, 698, 1), (350, 682), (356, 662), (368, 644), (384, 638), (394, 648), (390, 664), (380, 680), (378, 692), (400, 692), (432, 694), (452, 699), (459, 710), (452, 720), (462, 729), (464, 741), (454, 750), (458, 759), (454, 770), (442, 775), (441, 784), (431, 794), (404, 797), (378, 794), (366, 786, 1)],
+         [[(450, 720), (426, 720), (398, 717)], [(452, 750), (426, 750), (398, 746)], [(440, 775), (420, 775), (396, 771)], [(378, 692), (368, 698), (362, 708)]], [[(392, 700), (387, 707)], [(391, 730), (386, 737)], [(390, 757), (386, 763)]],
+         '<path d="M388 704Q416 700 444 707" stroke="#fbd3a6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M372 660Q374 652 382 648" stroke="#fbd3a6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>')
+    q = [(326, 704, 1), (354, 696, 1), (378, 772, 1), (350, 784, 1)]; h.forma(q, BLANCO, BLANCO_S, g=6, mueve=(-7, -6)); h += f'<circle cx="359" cy="762" r="5.5" fill="#f0c45e" stroke="{INK}" stroke-width="3.2"/>'
     return h
 
 
@@ -181,7 +202,7 @@ def boca(b):
 
 def pintar(carpeta):
     from playwright.sync_api import sync_playwright
-    os.makedirs(carpeta, exist_ok=True); W, H = CAJA; todo = {'cuerpo': cuerpo(), 'brazo-taza': brazo_taza(), 'brazo-pano': brazo_pano(), 'cabeza': cabeza(), 'ojos-abiertos': ojos('abiertos'), 'ojos-cerrados': ojos('cerrados'), 'gafas': gafas(), 'cejas': cejas(), **{f'boca-{b}': boca(b) for b in range(3)}}
+    os.makedirs(carpeta, exist_ok=True); W, H = CAJA; todo = {'cuerpo': cuerpo(), 'taza-dentro': taza_dentro(), 'brazo-pano': brazo_pano(), 'brazo-taza': brazo_taza(), 'cabeza': cabeza(), 'ojos-abiertos': ojos('abiertos'), 'ojos-cerrados': ojos('cerrados'), 'gafas': gafas(), 'cejas': cejas(), **{f'boca-{b}': boca(b) for b in range(3)}}
     with sync_playwright() as p:
         nav = p.chromium.launch(); pag = nav.new_page(viewport={'width': W, 'height': H})
         for n, h in todo.items():

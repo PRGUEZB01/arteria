@@ -17,8 +17,9 @@ const CAJA = (() => {
   const [x1, y1] = [0, 1].map((i) => Math.max(...t.map((p) => p[i] + p[i + 2])));
   return { x: x0, y: y0, ancho: x1 - x0, alto: y1 - y0 };
 })();
-/** El cuello: la cabeza se inclina alrededor de él. */
+/** El cuello, alrededor del que se inclina la cabeza, y el hombro del brazo que seca. */
 const CUELLO = { x: 1400, y: 1010 };
+const HOMBRO = { x: 1556, y: 1050 };
 
 const sinFin = (animationName: object, animationDuration: number, animationTimingFunction = 'ease-in-out', animationDirection = 'normal') =>
   ({ animationName, animationDuration, animationTimingFunction, animationDirection, animationIterationCount: 'infinite' }) as object;
@@ -47,7 +48,7 @@ const MOVER = {
   respira: sinFin({ from: { transform: [{ translateY: 0 }] }, to: { transform: [{ translateY: -2 }] } }, 2300, 'ease-in-out', 'alternate'),
   ladea: sinFin({ '0%': gira(-0.9, 0), '45%': gira(0.7, -1), '70%': gira(1.1, -1), '100%': gira(-0.9, 0) }, 7400),
   asiente: sinFin({ '0%': gira(-0.8, 0), '22%': gira(0.9, 1.6), '46%': gira(-1.5, -0.6), '71%': gira(1.4, 1.2), '100%': gira(-0.8, 0) }, 2900),
-  seca: sinFin({ '0%': { transform: [{ translateX: 0 }, { translateY: 0 }] }, '25%': { transform: [{ translateX: -1.8 }, { translateY: -1.4 }] }, '50%': { transform: [{ translateX: -3 }, { translateY: 0.4 }] }, '75%': { transform: [{ translateX: -1.2 }, { translateY: 1.3 }] }, '100%': { transform: [{ translateX: 0 }, { translateY: 0 }] } }, 2100),
+  seca: sinFin({ '0%': gira(-0.35, 0), '50%': gira(0.75, 0), '100%': gira(-0.35, 0) }, 1500),
   cejas: sinFin({ '0%': { transform: [{ translateY: 0 }] }, '30%': { transform: [{ translateY: 0 }] }, '42%': { transform: [{ translateY: -2.6 }] }, '58%': { transform: [{ translateY: -2.2 }] }, '70%': { transform: [{ translateY: 0 }] }, '100%': { transform: [{ translateY: 0 }] } }, 3700),
   mira: golpes([[0, 46], [48.6, 95.4], [98, 100]], 6100),
   parpadea: golpes([[46, 48.6], [95.4, 98]], 6100),
@@ -72,12 +73,15 @@ export function Victor({ k, gesto }: { k: number; gesto: Gesto }) {
     );
   };
   const eje = { transformOrigin: [(CUELLO.x - CAJA.x) * k, (CUELLO.y - CAJA.y) * k, 0] } as ViewStyle;
+  const [bx, by] = DIBUJO.victor['brazo-pano'];
+  const hombro = { transformOrigin: [(HOMBRO.x - bx) * k, (HOMBRO.y - by) * k, 0] } as ViewStyle;
   return (
     <View style={{ width: CAJA.ancho * k, height: CAJA.alto * k, pointerEvents: 'none' }}>
       <Animated.View style={[StyleSheet.absoluteFill, mueve('respira')]}>
         {pieza('cuerpo')}
+        {pieza('taza-dentro')}
+        {pieza('brazo-pano', [hombro, mueve('seca')])}
         {pieza('brazo-taza')}
-        {pieza('brazo-pano', mueve('seca'))}
         <Animated.View style={[StyleSheet.absoluteFill, eje, mueve(habla ? 'asiente' : 'ladea')]}>
           {pieza('cabeza')}
           {pieza('boca-0', habla ? (mueve('boca0') ?? NADA) : VER)}

@@ -1,3 +1,4 @@
+import { useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Dimensions, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -10,7 +11,7 @@ import { Textura } from '@/ui/textura';
 import { Bocadillo, NOMBRE } from './bocadillo';
 import DIBUJO from './dibujo.json';
 import { BARRA, FONDO, pedirBar } from './dibujos';
-import { saludo, VUELTA } from './frases';
+import { ensena, saludo, VUELTA } from './frases';
 import { bocadillo, encuadrar } from './medidas';
 import { otraHistoria } from './memoria';
 import { estilosPapel, papel } from './papel';
@@ -21,13 +22,14 @@ import { type Gesto, Victor } from './victor';
 
 const CONTAR = 'Cuéntame algo curioso';
 
-/** `nada`: solo se ve el bar. `invita`: se ha tocado a don Víctor. `charla`: está abierto el bocadillo. */
-type Momento = { es: 'nada' } | { es: 'invita' } | { es: 'charla'; dice: string[]; va: number; cuenta: boolean };
+/** `nada`: solo se ve el bar. `invita`: se ha tocado a don Víctor. `charla`: está abierto el bocadillo, y lo último que dice va con sus `obras`, si las hay. */
+type Momento = { es: 'nada' } | { es: 'invita' } | { es: 'charla'; dice: string[]; va: number; cuenta: boolean; obras: string[] };
 
 /** El bar de don Víctor: la escena, el reloj en hora, el vapor y la conversación. */
 export function Bar() {
   const [{ ancho, alto }, medir] = useHueco(true);
   const margen = useSafeAreaInsets();
+  const visible = useIsFocused();
   const [momento, setMomento] = useState<Momento>({ es: 'nada' });
   const [callado, setCallado] = useState(false);
   const alAcabar = useCallback(() => setCallado(true), []);
@@ -52,13 +54,14 @@ export function Bar() {
   }, [visto]);
   const escena = useAnimatedStyle(() => ({ opacity: visto.get(), transform: [{ translateY: sube.get() }] }));
 
-  const decir = (dice: string[], cuenta: boolean) => {
+  const decir = (dice: string[], cuenta: boolean, obras: string[] = []) => {
     setCallado(false);
-    setMomento({ es: 'charla', dice, va: 0, cuenta });
+    setMomento({ es: 'charla', dice, va: 0, cuenta, obras });
   };
   const contar = () => {
     const { historia, vuelta } = otraHistoria();
-    decir([...(vuelta ? [VUELTA] : []), ...parlamentos(historia)], true);
+    const obras = historia.obras ?? [];
+    decir([...(vuelta ? [VUELTA] : []), ...parlamentos(historia), ...(obras.length ? [ensena(obras.length)] : [])], true, obras);
   };
   const ultimo = charla && momento.va === momento.dice.length - 1;
   const seguir = () => {
@@ -70,7 +73,9 @@ export function Bar() {
   const [desde, hasta] = movil ? DIBUJO.movil : [0, DIBUJO.ancho];
   const capa = (arriba: number, hastaY: number) => ({ position: 'absolute', left: x + desde * k, top: y + arriba * k, width: (hasta - desde) * k, height: (hastaY - arriba) * k }) as const;
   const en = (p: number[]) => ({ x: x + p[0] * k, y: y + p[1] * k });
-  const gesto: Gesto = !charla || callado ? 'escucha' : ultimo ? 'rie' : 'habla';
+  // Ríe al rematar la historia, que es lo último que dice antes de enseñar las obras.
+  const remata = charla && momento.va === momento.dice.length - (momento.obras.length ? 2 : 1);
+  const gesto: Gesto = !charla || callado ? 'escucha' : remata ? 'rie' : 'habla';
   const caja = Victor.caja;
   const figura = { left: x + caja.x * k, top: y + caja.y * k };
   // Para el dedo cuenta lo que asoma por encima de la barra.
@@ -121,6 +126,8 @@ export function Bar() {
       {charla && (
         <Bocadillo
           texto={momento.dice[momento.va]}
+          obras={ultimo ? momento.obras : []}
+          atento={visible}
           medidas={panel}
           parte={momento.cuenta ? { va: momento.va + 1, de: momento.dice.length } : undefined}
           boton={ultimo ? CONTAR : 'Siga, siga…'}

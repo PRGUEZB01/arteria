@@ -77,12 +77,14 @@ export function Lampara({ x, escala, gira = 0 }: { x: number; escala: number; /*
   );
 }
 
+/** Tamaño del proyector. Con poca altura se encoge, para no tocar el marco. */
+export const escalaFoco = (centroY: number, altoObra: number) => Math.max(0.5, Math.min(1.12, (centroY - altoObra / 2 - 6) / LAMPARA.alto));
+
 /** Foco del techo y la luz que deja en la pared y en el suelo, siempre por detrás de la obra. */
 export function Foco({ x, alto, centroY, anchoObra, altoObra, sueloY, capa = sinCapa }: Props) {
   const rx = Math.min(anchoObra * 1.02, 650);
   const suelo = sueloY === undefined ? 0 : alto - sueloY;
-  // Con poca altura, el proyector se encoge para no tocar el marco.
-  const escala = Math.max(0.5, Math.min(1.12, (centroY - altoObra / 2 - 6) / LAMPARA.alto));
+  const escala = escalaFoco(centroY, altoObra);
   const lente = LAMPARA.lente * escala;
   // Todo se coloca dentro de una caja que va de donde empieza la luz a donde acaba.
   const arriba = Math.min(0, Math.floor(centroY - altoObra * 1.01));

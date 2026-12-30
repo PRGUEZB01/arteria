@@ -21,6 +21,6 @@ export type Encuadre = ReturnType<typeof encuadrar>;
 export function bocadillo({ ancho, alto }: { ancho: number; alto: number }) {
   const bajo = alto < 480;
   const grande = ancho >= 1600 && alto >= 900;
-  const altura = Math.round(bajo ? alto * 0.56 : Math.min(grande ? 336 : ancho > alto ? 292 : 372, alto * 0.46));
+  const altura = Math.round(bajo ? alto * 0.56 : Math.min(grande ? 336 : ancho > alto ? 320 : 372, alto * 0.46));
   return { ancho: Math.min(ancho - (bajo ? 32 : 20), grande ? 900 : 760), altura, sube: Math.round(alto * (bajo ? 0.12 : ancho > alto ? 0.075 : 0.05)) };
 }

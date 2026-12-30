@@ -20,3 +20,20 @@ export function saludo(ahora = new Date(), azar = Math.random) {
 
 /** Cuando ya las ha contado todas y vuelve a empezar. */
 export const VUELTA = '¡Ay, amigo mío! Me ha dejado usted sin repertorio: ya se las he contado todas. Volvemos a empezar, que las buenas ganan la segunda vez.';
+
+/** Al terminar una historia que habla de obras de la app: las enseña para poder entrar en ellas. */
+const ENSENA = {
+  una: [
+    '¿Y sabe lo mejor? Que puede verla ahora mismo. Tóquela, que no muerde.',
+    'Pero no se fíe de mi palabra: aquí la tiene, para verla con sus propios ojos.',
+    'Se la dejo aquí mismo, para que compruebe que no exagero.',
+  ],
+  varias: [
+    'Pero no se fíe de mi palabra: aquí las tiene, para verlas con sus propios ojos.',
+    'Se las dejo aquí mismo, para que compruebe que no exagero. Toque la que quiera.',
+  ],
+};
+export function ensena(cuantas: number, azar = Math.random) {
+  const lista = ENSENA[cuantas > 1 ? 'varias' : 'una'];
+  return lista[Math.floor(azar() * lista.length)] as string;
+}

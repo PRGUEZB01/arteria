@@ -8,6 +8,7 @@ export const VOLUTAS = [require('@/assets/bar/vapor-0.webp'), require('@/assets/
 /** Las piezas de don Víctor. Dónde va cada una lo dice `dibujo.json`. */
 export const PIEZAS = {
   cuerpo: require('@/assets/bar/victor-cuerpo.webp'),
+  'taza-dentro': require('@/assets/bar/victor-taza-dentro.webp'),
   'brazo-taza': require('@/assets/bar/victor-brazo-taza.webp'),
   'brazo-pano': require('@/assets/bar/victor-brazo-pano.webp'),
   cabeza: require('@/assets/bar/victor-cabeza.webp'),

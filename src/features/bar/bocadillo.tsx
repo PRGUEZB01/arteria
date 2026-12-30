@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { Link } from 'expo-router';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
+import { obraPorId, piezaDeObra } from '@/data/catalogo';
+import { Cuadro } from '@/ui/cuadro';
 import { useDialogo } from '@/ui/dialogo';
 import { IconoCerrar } from '@/ui/iconos';
 import { TOPE_LETRA } from '@/ui/tema';
@@ -35,7 +38,7 @@ function useDicho(texto: string, alAcabar: () => void) {
 }
 
 /** Lo que va diciendo. El texto está entero desde el principio, pero transparente: ni salta de línea ni se lo pierde un lector de pantalla. */
-function Dicho({ texto, letra, alAcabar }: { texto: string; letra: number; alAcabar: () => void }) {
+function Dicho({ texto, letra, alAcabar, children }: { texto: string; letra: number; alAcabar: () => void; children?: ReactNode }) {
   const [dicho, deGolpe] = useDicho(texto, alAcabar);
   return (
     <ScrollView style={{ flex: 1 }} contentContainerStyle={estilos.centro} showsVerticalScrollIndicator={false}>
@@ -44,13 +47,41 @@ function Dicho({ texto, letra, alAcabar }: { texto: string; letra: number; alAca
         {texto.slice(0, dicho)}
         <Text style={{ color: 'transparent' }}>{texto.slice(dicho)}</Text>
       </Text>
+      {children}
     </ScrollView>
+  );
+}
+
+/** Las obras de las que ha hablado, con su marco. Al tocar una se abre su ficha, y al volver sigue la charla. */
+function Obras({ ids, medidas }: { ids: string[]; medidas: { ancho: number; altura: number } }) {
+  const obras = ids.flatMap((id) => obraPorId(id) ?? []);
+  const w = Math.floor(Math.min((medidas.ancho - 56) / obras.length - 12, 190));
+  // Lo que ocupan la frase (una línea si es ancho), el título, los puntos y el botón.
+  const h = Math.max(62, medidas.altura - (medidas.altura < 260 ? 158 : medidas.ancho > 600 ? 206 : 232));
+  return (
+    <Animated.View entering={FadeInDown.delay(250).duration(420)} style={estilos.obras}>
+      {obras.map((obra) => (
+        // `asChild` no pasa los estilos que son una función: por eso este es fijo.
+        <Link key={obra.id} href={{ pathname: '/obra/[id]', params: { id: obra.id } }} asChild>
+          <Pressable accessibilityLabel={`Ver ${obra.titulo}`} style={{ width: w, alignItems: 'center', justifyContent: 'flex-end' }}>
+            <Cuadro pieza={piezaDeObra(obra)} ancho={w} alto={h} grosor={9} />
+            <Text maxFontSizeMultiplier={TOPE_LETRA} numberOfLines={2} style={[estilosPapel.fuerte, estilos.titulo]}>
+              {obra.titulo_corto ?? obra.titulo}
+            </Text>
+          </Pressable>
+        </Link>
+      ))}
+    </Animated.View>
   );
 }
 
 interface Props {
   texto: string;
+  /** Obras de la app que se enseñan debajo de lo que dice. */
+  obras: string[];
   medidas: { ancho: number; altura: number };
+  /** Falso cuando otra pantalla tapa el bar. */
+  atento: boolean;
   /** Por qué parte de la historia va. Sin él, aún no ha empezado ninguna. */
   parte?: { va: number; de: number };
   boton: string;
@@ -61,8 +92,8 @@ interface Props {
 }
 
 /** El bocadillo de don Víctor: su nombre, lo que cuenta y un botón para seguir. */
-export function Bocadillo({ texto, medidas, parte, boton, abajo, alPulsar, alAcabar, alCerrar }: Props) {
-  const dialogo = useDialogo(`Conversación con ${NOMBRE}`, alCerrar);
+export function Bocadillo({ texto, obras, atento, medidas, parte, boton, abajo, alPulsar, alAcabar, alCerrar }: Props) {
+  const dialogo = useDialogo(`Conversación con ${NOMBRE}`, alCerrar, atento);
   const bajo = medidas.altura < 260;
   const cuerpo = bajo ? 16 : medidas.ancho > 800 ? 24 : medidas.ancho > 600 ? 20 : 18.5;
   return (
@@ -84,7 +115,9 @@ export function Bocadillo({ texto, medidas, parte, boton, abajo, alPulsar, alAca
         </Pressable>
       </View>
       <Animated.View key={texto} entering={FadeIn.duration(180)} style={[estilos.dentro, bajo && { paddingTop: 20 }]} aria-live="polite">
-        <Dicho texto={texto} letra={cuerpo} alAcabar={alAcabar} />
+        <Dicho texto={texto} letra={obras.length && !bajo ? Math.min(cuerpo, 19) : cuerpo} alAcabar={alAcabar}>
+          {obras.length > 0 && <Obras ids={obras} medidas={medidas} />}
+        </Dicho>
       </Animated.View>
       <View style={[estilos.pie, bajo && { paddingBottom: 6 }]}>
         {parte && (
@@ -128,6 +161,8 @@ const estilos = StyleSheet.create({
   dentro: { flex: 1, paddingTop: 28, paddingHorizontal: 22 },
   centro: { flexGrow: 1, justifyContent: 'center', paddingVertical: 4, width: '100%', maxWidth: 720, alignSelf: 'center' },
   todo: { ...StyleSheet.absoluteFill },
+  obras: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 12, marginTop: 10 },
+  titulo: { fontSize: 15, lineHeight: 18, marginTop: 6, textAlign: 'center', textDecorationLine: 'underline' },
   pie: { alignItems: 'center', gap: 9, paddingTop: 6, paddingBottom: 15 },
   puntos: { flexDirection: 'row', gap: 7 },
   punto: { width: 7, height: 7, borderRadius: 4, backgroundColor: 'rgba(43, 19, 10, 0.22)' },

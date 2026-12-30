@@ -17,8 +17,10 @@ import { color, letra, TOPE_LETRA } from '@/ui/tema';
 import { repartir } from './reparto';
 
 const GROSOR = 13;
-/** Lo que tapan el foco, por arriba, y el rodapié, por abajo, en una pantalla de pie. */
-const [FOCO, RODAPIE] = [62, 34];
+/** Lo que tapan el foco y la tabla del bar, por arriba, y el rodapié, por abajo, en una pantalla de pie. */
+const [FOCO, RODAPIE] = [102, 34];
+/** Lo que bajan las puertas en un móvil tumbado para no quedar detrás de la tabla. */
+const APARTE = 40;
 
 /** Las puertas de la casa llevan marco dorado, también la de esculturas. */
 const dorada = (p: Pieza): Pieza => (p.marco === 'moderno' ? { ...p, marco: 'gallones' } : p);
@@ -160,16 +162,19 @@ export function Portada({ ancho, alto, altoPared }: HuecoSala) {
   const apaisado = ancho > alto;
   const columnas = apaisado ? 4 : 2;
   const w = Math.min((ancho - 76) / columnas - 14, apaisado ? 210 : 190);
-  // De pie se cuelgan entre el foco y el rodapié, para aprovechar toda la pared.
-  const altoUtil = apaisado ? alto - 158 : altoPared - FOCO - RODAPIE - 22;
+  // De pie se cuelgan entre la tabla del bar y el rodapié, para aprovechar toda la pared. Tumbado y bajo, se apartan de ella.
+  const bajo = alto < 480;
+  const entre = altoPared < 430 ? 10 : 22;
+  const rodapie = altoPared < 430 ? 20 : RODAPIE;
+  const altoUtil = apaisado ? alto - 158 - (bajo ? APARTE : 0) : altoPared - FOCO - rodapie - entre;
   const hueco = altoUtil / Math.ceil(CATEGORIAS.length / columnas);
   const texto = (n: number) => 43 + 19 * n;
   // En pantallas bajas se quita una línea antes que encoger las obras.
   const lineas = hueco - texto(2) >= Math.min(w * 1.05, 150) ? 2 : 1;
   const h = Math.max(70, Math.min(w * 1.25, hueco - texto(lineas)));
   return (
-    <View style={apaisado ? estilos.centro : [estilos.colgadas, { height: altoPared }]}>
-      <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: 22 }]}>
+    <View style={apaisado ? [estilos.centro, bajo && { paddingTop: APARTE }] : [estilos.colgadas, { height: altoPared, paddingBottom: rodapie }]}>
+      <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
         {CATEGORIAS.map((s, i) => (
           <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho, lineas }} />
         ))}
@@ -180,10 +185,11 @@ export function Portada({ ancho, alto, altoPared }: HuecoSala) {
 
 /** Al final: un marco iluminado y vacío para la sección que está por llegar. */
 export function SeccionMusica({ ancho, alto }: HuecoSala) {
-  const w = Math.round(Math.min(ancho * 0.72, 460, alto * 0.8));
-  const h = Math.round(w * (alto < 480 ? 0.5 : 0.78));
+  const bajo = alto < 480;
+  const w = Math.round(Math.min(ancho * 0.72, 460, alto * (bajo ? 0.68 : 0.8)));
+  const h = Math.round(w * (bajo ? 0.46 : 0.78));
   return (
-    <View style={estilos.centro}>
+    <View style={[estilos.centro, bajo && { paddingTop: APARTE + 12 }]}>
       <Marco ancho={w} alto={h} grosor={26} modelo="laurel">
         <View style={estilos.lienzo}>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.seccion} accessibilityRole="header">
