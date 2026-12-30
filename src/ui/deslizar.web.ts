@@ -3,7 +3,7 @@ import type { ComponentRef } from 'react';
 import type Animated from 'react-native-reanimated';
 
 /**
- * Lleva la lista hasta `x` como quien vuelve la cabeza: arranca con suavidad, coge velocidad y se asienta con un poco de inercia.
+ * Lleva la lista hasta `x` como quien anda: arranca con suavidad, coge velocidad y se asienta con un poco de inercia.
  * Es un muelle de Motion (la biblioteca libre; Motion+ es de pago). Si se pulsa otra vez a mitad de camino, sigue desde donde
  * va y con la velocidad que lleva.
  */
@@ -26,7 +26,7 @@ export function deslizar(lista: ComponentRef<typeof Animated.ScrollView> | null,
     keyframes: [caja.scrollLeft, x],
     type: 'spring',
     stiffness: 58,
-    damping: 12,
+    damping: 14,
     mass: 1,
     velocity,
     restDelta: 0.4,

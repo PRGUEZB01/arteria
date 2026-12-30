@@ -1,10 +1,9 @@
-import type { ReactNode } from 'react';
 import { PixelRatio, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue, useReducedMotion } from 'react-native-reanimated';
 
 import { MOTAS } from '@/ui/ambiental';
-import { fondoVisible, type Geometria } from '@/ui/geometria';
-import { Capa, POR_CSS } from '@/ui/recorrido';
+import { AVANCE, type Geometria } from '@/ui/geometria';
+import { AHORRO, Capa } from '@/ui/recorrido';
 import { Repetida } from '@/ui/repetida';
 import { Textura } from '@/ui/textura';
 import { color } from '@/ui/tema';
@@ -16,111 +15,118 @@ type Valor = SharedValue<number>;
 const LOSA = 160;
 const CORNISA = 26;
 const RODAPIE = 28;
-/** Lo que mide en el suelo y en el techo cada dibujo que se repite. En una pantalla ancha, un tercio más. */
+/** Lo que mide en el suelo el dibujo del parqué, y en el techo cada casetón. En una pantalla ancha, un tercio más. */
 const PARQUE = [540, 192];
-const CASETONES = [540, 108];
-/** Cada columna en su propia capa, del tamaño justo: juntas formaban una tan grande como la pantalla. */
-const SUELTA = Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : null;
+const CASETON = [67.5, 54];
+/** Un número entero de dibujos en `largo`, lo más parecido posible a `medida`. */
+const encaja = (largo: number, medida: number) => largo / Math.max(1, Math.round(largo / medida));
 
-interface MurosProps {
-  x: Valor;
-  g: Geometria;
-  /** Lo que va colgado en cada pared, como las ventanas. */
-  colgado?: ReactNode;
-}
-
-/**
- * Las paredes de la sala, cada una con su trozo de suelo y de techo. Son dos juegos que se turnan: el de la obra que se mira y
- * el de la siguiente. Todo gira alrededor de quien mira (ver `recorrido.tsx`).
- */
-export function Muros({ x, g, colgado }: MurosProps) {
-  const { vista, alto, techo, altoPared, paso, lejos, horizonte, paradas } = g;
-  const izquierda = (vista - paso) / 2;
+/** El parqué y el techo de casetones, en perspectiva. Se anda por encima del uno y por debajo del otro. */
+export function SueloYTecho({ x, g }: { x: Valor; g: Geometria }) {
+  const { vista, alto, paso, hondo, lejos, horizonte, paradas } = g;
   const k = vista >= 900 ? 4 / 3 : 1;
-  const fondoSuelo = fondoVisible(g, g.abajo, alto - horizonte);
-  const fondoTecho = fondoVisible(g, g.arriba, horizonte);
-  /** Cada trozo es un gajo: acaba en las rayas que van de quien mira a las dos esquinas. */
-  const gajo = (fondo: number, haciaArriba: boolean) => {
-    const q = (fondo / lejos) * 50 - 0.12;
-    const [pared, cerca] = haciaArriba ? ['100%', '0%'] : ['0%', '100%'];
-    return POR_CSS ? ({ clipPath: `polygon(0% ${pared},100% ${pared},${100 - q}% ${cerca},${q}% ${cerca})` } as ViewStyle) : null;
-  };
-  const juegos = paradas > 1 ? [0, 1] : [0];
-  const capa = (n: number, mueve: 'pared' | 'suelo' | 'techo', style: ViewStyle, contenido: ReactNode) => {
-    const [abajo, arriba] = [g.abajo, g.arriba];
+  const mitad = AHORRO;
+  // Al fondo se ve hasta la pared siguiente; por los lados, lo que cabe en la pantalla a esa distancia más lo que se anda.
+  const ancho = (vista * (1 + AVANCE) + paso + 8) / mitad;
+  const capa = (techo: boolean) => {
+    const [aLaPared, alBorde] = techo ? [g.arriba, horizonte] : [g.abajo, alto - horizonte];
+    const fondo = (lejos + hondo - (lejos * aLaPared) / Math.max(alBorde, aLaPared + 1) + 8) / mitad;
+    const [w, h] = techo ? [encaja(paso, CASETON[0] * k), encaja(hondo, CASETON[1] * k)] : [encaja(paso, PARQUE[0] * k), encaja(hondo, PARQUE[1] * k)];
     return (
       <Capa
-        key={`${mueve}${n}`}
+        key={String(techo)}
         x={x}
-        mueve={`${mueve}${n ? 'Impar' : 'Par'}`}
+        mueve={techo ? 'techo' : 'suelo'}
         segun="sala"
-        veces={(paradas - 1) / 2}
-        // Sin animaciones ligadas al deslizamiento, la pared pasa de lado, sin girar.
+        veces={paradas - 1}
+        // Sin animaciones ligadas al deslizamiento, solo pasa de lado.
         calcular={(v) => {
           'worklet';
-          const s = v / vista;
-          const corre = (2 * Math.round((s - n) / 2) + n - s) * paso;
-          if (mueve === 'pared') return { transform: [{ translateX: corre }] };
+          const f = (v / vista) % 1;
           return {
-            transform: [{ perspective: lejos }, { translateX: corre }, { translateY: mueve === 'suelo' ? abajo : -arriba }, { rotateX: mueve === 'suelo' ? '90deg' : '-90deg' }],
+            transform: [
+              { perspective: lejos },
+              { translateY: techo ? -aLaPared : aLaPared },
+              { rotateX: techo ? '-90deg' : '90deg' },
+              { translateX: (0.5 - f) * paso },
+              { translateY: techo ? hondo : -hondo },
+              { scale: mitad },
+            ],
           };
         }}
-        style={[{ position: 'absolute', left: izquierda, width: paso }, style]}
+        style={{ position: 'absolute', left: (vista - ancho) / 2, width: ancho, top: techo ? horizonte - fondo : horizonte, height: fondo, transformOrigin: techo ? 'bottom' : 'top' }}
       >
-        {contenido}
+        {techo ? (
+          <Repetida fuente={require('@/assets/ambiente/techo.webp')} ancho={(w * 8) / mitad} alto={(h * 2) / mitad} style={[StyleSheet.absoluteFill, estilos.desdeAbajo]} />
+        ) : (
+          <Repetida fuente={require('@/assets/ambiente/suelo.webp')} ancho={w / mitad} alto={h / mitad} style={StyleSheet.absoluteFill} />
+        )}
       </Capa>
     );
   };
   return (
-    <View style={estilos.fondo}>
-      {juegos.map((n) =>
-        capa(
-          n,
-          'suelo',
-          { top: horizonte, height: fondoSuelo, transformOrigin: 'top' },
-          <View style={[estilos.plano, gajo(fondoSuelo, false)]}>
-            <Repetida fuente={require('@/assets/ambiente/suelo.webp')} ancho={PARQUE[0] * k} alto={PARQUE[1] * k} style={StyleSheet.absoluteFill} />
-            <View style={estilos.sombra}>
-              <Textura fuente={require('@/assets/ambiente/sombra-suelo.png')} />
-            </View>
-          </View>,
-        ),
-      )}
-      {juegos.map((n) =>
-        capa(
-          n,
-          'techo',
-          { top: horizonte - fondoTecho, height: fondoTecho, transformOrigin: 'bottom' },
-          <View style={[estilos.plano, gajo(fondoTecho, true)]}>
-            <Repetida fuente={require('@/assets/ambiente/techo.webp')} ancho={CASETONES[0] * k} alto={CASETONES[1] * k} style={[StyleSheet.absoluteFill, estilos.desdeAbajo]} />
-            <View style={estilos.sombra}>
-              <Textura fuente={require('@/assets/ambiente/sombra-techo.png')} />
-            </View>
-          </View>,
-        ),
-      )}
-      {juegos.map((n) =>
-        capa(
-          n,
-          'pared',
-          { top: techo, height: altoPared, transformOrigin: `50% ${g.arriba}px` },
-          <>
-            <View style={[estilos.plano, { backgroundColor: color.pared }]}>
-              <Repetida fuente={require('@/assets/ambiente/pared.webp')} ancho={LOSA} alto={240} style={StyleSheet.absoluteFill} />
-              <View style={[estilos.sombraCornisa, { top: CORNISA }]}>
-                <Textura fuente={require('@/assets/ambiente/sombra-cornisa.png')} />
-              </View>
-              <Repetida fuente={require('@/assets/ambiente/cornisa.webp')} ancho={LOSA} alto={CORNISA} style={[estilos.moldura, { top: 0, height: CORNISA }]} />
-              <Repetida fuente={require('@/assets/ambiente/rodapie.webp')} ancho={LOSA} alto={RODAPIE} style={[estilos.moldura, { bottom: 0, height: RODAPIE }]} />
-              <View style={[estilos.sombra, { top: CORNISA, bottom: RODAPIE }]}>
-                <Textura fuente={require('@/assets/ambiente/sombra-pared.png')} />
-              </View>
-            </View>
-            {colgado && <View style={{ position: 'absolute', left: -izquierda, width: vista, top: 0, height: altoPared }}>{colgado}</View>}
-          </>,
-        ),
-      )}
+    <View style={[estilos.fondo, { overflow: 'hidden' }]}>
+      {capa(false)}
+      {capa(true)}
+      {/* La penumbra de cerca no se mueve: es la que hay alrededor de quien mira. */}
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: (alto - g.techo - g.altoPared) * 0.8 }}>
+        <Textura fuente={require('@/assets/ambiente/cerca-suelo.png')} />
+      </View>
+      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: g.techo }}>
+        <Textura fuente={require('@/assets/ambiente/sombra-techo.png')} />
+      </View>
     </View>
+  );
+}
+
+/** Lo que la pared sigue por detrás de la columna de la izquierda, para que al pasar no se vea ningún hueco. */
+export const SIGUE = 0.2;
+
+/** La pared de una obra, con su cornisa y su rodapié. Va quieta dentro de lo que se mueve: así todo es un solo dibujo. */
+export function Pared({ g }: { g: Geometria }) {
+  const { vista, altoPared, paso, techo, alto } = g;
+  const izquierda = (vista - paso) / 2;
+  const sigue = Math.ceil(paso * SIGUE);
+  const altoSuelo = alto - techo - altoPared;
+  return (
+    <>
+      <View style={{ position: 'absolute', left: izquierda - sigue, width: paso + sigue, top: 0, height: altoPared, overflow: 'hidden', backgroundColor: color.pared }}>
+        <Repetida fuente={require('@/assets/ambiente/pared.webp')} ancho={LOSA} alto={240} style={StyleSheet.absoluteFill} />
+        <View style={[estilos.sombraCornisa, { top: CORNISA }]}>
+          <Textura fuente={require('@/assets/ambiente/sombra-cornisa.png')} />
+        </View>
+        <Repetida fuente={require('@/assets/ambiente/cornisa.webp')} ancho={LOSA} alto={CORNISA} style={[estilos.moldura, { top: 0, height: CORNISA }]} />
+        <Repetida fuente={require('@/assets/ambiente/rodapie.webp')} ancho={LOSA} alto={RODAPIE} style={[estilos.moldura, { bottom: 0, height: RODAPIE }]} />
+        <View style={[estilos.sombra, { left: sigue, top: CORNISA, bottom: RODAPIE }]}>
+          <Textura fuente={require('@/assets/ambiente/sombra-pared.png')} />
+        </View>
+        {/* La pared anterior le da sombra en el rincón. */}
+        <View style={{ position: 'absolute', left: 0, width: sigue + 60, top: 0, bottom: 0, transform: [{ scaleX: -1 }] }}>
+          <Textura fuente={require('@/assets/ambiente/rincon.png')} />
+        </View>
+      </View>
+      <View style={{ position: 'absolute', left: izquierda - sigue, width: paso + sigue, top: altoPared, height: altoSuelo * 0.34 }}>
+        <Textura fuente={require('@/assets/ambiente/pie-pared.png')} />
+      </View>
+    </>
+  );
+}
+
+/** Oscurece la pared cuando está al fondo. Es un color liso, que no gasta memoria. */
+export function Penumbra({ x, indice, g }: { x: Valor; indice: number; g: Geometria }) {
+  const { vista, paso, altoPared } = g;
+  const sigue = Math.ceil(paso * SIGUE);
+  return (
+    <Capa
+      x={x}
+      mueve="penumbra"
+      segun="parada"
+      calcular={(v) => {
+        'worklet';
+        return { opacity: Math.max(0, Math.min(0.8, (indice - v / vista) * 0.8)) };
+      }}
+      style={{ position: 'absolute', left: (vista - paso) / 2 - sigue, width: paso + sigue, top: 0, height: altoPared, backgroundColor: '#050b16', pointerEvents: 'none' }}
+    />
   );
 }
 
@@ -131,12 +137,12 @@ const APLIQUE = { ancho: 132, alto: 170, platillo: 62, brazo: 42 };
 const LLAMA = 66;
 
 /** Columna de nogal con capitel dorado y, casi siempre, un aplique de dos velas. Está quieta: solo se mueve el fuego. */
-function Columna({ izquierda, h: alto, n, velas }: { izquierda: number; h: number; n: number; velas: Velas }) {
+function Columna({ centro, arriba, alto, velas }: { centro: number; arriba: number; alto: number; velas: boolean }) {
   // Las piezas encajan justas, en puntos enteros de la pantalla: si se pisan o dejan hueco, se ve una raya en la unión.
   const justo = PixelRatio.roundToNearestPixel;
   const h = justo(alto);
   // Altura del platillo donde se apoyan las velas.
-  const y = Math.round(h * 0.43);
+  const y = platillo(h);
   const { ancho, capitel, basa, reflejo, luz } = COLUMNA;
   const pieza = (fuente: number, style: ViewStyle) => (
     <View style={[{ position: 'absolute', left: 0, width: ancho }, style]}>
@@ -144,12 +150,12 @@ function Columna({ izquierda, h: alto, n, velas }: { izquierda: number; h: numbe
     </View>
   );
   return (
-    <View style={[{ position: 'absolute', left: Math.round(izquierda - ancho / 2), top: 0, width: ancho, height: h + reflejo }, SUELTA]}>
+    <View style={{ position: 'absolute', left: Math.round(centro - ancho / 2), top: arriba, width: ancho, height: h + reflejo }}>
       {pieza(require('@/assets/ambiente/columna-fuste.webp'), { top: justo(capitel), height: h + reflejo - justo(capitel) - justo(basa + reflejo) })}
       {pieza(require('@/assets/ambiente/columna-capitel.webp'), { top: 0, height: justo(capitel) })}
       {pieza(require('@/assets/ambiente/columna-basa.webp'), { top: h + reflejo - justo(basa + reflejo), height: justo(basa + reflejo) })}
-      {velas !== 'ninguna' && (
-        <Animated.View style={[estilos.capa, { opacity: velas === 'encendidas' ? 1 : 0, transitionProperty: 'opacity', transitionDuration: 700 }]}>
+      {velas && (
+        <>
           {/* Lo que las velas alumbran en la madera, sin salirse del fuste. */}
           <View style={{ position: 'absolute', left: 0, width: ancho, top: capitel - 22, bottom: basa + reflejo - 38, overflow: 'hidden' }}>
             {pieza(require('@/assets/ambiente/columna-luz.webp'), { top: y - LLAMA - luz / 2 - capitel + 22, height: luz })}
@@ -160,66 +166,45 @@ function Columna({ izquierda, h: alto, n, velas }: { izquierda: number; h: numbe
             top: y - APLIQUE.platillo,
             height: APLIQUE.alto,
           })}
-          {[-1, 1].map((lado, i) => (
-            <View key={lado} style={{ position: 'absolute', left: ancho / 2 + lado * APLIQUE.brazo, top: y }}>
-              <Vela n={n * 2 + i} />
-            </View>
-          ))}
-        </Animated.View>
+        </>
       )}
     </View>
   );
 }
+const platillo = (h: number) => Math.round(PixelRatio.roundToNearestPixel(h) * 0.43);
 
-/** «Ninguna» si ninguna obra de la sala las lleva: entonces ni se dibujan. */
-export type Velas = 'encendidas' | 'apagadas' | 'ninguna';
-
-interface EsquinasProps {
-  x: Valor;
+interface ColumnasProps {
   g: Geometria;
-  /** Lo que hay en cada esquina, con su centro en el cero. `n` es cuál de las tres. */
-  children: (n: number) => ReactNode;
+  /** Con luz propia en la obra, las velas sobran. */
+  velas: boolean;
+  /** El fuego solo se dibuja en las obras que se pueden llegar a ver. */
+  fuego: boolean;
 }
 
-/**
- * Lo que hay entre pared y pared: una columna o, en Retratos, el muro de las ventanas. Con tres basta para toda la sala: la que
- * se va, la que cruza y la que llega. Al acabar cada paso, cada una ocupa el sitio de la anterior.
- */
-export function Esquinas({ x, g, children }: EsquinasProps) {
-  const { vista, paso, horizonte, paradas } = g;
+/** Las dos columnas de una pared: la de la izquierda asoma al llegar, y la de la derecha pasa por delante al irse. */
+export function Columnas({ g, velas, fuego }: ColumnasProps) {
+  const { vista, paso, alto, techo, altoPared } = g;
+  const altoSala = alto - techo;
+  const [arriba, h] = [-10, altoSala + 10 - (altoSala - altoPared) * 0.34];
+  const centros = [vista / 2 - paso / 2, vista / 2 + paso / 2];
+  const y = arriba + platillo(h);
   return (
-    <View style={estilos.fondo}>
-      {(['esquinaSale', 'esquinaCruza', 'esquinaLlega'] as const).map((mueve, n) => (
-        <Capa
-          key={mueve}
-          x={x}
-          mueve={mueve}
-          segun="sala"
-          veces={paradas - 1}
-          calcular={(v) => {
-            'worklet';
-            const s = v / vista;
-            return { transform: [{ translateX: (n - 0.5 - (s - Math.floor(s))) * paso }] };
-          }}
-          style={{ position: 'absolute', left: vista / 2, top: 0, width: 0, height: g.alto, transformOrigin: `0px ${horizonte}px` }}
-        >
-          {children(n)}
-        </Capa>
+    <>
+      {centros.map((centro) => (
+        <Columna key={centro} centro={centro} arriba={arriba} alto={h} velas={velas} />
       ))}
-    </View>
-  );
-}
-
-/** Columnas de las esquinas, con sus velas. */
-export function Columnas({ velas = 'encendidas', x, g, arriba, alto }: { velas?: Velas; x: Valor; g: Geometria; arriba: number; alto: number }) {
-  return (
-    <Esquinas x={x} g={g}>
-      {(n) => (
-        <View style={{ position: 'absolute', left: 0, top: arriba }}>
-          <Columna izquierda={0} h={alto} n={n} velas={velas} />
-        </View>
-      )}
-    </Esquinas>
+      {/* Las llamas, al final y juntas: así el navegador no parte en trozos el resto del dibujo. */}
+      {velas &&
+        fuego &&
+        centros.flatMap((centro, c) =>
+          // En el móvil, de la columna de la izquierda solo llega a verse la vela de dentro.
+          (c || vista >= 900 ? [-1, 1] : [1]).map((lado, i) => (
+            <View key={`${c}${lado}`} style={{ position: 'absolute', left: Math.round(centro) + lado * APLIQUE.brazo, top: y }}>
+              <Vela n={c * 2 + i} />
+            </View>
+          )),
+        )}
+    </>
   );
 }
 
@@ -255,7 +240,6 @@ export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
 
 const estilos = StyleSheet.create({
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
-  plano: { ...StyleSheet.absoluteFill, overflow: 'hidden', backgroundColor: '#1c0f07' },
   moldura: { position: 'absolute', left: 0, right: 0 },
   sombraCornisa: { position: 'absolute', left: 0, right: 0, height: 34 },
   /** Los casetones empiezan a contarse desde la pared. */

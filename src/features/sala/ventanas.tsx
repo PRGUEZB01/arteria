@@ -1,4 +1,4 @@
-import { Image, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
@@ -271,7 +271,7 @@ function ParedLateral({ m, altoPared, derecha }: { m: MedidasVentana; altoPared:
     height: Math.ceil(abajo - arriba) + 1,
   };
   return (
-    <View style={[estilos.suelta, { position: 'absolute', [derecha ? 'right' : 'left']: 0, top: (altoPared - H) / 2, width: m.lado, height: H }]}>
+    <View style={{ position: 'absolute', [derecha ? 'right' : 'left']: 0, top: (altoPared - H) / 2, width: m.lado, height: H, pointerEvents: 'none' }}>
       <View style={[estilos.cielo, caja]}>
         <Image source={require('@/assets/ambiente/cristal.jpg')} resizeMode="cover" style={estilos.cristal} accessible={false} />
         <Cortina ancho={caja.width} alto={caja.height} lluvia="junta" />
@@ -366,23 +366,19 @@ function DeFrente({ m, altoPared, altoSala, derecha }: { m: MedidasVentana; alto
   );
 }
 
-/** Las dos ventanas de una pared, a los lados de la obra. Van colgadas en ella y giran con ella. */
-export const VentanasDeFrente = ({ m, altoPared, altoSala }: { m: MedidasVentana; altoPared: number; altoSala: number }) =>
-  [false, true].map((derecha) => <DeFrente key={String(derecha)} m={m} altoPared={altoPared} altoSala={altoSala} derecha={derecha} />);
-
-/** Lo que separa dos obras cuando las ventanas van en ángulo: la pared derecha de una y la izquierda de la otra. */
-export const MuroDeVentanas = ({ m, altoPared, arriba }: { m: MedidasVentana; altoPared: number; arriba: number }) =>
-  [true, false].map((derecha) => (
-    <View key={String(derecha)} style={{ position: 'absolute', left: derecha ? -m.lado : 0, top: arriba, width: m.lado, height: altoPared }}>
-      <ParedLateral m={m} altoPared={altoPared} derecha={derecha} />
-    </View>
-  ));
+/** Las dos ventanas de una pared, a los lados de la obra: de frente si caben, o en las paredes laterales. */
+export const Ventanas = ({ m, altoPared, altoSala }: { m: MedidasVentana; altoPared: number; altoSala: number }) =>
+  [false, true].map((derecha) =>
+    m.pared ? (
+      <ParedLateral key={String(derecha)} m={m} altoPared={altoPared} derecha={derecha} />
+    ) : (
+      <DeFrente key={String(derecha)} m={m} altoPared={altoPared} altoSala={altoSala} derecha={derecha} />
+    ),
+  );
 
 const estilos = StyleSheet.create({
   arriba: { position: 'absolute', left: 0, top: 0 },
   cristal: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
-  // Cada pared en su propia capa, del tamaño justo: juntas formaban una tan grande como la pantalla.
-  suelta: Platform.OS === 'web' ? ({ willChange: 'transform' } as ViewStyle) : {},
   cielo: { position: 'absolute', overflow: 'hidden', backgroundColor: '#24354d' },
   cortina: { position: 'absolute', left: 0, top: 0 },
 });

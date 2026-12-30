@@ -4,6 +4,7 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { datosDeSala, filtrosDe } from '@/data/salas';
+import { BotonSonido } from '@/features/musica/boton-sonido';
 import { Sala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { IconoAnterior, IconoGaleria } from '@/ui/iconos';
@@ -30,9 +31,12 @@ export default function SalaCategoria() {
     <View style={{ flex: 1 }}>
       <Sala estancias={datos.estancias} sala={categoria} nombre={datos.nombre} />
       <View style={[estilos.cabecera, { top: top + (height < 480 ? -5 : 7) }]}>
-        <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
-          <IconoAnterior tinta={color.cal} />
-        </BotonRedondo>
+        <View style={estilos.juntos}>
+          <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
+            <IconoAnterior tinta={color.cal} />
+          </BotonRedondo>
+          <BotonSonido />
+        </View>
         {/* En el ordenador lo dice el letrero de pie; aquí queda solo para los lectores de pantalla. */}
         <Text style={[estilos.titulo, nombre, ordenador && { opacity: 0 }]} accessibilityRole="header" numberOfLines={nombre === estilos.menor ? 2 : 1}>
           {datos.nombre}
@@ -51,6 +55,7 @@ export default function SalaCategoria() {
 
 const estilos = StyleSheet.create({
   cabecera: { position: 'absolute', left: 6, right: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', pointerEvents: 'box-none' },
+  juntos: { flexDirection: 'row' },
   titulo: { position: 'absolute', left: 92, right: 46, fontFamily: letra.titulo, fontSize: 24, lineHeight: 28, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
   mediano: { fontSize: 20, lineHeight: 24, letterSpacing: -0.4 },
   menor: { fontSize: 17, lineHeight: 18, letterSpacing: -0.2 },

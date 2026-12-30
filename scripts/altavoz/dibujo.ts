@@ -19,8 +19,11 @@ import {
 
 import { ALTAVOZ, altavoz, materiales, reflejos, sombraDeSuelo } from './piezas';
 
-/** Grados que se ve girado en cada dibujo: entrando por la derecha, en su sitio (el del medio) y saliendo por la izquierda. */
-const GIROS = Array.from({ length: 21 }, (_, i) => (i <= 10 ? 17 - 4.1 * i : -24 - 2.1 * (i - 10)));
+/**
+ * Grados que se ve girado en cada dibujo: llegando desde el fondo, en su sitio (el del medio) y yéndose por la izquierda. En su
+ * sitio mira hacia la derecha, al centro de la sala. Salen de andar por el pasillo de `src/ui/geometria.ts` junto a él.
+ */
+const GIROS = [80, 78, 71, 60, 46, 30, 14, 0, -12, -20, -26];
 const ESCALA = 3;
 /** Caja de cada dibujo, en unidades del altavoz: sobra sitio para girar y para la sombra. */
 const CAJA = { ancho: 84, alto: 124, pie: 13 };
@@ -95,7 +98,7 @@ async function dibujar() {
   golpe.width = w;
   golpe.height = h;
   cono.position.z = tapas.position.z = 2.6;
-  foto(GIROS[10], golpe.getContext('2d')!, 0);
+  foto(GIROS[5], golpe.getContext('2d')!, 0);
   const piloto = new Vector3(ALTAVOZ.piloto[0], ALTAVOZ.piloto[1], ALTAVOZ.piloto[2]).applyMatrix4(mueble.matrixWorld).project(camara);
   return {
     hoja: hoja.toDataURL('image/png'),

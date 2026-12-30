@@ -17,26 +17,25 @@ interface Hueco {
   /** Espacio de abajo que ocupa el propio móvil. */
   abajo: number;
   ancha: boolean;
-  /** Ancho de las paredes laterales, en la sala que las tiene. */
-  lateral?: number;
 }
 
-/** Dónde se apoya en el suelo, a la izquierda de la obra: medidas de la caja y distancia de sus patas al borde de abajo. */
-export function sitioAltavoz({ alto, altoSuelo, abajo, ancha, lateral = 0 }: Hueco) {
+/** Dónde se apoya en el suelo, a la izquierda y algo apartado de la columna: medidas de la caja y distancia de sus patas al borde de abajo. */
+export function sitioAltavoz({ alto, altoSuelo, abajo, ancha }: Hueco) {
   // En pantallas bajas no cabe entre el suelo y los botones: se pone al lado.
   const baja = alto < 430;
   const pie = baja ? abajo + 16 : Math.max(abajo + 76, altoSuelo - (ancha ? 88 : 80));
   // De pie no sube más allá del rodapié: con poco suelo, tapaba la cartela.
   const altura = Math.round(baja ? 74 : ancha ? 118 : Math.min(96, Math.max(64, altoSuelo + 26 - pie)));
   return {
-    izquierda: baja ? 78 : ancha ? 40 : Math.max(20, lateral - 10),
+    izquierda: baja ? 96 : ancha ? 104 : 56,
     abajo: pie,
     ancho: Math.round(altura * 0.5),
     alto: altura,
   };
 }
 
-interface Props extends Hueco {
+interface Props {
+  sitio: ReturnType<typeof sitioAltavoz>;
   x: SharedValue<number>;
   indice: number;
   vista: number;
@@ -44,15 +43,14 @@ interface Props extends Hueco {
 }
 
 /**
- * Altavoz de suelo. Al tocarlo se elige la música. Son dibujos del mismo modelo en 3D visto en veintiuna posturas
- * (`scripts/altavoz`): al pasar de obra se va girando, como si se pasara por delante. Cuando suena, los conos laten.
+ * Altavoz de suelo. Al tocarlo se elige la música. Son dibujos del mismo modelo en 3D visto en once posturas
+ * (`scripts/altavoz`): mira hacia el centro de la sala, y al andar se le ve por un lado o por otro. Cuando suena, los conos laten.
  */
-export function Altavoz({ x, indice, vista, activa, ...hueco }: Props) {
+export function Altavoz({ x, indice, vista, activa, sitio }: Props) {
   const router = useRouter();
   const suena = useMusica((m) => m.suena) && activa;
   const cono = useAmbiental('cono');
   const nota = useAmbiental('nota');
-  const sitio = sitioAltavoz(hueco);
   const k = sitio.alto / DIBUJO.altavoz;
   const [w, h] = [DIBUJO.ancho * k, DIBUJO.alto * k];
   const n = DIBUJO.dibujos;

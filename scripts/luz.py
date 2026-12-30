@@ -22,7 +22,12 @@ radial('luz-vela.png',128,128,[(0,'#ffe0a0',.74),(.1,'#ffc470',.5),(.3,'#ff9c42'
 radial('sombra-pared.png',96,96,[(0,'#050b16',.22),(1.5,'#030710',.86)])
 im=lambda n,p: guardar(n,np.broadcast_to(c('#060302'),(64,4,3)),np.repeat(np.interp((np.arange(64)+.5)/64,[0,.45,1],p)[:,None],4,1))
 im('sombra-techo.png',[.80,.62,.42])
-t=(np.arange(64)+.5)/64;suelo=np.interp(t,[0,.05,.16,.34,.62,1],[.86,.66,.40,.18,.30,.66]);guardar('sombra-suelo.png',np.broadcast_to(c('#0a0402'),(64,4,3)),np.repeat(suelo[:,None],4,1))
+t=(np.arange(64)+.5)/64
+# La penumbra que rodea a quien mira, la sombra al pie de cada pared y la del rincón que tapa la pared anterior.
+u=np.linspace(0,1,64)
+guardar('cerca-suelo.png',np.broadcast_to(c('#0a0402'),(64,4,3)),np.repeat((.66*u**1.4)[:,None],4,1))
+guardar('pie-pared.png',np.broadcast_to(c('#0a0402'),(64,4,3)),np.repeat((.843*(1-u)**2.2)[:,None],4,1))
+guardar('rincon.png',np.broadcast_to(c('#03070f'),(4,64,3)),np.repeat((.922*np.clip((u-.12)/.75,0,1)**1.3)[None],4,0))
 guardar('sombra-cornisa.png',np.broadcast_to(c('#02060d'),(64,4,3)),np.repeat((.62*(1-t)**2.2)[:,None],4,1))
 # Paso de la pared al texto de la ficha
 h=np.arange(64)[:,None]/63;guardar('fundido.png',np.broadcast_to(c('#0d1a2d'),(64,4,3)),np.repeat(h*h*(3-2*h),4,1))

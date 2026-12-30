@@ -8,7 +8,6 @@ import type { Pieza } from '@/data/tipos';
 import type { HuecoSala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Cuadro } from '@/ui/cuadro';
-import { OJOS } from '@/ui/geometria';
 import { IconoBajar } from '@/ui/iconos';
 import { Marco } from '@/ui/marco';
 import { useOrdenador } from '@/ui/ordenador';
@@ -92,17 +91,13 @@ const DESVANECER =
     : null;
 
 /** Entrada de la casa: las salas por movimientos. Si no caben en la pared, se recorren hacia abajo. */
-export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala) {
+export function PortadaMovimientos({ ancho, alto, altoPared }: HuecoSala) {
   const ordenador = useOrdenador();
   const visible = useIsFocused();
   const caja = useRef<ComponentRef<typeof ScrollView>>(null);
   const bajado = useRef(0);
   const tapado = useRef(false);
   const [alFinal, setAlFinal] = useState(false);
-  /** Por dónde va la pared cuando se para. Las puertas giran con la pared, a la altura de los ojos, y no desde el centro de toda la lista. */
-  const [parada, setParada] = useState(0);
-  const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(espera.current), []);
   usePrecarga(MOVIMIENTOS_EN_SALA, ancho);
 
   const { columnas, w, h, arriba, abajo, entre, visto, largo } = repartir(MOVIMIENTOS_EN_SALA.length, { ancho, altoPared, ordenador });
@@ -122,7 +117,8 @@ export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala)
     <>
       <ScrollView
         ref={caja}
-        style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: visto }, DESVANECER]}
+        // Si cabe todo no hay nada que desvanecer.
+        style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: visto }, sobra > 0 && DESVANECER]}
         contentContainerStyle={{ minHeight: visto }}
         showsVerticalScrollIndicator={false}
         // En la web no se puede desactivar: también impediría pasar de lado. Si cabe todo, no hay nada que recorrer.
@@ -131,19 +127,16 @@ export function PortadaMovimientos({ ancho, alto, altoPared, girar }: HuecoSala)
         onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
           if (tapado.current || !layoutMeasurement.height) return;
           bajado.current = contentOffset.y;
-          clearTimeout(espera.current);
-          espera.current = setTimeout(() => setParada(Math.round(contentOffset.y)), 120);
           setAlFinal(contentOffset.y + layoutMeasurement.height > contentSize.height - 24);
         }}
       >
-        {girar(
+        <View style={[estilos.pared, { minHeight: visto, paddingTop: arriba, paddingBottom: abajo }]}>
           <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
             {MOVIMIENTOS_EN_SALA.map((s, i) => (
               <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho }} />
             ))}
-          </View>,
-          { ...estilos.pared, minHeight: visto, paddingTop: arriba, paddingBottom: abajo, transformOrigin: `50% ${Math.round(parada + altoPared * OJOS)}px` },
-        )}
+          </View>
+        </View>
       </ScrollView>
       {sobra > 8 && !alFinal && (
         <View style={[estilos.bajar, { top: altoPared - 40 }]}>
@@ -213,7 +206,7 @@ const estilos = StyleSheet.create({
   puerta: { alignItems: 'center' },
   bajar: { position: 'absolute', left: 0, right: 0, alignItems: 'center', pointerEvents: 'box-none' },
   categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10, textAlign: 'center' },
-  aviso: { position: 'absolute', left: 0, right: 0, bottom: 114, fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center', pointerEvents: 'none' },
+  aviso: { position: 'absolute', left: 0, right: 0, bottom: 108, paddingHorizontal: 108, fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center', pointerEvents: 'none' },
   epoca: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.oroClaro, textAlign: 'center' },
   lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 18, backgroundColor: color.hoja },
   seccion: { fontFamily: letra.titulo, fontSize: 38, lineHeight: 39, letterSpacing: -1, color: color.cal, textAlign: 'center' },

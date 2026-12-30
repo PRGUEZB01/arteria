@@ -124,7 +124,7 @@ export function superficies(c: CanvasRenderingContext2D, W: number, H: number, P
     c.drawImage(hecho, 0, 0);
     c.restore();
   };
-  // Los mismos ojos con los que se ve el parqué (`Muros`, en `ambiente.tsx`).
+  // Los mismos ojos con los que se ve el parqué (`SueloYTecho`, en `ambiente.tsx`).
   const { lejos, arriba: ojos, abajo: alSuelo } = geometriaDe({ vista: W, alto: H, techo: 0, altoPared: P, paradas: 1, ordenador: W >= 900 });
   const punto: Suelo['punto'] = (u, v) => {
     const k = lejos / (lejos - v);

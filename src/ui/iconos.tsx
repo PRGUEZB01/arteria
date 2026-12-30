@@ -146,6 +146,13 @@ export const IconoPausa = (p: Props) => (
   </Icono>
 );
 /** Dos caminos que se cruzan: en orden al azar. */
+/** Altavoz con sus ondas o, en silencio, tachado con un aspa. */
+export const IconoSonido = ({ silencio, ...p }: Props & { silencio?: boolean }) => (
+  <Icono {...p}>
+    <Path d="M3.5 9.4H7.2L12 5.2V18.8L7.2 14.6H3.5Z" />
+    <Path d={silencio ? 'M16 9.4L21.2 14.6M21.2 9.4L16 14.6' : 'M15.2 9.2C16.8 10.8 16.8 13.2 15.2 14.8M18 6.6C21 9.6 21 14.4 18 17.4'} />
+  </Icono>
+);
 export const IconoAleatorio = (p: Props) => (
   <Icono {...p}>
     <Path d="M3 7H6.5C12 7 12 17 17.5 17H21M3 17H6.5C8.6 17 9.9 15.6 11 13.8M13 10.2C14.1 8.4 15.4 7 17.5 7H21M18.2 4.2L21 7L18.2 9.8M18.2 14.2L21 17L18.2 19.8" />

@@ -19,7 +19,7 @@ interface Props {
   capa?: (luz: ReactNode, style: ViewStyle, clave: string) => ReactNode;
 }
 
-const sinCapa = (luz: ReactNode, style: ViewStyle, clave: string) => (
+export const sinCapa = (luz: ReactNode, style: ViewStyle, clave: string) => (
   <View key={clave} style={style}>
     {luz}
   </View>

@@ -60,7 +60,8 @@ export function Foto({ pieza, ancho: w, alto: h, grande, primero }: Props) {
         placeholderContentFit="contain"
         style={StyleSheet.absoluteFill}
         contentFit="contain"
-        transition={grande ? 300 : 200}
+        // En una sala, las de al lado aparecen sin fundido: hacía repintar su pared varias veces justo mientras se pasa.
+        transition={primero === false ? 0 : grande ? 300 : 200}
         accessible={false}
         // Lo que se ve lo dicen el título y el autor, que siempre van al lado.
         accessibilityLabel=""

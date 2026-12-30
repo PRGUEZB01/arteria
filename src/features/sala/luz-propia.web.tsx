@@ -1,10 +1,9 @@
-import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
 
-import { LAMPARA, Lampara } from '@/ui/foco';
+import { LAMPARA, Lampara, sinCapa } from '@/ui/foco';
 import { useIdentificador } from '@/ui/identificador';
-import { cargar } from '@/ui/luz.web';
+import { cargar, Pintura } from '@/ui/luz.web';
 
 import { PINTORES } from './escenas-pintores';
 import type { Escena } from './luces';
@@ -280,70 +279,63 @@ function Globo({ x, y, r }: { x: number; y: number; r: number }) {
   );
 }
 
-export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, sueloY = alto, capa }: LuzPropiaProps) {
-  const lienzo = useRef<HTMLCanvasElement>(null);
+export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, sueloY = alto, capa = sinCapa }: LuzPropiaProps) {
   const W = x * 2;
   const escala = Math.max(0.5, Math.min(1.12, (centroY - altoObra / 2 - 6) / LAMPARA.alto));
   const lado = luz.foco === 'izquierda' ? -1 : luz.foco === 'derecha' ? 1 : 0;
   const lampara = x + lado * anchoObra * 0.36;
   const clave = JSON.stringify([luz.escena, W, alto, sueloY, centroY, anchoObra, altoObra, objeto]);
-  useEffect(() => {
+  const pinta = async (c: CanvasRenderingContext2D) => {
     const [escena, w, h, pared, cy, ow, oh, s] = JSON.parse(clave) as [Escena, number, number, number, number, number, number, LuzPropiaProps['objeto']];
-    let vale = true;
-    Promise.all([cargar(require('@/assets/ambiente/luz-cono.png')), cargar(require('@/assets/ambiente/luz-agua.png'))]).then(([cono, agua]) => {
-      const c = lienzo.current?.getContext('2d');
-      if (!vale || !c) return;
-      const d = detalleDe(escena, w);
-      c.setTransform(d, 0, 0, d, w * VUELO * d, 0);
-      c.clearRect(-w, 0, w * 3, h);
-      const tintado = document.createElement('canvas');
-      const haz: Pincel['haz'] = (x0, y0, x1, y1, abre, fuerza, color = '#ffe9b8') => {
-        // El dibujo del haz, con el color de esta luz.
-        tintado.width = cono.width;
-        tintado.height = cono.height;
-        const q = tintado.getContext('2d')!;
-        q.drawImage(cono, 0, 0);
-        q.globalCompositeOperation = 'source-in';
-        q.fillStyle = color;
-        q.fillRect(0, 0, cono.width, cono.height);
-        c.save();
-        c.translate(x0, y0);
-        c.rotate(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2);
-        c.globalAlpha = Math.min(1, fuerza);
-        const largo = Math.hypot(x1 - x0, y1 - y0) * 1.25;
-        c.drawImage(tintado, -abre / 2, 0, abre, largo);
-        c.drawImage(tintado, -abre * 0.32, 0, abre * 0.64, largo * 0.8);
-        c.restore();
-      };
-      ESCENAS[escena]({ c, W: w, H: h, P: pared, o: { x: (w - ow) / 2, y: cy - oh / 2, w: ow, h: oh }, s: s ? { x: s.x, y: s.y, w: s.ancho, h: s.alto } : { x: w / 2, y: pared, w: 0, h: 0 }, haz, agua, ...superficies(c, w, h, pared) });
-      // Fuera de la pantalla se deshace: al pasar, la luz de una obra se funde con la de la siguiente.
-      const g = c.createLinearGradient(-w * VUELO, 0, w * (1 + VUELO), 0);
-      const borde = VUELO / (1 + 2 * VUELO);
-      g.addColorStop(0, 'rgba(0,0,0,0)');
-      g.addColorStop(borde, '#000');
-      g.addColorStop(1 - borde, '#000');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      c.globalCompositeOperation = 'destination-in';
-      c.fillStyle = g;
-      c.fillRect(-w * VUELO, 0, w * (1 + 2 * VUELO), h);
-      c.globalCompositeOperation = 'source-over';
-    });
-    return () => {
-      vale = false;
+    const [cono, agua] = await Promise.all([cargar(require('@/assets/ambiente/luz-cono.png')), cargar(require('@/assets/ambiente/luz-agua.png'))]);
+    const d = detalleDe(escena, w);
+    c.setTransform(d, 0, 0, d, w * VUELO * d, 0);
+    c.clearRect(-w, 0, w * 3, h);
+    const tintado = document.createElement('canvas');
+    const haz: Pincel['haz'] = (x0, y0, x1, y1, abre, fuerza, color = '#ffe9b8') => {
+      // El dibujo del haz, con el color de esta luz.
+      tintado.width = cono.width;
+      tintado.height = cono.height;
+      const q = tintado.getContext('2d')!;
+      q.drawImage(cono, 0, 0);
+      q.globalCompositeOperation = 'source-in';
+      q.fillStyle = color;
+      q.fillRect(0, 0, cono.width, cono.height);
+      c.save();
+      c.translate(x0, y0);
+      c.rotate(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2);
+      c.globalAlpha = Math.min(1, fuerza);
+      const largo = Math.hypot(x1 - x0, y1 - y0) * 1.25;
+      c.drawImage(tintado, -abre / 2, 0, abre, largo);
+      c.drawImage(tintado, -abre * 0.32, 0, abre * 0.64, largo * 0.8);
+      c.restore();
     };
-  }, [clave]);
+    ESCENAS[escena]({ c, W: w, H: h, P: pared, o: { x: (w - ow) / 2, y: cy - oh / 2, w: ow, h: oh }, s: s ? { x: s.x, y: s.y, w: s.ancho, h: s.alto } : { x: w / 2, y: pared, w: 0, h: 0 }, haz, agua, ...superficies(c, w, h, pared) });
+    // Fuera de la pantalla se deshace: al pasar, la luz de una obra se funde con la de la siguiente.
+    const g = c.createLinearGradient(-w * VUELO, 0, w * (1 + VUELO), 0);
+    const borde = VUELO / (1 + 2 * VUELO);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(borde, '#000');
+    g.addColorStop(1 - borde, '#000');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = g;
+    c.fillRect(-w * VUELO, 0, w * (1 + 2 * VUELO), h);
+    // Por abajo también: vista desde lejos, su pared no llega al borde de la pantalla.
+    const bajo = c.createLinearGradient(0, pared + (h - pared) * 0.45, 0, h);
+    bajo.addColorStop(0, '#000');
+    bajo.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = bajo;
+    c.fillRect(-w * VUELO, 0, w * (1 + 2 * VUELO), h);
+    c.globalCompositeOperation = 'source-over';
+  };
   const ancho = W * (1 + 2 * VUELO);
   const detalle = detalleDe(luz.escena, W);
   const bola = globo(W, anchoObra, centroY - altoObra / 2);
   return (
     <View style={estilos.todo}>
-      {capa?.(
-        <canvas
-          ref={lienzo}
-          width={Math.ceil(ancho * detalle)}
-          height={Math.ceil(alto * detalle)}
-          style={{ display: 'block', width: '100%', height: '100%', pointerEvents: 'none' }}
-        />,
+      {capa(
+        <Pintura ancho={ancho * detalle} alto={alto * detalle} clave={clave} pinta={pinta} />,
         { position: 'absolute', left: -W * VUELO, top: 0, width: ancho, height: alto },
         'luz',
       )}

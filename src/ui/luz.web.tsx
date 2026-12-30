@@ -1,5 +1,5 @@
 import { Asset } from 'expo-asset';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { LuzProps } from './luz';
 
@@ -20,32 +20,42 @@ export function cargar(dibujo: number) {
 }
 
 /**
- * Las luces de un foco fundidas en un solo dibujo pequeño que se estira. Cada una por su lado era una capa casi tan grande
- * como la pantalla, y al pasar de obra el móvil tenía que mezclar ocho a la vez: era lo que más frenaba las salas.
+ * Pinta algo en un lienzo y lo enseña como una imagen. Un lienzo a la vista es siempre una capa aparte, y partía en tres cada
+ * pared: con una imagen, la pared, su luz y su cuadro son un solo dibujo, y al pasar de obra el móvil solo mueve ese.
  */
-export function Luz({ ancho, alto, manchas }: LuzProps) {
-  const lienzo = useRef<HTMLCanvasElement>(null);
-  const clave = JSON.stringify([ancho, alto, manchas]);
+export function Pintura({ ancho, alto, clave, pinta }: { ancho: number; alto: number; clave: string; pinta: (c: CanvasRenderingContext2D) => Promise<unknown> }) {
+  const [src, setSrc] = useState<string>();
+  const ultima = useRef(pinta);
   useEffect(() => {
-    const [w, h, lista] = JSON.parse(clave) as [number, number, LuzProps['manchas']];
+    ultima.current = pinta;
+  });
+  useEffect(() => {
     let vale = true;
-    Promise.all(lista.map((m) => cargar(m.dibujo))).then((imagenes) => {
-      const pincel = lienzo.current?.getContext('2d');
-      if (!vale || !pincel) return;
-      pincel.setTransform(DETALLE, 0, 0, DETALLE, 0, 0);
-      pincel.clearRect(0, 0, w, h);
-      lista.forEach((m, i) => pincel.drawImage(imagenes[i], m.x, m.y, m.ancho, m.alto));
-    });
+    const lienzo = document.createElement('canvas');
+    lienzo.width = Math.ceil(ancho);
+    lienzo.height = Math.ceil(alto);
+    const c = lienzo.getContext('2d', { willReadFrequently: true });
+    if (c) ultima.current(c).then(() => vale && setSrc(lienzo.toDataURL()));
     return () => {
       vale = false;
     };
-  }, [clave]);
+  }, [clave, ancho, alto]);
+  return src ? <img src={src} alt="" draggable={false} style={{ display: 'block', width: '100%', height: '100%', pointerEvents: 'none' }} /> : null;
+}
+
+/** Las luces de un foco fundidas en un solo dibujo pequeño que se estira. */
+export function Luz({ ancho, alto, manchas }: LuzProps) {
   return (
-    <canvas
-      ref={lienzo}
-      width={Math.ceil(ancho * DETALLE)}
-      height={Math.ceil(alto * DETALLE)}
-      style={{ display: 'block', width: '100%', height: '100%', pointerEvents: 'none' }}
+    <Pintura
+      ancho={ancho * DETALLE}
+      alto={alto * DETALLE}
+      clave={JSON.stringify(manchas)}
+      pinta={(c) =>
+        Promise.all(manchas.map((m) => cargar(m.dibujo))).then((imagenes) => {
+          c.setTransform(DETALLE, 0, 0, DETALLE, 0, 0);
+          manchas.forEach((m, i) => c.drawImage(imagenes[i], m.x, m.y, m.ancho, m.alto));
+        })
+      }
     />
   );
 }

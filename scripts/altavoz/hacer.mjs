@@ -1,4 +1,4 @@
-// Dibuja el altavoz de las salas a partir de su modelo en 3D (`piezas.ts`), visto en 21 posturas.
+// Dibuja el altavoz de las salas a partir de su modelo en 3D (`piezas.ts`), visto en 11 posturas.
 // Uso: node scripts/altavoz/hacer.mjs   (necesita esbuild, playwright y, para guardar en webp, python3 con Pillow)
 import { execFileSync, execSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';

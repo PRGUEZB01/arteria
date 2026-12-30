@@ -9,7 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { GIRO } from './geometria';
+import type { Geometria } from './geometria';
 
 /**
  * Deslizamiento de obra en obra.
@@ -24,52 +24,35 @@ export const POR_CSS =
   ['animation-timeline', 'view-timeline-name', 'timeline-scope'].every((p) => CSS.supports(p, '--a'));
 
 // Estilos que React Native no conoce pero el navegador sí.
-const web = (estilo: Record<string, unknown>) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
+export const web = (estilo: Record<string, unknown>) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
 
 /**
- * La sala es de verdad: cada obra tiene su pared, y entre pared y pared hay una esquina con su columna. Quien mira está en
- * el centro, y al deslizar gira la cabeza. Todo (pared, suelo, techo, columnas y obra) gira a la vez alrededor de ese punto,
- * con la misma perspectiva, así que nada resbala sobre lo demás. `geometria.ts` da las medidas.
+ * Un pasillo: al deslizar se anda hacia delante y a la derecha. La obra que se deja crece y se va por la izquierda; la siguiente
+ * estaba más al fondo y se acerca hasta quedar de frente. Nada gira. Las medidas las da `geometria.ts`.
+ *
+ * Lo que va en la lista se movería dos veces, con ella y al andar: primero se le quita lo que la lista lo ha movido. `cerca` es a
+ * qué distancia está, comparada con la de la pared: lo que está de pie en el suelo está más cerca, y pasa más deprisa.
  */
-const girado = (grados: number) =>
-  `perspective(var(--lejos)) translateZ(var(--lejos)) rotateY(${grados}deg) translateZ(calc(-1*var(--lejos)))`;
-/** Lo que va en la lista se movería dos veces, con ella y al girar: primero se le quita lo que la lista lo ha movido. */
-const giro = (d: number) => `transform:translateX(calc(${d}*var(--vista))) ${girado(d * GIRO)}`;
-const SUELO = 'translateY(var(--abajo)) rotateX(90deg)';
-const TECHO = 'translateY(calc(-1*var(--arriba))) rotateX(-90deg)';
-/** Dos juegos de paredes se turnan: mientras uno se va, el otro llega. Cuando nadie lo ve, el que se fue pasa al otro lado. Al volverse, pierden luz. */
-const turnos = (fin = '', medio = 0.8, lejos = 0.5) => ({
-  par: `0%{transform:${girado(0)}${fin};opacity:1}25%{opacity:${medio}}50%{transform:${girado(GIRO)}${fin};opacity:${lejos}}50.001%{transform:${girado(-GIRO)}${fin};opacity:${lejos}}75%{opacity:${medio}}100%{transform:${girado(0)}${fin};opacity:1}`,
-  impar: `0%{transform:${girado(-GIRO)}${fin};opacity:${lejos}}25%{opacity:${medio}}50%{transform:${girado(0)}${fin};opacity:1}75%{opacity:${medio}}100%{transform:${girado(GIRO)}${fin};opacity:${lejos}}`,
-});
-/** Una columna vista a tantos grados del centro: dónde queda y lo que crece por estar más cerca. */
-const esquina = (grados: number) => {
-  const a = (grados * Math.PI) / 180;
-  const medio = ((GIRO / 2) * Math.PI) / 180;
-  return `transform:translateX(calc(${(Math.tan(a) / Math.tan(medio) / 2).toFixed(4)}*var(--paso))) scale(${(Math.cos(medio) / Math.cos(a)).toFixed(4)})`;
-};
-/** De una esquina a la siguiente en `n` pasos. Las que ya han salido se quedan fuera, quietas. */
-const barrido = (desde: number, n = 16) =>
-  Array.from({ length: n + 1 }, (_, i) => `${((i / n) * 100).toFixed(2)}%{${esquina(Math.max(-GIRO * 1.1, Math.min(GIRO * 1.1, desde - (GIRO * i) / n)))}}`).join('');
-const [PAREDES, SUELOS, TECHOS] = [turnos(), turnos(` ${SUELO}`, 0.92, 0.78), turnos(` ${TECHO}`, 0.9, 0.7)];
+const andado = (d: number, cerca: string) =>
+  `transform:translateX(calc(${d}*var(--vista))) perspective(calc(var(--lejos)*${cerca})) translate3d(calc(${-d}*var(--paso)/${cerca}),0,calc(${d}*var(--hondo)))`;
+/** El suelo y el techo se dibujan más pequeños y se agrandan: tumbados no se nota, y ocupan la mitad de memoria. */
+export const AHORRO = 1.5;
+/** El suelo y el techo son dos planos sin fin: en cada paso avanzan lo justo para que su dibujo encaje consigo mismo. */
+const plano = (f: number, techo: boolean) =>
+  `transform:perspective(var(--lejos)) ${techo ? 'translateY(calc(-1*var(--arriba))) rotateX(-90deg)' : 'translateY(var(--abajo)) rotateX(90deg)'} ` +
+  `translate(calc(${0.5 - f}*var(--paso)),calc(${techo ? 1 - f : f - 1}*var(--hondo))) scale(${AHORRO})`;
 /** Dibujos del altavoz en `altavoz.webp`, de cuando entra por la derecha a cuando sale por la izquierda. */
-const POSTURAS = 21;
+const POSTURAS = 11;
 /** En las paradas, 0 % es la obra entrando por la derecha, 50 % en su sitio y 100 % saliendo por la izquierda. */
 const FOTOGRAMAS = {
-  giro: `0%{${giro(-1)}}50%{${giro(0)}}100%{${giro(1)}}`,
-  luz: '0%,15%{opacity:0}35%{opacity:.75}50%{opacity:1}65%{opacity:.75}85%,100%{opacity:0}',
+  pasillo: `0%{${andado(-1, '1')}}100%{${andado(1, '1')}}`,
+  suelto: `0%{${andado(-1, 'var(--cerca)')}}100%{${andado(1, 'var(--cerca)')}}`,
+  suelo: `0%{${plano(0, false)}}100%{${plano(1, false)}}`,
+  techo: `0%{${plano(0, true)}}100%{${plano(1, true)}}`,
+  /** Lo que está al fondo está en penumbra, y se aclara al acercarse. */
+  penumbra: '0%{opacity:.8}25%{opacity:.42}50%,100%{opacity:0}',
   encender:
     '0%{opacity:0;transform:scale(.9)}15%{opacity:0}37.5%{opacity:.8}50%{opacity:1;transform:scale(1)}62.5%{opacity:.8}85%{opacity:0}100%{opacity:0;transform:scale(.9)}',
-  paredPar: PAREDES.par,
-  paredImpar: PAREDES.impar,
-  sueloPar: SUELOS.par,
-  sueloImpar: SUELOS.impar,
-  techoPar: TECHOS.par,
-  techoImpar: TECHOS.impar,
-  /** Las columnas de las esquinas: la que se va por la izquierda, la que cruza y la que llega. */
-  esquinaSale: barrido(-GIRO / 2),
-  esquinaCruza: barrido(GIRO / 2),
-  esquinaLlega: barrido(GIRO * 1.5),
   altavoz: Array.from({ length: POSTURAS }, (_, i) => {
     // Cada postura dura lo mismo, y la del medio cae justo con la obra en su sitio.
     const desde = Math.max(0, ((i - 0.5) / (POSTURAS - 1)) * 100);
@@ -85,8 +68,8 @@ if (POR_CSS) {
 }
 
 /** Va en el contenedor común de la lista y de las capas que se mueven con ella, con las medidas de la sala. */
-export const ambito = (medidas: { vista: number; lejos: number; paso: number; arriba: number; abajo: number }) =>
-  web({ timelineScope: '--sala', ...Object.fromEntries(Object.entries(medidas).map(([k, v]) => [`--${k}`, `${v}px`])) });
+export const ambito = ({ vista, lejos, paso, hondo, arriba, abajo }: Geometria) =>
+  web({ timelineScope: '--sala', ...Object.fromEntries(Object.entries({ vista, lejos, paso, hondo, arriba, abajo }).map(([k, v]) => [`--${k}`, `${v}px`])) });
 
 interface CapaProps {
   x: SharedValue<number>;
@@ -242,7 +225,8 @@ export function Recorrido({ lista, x, total, vista, alto, actual, tapado, alCamb
       style={[style, LINEA]}>
       {Array.from({ length: total }, (_, i) => (
         // El hueco de cada obra es fijo: si se cambiara, el deslizamiento se cortaría.
-        <View key={i} style={[{ width: vista, height: alto }, PARADA]}>
+        // Cada una queda por delante de la siguiente, que está más al fondo.
+        <View key={i} style={[{ width: vista, height: alto, zIndex: total - i }, PARADA]}>
           {children(i)}
         </View>
       ))}

@@ -7,7 +7,7 @@ import { obraPorId } from '@/data/catalogo';
 import { EsculturaGirable } from '@/features/escultura/girable';
 import { type Bulto, bultoDe, modeloDe } from '@/features/escultura/modelos';
 import { Rodeable } from '@/features/escultura/rodeable';
-import { Columnas, Muros, Polvo } from '@/features/sala/ambiente';
+import { Columnas, Pared, Polvo, SueloYTecho } from '@/features/sala/ambiente';
 import { alturas, colocarEnPeana } from '@/features/sala/medidas';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Foco } from '@/ui/foco';
@@ -33,15 +33,18 @@ function EnSala({ bulto, titulo, detalle, vista, alto, margenArriba }: EscenaPro
   const { foto, pedestal, arriba } = colocarEnPeana(bulto, { ancho: vista, alto: altoSala, altoPared });
   return (
     <>
-      <Muros x={x} g={g} />
+      <SueloYTecho x={x} g={g} />
       <View style={{ position: 'absolute', left: 0, right: 0, top: techo, height: altoSala }}>
+        <Pared g={g} />
         <View style={estilos.fondo}>
           <Foco x={vista / 2} alto={altoSala} centroY={arriba + foto.alto / 2} anchoObra={foto.ancho} altoObra={foto.alto} sueloY={altoPared} />
         </View>
         <Rodeable bulto={bulto} arriba={arriba} escultura={foto} pedestal={pedestal} titulo={titulo} detalle={detalle} conCartela={pedestal.ancho >= 230} />
       </View>
       <Polvo ancho={vista} alto={alto} />
-      <Columnas x={x} g={g} arriba={techo - 10} alto={altoSala + 10 - altoSuelo * 0.34} />
+      <View style={[estilos.fondo, { top: techo }]}>
+        <Columnas g={g} velas fuego />
+      </View>
     </>
   );
 }
