@@ -159,3 +159,21 @@ export function revisarPieza(p, compositores) {
   if (marcas.some((m, i) => m > p.segundos || (i && m <= marcas[i - 1]))) e.push('los tiempos de sus partes no cuadran');
   return e;
 }
+
+const PARTES = ['introduccion', 'contexto', 'dato', 'cierre'];
+/** Lo que cabe en el bocadillo de don Víctor en un móvil. */
+export const LARGO_PARLAMENTO = 360;
+/** Una historia del bar: con todas sus partes, sin parrafadas y con alguna fuente que no sea Wikipedia, propia o de una obra de la app. */
+export function revisarHistoria(h, conFuentes) {
+  const e = [];
+  for (const p of PARTES) if (!h[p]?.trim()) e.push(`falta: ${p}`);
+  if (!h.narracion?.length) e.push('falta la narración');
+  if (!['teatro', 'pintura', 'escultura', 'arquitectura', 'literatura'].includes(h.arte)) e.push(`arte desconocido: ${h.arte}`);
+  if (!['divertida', 'sorprendente', 'historica', 'cultural'].includes(h.tono)) e.push(`tono desconocido: ${h.tono}`);
+  if (!h.protagonistas?.length) e.push('no dice de quién habla');
+  for (const t of [...PARTES.map((p) => h[p]), ...(h.narracion ?? []), h.conexion]) if (t?.length > LARGO_PARLAMENTO) e.push(`parlamento de ${t.length} letras; caben ${LARGO_PARLAMENTO}: «${t.slice(0, 40)}…»`);
+  if (h.fuentes?.some((f) => !f.nombre || !esWeb(f.url))) e.push('hay una fuente sin nombre o sin enlace');
+  if (h.obras?.some((o) => !conFuentes.has(o))) e.push('habla de una obra que no está en la app');
+  if (!h.obras?.length && !h.fuentes?.some((f) => !f.url.includes('wikipedia.org'))) e.push('necesita una fuente que no sea Wikipedia');
+  return e;
+}

@@ -5,13 +5,14 @@ import { obrasDe, piezaDeObra } from '@/data/catalogo';
 
 import { fotoPara } from './foto';
 
-const pedidas = new Set<number>();
+const pedidas = new Map<number, Promise<void>>();
 
 /** Pide una foto antes de que haga falta. Solo en la web: en la app instalada las fotos ya van dentro. */
 function pedir(foto: number, prisa: 'high' | 'low') {
-  if (Platform.OS !== 'web' || pedidas.has(foto)) return Promise.resolve();
-  pedidas.add(foto);
-  return new Promise<void>((seguir) => {
+  if (Platform.OS !== 'web') return Promise.resolve();
+  const ya = pedidas.get(foto);
+  if (ya) return ya;
+  const llega = new Promise<void>((seguir) => {
     const img = new window.Image();
     img.fetchPriority = prisa;
     img.onload = () => seguir();
@@ -21,14 +22,19 @@ function pedir(foto: number, prisa: 'high' | 'low') {
     };
     img.src = Asset.fromModule(foto).uri;
   });
+  pedidas.set(foto, llega);
+  return llega;
 }
+
+/** Varios dibujos con prisa. Se cumple cuando han llegado todos. */
+export const pedirDibujos = (dibujos: number[]) => Promise.all(dibujos.map((d) => pedir(d, 'high')));
 
 /**
  * En la web, el código de cada pantalla se pide la primera vez que se abre, y hasta que llega no se ve nada. Las de las
  * salas se piden con el inicio en reposo.
  */
 export const precargarPantallas = () =>
-  Platform.OS === 'web' && Promise.all([import('@/app/sala/[categoria]'), import('@/app/obra/[id]'), import('@/app/visor/[id]')]).catch(() => {});
+  Platform.OS === 'web' && Promise.all([import('@/app/sala/[categoria]'), import('@/app/obra/[id]'), import('@/app/visor/[id]'), import('@/app/bar')]).catch(() => {});
 
 const primera = (sala: string, ancho: number) => {
   const obra = obrasDe(sala)[0];

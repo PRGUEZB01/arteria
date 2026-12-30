@@ -233,3 +233,20 @@ export interface ObraCompleta extends Omit<Obra, 'artista' | 'imagen'> {
   derechos: RegistroImagen;
   fuente: number;
 }
+
+/** Una de las historias que cuenta don Víctor en el bar. Están en `content/historias.json`. */
+export interface Historia {
+  id: string;
+  arte: 'teatro' | 'pintura' | 'escultura' | 'arquitectura' | 'literatura';
+  tono: 'divertida' | 'sorprendente' | 'historica' | 'cultural';
+  protagonistas: string[];
+  introduccion: string;
+  narracion: string[];
+  contexto: string;
+  conexion?: string;
+  dato: string;
+  cierre: string;
+  /** Obras de la app de las que habla: sus fuentes ya están en `fuentes.json`. */
+  obras?: string[];
+  fuentes: { nombre: string; url: string }[];
+}

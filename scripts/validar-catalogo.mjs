@@ -2,7 +2,7 @@
 // Uso: npm run validar
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarGrupos, revisarImagen, revisarPieza, revisarRelaciones } from './reglas.mjs';
+import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarGrupos, revisarHistoria, revisarImagen, revisarPieza, revisarRelaciones } from './reglas.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const leer = (n) => JSON.parse(readFileSync(`${raiz}content/${n}.json`, 'utf8'));
@@ -53,6 +53,15 @@ for (const a of conFicha) {
   if (errores.length) {
     fallos++;
     console.error(`✗ ${a.id}\n    ${errores.join('\n    ')}`);
+  }
+}
+const historias = leer('historias');
+for (const h of historias) {
+  const errores = revisarHistoria(h, visibles.obras);
+  if (historias.filter((x) => x.id === h.id).length > 1) errores.push('identificador repetido');
+  if (errores.length) {
+    fallos++;
+    console.error(`✗ historia «${h.id}»\n    ${errores.join('\n    ')}`);
   }
 }
 const deConjunto = [
@@ -129,11 +138,23 @@ ${musica.piezas
   })
   .join('\n')}
 
+## Historias del bar (${historias.length})
+
+De dónde sale lo que cuenta don Víctor.
+
+${historias
+  .map((h) => {
+    const propias = h.fuentes.map((f) => enlace(f.nombre, f.url));
+    const deObras = (h.obras ?? []).flatMap((o) => fuentes.filter((f) => f.obra === o).map((f) => enlace(f.nombre, f.url)));
+    return `- «${h.introduccion}» ${[...propias, ...deObras].join('. ')}.`;
+  })
+  .join('\n')}
+
 ## Letras
 
 Familjen Grotesk, con licencia SIL Open Font 1.1.
 `,
 );
 console.log(
-  `✓ ${obras.length} obras correctas. ${listas.length} contrastadas con el museo pasan a la app; ${obras.length - listas.length} esperan.\n✓ ${conFicha.length} artistas con ficha; ${conFicha.filter((a) => biografias.has(a.id)).length} con biografía completa y ${[...biografias.values()].flatMap((b) => b.relaciones).length} relaciones.\n✓ ${musica.piezas.length} grabaciones de ${musica.compositores.length} compositores, todas con licencia libre y créditos.`,
+  `✓ ${obras.length} obras correctas. ${listas.length} contrastadas con el museo pasan a la app; ${obras.length - listas.length} esperan.\n✓ ${conFicha.length} artistas con ficha; ${conFicha.filter((a) => biografias.has(a.id)).length} con biografía completa y ${[...biografias.values()].flatMap((b) => b.relaciones).length} relaciones.\n✓ ${musica.piezas.length} grabaciones de ${musica.compositores.length} compositores, todas con licencia libre y créditos.\n✓ ${historias.length} historias para el bar, todas con sus fuentes.`,
 );

@@ -65,7 +65,7 @@ const EN_3D = /\/escena-.*\.js$|\/modelos\//;
 const armazon = archivos
   .filter((f) => /\.(js|ttf)$/.test(f) && f !== '/sin-conexion.js' && !EN_3D.test(f))
   .concat(archivos.filter((f) => f.includes('/ambiente/')));
-const fotos = archivos.filter((f) => (/\/assets\/.*\.(jpg|png)$/.test(f) || EN_3D.test(f)) && !armazon.includes(f));
+const fotos = archivos.filter((f) => (/\/assets\/.*\.(jpg|png)$|\/bar\/.*\.webp$/.test(f) || EN_3D.test(f)) && !armazon.includes(f));
 const canciones = archivos.filter((f) => f.endsWith('.mp3'));
 // Lo que se puede guardar entero desde «Verlo sin internet» (`src/features/sin-internet`), con su peso.
 const conPeso = (lista) => lista.map((f) => [base + f, statSync(dist + f).size]);

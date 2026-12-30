@@ -2,10 +2,8 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { letra } from './tema';
 
-/** Medidas del dibujo de `letrero()` en `scripts/sala.py`. */
-const DIBUJO = { ancho: 196, alto: 318, eje: 74, pie: 294, panel: { ancho: 126, alto: 91, centro: 62, giro: -24, caida: 24, ojo: 400 } };
-/** Del suelo al canto de arriba. */
-const ALTURA = 274;
+/** Medidas del dibujo de `letrero()` en `scripts/sala.py`. `altura` va del suelo al canto de arriba. */
+export const DIBUJO = { ancho: 196, alto: 318, eje: 74, pie: 294, altura: 274, panel: { ancho: 126, alto: 91, centro: 62, giro: -24, caida: 24, ojo: 400 } };
 /** Lo que el centro del panel se aparta del poste, que lo agarra por la mitad del canto de abajo. */
 const APARTE = (() => {
   const { alto, giro, caida, ojo } = DIBUJO.panel;
@@ -36,11 +34,11 @@ function componer(nombre: string) {
   return Math.max(11, enLineas(lineas));
 }
 
-/** Letrero de pie, de latón, con el nombre de la sala grabado. `x` y `pie` dicen en qué punto del suelo se apoya. */
-export function Letrero({ nombre, x, pie, altura }: { nombre: string; x: number; pie: number; altura: number }) {
-  const k = altura / ALTURA;
+/** Letrero de pie, de latón, con el nombre de la sala grabado. `x` y `pie` dicen en qué punto del suelo se apoya. Con `cuerpo`, solo el nombre, a ese tamaño. */
+export function Letrero({ nombre, x, pie, altura, cuerpo: elegido }: { nombre: string; x: number; pie: number; altura: number; cuerpo?: number }) {
+  const k = altura / DIBUJO.altura;
   const { panel } = DIBUJO;
-  const cuerpo = componer(nombre);
+  const cuerpo = elegido ?? componer(nombre);
   const dibujo = { width: DIBUJO.ancho * k, height: DIBUJO.alto * k };
   return (
     <View style={[estilos.letrero, { ...dibujo, left: Math.round(x - DIBUJO.eje * k), top: Math.round(pie - DIBUJO.pie * k) }]} aria-hidden>
@@ -59,7 +57,7 @@ export function Letrero({ nombre, x, pie, altura }: { nombre: string; x: number;
           },
         ]}
       >
-        <Text style={[estilos.grabado, { fontFamily: letra.texto, fontSize: 14 * k, lineHeight: 16 * k }]}>Sala</Text>
+        {!elegido && <Text style={[estilos.grabado, { fontFamily: letra.texto, fontSize: 14 * k, lineHeight: 16 * k }]}>Sala</Text>}
         <Text style={[estilos.grabado, { fontFamily: letra.titulo, fontSize: cuerpo * k, lineHeight: cuerpo * 1.04 * k, marginTop: 1 * k }]} numberOfLines={3}>
           {nombre}
         </Text>

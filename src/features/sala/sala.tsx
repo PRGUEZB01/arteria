@@ -46,11 +46,21 @@ export interface HuecoSala {
   /** Desde el techo hasta el suelo. */
   altoPared: number;
 }
+/** Dónde se apoya algo en el suelo del inicio, enfrente del altavoz y a su misma altura. */
+export interface EnSuelo {
+  x: number;
+  pie: number;
+  alto: number;
+  activa: boolean;
+}
+
 export interface Estancia {
   id: string;
   obra?: ObraCompleta;
   /** Contenido propio, como la portada. Recibe el hueco disponible. */
   contenido?: (hueco: HuecoSala) => ReactNode;
+  /** Algo de pie en el suelo, a la derecha. Solo en el inicio, donde está el altavoz. */
+  suelo?: (sitio: EnSuelo) => ReactNode;
 }
 
 type Abrir = (que: 'visor' | 'obra') => void;
@@ -139,6 +149,13 @@ const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas,
       {/* De pie en el suelo, a la derecha, donde no llega ninguna obra. */}
       {ordenador && nombre && enSuelo(<Letrero nombre={nombre} {...sitioLetrero({ ancho: vista, alto, altoPared, lateral })} />, sitioLetrero({ ancho: vista, alto, altoPared, lateral }).pie)}
       {/* El altavoz solo está en el menú principal: en las salas, la música se enciende y se apaga arriba. */}
+      {deAltavoz &&
+        estancia.suelo &&
+        enSuelo(
+          estancia.suelo({ x: vista - deAltavoz.izquierda - deAltavoz.ancho / 2, pie: alto - deAltavoz.abajo, alto: deAltavoz.alto, activa }),
+          alto - deAltavoz.abajo,
+          toques,
+        )}
       {deAltavoz && enSuelo(<Altavoz x={x} indice={indice} vista={vista} sitio={deAltavoz} activa={activa} />, alto - deAltavoz.abajo, toques)}
     </>
   );

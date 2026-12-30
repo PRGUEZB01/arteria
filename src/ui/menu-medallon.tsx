@@ -14,11 +14,11 @@ import { IconoCerrar, IconoContemplar } from './iconos';
 import { color, letra } from './tema';
 
 const RUTAS = { index: '/', explorar: '/explorar', favoritos: '/favoritos', coleccion: '/coleccion' } as const;
-const NOMBRES = { index: 'Inicio', explorar: 'Explorar', favoritos: 'Favoritos', coleccion: 'Mi colección' };
+const NOMBRES = { index: 'Inicio', explorar: 'Explorar', favoritos: 'Favoritos', coleccion: 'Mi colección', bar: 'Bar' };
 type Clave = keyof typeof RUTAS;
 const MUELLE = { damping: 17, stiffness: 170, mass: 0.8 };
 /** Alto del panel: una palabra por línea en el móvil y todas en una fila cuando hay ancho. */
-const ALTO = 416;
+const ALTO = 474;
 const ALTO_EN_FILA = 250;
 
 function Opcion({
@@ -31,14 +31,15 @@ function Opcion({
 }: {
   m: SharedValue<number>;
   i: number;
-  clave: Clave;
+  clave: keyof typeof NOMBRES;
   activa: boolean;
   enFila: boolean;
   alPulsar: () => void;
 }) {
   // Cada palabra sube un poco después que la anterior.
+  const { width: ancho } = useWindowDimensions();
   const estilo = useAnimatedStyle(() => {
-    const t = interpolate(m.get(), [i * 0.12, 0.62 + i * 0.12], [0, 1], Extrapolation.CLAMP);
+    const t = interpolate(m.get(), [i * 0.09, 0.62 + i * 0.09], [0, 1], Extrapolation.CLAMP);
     return { opacity: t, transform: [{ translateY: (1 - t) * 48 }] };
   });
   return (
@@ -49,7 +50,7 @@ function Opcion({
         onPress={alPulsar}
         style={({ pressed }) => [estilos.pulsable, pressed && { opacity: 0.55 }]}
       >
-        <Text style={[estilos.nombre, enFila && { fontSize: 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
+        <Text style={[estilos.nombre, enFila && { fontSize: ancho < 860 ? 27 : 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -99,7 +100,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
         style={[estilos.panel, { height: alto + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, panel]}
         aria-hidden={!abierto}
       >
-        <View style={[estilos.opciones, enFila && estilos.enFila]}>
+        <View style={[estilos.opciones, enFila && estilos.enFila, enFila && width < 860 && { gap: 26 }]}>
           {state.routes.map((r, i) =>
             r.name in RUTAS ? (
               <Opcion
@@ -116,6 +117,18 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
               />
             ) : null,
           )}
+          {/* El bar no es una pestaña: se entra y se vuelve, como en una sala. */}
+          <Opcion
+            m={m}
+            i={4}
+            clave="bar"
+            activa={false}
+            enFila={enFila}
+            alPulsar={() => {
+              mover(false);
+              router.push('/bar');
+            }}
+          />
         </View>
         <Pressable
           accessibilityRole="button"
