@@ -59,7 +59,16 @@ export function ObraExpuesta({ obra, sitio, activa, alAbrir }: Props) {
           </Link>
         </View>
       )}
-      {alLado && !sitio.amplia && (
+      {sitio.tumbada && (
+        <View style={[estilos.tumbada, { left: sitio.tumbada.izquierda, top: sitio.tumbada.arriba, height: sitio.tumbada.alto }]}>
+          <Link href={ficha} asChild onPress={abrir('obra')}>
+            <Pressable accessibilityLabel={leer}>
+              <Cartela titulo={titulo} detalle={detalle} ancho={sitio.anchoCartela} lineas={3} />
+            </Pressable>
+          </Link>
+        </View>
+      )}
+      {alLado && !sitio.amplia && !sitio.tumbada && (
         <View style={[estilos.lado, { width: sitio.anchoCartela, marginLeft: sitio.luz.ancho / 2 + SEPARACION }]}>
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
@@ -76,5 +85,6 @@ const estilos = StyleSheet.create({
   centrado: { alignItems: 'center' },
   pie: { marginTop: 14 },
   amplia: { position: 'absolute' },
+  tumbada: { position: 'absolute', justifyContent: 'center' },
   lado: { position: 'absolute', left: '50%', bottom: 4, alignItems: 'center' },
 });

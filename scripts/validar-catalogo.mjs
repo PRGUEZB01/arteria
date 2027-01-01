@@ -2,7 +2,7 @@
 // Uso: npm run validar
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarDetalle, revisarGrupos, revisarHistoria, revisarImagen, revisarParte, revisarPieza, revisarRelaciones } from './reglas.mjs';
+import { LADO_MINIMO_RETRATO, revisar, revisarArtista, revisarDetalle, revisarGrupos, revisarEstilo, revisarHistoria, revisarImagen, revisarParte, revisarPieza, revisarRelaciones } from './reglas.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const leer = (n) => JSON.parse(readFileSync(`${raiz}content/${n}.json`, 'utf8'));
@@ -62,6 +62,16 @@ for (const h of historias) {
   if (errores.length) {
     fallos++;
     console.error(`✗ historia «${h.id}»\n    ${errores.join('\n    ')}`);
+  }
+}
+const estilos = leer('estilos');
+for (const x of estilos) {
+  const errores = revisarEstilo(x, visibles.obras, estilos.map((y) => y.id));
+  // Las etiquetas que reparten una sala entre dos movimientos tienen que existir en sus fichas.
+  for (const m of x.en ?? []) if (!listas.some((o) => o.categoria === x.sala && fichas.get(o.id).movimiento === m)) errores.push(`en su sala no hay obras de «${m}»`);
+  if (errores.length) {
+    fallos++;
+    console.error(`✗ movimiento «${x.nombre}»\n    ${errores.join('\n    ')}`);
   }
 }
 const deConjunto = [
@@ -139,6 +149,10 @@ ${musica.piezas
     return `- ${autor}. ${p.obra}. ${p.parte}. ${p.interprete}${p.anio ? `, ${p.anio}` : ''}. ${enlace(p.fuente, p.fuente_url)}. ${enlace(p.licencia, p.licencia_url)}. ${p.cambios}`;
   })
   .join('\n')}
+
+## Estilos y movimientos (${estilos.length})
+
+${estilos.map((x) => `- ${x.nombre}. ${x.fuentes.map((f) => enlace(f.nombre, f.url)).join('. ')}.`).join('\n')}
 
 ## Historias del bar (${historias.length})
 

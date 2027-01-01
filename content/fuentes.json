@@ -2637,7 +2637,14 @@
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera",
     "obra": "obra-105",
-    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "obra-105-5",
+    "nombre": "Wallace Collection, tres siglos mirando a Watteau",
+    "url": "https://www.wallacecollection.org/explore/explore-in-depth/latest-films/three-centuries-of-looking-at-watteau/",
+    "obra": "obra-105",
+    "respalda": ["curiosidad"]
   },
   {
     "id": "obra-106-1",

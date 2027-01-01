@@ -55,6 +55,8 @@ export default function Raiz() {
             <Stack.Screen name="bar" options={{ animation: 'fade' }} />
             <Stack.Screen name="galeria/[categoria]" options={{ animation: 'fade' }} />
             <Stack.Screen name="grupo/[id]" options={{ animation: 'fade' }} />
+            <Stack.Screen name="estilos" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="estilo/[id]" options={{ animation: 'fade_from_bottom' }} />
             <Stack.Screen name="relaciones/index" options={{ animation: 'fade' }} />
             <Stack.Screen name="relaciones/[id]" options={{ animation: 'fade' }} />
             <Stack.Screen name="artistas" options={{ animation: 'fade_from_bottom' }} />

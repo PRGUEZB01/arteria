@@ -30,9 +30,10 @@ export function Dato({ nombre, valor, nota, enlace }: PropsDato) {
   );
 }
 
-export function Apartado({ titulo, children }: { titulo: string; children: ReactNode }) {
+/** Con `destacado` va entre dos filetes dorados, para que no se confunda con el texto de alrededor. */
+export function Apartado({ titulo, destacado, children }: { titulo: string; destacado?: boolean; children: ReactNode }) {
   return (
-    <View style={ficha.apartado}>
+    <View style={[ficha.apartado, destacado && ficha.destacado]}>
       <Text style={ficha.subtitulo} accessibilityRole="header">
         {titulo}
       </Text>
@@ -82,6 +83,7 @@ export const ficha = StyleSheet.create({
   datoNombre: { color: color.bruma },
   nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, marginTop: 10, textAlign: 'center' },
   apartado: { marginTop: 42 },
+  destacado: { paddingTop: 22, paddingBottom: 26, paddingHorizontal: 14, borderTopWidth: 1, borderBottomWidth: 1, borderColor: color.oro, backgroundColor: 'rgba(210, 171, 92, 0.07)' },
   subtitulo: { fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal, marginBottom: 8, textAlign: 'center' },
   texto: { fontFamily: letra.texto, fontSize: 18, lineHeight: 28, color: '#e3e6ea', textAlign: 'center' },
   /** Nombre y datos de la pieza, enmarcados como su cartela en la sala. */

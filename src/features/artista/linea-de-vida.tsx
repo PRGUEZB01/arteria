@@ -14,7 +14,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { Hito } from '@/data/tipos';
+import { edadEn } from '@/data/edad';
+import type { Artista, Hito } from '@/data/tipos';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { color, letra } from '@/ui/tema';
@@ -23,7 +24,7 @@ const PASO = 214;
 // La web no entiende snapToInterval: el encaje se pide con CSS.
 const web = (estilo: object) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
 
-function Momento({ hito, i, x }: { hito: Hito; i: number; x: SharedValue<number> }) {
+function Momento({ hito, edad, i, x }: { hito: Hito; edad: string | null; i: number; x: SharedValue<number> }) {
   const quieto = useReducedMotion();
   const cuerpo = useAnimatedStyle(() => {
     const d = Math.abs(x.get() / PASO - i);
@@ -42,6 +43,7 @@ function Momento({ hito, i, x }: { hito: Hito; i: number; x: SharedValue<number>
           {hito.aprox && <Text style={estilos.hacia}>hacia </Text>}
           {hito.anio}
         </Text>
+        <Text style={estilos.edad}>{edad}</Text>
       </Animated.View>
       <Animated.View style={[estilos.punto, hito.destacado && estilos.puntoDestacado, punto]} />
       <Animated.View style={cuerpo}>
@@ -57,7 +59,7 @@ function Momento({ hito, i, x }: { hito: Hito; i: number; x: SharedValue<number>
 }
 
 /** Cronología que se recorre de lado: la línea se dora a medida que avanza la vida. */
-export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
+export function LineaDeVida({ hitos, artista }: { hitos: Hito[]; artista: Artista }) {
   const [ancho, setAncho] = useState(0);
   const [actual, setActual] = useState(0);
   const lista = useAnimatedRef<Animated.ScrollView>();
@@ -102,9 +104,10 @@ export function LineaDeVida({ hitos }: { hitos: Hito[] }) {
         <View style={[estilos.linea, { left: margen + PASO / 2, width: PASO * (hitos.length - 1) }]} />
         <Animated.View style={[estilos.linea, estilos.lineaVivida, { left: margen + PASO / 2 }, recorrido]} />
         {hitos.map((h, i) => (
-          <Momento key={`${h.anio}-${i}`} hito={h} i={i} x={x} />
+          <Momento key={`${h.anio}-${i}`} hito={h} edad={edadEn(artista, h)} i={i} x={x} />
         ))}
       </Animated.ScrollView>
+      <Text style={estilos.nota}>La edad es la que cumplía ese año.</Text>
     </View>
   );
 }
@@ -115,8 +118,10 @@ const estilos = StyleSheet.create({
   titulo: { flex: 1, fontFamily: letra.titulo, fontSize: 25, lineHeight: 29, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
   momento: { width: PASO, alignItems: 'center', paddingHorizontal: 12 },
   anio: { height: 40, fontFamily: letra.titulo, fontSize: 32, lineHeight: 40, letterSpacing: -0.8, color: color.cal, textAlign: 'center' },
+  edad: { height: 24, fontFamily: letra.texto, fontSize: 17, lineHeight: 22, color: color.oroClaro, textAlign: 'center' },
+  nota: { fontFamily: letra.texto, fontSize: 15, lineHeight: 21, color: color.bruma, marginTop: 14, textAlign: 'center' },
   hacia: { fontFamily: letra.texto, fontSize: 15, textAlign: 'center' },
-  linea: { position: 'absolute', top: 52, height: 2, backgroundColor: color.linea },
+  linea: { position: 'absolute', top: 76, height: 2, backgroundColor: color.linea },
   lineaVivida: { backgroundColor: color.cal },
   punto: {
     width: 11,

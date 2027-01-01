@@ -127,13 +127,13 @@ function Contenido({ artista }: { artista: Artista }) {
       </View>
       {artista.nota && <Text style={ficha.nota}>{artista.nota}</Text>}
 
-      <Apartado titulo="Por qué es importante">
-        <Text style={ficha.grande}>{artista.importancia}</Text>
+      <Apartado titulo="Por qué es importante" destacado>
+        <Text style={ficha.texto}>{artista.importancia}</Text>
       </Apartado>
 
       {bio ? (
         <>
-          <LineaDeVida hitos={bio.hitos} />
+          <LineaDeVida hitos={bio.hitos} artista={artista} />
           <View style={estilos.bloques}>
             <Desplegable titulo="Vida y trayectoria" inicial>
               {bio.vida.map((p) => (

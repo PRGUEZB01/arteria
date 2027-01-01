@@ -1,0 +1,1570 @@
+[
+  {
+    "id": "primitivos-flamencos",
+    "nombre": "Primitivos flamencos",
+    "sala": "primitivos-flamencos",
+    "cuando": "De hacia 1420 a 1550",
+    "donde": "Brujas, Gante, Bruselas y Amberes",
+    "resumen": "Pintores de Flandes que, con óleo y una paciencia infinita, lograron que un cuadro pareciera una ventana abierta.",
+    "origen": "El nombre se lo pusieron en el siglo XIX, cuatrocientos años después. «Primitivo» quería decir «de los comienzos», no torpe. Se hizo popular con una gran exposición en Brujas, en 1902, que reunió casi 400 cuadros y recibió más de 35.000 visitantes. Hoy muchos especialistas prefieren hablar de «pintura neerlandesa antigua», porque algunos, como Memling, ni siquiera habían nacido en Flandes.",
+    "mundo": "Flandes era de los duques de Borgoña, y Brujas, una de sus residencias preferidas y una ciudad de mercaderes de medio mundo. Encargaban cuadros la corte, los mercaderes, las cofradías y los conventos: retablos enormes para las iglesias y tablas pequeñas para rezar en casa. En el siglo XVI el negocio pasó a Amberes, que era el gran puerto del continente.",
+    "claves": [
+      {
+        "titulo": "Todo recibe el mismo cuidado",
+        "texto": "Un pelo, una joya o una ciudad diminuta al fondo están pintados con la misma atención. Cuanto más te acercas, más hay."
+      },
+      {
+        "titulo": "Cada material se reconoce",
+        "texto": "El metal brilla como metal, la lana pesa, el cristal deja pasar la luz."
+      },
+      {
+        "titulo": "Lo sagrado pasa en casa",
+        "texto": "La Virgen y los santos están en habitaciones y paisajes de su propia época."
+      },
+      {
+        "titulo": "Nos meten dentro",
+        "texto": "Hay marcos fingidos, espejos y personajes que nos miran, para borrar la frontera entre su espacio y el nuestro."
+      },
+      {
+        "titulo": "Caras de personas concretas",
+        "texto": "Nobles, pero también mercaderes y vecinos, tal como eran y sin embellecer."
+      }
+    ],
+    "tecnica": "Pintaban sobre tablas de roble con óleo, en capas muy finas y transparentes llamadas veladuras. La luz las atraviesa, rebota y vuelve: por eso los colores parecen encendidos por dentro. Durante siglos se contó que Jan van Eyck había inventado el óleo. No fue así: ya existía, pero nadie lo había llevado tan lejos.",
+    "temas": "Vírgenes, santos y escenas de la Pasión. Retratos, y también los de quienes pagaban el cuadro, arrodillados a un lado. Después de 1500 van ganando sitio el paisaje, los objetos y la vida de todos los días.",
+    "dentro": [
+      {
+        "nombre": "Pintura hispanoflamenca",
+        "texto": "En España esta pintura gustó tanto que nació una propia. Bartolomé Bermejo aprendió de ella el óleo, el detalle y los brillos, y los llevó a Aragón, Valencia y Cataluña."
+      },
+      {
+        "nombre": "El Bosco y Bruegel",
+        "texto": "Son de la misma tierra, pero van por su cuenta. El Bosco llenó sus tablas de infiernos y criaturas inventadas. Bruegel, medio siglo más tarde, pintó campesinos, proverbios y el paso de las estaciones."
+      },
+      {
+        "nombre": "Patinir y el paisaje",
+        "texto": "Empezó a dejar las figuras muy pequeñas y a darle casi todo el cuadro a la naturaleza."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-061",
+        "mira": "El espejo del fondo: dentro cabe la habitación entera."
+      },
+      {
+        "obra": "obra-062",
+        "mira": "Las lágrimas, y cómo la Virgen cae con la misma postura que su hijo."
+      },
+      {
+        "obra": "obra-165",
+        "mira": "La hierba: hay docenas de plantas que se pueden reconocer."
+      },
+      {
+        "obra": "obra-069",
+        "mira": "Lo pequeñas que son las figuras y todo lo que ocupa el paisaje."
+      }
+    ],
+    "antes": {
+      "texto": "Vienen del final de la Edad Media. Todavía se discute si cierran el gótico o si abren el arte moderno."
+    },
+    "despues": {
+      "texto": "Muchos pintores flamencos viajaron a Italia y volvieron con las ideas del Renacimiento. Y del gusto por el paisaje, los objetos y la vida diaria saldría, un siglo después, la gran pintura de Flandes y Holanda.",
+      "estilo": "renacimiento"
+    },
+    "donde_ver": "Museo Groeninge, en Brujas; la catedral de San Bavón, en Gante; el Prado, que tiene una colección extraordinaria, y la National Gallery de Londres.",
+    "curiosidad": {
+      "texto": "A Miguel Ángel no le convencían. Según contó Francisco de Holanda en 1548, decía que la pintura flamenca hacía llorar a los devotos, pero por lo piadosos que eran ellos, y no por la fuerza del cuadro."
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Early Netherlandish Painting",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      {
+        "nombre": "Colección de Arte Flamenco, el nombre «primitivos»",
+        "url": "https://vlaamseprimitieven.vlaamsekunstcollectie.be/en/research/webpublications/the-flemish-primitives-whats-in-a-name/"
+      },
+      {
+        "nombre": "National Gallery, cómo cambió Van Eyck la pintura",
+        "url": "https://www.nationalgallery.org.uk/exhibitions/van-eyck-the-portraits/five-ways-jan-van-eyck-transformed-painting"
+      },
+      {
+        "nombre": "Ciudad de Gante, falsas creencias sobre el retablo",
+        "url": "https://visit.gent.be/en/blog/myth-busting-3-persistent-fallacies-about-ghent-altarpiece"
+      },
+      {
+        "nombre": "Museo del Prado, Bartolomé Bermejo",
+        "url": "https://www.museodelprado.es/en/whats-on/exhibition/bartolome-bermejo/66e35a1d-77bc-aca0-bab3-6788bd54672f"
+      }
+    ]
+  },
+  {
+    "id": "renacimiento",
+    "nombre": "Renacimiento",
+    "sala": "renacimiento-manierismo",
+    "en": [
+      "Primer Renacimiento",
+      "Renacimiento alemán",
+      "Alto Renacimiento",
+      "Renacimiento veneciano",
+      "Renacimiento"
+    ],
+    "cuando": "Siglos XV y XVI",
+    "donde": "Florencia, Roma y Venecia, y de ahí a toda Europa",
+    "resumen": "Los artistas vuelven a mirar a Grecia y Roma, aprenden a pintar el espacio con matemáticas y ponen al ser humano en el centro.",
+    "origen": "Significa «volver a nacer»: lo que renacía era el arte y el saber de la Antigüedad. En 1550 Giorgio Vasari, que escribió las vidas de los artistas italianos, ya usaba la palabra italiana, «rinascita». El nombre francés, «Renaissance», se hizo corriente en el siglo XIX. Ellos no se llamaban así, pero sabían muy bien que estaban haciendo algo nuevo.",
+    "mundo": "Empieza en Italia, donde las ruinas romanas estaban a la vista, y llega al norte de Europa algo más tarde. Se buscan los libros antiguos y se estudian las estatuas y los edificios. Vasari contó esta historia en tres edades: Giotto, que abrió el camino; Masaccio, Donatello y Brunelleschi, en el siglo XV; y, en la cumbre, Leonardo, Rafael y Miguel Ángel.",
+    "claves": [
+      {
+        "titulo": "El cuadro tiene fondo",
+        "texto": "Las líneas del suelo y de los edificios se juntan en un punto. Parece que podrías entrar andando."
+      },
+      {
+        "titulo": "Cuerpos con peso",
+        "texto": "Las figuras pisan el suelo, giran y respiran. Los artistas estudiaban la anatomía y las estatuas antiguas."
+      },
+      {
+        "titulo": "Orden y calma",
+        "texto": "Las escenas están equilibradas, a menudo en forma de triángulo, y nada sobra."
+      },
+      {
+        "titulo": "Columnas, arcos y dioses",
+        "texto": "La arquitectura y los mitos de Grecia y Roma vuelven a los cuadros, también a los religiosos."
+      },
+      {
+        "titulo": "El retrato cuenta quién eres",
+        "texto": "La persona retratada ya no es solo un cargo: tiene carácter."
+      }
+    ],
+    "tecnica": "El gran invento fue la perspectiva. Hacia 1420 Brunelleschi demostró con un experimento cómo dibujar el espacio con exactitud. Masaccio la usó muy pronto en La Trinidad, y Alberti la explicó en un libro en 1435. En las paredes se pintaba al fresco, sobre la cal húmeda. El óleo llegó de Flandes, y en Venecia le sacaron un partido enorme.",
+    "temas": "Escenas de la Biblia, mitos antiguos, retratos y, por primera vez desde Roma, grandes desnudos.",
+    "dentro": [
+      {
+        "nombre": "Primer Renacimiento",
+        "texto": "El siglo XV, sobre todo en Florencia: Fra Angelico, Masaccio, Botticelli, Mantegna. Son los años de probar y descubrir."
+      },
+      {
+        "nombre": "Alto Renacimiento",
+        "texto": "Alrededor de 1500. Leonardo, Miguel Ángel y Rafael llevan todo lo aprendido a su punto más alto."
+      },
+      {
+        "nombre": "Renacimiento veneciano",
+        "texto": "Giorgione, Tiziano y Tintoretto construyen el cuadro con el color y con la luz, más que con el dibujo."
+      },
+      {
+        "nombre": "Renacimiento alemán",
+        "texto": "Durero y Holbein unen las ideas italianas con el detalle minucioso del norte."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-169",
+        "mira": "La bóveda: es una pared lisa y parece que se hunde varios metros."
+      },
+      {
+        "obra": "obra-074",
+        "mira": "Una diosa desnuda en el centro, casi a tamaño natural."
+      },
+      {
+        "obra": "obra-172",
+        "mira": "Cómo todas las líneas llevan la vista a los dos filósofos del medio."
+      },
+      {
+        "obra": "obra-075",
+        "mira": "Un pintor que se retrata de frente, como un caballero."
+      }
+    ],
+    "antes": {
+      "texto": "El arte medieval, de figuras planas sobre fondos dorados. Giotto, en el siglo XIV, empezó a darles cuerpo y sentimientos."
+    },
+    "despues": {
+      "texto": "Cuando pareció que ya no se podía llegar más lejos, los siguientes hicieron lo contrario: romper el equilibrio. Eso es el Manierismo.",
+      "estilo": "manierismo"
+    },
+    "donde_ver": "Los Uffizi y las iglesias de Florencia, los Museos Vaticanos, la Academia de Venecia, el Louvre, la National Gallery y el Prado.",
+    "curiosidad": {
+      "texto": "Uno de aquellos artistas, el escultor Lorenzo Ghiberti, escribió la historia de su propia vida. Es una de las primeras autobiografías de un artista: antes nadie pensaba que su vida pudiera interesar."
+    },
+    "fuentes": [
+      {
+        "nombre": "National Gallery, Renacimiento",
+        "url": "https://nationalgallery.org.uk/paintings/glossary/renaissance"
+      },
+      {
+        "nombre": "Getty, ¿sabían que estaban en el Renacimiento?",
+        "url": "https://www.getty.edu/news/did-artists-in-the-renaissance-know-they-were-in-the-renaissance"
+      },
+      {
+        "nombre": "Smarthistory, la perspectiva",
+        "url": "https://smarthistory.org/early-applications-of-linear-perspective"
+      }
+    ]
+  },
+  {
+    "id": "manierismo",
+    "nombre": "Manierismo",
+    "sala": "renacimiento-manierismo",
+    "en": [
+      "Manierismo"
+    ],
+    "cuando": "De hacia 1520 a 1600",
+    "donde": "Florencia, Roma, Parma y Venecia; Fontainebleau, Praga y Toledo",
+    "resumen": "Después de la perfección, el capricho: cuerpos alargados, posturas imposibles y colores que no existen.",
+    "origen": "Viene del italiano «maniera», que quiere decir manera o estilo. La usaba ya Giorgio Vasari en el siglo XVI. Es un arte en el que se nota la mano del artista: importa menos copiar la naturaleza que lucirse con elegancia.",
+    "mundo": "Rafael murió en 1520, y a los jóvenes les tocaba pintar después de Leonardo, de Rafael y de Miguel Ángel. En lugar de repetir su equilibrio, lo estiraron. Gustó mucho en las cortes cultas y refinadas: la de los Médicis, en Florencia, y la de Francisco I de Francia, que se llevó a artistas italianos a su palacio de Fontainebleau.",
+    "claves": [
+      {
+        "titulo": "Cuerpos que se estiran",
+        "texto": "Cuellos, dedos y piernas más largos de lo normal. No es un error: es elegancia buscada."
+      },
+      {
+        "titulo": "Posturas retorcidas",
+        "texto": "Las figuras giran sobre sí mismas, como serpentinas."
+      },
+      {
+        "titulo": "Falta el aire",
+        "texto": "El espacio se aplana y los personajes se amontonan. Cuesta saber dónde pisan."
+      },
+      {
+        "titulo": "Colores raros",
+        "texto": "Rosas, verdes ácidos y amarillos que no se ven en la naturaleza."
+      },
+      {
+        "titulo": "Ideas para iniciados",
+        "texto": "Símbolos y alegorías que solo entendía quien había leído mucho."
+      }
+    ],
+    "tecnica": "El acabado suele ser pulido, casi de porcelana, sobre todo en los retratos de corte. El Greco es la excepción: pinceladas sueltas y luces que no vienen de ningún sitio.",
+    "temas": "Retratos de corte fríos y perfectos, alegorías, mitos y escenas religiosas llenas de tensión.",
+    "dentro": [
+      {
+        "nombre": "Florencia y los Médicis",
+        "texto": "Pontormo y Rosso abren el camino. Bronzino, pintor de la corte, retrata a la familia como si fueran estatuas vestidas."
+      },
+      {
+        "nombre": "Venecia",
+        "texto": "Tintoretto pone diagonales, prisas y luces de tormenta."
+      },
+      {
+        "nombre": "La corte de los Habsburgo",
+        "texto": "Arcimboldo hace retratos con flores, frutas y animales: un juego que encantaba a los emperadores."
+      },
+      {
+        "nombre": "El Greco",
+        "texto": "Aprende en Venecia y en Roma y lo lleva todo a Toledo, donde se vuelve único."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-079",
+        "mira": "La piel sin una arruga y la mirada seria de un niño de corte."
+      },
+      {
+        "obra": "obra-080",
+        "mira": "Una cara hecha solo con flores."
+      },
+      {
+        "obra": "obra-082",
+        "mira": "El cielo de arriba: cuerpos alargados que no pesan."
+      },
+      {
+        "obra": "obra-047",
+        "mira": "Las figuras como llamas, iluminadas por el niño."
+      }
+    ],
+    "antes": {
+      "texto": "El Alto Renacimiento, del que aprende todo y al que le da la vuelta.",
+      "estilo": "renacimiento"
+    },
+    "despues": {
+      "texto": "Hacia 1600, Caravaggio y los Carracci piden volver a lo real y a lo directo. Empieza el Barroco.",
+      "estilo": "barroco"
+    },
+    "donde_ver": "Los Uffizi, en Florencia; el palacio de Fontainebleau, cerca de París; el Museo de Historia del Arte de Viena; el Prado, y Toledo entera para El Greco.",
+    "curiosidad": {
+      "texto": "Miguel Ángel está en los dos lados. Es una de las cumbres del Renacimiento y, a la vez, de sus últimas obras sacaron los manieristas buena parte de su repertorio."
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Bronzino y sus contemporáneos",
+        "url": "https://www.metmuseum.org/essays/mannerism-bronzino-1503-1572-and-his-contemporaries"
+      },
+      {
+        "nombre": "Tate, Manierismo",
+        "url": "https://tate.org.uk/art/art-terms/mannerist"
+      }
+    ]
+  },
+  {
+    "id": "siglo-de-oro",
+    "nombre": "Siglo de Oro español",
+    "sala": "siglo-de-oro",
+    "cuando": "De finales del siglo XVI a finales del XVII",
+    "donde": "Toledo, Sevilla, Madrid, Valencia y Nápoles",
+    "resumen": "El Barroco a la española: pocas cosas, mucha verdad y una luz que viene de un lado.",
+    "origen": "Se llama así porque en unas pocas décadas coincidieron los más grandes: Velázquez, Zurbarán, Ribera y Murillo en la pintura, y Cervantes, Lope de Vega y Calderón en las letras.",
+    "mundo": "La plata de América había hecho de España una potencia. Madrid tenía la corte, pero Sevilla era la ciudad del dinero. Los mejores clientes eran las órdenes religiosas: querían imágenes que emocionaran y que hicieran creer, como pedía la Iglesia católica frente a los protestantes. Mientras tanto, el imperio empezaba a perder fuerza, y eso también se nota.",
+    "claves": [
+      {
+        "titulo": "Gente de verdad",
+        "texto": "Los santos tienen cara de vecino, con arrugas y uñas sucias."
+      },
+      {
+        "titulo": "Fondo oscuro, luz de lado",
+        "texto": "La figura sale de la sombra, como en un teatro."
+      },
+      {
+        "titulo": "Pocas cosas y mucho silencio",
+        "texto": "Una taza, un paño blanco o un cardo bastan para llenar un cuadro."
+      },
+      {
+        "titulo": "Emoción sin gritos",
+        "texto": "Incluso en los martirios hay contención."
+      },
+      {
+        "titulo": "De cerca, manchas; de lejos, vida",
+        "texto": "Con los años, Velázquez suelta tanto la pincelada que el cuadro solo se ordena cuando te apartas."
+      }
+    ],
+    "tecnica": "Óleo sobre lienzo y pintura del natural. Muchos pintores sabían además policromar esculturas de madera, es decir, darles color de carne y de tela. Francisco Pacheco, el maestro de Velázquez, lo consideraba parte del oficio. Quizá por eso las figuras de Zurbarán parecen talladas.",
+    "temas": "Santos, mártires e Inmaculadas; retratos de la familia real y de los bufones; niños de la calle; bodegones, y cuadros que recuerdan que todo se acaba.",
+    "dentro": [
+      {
+        "nombre": "El bodegón",
+        "texto": "Así se llamaba a las escenas de cocina y de taberna, y el nombre se quedó para todos los cuadros de comida y objetos. Sánchez Cotán y Van der Hamen fueron de los primeros."
+      },
+      {
+        "nombre": "El tenebrismo",
+        "texto": "Ribera aprendió de Caravaggio la luz fuerte sobre fondo negro, y la pintó en Nápoles, que entonces era española."
+      },
+      {
+        "nombre": "La corte",
+        "texto": "Velázquez entró al servicio de Felipe IV con 24 años y se quedó toda la vida."
+      },
+      {
+        "nombre": "La escuela de Sevilla",
+        "texto": "Zurbarán, el pintor de los monjes, y Murillo, más dulce, que acabó quitándole los clientes."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-156",
+        "mira": "Las claras de los huevos cuajándose: Velázquez tenía unos 19 años."
+      },
+      {
+        "obra": "obra-158",
+        "mira": "El hábito blanco, que casi se puede tocar."
+      },
+      {
+        "obra": "obra-057",
+        "mira": "El aire que hay entre las figuras y la puerta del fondo."
+      },
+      {
+        "obra": "obra-083",
+        "mira": "Un cardo y unas zanahorias, colocados como si fueran joyas."
+      }
+    ],
+    "antes": {
+      "texto": "El Manierismo de El Greco, que trabajó en Toledo hasta 1614.",
+      "estilo": "manierismo"
+    },
+    "despues": {
+      "texto": "Con el cambio de dinastía llegan pintores de Francia e Italia. Pero Velázquez vuelve una y otra vez: Goya lo copió en grabados, y Manet y los pintores del XIX lo llamaron maestro. En el Metropolitan lo llaman «pintor de pintores».",
+      "estilo": "rococo"
+    },
+    "donde_ver": "El Prado, sin discusión. Y también el Museo de Bellas Artes de Sevilla, la National Gallery de Londres y el Metropolitan.",
+    "curiosidad": {
+      "texto": "Hacia 1640 el estilo austero de Zurbarán pasó de moda en Sevilla. Su taller no cerró: se puso a pintar para América, y hay cuadros suyos repartidos por medio continente."
+    },
+    "fuentes": [
+      {
+        "nombre": "National Gallery of Art de Washington, pintura española del siglo XVII",
+        "url": "https://www.nga.gov/features/slideshows/spanish-painting-in-the-seventeenth-century.html"
+      },
+      {
+        "nombre": "National Gallery, la pintura y la escultura sagradas",
+        "url": "https://nationalgallery.org.uk/about-us/press-and-media/press-releases/the-sacred-made-real-spanish-painting-and-sculpture-1600-1700"
+      },
+      {
+        "nombre": "The Metropolitan Museum of Art, Velázquez",
+        "url": "https://www.metmuseum.org/essays/velazquez-1599-1660"
+      },
+      {
+        "nombre": "The Metropolitan Museum of Art, Goya y la Ilustración española",
+        "url": "https://www.metmuseum.org/essays/francisco-de-goya-1746-1828-and-the-spanish-enlightenment"
+      }
+    ]
+  },
+  {
+    "id": "barroco",
+    "nombre": "Barroco",
+    "sala": "barroco-europeo",
+    "cuando": "De hacia 1600 a 1750",
+    "donde": "Nace en Roma; Flandes, Holanda, Francia y toda Europa",
+    "resumen": "El arte se pone en movimiento: luz de teatro, diagonales y el instante más intenso de cada historia.",
+    "origen": "Empezó siendo un insulto. Seguramente viene del portugués «barroco», una perla de forma irregular, y lo usaron los críticos del siglo XVIII para decir que aquello era raro y deforme. A mediados del XIX perdió la mala intención y pasó a ser el nombre de toda la época.",
+    "mundo": "La Iglesia católica quería recuperar a los fieles después de la ruptura con los protestantes, y necesitaba un arte que enseñara y conmoviera. Los reyes querían impresionar: Versalles es de estos años. En Holanda, en cambio, sin encargos de la Iglesia ni de un rey, compraba la gente acomodada, que quería cuadros pequeños para su casa.",
+    "claves": [
+      {
+        "titulo": "Luz y sombra enfrentadas",
+        "texto": "Un foco cae sobre lo importante y el resto se hunde en la oscuridad."
+      },
+      {
+        "titulo": "Diagonales",
+        "texto": "Casi nada está recto. El cuadro empuja, cae o sube."
+      },
+      {
+        "titulo": "El segundo justo",
+        "texto": "No se pinta el antes ni el después, sino el momento en que todo ocurre."
+      },
+      {
+        "titulo": "Emoción a flor de piel",
+        "texto": "Éxtasis, miedo, risa, dolor: se ve en las caras y en las manos."
+      },
+      {
+        "titulo": "Nos mete en la escena",
+        "texto": "Un brazo que sale del cuadro, alguien que nos mira, un hueco en la mesa para nosotros."
+      }
+    ],
+    "tecnica": "El claroscuro, que modela las cosas con luz y sombra, se lleva al extremo. Cuando el fondo es casi negro se llama tenebrismo, y su maestro es Caravaggio, que además pintaba con modelos de la calle.",
+    "temas": "Milagros, martirios y mitos. Y, sobre todo en el norte, temas que hasta entonces eran secundarios: el paisaje, el bodegón, la vida en casa y el retrato de grupo.",
+    "dentro": [
+      {
+        "nombre": "Caravaggio y los suyos",
+        "texto": "Luz fuerte y gente corriente. Lo siguieron por toda Europa, de Artemisia Gentileschi a Georges de La Tour."
+      },
+      {
+        "nombre": "Flandes",
+        "texto": "Rubens: color, carne, movimiento y un taller que no paraba."
+      },
+      {
+        "nombre": "Holanda",
+        "texto": "Hals, Rembrandt y Vermeer. Menos santos y más personas."
+      },
+      {
+        "nombre": "El clasicismo",
+        "texto": "Poussin, Claudio de Lorena y Guido Reni prefieren el orden y la calma de los antiguos."
+      },
+      {
+        "nombre": "Bernini y la escultura",
+        "texto": "El mármol se vuelve piel, hojas y tela que vuela."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-176",
+        "mira": "El rayo de luz que entra con Cristo y señala a Mateo."
+      },
+      {
+        "obra": "obra-177",
+        "mira": "La gran diagonal blanca de la sábana."
+      },
+      {
+        "obra": "obra-101",
+        "mira": "Un retrato de grupo en el que nadie posa."
+      },
+      {
+        "obra": "obra-179",
+        "mira": "El hilo de leche: lo único que se mueve."
+      }
+    ],
+    "antes": {
+      "texto": "El Manierismo, demasiado complicado para lo que se quería contar.",
+      "estilo": "manierismo"
+    },
+    "despues": {
+      "texto": "Hacia 1720, sobre todo en Francia, tanta grandeza cansa. El Barroco se aligera y se convierte en Rococó.",
+      "estilo": "rococo"
+    },
+    "donde_ver": "Las iglesias de Roma, el Rijksmuseum, el Mauritshuis de La Haya, el Prado, el Louvre y la catedral de Amberes para Rubens.",
+    "curiosidad": {
+      "texto": "Que hoy haya cuadros solo de paisajes, de flores o de gente en su casa se lo debemos en buena parte a este siglo: en Holanda esos temas se vendían tan bien que se hicieron independientes."
+    },
+    "fuentes": [
+      {
+        "nombre": "National Gallery, Barroco",
+        "url": "https://nationalgallery.org.uk/paintings/glossary/baroque"
+      },
+      {
+        "nombre": "National Galleries of Scotland, Barroco",
+        "url": "https://www.nationalgalleries.org/art-and-artists/glossary-terms/baroque-0"
+      },
+      {
+        "nombre": "Smarthistory, introducción al Barroco",
+        "url": "https://smarthistory.org/?p=419"
+      }
+    ]
+  },
+  {
+    "id": "rococo",
+    "nombre": "Rococó",
+    "sala": "rococo-neoclasicismo",
+    "en": [
+      "Rococó",
+      "Vedutismo",
+      "Pintura de género del siglo XVIII",
+      "Bodegón español del siglo XVIII"
+    ],
+    "cuando": "De hacia 1715 a 1780",
+    "donde": "París, y de ahí a Venecia, Madrid, Londres y Alemania",
+    "resumen": "Después de tanta grandeza, el placer: colores claros, curvas, amor y juego.",
+    "origen": "Viene de «rocaille», la decoración de piedras y conchas con la que se adornaban las grutas de los jardines. También nació como burla: lo usaron los neoclásicos, a finales del XVIII, para reírse de un arte que les parecía frívolo.",
+    "mundo": "En 1715 muere Luis XIV, y con él la solemnidad de Versalles. Con Luis XV se busca algo más íntimo, para los salones de las casas elegantes. Los cuadros se hacen más pequeños y se encargan para gustar, no para imponer.",
+    "claves": [
+      {
+        "titulo": "Colores de merienda",
+        "texto": "Rosas, azules claros, cremas y dorados."
+      },
+      {
+        "titulo": "Curvas por todas partes",
+        "texto": "Volutas, conchas y ramas que se enredan. Lo simétrico aburre."
+      },
+      {
+        "titulo": "Gente que se divierte",
+        "texto": "Paseos, columpios, música, confidencias."
+      },
+      {
+        "titulo": "La naturaleza es un jardín",
+        "texto": "Los árboles arropan la escena como un decorado."
+      },
+      {
+        "titulo": "Pincel ligero",
+        "texto": "Las sedas están hechas con toques rápidos que brillan."
+      }
+    ],
+    "tecnica": "Óleo muy suelto en las telas y los follajes, con toques rápidos y capas claras. Estos cuadros solían ir dentro de una decoración completa: paredes, muebles y molduras hacían juego con ellos.",
+    "temas": "El amor, los mitos galantes, el retrato elegante, la vida en casa y las vistas de ciudades.",
+    "dentro": [
+      {
+        "nombre": "La fiesta galante",
+        "texto": "La Academia de París inventó este nombre en 1717 para Watteau: gente bien vestida que pasea y se enamora al aire libre."
+      },
+      {
+        "nombre": "El vedutismo",
+        "texto": "«Veduta» es vista en italiano. Canaletto pintaba Venecia con tanta exactitud que los viajeros se llevaban sus cuadros de recuerdo."
+      },
+      {
+        "nombre": "Lo pequeño y lo cotidiano",
+        "texto": "Chardin, en Francia, y Luis Meléndez, en España, prefieren un niño que juega o una cocina. Están en la misma época, pero en el extremo contrario."
+      },
+      {
+        "nombre": "El retrato inglés",
+        "texto": "Gainsborough pone a los retratados en medio del campo."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-105",
+        "mira": "Tres parejas que son una sola despedida contada en tres pasos."
+      },
+      {
+        "obra": "obra-109",
+        "mira": "El zapato que sale volando."
+      },
+      {
+        "obra": "obra-180",
+        "mira": "El vestido: cintas, flores y seda por todas partes."
+      },
+      {
+        "obra": "obra-106",
+        "mira": "Cada piedra y cada arco de la plaza, en su sitio."
+      }
+    ],
+    "antes": {
+      "texto": "El Barroco, del que hereda el movimiento, pero no la gravedad.",
+      "estilo": "barroco"
+    },
+    "despues": {
+      "texto": "A mediados de siglo empieza a parecer vacío. La moda pasa a ser la antigua Roma y las virtudes serias: el Neoclasicismo.",
+      "estilo": "neoclasicismo"
+    },
+    "donde_ver": "El Louvre, la Wallace Collection de Londres, el Prado, la Alte Pinakothek de Múnich y los palacios de Venecia.",
+    "curiosidad": {
+      "texto": "La Revolución francesa no se lo perdonó. Los alumnos de dibujo le tiraban bolitas de pan al gran cuadro de Watteau, porque olía a aristocracia, y hubo que guardarlo hasta 1816 más o menos.",
+      "obra": "obra-105"
+    },
+    "fuentes": [
+      {
+        "nombre": "National Gallery, Rococó",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/rococo"
+      },
+      {
+        "nombre": "Tate, Rococó",
+        "url": "https://www.tate.org.uk/art/art-terms/rococo"
+      },
+      {
+        "nombre": "National Gallery, veduta",
+        "url": "https://nationalgallery.org.uk/paintings/glossary/veduta"
+      },
+      {
+        "nombre": "Wallace Collection, tres siglos mirando a Watteau",
+        "url": "https://www.wallacecollection.org/explore/explore-in-depth/latest-films/three-centuries-of-looking-at-watteau/"
+      }
+    ]
+  },
+  {
+    "id": "neoclasicismo",
+    "nombre": "Neoclasicismo",
+    "sala": "rococo-neoclasicismo",
+    "en": [
+      "Neoclasicismo"
+    ],
+    "cuando": "De hacia 1750 a 1830",
+    "donde": "Roma, París, Londres y Copenhague",
+    "resumen": "Vuelta al orden: dibujo limpio, gestos firmes y la antigua Roma como ejemplo.",
+    "origen": "«Neo» es nuevo, y «clásico», lo de Grecia y Roma. Es el arte clásico otra vez, pero estudiado de cerca y tomado más en serio que nunca.",
+    "mundo": "Se estaban desenterrando Herculano y Pompeya, y Europa entera quería verlas. Los jóvenes ricos hacían el Grand Tour, el gran viaje a Italia, y volvían con antigüedades. Un estudioso alemán, Winckelmann, escribió en 1755 y en 1764 que nadie había superado a los griegos. Y luego llegó la Revolución francesa, que buscó en la Roma republicana sus modelos de virtud.",
+    "claves": [
+      {
+        "titulo": "El dibujo manda",
+        "texto": "Contornos nítidos y colores lisos. El pincel apenas se nota."
+      },
+      {
+        "titulo": "Una escena como un relieve",
+        "texto": "Las figuras se colocan en fila, sobre un fondo sencillo, como en un friso antiguo."
+      },
+      {
+        "titulo": "Gestos firmes",
+        "texto": "Juramentos, sacrificios, despedidas. Nadie pierde la compostura."
+      },
+      {
+        "titulo": "Nada de adornos",
+        "texto": "Fuera las cintas y los amorcillos del Rococó."
+      },
+      {
+        "titulo": "El cuerpo ideal",
+        "texto": "Más perfecto que los de verdad, como en las estatuas."
+      }
+    ],
+    "tecnica": "Los cuadros se preparan con muchos dibujos, y la superficie queda lisa como el esmalte. En escultura, mármol blanco y pulido. Canova dejaba las obras en su estudio para que las vieran los viajeros, y les vendía allí mismo.",
+    "temas": "Historias de Grecia y Roma que enseñan una lección: el deber por encima de la familia, el valor, el sacrificio. Con la Revolución, también los héroes del momento.",
+    "dentro": [
+      {
+        "nombre": "David y la Revolución",
+        "texto": "Pintó el deber antes de la Revolución y a sus mártires durante ella. Después fue el pintor de Napoleón."
+      },
+      {
+        "nombre": "La escultura",
+        "texto": "Canova, más tierno, y Thorvaldsen, más sereno, fueron las dos grandes figuras, y los dos trabajaban en Roma."
+      },
+      {
+        "nombre": "Ingres",
+        "texto": "Alumno de David. Dibuja como un clásico, pero sus mujeres lánguidas y lejanas ya son de otro mundo."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-181",
+        "mira": "Tres hermanos, un solo gesto."
+      },
+      {
+        "obra": "obra-114",
+        "mira": "Un asesinado de su tiempo, pintado con la calma de una estatua."
+      },
+      {
+        "obra": "obra-031",
+        "mira": "El mármol que parece piel y el hueco entre los brazos."
+      },
+      {
+        "obra": "obra-033",
+        "mira": "Un héroe griego hecho en 1800, con la postura de los antiguos."
+      }
+    ],
+    "antes": {
+      "texto": "El Rococó, al que acusaba de frívolo.",
+      "estilo": "rococo"
+    },
+    "despues": {
+      "texto": "La rebelión salió de su propia casa: Gros, Girodet e Ingres, formados con David, empezaron a abrir la puerta al Romanticismo.",
+      "estilo": "romanticismo"
+    },
+    "donde_ver": "El Louvre, el Museo Thorvaldsen de Copenhague, los Museos Vaticanos y la Gipsoteca de Canova, en Possagno.",
+    "curiosidad": {
+      "texto": "Hubo una pelea famosa en la década de 1760: unos decían que los mejores eran los griegos, y otros, como el grabador Piranesi, que los romanos. Se discutía casi como un partido de fútbol."
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Neoclassicism",
+        "url": "https://www.metmuseum.org/essays/neoclassicism"
+      },
+      {
+        "nombre": "Tate, Neoclasicismo",
+        "url": "https://www.tate.org.uk/art/art-terms/n/neoclassicism"
+      }
+    ]
+  },
+  {
+    "id": "romanticismo",
+    "nombre": "Romanticismo",
+    "sala": "goya-romanticismo",
+    "cuando": "De finales del siglo XVIII a mediados del XIX",
+    "donde": "Alemania, Gran Bretaña, Francia y España",
+    "resumen": "El sentimiento por delante de la norma: naturaleza inmensa, pasiones, libertad y misterio.",
+    "origen": "La palabra la empezaron a usar los críticos de literatura hacia 1800, y de los libros pasó a los cuadros. El poeta Baudelaire lo explicó en 1846: el Romanticismo no está en los temas ni en la exactitud, sino en una manera de sentir.",
+    "mundo": "La Revolución francesa había prometido un mundo ordenado por la razón, y trajo guerras. Muchos dejaron de creer que la razón lo explicara todo. Miraron entonces hacia dentro, a los sueños y al miedo, y hacia fuera, a los lugares salvajes, a los países lejanos y al pasado.",
+    "claves": [
+      {
+        "titulo": "La naturaleza es más grande que nosotros",
+        "texto": "Montañas, tormentas y mares que dan vértigo. Las personas, pequeñas o de espaldas."
+      },
+      {
+        "titulo": "Color y movimiento",
+        "texto": "La pincelada se nota y la escena arde, sobre todo en Delacroix."
+      },
+      {
+        "titulo": "Lejos en el espacio o en el tiempo",
+        "texto": "Oriente, la Edad Media, las novelas, Shakespeare."
+      },
+      {
+        "titulo": "El héroe y la víctima",
+        "texto": "Libertad, naufragios, fusilamientos. El pueblo también es protagonista."
+      },
+      {
+        "titulo": "Lo que no se entiende",
+        "texto": "Pesadillas, locura, ruinas, noche."
+      }
+    ],
+    "tecnica": "El color gana al dibujo y la materia se ve. Turner disuelve las cosas en luz. Constable hacía bocetos al óleo en el campo, del tamaño del cuadro final.",
+    "temas": "Paisajes, hechos recientes, literatura, lugares exóticos, animales salvajes y retratos que buscan el carácter.",
+    "dentro": [
+      {
+        "nombre": "Goya",
+        "texto": "No cabe en ninguna casilla. Empezó pintando fiestas para los tapices del rey y, después de quedarse sordo y de vivir una guerra, pintó el horror y los sueños como nadie lo había hecho. Por eso abre esta sala."
+      },
+      {
+        "nombre": "Lo sublime",
+        "texto": "Así se llamaba a la belleza que da miedo. Lo explicó Edmund Burke en 1757, y es la clave de los paisajes de Friedrich y de Turner."
+      },
+      {
+        "nombre": "El orientalismo",
+        "texto": "Delacroix viajó a Marruecos en 1832 y volvió deslumbrado. Otros, como Ingres, pintaron un Oriente que nunca habían visto."
+      },
+      {
+        "nombre": "Los prerrafaelitas",
+        "texto": "Siete jóvenes de Londres fundaron en 1848 una hermandad secreta. Querían volver a la naturaleza y a la sinceridad de los pintores anteriores a Rafael."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-116",
+        "mira": "La camisa blanca y el farol: la luz está con las víctimas."
+      },
+      {
+        "obra": "obra-118",
+        "mira": "La pirámide de cuerpos que sube hacia una vela diminuta en el horizonte."
+      },
+      {
+        "obra": "obra-121",
+        "mira": "Una idea, la libertad, convertida en una mujer que avanza."
+      },
+      {
+        "obra": "obra-011",
+        "mira": "Un hombre de espaldas: miramos lo que él mira."
+      }
+    ],
+    "antes": {
+      "texto": "El Neoclasicismo. De los talleres de sus maestros salieron los primeros románticos, y los dos estilos se pelearon en los salones de París.",
+      "estilo": "neoclasicismo"
+    },
+    "despues": {
+      "texto": "Hacia 1840 otros se cansan de tanto sueño y piden pintar la vida como es: el Realismo.",
+      "estilo": "realismo"
+    },
+    "donde_ver": "El Prado para Goya; el Louvre para Géricault y Delacroix; la Tate Britain y la National Gallery para Turner y Constable; los museos de Hamburgo y Berlín para Friedrich.",
+    "curiosidad": {
+      "texto": "Un paisaje inglés cambió la pintura francesa. En el Salón de París de 1824 se vieron los cuadros de Constable, y los críticos escribieron que aquello era «la naturaleza misma».",
+      "obra": "obra-013"
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Romanticism",
+        "url": "https://www.metmuseum.org/essays/romanticism"
+      },
+      {
+        "nombre": "Tate, Romanticismo",
+        "url": "https://www.tate.org.uk/art/art-terms/romanticism"
+      },
+      {
+        "nombre": "The Metropolitan Museum of Art, Goya y la Ilustración española",
+        "url": "https://www.metmuseum.org/essays/francisco-de-goya-1746-1828-and-the-spanish-enlightenment"
+      },
+      {
+        "nombre": "Tate, los prerrafaelitas",
+        "url": "https://www.tate.org.uk/art/art-terms/p/pre-raphaelite"
+      }
+    ]
+  },
+  {
+    "id": "realismo",
+    "nombre": "Realismo",
+    "sala": "realismo-historia",
+    "en": [
+      "Realismo",
+      "Realismo y pintura al aire libre",
+      "Realismo y círculo de Fortuny"
+    ],
+    "cuando": "De hacia 1840 a finales del siglo XIX",
+    "donde": "Francia, y después Rusia, España y toda Europa",
+    "resumen": "Campesinos, obreros y vecinos, pintados tal como eran y con el tamaño que antes se guardaba para los reyes.",
+    "origen": "El escritor francés Champfleury puso el nombre en la década de 1840, y su amigo el pintor Gustave Courbet lo hizo famoso. En 1855 Courbet montó su propia exposición en París y la llamó así: Pabellón del Realismo.",
+    "mundo": "En 1848 hubo revoluciones en media Europa, y los trabajadores empezaron a contar. El campo se vaciaba, crecían las fábricas y se viajaba en tren. Algunos pintores pensaron que eso, y no los dioses griegos, era lo que había que pintar. Los escritores hacían lo mismo: Balzac, Flaubert y, más tarde, Zola.",
+    "claves": [
+      {
+        "titulo": "Gente corriente",
+        "texto": "Segadoras, picapedreros, viajeros de tercera."
+      },
+      {
+        "titulo": "Sin embellecer",
+        "texto": "Manos ásperas, ropa gastada, caras cansadas."
+      },
+      {
+        "titulo": "A lo grande",
+        "texto": "Un entierro de pueblo con el tamaño de una batalla: eso fue lo que escandalizó."
+      },
+      {
+        "titulo": "Colores de tierra",
+        "texto": "Marrones, grises y verdes apagados."
+      },
+      {
+        "titulo": "El presente",
+        "texto": "Courbet decía que solo se puede pintar lo que existe y se ve."
+      }
+    ],
+    "tecnica": "Observación directa y pincel o espátula cargados de pintura. Algunos empiezan a trabajar al aire libre, sobre todo en Barbizon, un pueblo junto al bosque de Fontainebleau.",
+    "temas": "El trabajo, la pobreza, la familia, la calle, los animales y el paisaje sin adornos.",
+    "dentro": [
+      {
+        "nombre": "Barbizon",
+        "texto": "Corot, Millet y otros se fueron a vivir o a pintar cerca del bosque. De ahí aprenderían los impresionistas."
+      },
+      {
+        "nombre": "Daumier",
+        "texto": "La ciudad, los trenes y la sátira. Por una caricatura del rey lo metieron en la cárcel."
+      },
+      {
+        "nombre": "Rusia",
+        "texto": "Repin y los suyos llevaron la pintura a la gente, con cuadros que denunciaban cómo se vivía."
+      },
+      {
+        "nombre": "España",
+        "texto": "Carlos de Haes enseñó a pintar el paisaje mirándolo de verdad. Y a finales de siglo llegó la pintura social, con hospitales, pescadores y accidentes de trabajo."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-125",
+        "mira": "Un pueblo entero a tamaño natural, y nadie está favorecido."
+      },
+      {
+        "obra": "obra-186",
+        "mira": "Las espaldas dobladas delante, y la cosecha rica muy lejos."
+      },
+      {
+        "obra": "obra-187",
+        "mira": "La cara de la abuela, iluminada como la de una santa."
+      },
+      {
+        "obra": "obra-129",
+        "mira": "Once hombres haciendo el trabajo de una máquina."
+      }
+    ],
+    "antes": {
+      "texto": "El Romanticismo, demasiado lleno de sueños y de países lejanos.",
+      "estilo": "romanticismo"
+    },
+    "despues": {
+      "texto": "Manet y los impresionistas heredan el gusto por la vida moderna, pero les interesa más la luz que la denuncia.",
+      "estilo": "impresionismo"
+    },
+    "donde_ver": "El Museo de Orsay, en París; la Galería Tretiakov y el Museo Ruso; el Metropolitan, y el Prado para los españoles.",
+    "curiosidad": {
+      "texto": "En 1855 el jurado de la gran Exposición Universal de París rechazó dos cuadros de Courbet, entre ellos el Entierro en Ornans. Él retiró los demás, montó su propio pabellón y repartió un manifiesto.",
+      "obra": "obra-125"
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, el realismo francés del siglo XIX",
+        "url": "https://www.metmuseum.org/essays/nineteenth-century-french-realism"
+      },
+      {
+        "nombre": "Tate, Realismo",
+        "url": "https://www.tate.org.uk/art/art-terms/realism"
+      },
+      {
+        "nombre": "Museo Getty, historia del paisaje",
+        "url": "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/background1.html"
+      }
+    ]
+  },
+  {
+    "id": "pintura-de-historia",
+    "nombre": "Pintura de historia",
+    "sala": "realismo-historia",
+    "en": [
+      "Pintura de historia"
+    ],
+    "cuando": "En España, sobre todo de 1856 a 1892",
+    "donde": "Madrid y Roma",
+    "resumen": "El pasado contado como si uno estuviera allí: cuadros enormes, un momento decisivo y mucha emoción.",
+    "origen": "El nombre es del siglo XVII. La Academia francesa llamaba así a los cuadros sobre la Biblia, los mitos y la historia antigua, y los ponía por encima de todos los demás. A finales del XVIII empezó a contar también hechos más recientes.",
+    "mundo": "En España tuvo su gran momento en la segunda mitad del siglo XIX. Un decreto de 1853 creó las Exposiciones Nacionales, y la primera se celebró en 1856. Las obras premiadas con medalla las compraba el Estado. Un país que se estaba construyendo quería verse en su pasado, y los pintores jóvenes sabían que ahí estaban el dinero y la fama.",
+    "claves": [
+      {
+        "titulo": "Muy grandes",
+        "texto": "Están pensados para verse de lejos, en una sala llena de gente."
+      },
+      {
+        "titulo": "El instante decisivo",
+        "texto": "Un testamento, una despedida, un minuto antes del fusilamiento."
+      },
+      {
+        "titulo": "Todo documentado",
+        "texto": "Trajes, muebles y armas copiados con cuidado de la época."
+      },
+      {
+        "titulo": "Gestos que se entienden",
+        "texto": "Cada personaje reacciona a su manera, como los actores de un drama."
+      },
+      {
+        "titulo": "Una lección",
+        "texto": "El cuadro dice de qué hay que estar orgulloso o qué no debe repetirse."
+      }
+    ],
+    "tecnica": "Años de trabajo: dibujos, estudios de cada cabeza y modelos vestidos. Muchos se pintaron en Roma, con una beca. Después de Rosales, los españoles miran a Velázquez: menos brillo, más aire y colores sobrios.",
+    "temas": "Los Reyes Católicos y sus hijos fueron los preferidos. Después, la guerra de la Independencia, los comuneros, la antigua Roma y las luchas por la libertad del propio siglo.",
+    "dentro": [
+      {
+        "nombre": "Rosales",
+        "texto": "Con el testamento de Isabel la Católica cambió el género: nada de teatro, y mucha verdad en las caras."
+      },
+      {
+        "nombre": "Pradilla",
+        "texto": "Paisaje, viento y humo para contar la pena de Juana la Loca."
+      },
+      {
+        "nombre": "Gisbert",
+        "texto": "El pintor de los liberales. Su Torrijos es un alegato contra la falta de libertad."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-128",
+        "mira": "Cada persona escucha a la reina de una manera distinta."
+      },
+      {
+        "obra": "obra-131",
+        "mira": "El humo de la hoguera y el frío, que casi se sienten."
+      },
+      {
+        "obra": "obra-133",
+        "mira": "Los que esperan de pie y los que ya han caído, en la misma playa."
+      }
+    ],
+    "antes": {
+      "texto": "Las escenas heroicas del Neoclasicismo y del Romanticismo.",
+      "estilo": "romanticismo"
+    },
+    "despues": {
+      "texto": "Desde 1887 empieza a decaer. Los premios van hacia otra pintura, la que cuenta los problemas del momento, y los mismos pintores cambian de tema.",
+      "estilo": "realismo"
+    },
+    "donde_ver": "El Prado tiene la mejor colección. Otros cuadros premiados están repartidos por museos, ayuntamientos y universidades de toda España, y en el Senado.",
+    "curiosidad": {
+      "texto": "El año del récord fue 1887: se presentaron 83 cuadros de historia a una sola exposición. En la de 1856 habían sido 18."
+    },
+    "fuentes": [
+      {
+        "nombre": "Tate, pintura de historia",
+        "url": "https://www.tate.org.uk/art/art-terms/h/history-painting"
+      },
+      {
+        "nombre": "Universidad de Málaga, la pintura de historia en España",
+        "url": "https://www.revistas.uma.es/index.php/eviterna/article/view/20952"
+      },
+      {
+        "nombre": "Museo del Prado, el testamento de Isabel la Católica",
+        "url": "https://www.museodelprado.es/en/the-collection/art-work/queen-isabella-the-catholic-dictating-her-will/907d2c98-eb35-4f1b-a39d-65bff0322faa"
+      }
+    ]
+  },
+  {
+    "id": "impresionismo",
+    "nombre": "Impresionismo",
+    "sala": "impresionismo-luz",
+    "en": [
+      "Impresionismo",
+      "Realismo e impresionismo"
+    ],
+    "cuando": "De la década de 1860 a 1886",
+    "donde": "París y los pueblos del Sena y de Normandía",
+    "resumen": "Pintar lo que se ve en un momento de luz, antes de que cambie.",
+    "origen": "Salió de una burla. En 1874 un grupo de pintores expuso por su cuenta en París, y el crítico Louis Leroy se rió del título de un cuadro de Monet, Impresión, sol naciente: decía que aquello era un boceto, no una pintura. Algunos del grupo se quedaron con el nombre.",
+    "mundo": "París estaba recién hecho: bulevares, farolas, cafés, teatros. Con el tren se podía pasar el domingo en el río. Para exponer había que pasar el examen del Salón, el concurso oficial, y a ellos los rechazaban a menudo. Por eso se organizaron solos: hicieron ocho exposiciones entre 1874 y 1886.",
+    "claves": [
+      {
+        "titulo": "Pinceladas sueltas",
+        "texto": "Toques cortos que de cerca son manchas y de lejos se vuelven agua, hojas o gente."
+      },
+      {
+        "titulo": "Sombras de colores",
+        "texto": "Azules, verdes y violetas en lugar de negro y marrón."
+      },
+      {
+        "titulo": "La luz de una hora concreta",
+        "texto": "Un mismo sitio cambia por la mañana, por la tarde o con niebla."
+      },
+      {
+        "titulo": "La vida moderna",
+        "texto": "Bailes, regatas, cafés, estaciones, calles mojadas."
+      },
+      {
+        "titulo": "Encuadres de foto",
+        "texto": "Figuras cortadas por el borde, como si pasaran por allí."
+      }
+    ],
+    "tecnica": "Pintaban al aire libre y deprisa, poniendo los colores puros unos junto a otros. Ayudaron dos inventos: los colores sintéticos, más vivos, y el tubo de pintura, que un americano, John Rand, patentó en 1841. Antes la pintura se guardaba en vejigas de cerdo que se reventaban por el camino. Y muchos dejaron de poner el barniz dorado de siempre.",
+    "temas": "Jardines, ríos, playas y campos. Y la ciudad: bulevares, teatros, bailarinas, camareras, madres con sus hijos.",
+    "dentro": [
+      {
+        "nombre": "Manet, el que abrió la puerta",
+        "texto": "Escandalizó con escenas de su tiempo pintadas sin disimulo. Nunca expuso con el grupo, pero todos lo admiraban."
+      },
+      {
+        "nombre": "Las pintoras",
+        "texto": "Berthe Morisot participó en siete de las ocho exposiciones. Mary Cassatt, americana, pintó como nadie la vida entre madres e hijos."
+      },
+      {
+        "nombre": "Degas, a su manera",
+        "texto": "No le gustaba pintar al aire libre. Prefería el taller, los teatros y la luz artificial."
+      },
+      {
+        "nombre": "Fuera de Francia",
+        "texto": "Sargent, americano, lo llevó a Inglaterra."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-136",
+        "mira": "El sol: casi no es más claro que el cielo, y sin embargo arde."
+      },
+      {
+        "obra": "obra-138",
+        "mira": "El viento, pintado con pinceladas."
+      },
+      {
+        "obra": "obra-139",
+        "mira": "Los redondeles de sol que se cuelan entre las hojas."
+      },
+      {
+        "obra": "obra-191",
+        "mira": "El suelo mojado y las figuras cortadas por el borde."
+      }
+    ],
+    "antes": {
+      "texto": "El Realismo y los pintores de Barbizon, que ya salían al campo.",
+      "estilo": "realismo"
+    },
+    "despues": {
+      "texto": "En 1886, en la última exposición, los puntos de Seurat ya apuntaban a otra cosa: el Postimpresionismo.",
+      "estilo": "postimpresionismo"
+    },
+    "donde_ver": "El Museo de Orsay, el Marmottan y la Orangerie, en París; la National Gallery; el Metropolitan; el Instituto de Arte de Chicago, y la casa de Monet en Giverny.",
+    "curiosidad": {
+      "texto": "Renoir decía que sin los tubos de pintura no habría habido ni Monet, ni Cézanne, ni Pissarro. Exageraba un poco, pero salir al campo con los colores en el bolsillo lo cambió todo."
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Impressionism: Art and Modernity",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      },
+      {
+        "nombre": "Tate, Impresionismo",
+        "url": "https://tate.org.uk/art/art-terms/impressionism"
+      },
+      {
+        "nombre": "Smithsonian, la importancia del tubo de pintura",
+        "url": "https://www.smithsonianmag.com/arts-culture/never-underestimate-the-power-of-a-paint-tube-36637764/"
+      }
+    ]
+  },
+  {
+    "id": "luminismo",
+    "nombre": "Luminismo",
+    "sala": "impresionismo-luz",
+    "en": [
+      "Luminismo"
+    ],
+    "cuando": "De hacia 1890 a 1920",
+    "donde": "Valencia y la costa del Mediterráneo",
+    "resumen": "La luz del Mediterráneo como protagonista: blanca, fuerte y pintada a pleno sol.",
+    "origen": "Viene del latín «lumen», luz. En España se usa sobre todo para Sorolla y los pintores valencianos de su época. No fue un grupo con manifiesto ni con fecha de fundación: es una forma de decir qué los une. En Estados Unidos hubo otro luminismo, anterior y muy distinto, de paisajes quietos y pulidos.",
+    "mundo": "Valencia tenía una buena escuela de pintura, la Academia de San Carlos, donde ya se enseñaba a pintar al aire libre. Sorolla, huérfano desde los dos años, se formó allí. Vivió en Madrid, pero volvía a su tierra todos los años. Hacia 1900 era el pintor español vivo más famoso.",
+    "claves": [
+      {
+        "titulo": "El blanco nunca es blanco",
+        "texto": "Las velas y los vestidos llevan azul, malva, amarillo y rosa."
+      },
+      {
+        "titulo": "Sombras violetas",
+        "texto": "Sobre la arena mojada, la sombra tiene tanto color como el sol."
+      },
+      {
+        "titulo": "Reflejos",
+        "texto": "Agua, piel mojada y tela al viento."
+      },
+      {
+        "titulo": "Pincelada larga y rápida",
+        "texto": "Había que acabar antes de que el sol se moviera."
+      },
+      {
+        "titulo": "Gente junto al mar",
+        "texto": "Niños, pescadores, paseos."
+      }
+    ],
+    "tecnica": "Muchos de sus lienzos grandes están pintados en la misma playa, y deprisa. En algunos quedaron granos de arena pegados a la pintura.",
+    "temas": "La playa, los niños bañándose, la pesca, los jardines y la familia.",
+    "dentro": [
+      {
+        "nombre": "Sorolla",
+        "texto": "Empezó con pintura de historia y con temas sociales, y después se fue dedicando cada vez más a la luz."
+      },
+      {
+        "nombre": "Sus maestros y compañeros",
+        "texto": "Ignacio Pinazo y Gonzalo Salvá le enseñaron a pintar fuera del taller."
+      },
+      {
+        "nombre": "Visión de España",
+        "texto": "Catorce lienzos enormes para la Hispanic Society de Nueva York. Le ocuparon varios años, y no llegó a verlos colocados."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-144",
+        "mira": "El agua fina sobre la arena, que refleja los cuerpos."
+      },
+      {
+        "obra": "obra-194",
+        "mira": "Dos vestidos blancos en los que casi no hay blanco."
+      },
+      {
+        "obra": "obra-188",
+        "mira": "Antes de la luz: el Sorolla de la denuncia social."
+      }
+    ],
+    "antes": {
+      "texto": "El Realismo español y el Impresionismo francés, del que toma el aire libre, pero no la forma de deshacer las figuras.",
+      "estilo": "impresionismo"
+    },
+    "despues": {
+      "texto": "Dejó muchos seguidores, los «sorollistas». Pero en Europa ya mandaban otras ideas, las del Postimpresionismo y las vanguardias.",
+      "estilo": "postimpresionismo"
+    },
+    "donde_ver": "El Museo Sorolla, en su casa de Madrid; el Museo de Bellas Artes de Valencia; el Prado, y la Hispanic Society de Nueva York.",
+    "curiosidad": {
+      "texto": "En 1909 Archer Huntington, el fundador de la Hispanic Society, le organizó una exposición en Nueva York. Gustó tanto que de ahí salió el encargo más grande de su vida."
+    },
+    "fuentes": [
+      {
+        "nombre": "National Gallery, qué hay que saber de Sorolla",
+        "url": "https://www.nationalgallery.org.uk/exhibitions/sorolla/what-you-need-to-know-about-sorolla"
+      },
+      {
+        "nombre": "Museo del Prado, Joaquín Sorolla",
+        "url": "https://www.museodelprado.es/en/the-collection/artist/sorolla-y-bastida-joaquin/06fcd1dd-8983-45be-9e60-6adc32f513e4"
+      },
+      {
+        "nombre": "Turismo de Valencia, Sorolla y el luminismo",
+        "url": "https://www.visitvalencia.com/que-hacer-valencia/cultura-valenciana/sorolla"
+      },
+      {
+        "nombre": "Muy Interesante, el luminismo",
+        "url": "https://muyinteresante.okdiario.com/?p=237355"
+      }
+    ]
+  },
+  {
+    "id": "postimpresionismo",
+    "nombre": "Postimpresionismo",
+    "sala": "postimpresionismo-simbolismo",
+    "en": [
+      "Postimpresionismo",
+      "Neoimpresionismo"
+    ],
+    "cuando": "De hacia 1886 a 1906",
+    "donde": "París, Arlés, Aix-en-Provence, Bretaña y Tahití",
+    "resumen": "No fue un estilo, sino varios caminos que salen del mismo sitio: la luz impresionista ya no bastaba.",
+    "origen": "Ellos nunca oyeron esta palabra. La inventó el crítico inglés Roger Fry en 1910, para una exposición en Londres que tituló «Manet y los postimpresionistas». Significa solo eso: los que vinieron después.",
+    "mundo": "La última exposición impresionista fue en 1886. Varios pintores habían aprendido allí el color y la pincelada libre, pero querían algo más: unos, orden; otros, emoción; otros, símbolos. Trabajaron casi siempre por separado, y el reconocimiento les llegó tarde, a algunos ya muertos.",
+    "claves": [
+      {
+        "titulo": "El color dice lo que se siente",
+        "texto": "Un cielo puede ser amarillo, y una hierba, roja."
+      },
+      {
+        "titulo": "Formas claras",
+        "texto": "Contornos marcados y zonas planas, como en las estampas japonesas."
+      },
+      {
+        "titulo": "La pincelada se ve",
+        "texto": "Puntos, remolinos o planos: cada uno tiene la suya y se le reconoce."
+      },
+      {
+        "titulo": "Construir, no copiar",
+        "texto": "El cuadro tiene sus propias reglas, aunque no coincidan con la realidad."
+      }
+    ],
+    "tecnica": "Seurat leyó a los científicos del color y puso puntitos puros, uno al lado de otro, para que la mezcla la hiciera el ojo. Van Gogh cargaba tanto el pincel que la pintura tiene relieve. Cézanne construía con pinceladas ordenadas, como ladrillos. Gauguin usaba colores lisos rodeados por una línea.",
+    "temas": "Paisajes que se repiten, retratos, habitaciones, flores, cabarés y sueños de países lejanos.",
+    "dentro": [
+      {
+        "nombre": "El neoimpresionismo",
+        "texto": "Seurat y Signac. Se le suele llamar puntillismo, pero a Signac no le gustaba el nombre: él prefería divisionismo."
+      },
+      {
+        "nombre": "Van Gogh",
+        "texto": "Pintaba del natural, pero lo que se ve es cómo se sentía."
+      },
+      {
+        "nombre": "Cézanne",
+        "texto": "Buscaba lo que permanece debajo de la luz. De él aprendieron Picasso y Braque."
+      },
+      {
+        "nombre": "Gauguin",
+        "texto": "Dejó Europa en busca de algo más auténtico y pintó ideas más que paisajes."
+      },
+      {
+        "nombre": "Toulouse-Lautrec y Rousseau",
+        "texto": "La noche de Montmartre y la imaginación de un pintor sin maestros."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-146",
+        "mira": "Acércate: solo hay puntos."
+      },
+      {
+        "obra": "obra-149",
+        "mira": "El cielo, que gira como si fuera agua."
+      },
+      {
+        "obra": "obra-147",
+        "mira": "Los árboles y las casas, hechos con pequeños bloques de color."
+      },
+      {
+        "obra": "obra-153",
+        "mira": "Los azules y los amarillos, que no son los de la realidad."
+      }
+    ],
+    "antes": {
+      "texto": "El Impresionismo, del que todos salieron.",
+      "estilo": "impresionismo"
+    },
+    "despues": {
+      "texto": "Casi todo el arte del siglo XX. De Cézanne viene el cubismo; de Gauguin y Van Gogh, los colores de Matisse y el expresionismo alemán.",
+      "estilo": "simbolismo"
+    },
+    "donde_ver": "El Museo Van Gogh de Ámsterdam, el Museo de Orsay, el MoMA y el Metropolitan de Nueva York, y el Instituto de Arte de Chicago.",
+    "curiosidad": {
+      "texto": "Cézanne decía que quería volver a hacer a Poussin, el pintor más ordenado del siglo XVII, pero del natural. El más moderno de todos miraba doscientos años atrás.",
+      "obra": "obra-099"
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Post-Impressionism",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      {
+        "nombre": "Tate, Postimpresionismo",
+        "url": "https://www.tate.org.uk/art/art-terms/post-impressionism"
+      },
+      {
+        "nombre": "Tate, Neoimpresionismo",
+        "url": "https://www.tate.org.uk/art/art-terms/neo-impressionism"
+      }
+    ]
+  },
+  {
+    "id": "simbolismo",
+    "nombre": "Simbolismo",
+    "sala": "postimpresionismo-simbolismo",
+    "en": [
+      "Simbolismo",
+      "Modernismo vienés"
+    ],
+    "cuando": "De hacia 1880 a 1910",
+    "donde": "París, Bruselas, Oslo y Viena",
+    "resumen": "Pintar lo que no se ve: el miedo, el deseo, el sueño y la muerte.",
+    "origen": "Nació entre poetas. En 1886 Jean Moréas publicó su manifiesto en el periódico Le Figaro: el arte no debía describir las cosas, sino sugerir ideas. Cinco años después, el crítico Albert Aurier llevó la idea a la pintura y señaló a Gauguin como guía.",
+    "mundo": "El siglo terminaba entre máquinas, ciencia y ciudades enormes, y muchos sentían que faltaba algo. Frente a lo que se puede medir, los simbolistas eligieron los mitos, la religión, los sueños y el inconsciente. En Viena, además, el arte quiso llegar a todo: cuadros, casas, muebles y carteles.",
+    "claves": [
+      {
+        "titulo": "Cada cosa significa otra",
+        "texto": "Una esfinge, una flor o un color son pistas."
+      },
+      {
+        "titulo": "Figuras misteriosas",
+        "texto": "Santas y mujeres fatales, ángeles, monstruos, Salomé."
+      },
+      {
+        "titulo": "Formas planas y líneas que ondulan",
+        "texto": "El dibujo se vuelve casi decoración."
+      },
+      {
+        "titulo": "Colores que pesan",
+        "texto": "Rojos, oros y azules elegidos por lo que hacen sentir."
+      },
+      {
+        "titulo": "Silencio",
+        "texto": "El tiempo está parado, como en un sueño."
+      }
+    ],
+    "tecnica": "Muy variada. Moreau pinta con detalle de joyero. Munch arrastra la pintura y deja el cartón a la vista. Klimt pega láminas de oro y de plata sobre el lienzo.",
+    "temas": "El amor, el miedo, la angustia, la enfermedad, la muerte y los mitos antiguos.",
+    "dentro": [
+      {
+        "nombre": "Francia",
+        "texto": "Gustave Moreau, Puvis de Chavannes y Odilon Redon prepararon el terreno desde la década de 1870."
+      },
+      {
+        "nombre": "Munch y el norte",
+        "texto": "Convirtió sus propias heridas en imágenes que entiende cualquiera. De él aprendió el expresionismo."
+      },
+      {
+        "nombre": "La Secesión de Viena",
+        "texto": "En 1897 Klimt y otros artistas dejaron la asociación oficial y fundaron la suya. Sobre la puerta de su edificio escribieron: «A cada época, su arte; al arte, su libertad»."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-145",
+        "mira": "La mirada entre los dos: ahí está todo el duelo."
+      },
+      {
+        "obra": "obra-151",
+        "mira": "Las ondas del cielo y del agua, que rodean la cabeza."
+      },
+      {
+        "obra": "obra-154",
+        "mira": "Los rectángulos de él y los círculos de ella."
+      },
+      {
+        "obra": "obra-197",
+        "mira": "Dónde acaba el vestido y dónde empieza el sillón."
+      }
+    ],
+    "antes": {
+      "texto": "El Romanticismo, del que recupera el misterio, y los prerrafaelitas. Va en contra del Realismo y del Impresionismo.",
+      "estilo": "romanticismo"
+    },
+    "despues": {
+      "texto": "El expresionismo alemán, la abstracción y, en parte, el surrealismo. Picasso también pasó por aquí: su época azul es hija de esta pintura."
+    },
+    "donde_ver": "El Museo Nacional y el Museo Munch de Oslo, el Belvedere y el edificio de la Secesión en Viena, y el Museo Gustave Moreau de París.",
+    "curiosidad": {
+      "texto": "El edificio de la Secesión lleva encima una cúpula de hojas doradas. Los vieneses le pusieron mote enseguida: «la col de oro»."
+    },
+    "fuentes": [
+      {
+        "nombre": "The Metropolitan Museum of Art, Symbolism",
+        "url": "https://www.metmuseum.org/essays/symbolism"
+      },
+      {
+        "nombre": "National Gallery, Simbolismo",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/symbolism"
+      },
+      {
+        "nombre": "Smarthistory, la Secesión de Viena",
+        "url": "https://smarthistory.org/?p=59135"
+      },
+      {
+        "nombre": "Turismo de Viena, el edificio de la Secesión",
+        "url": "https://www.wien.info/en/sightseeing/sights/secession-357940"
+      }
+    ]
+  },
+  {
+    "id": "paisajismo",
+    "nombre": "Paisajismo",
+    "sala": "paisajismo",
+    "cuando": "Como tema propio, desde el siglo XVI",
+    "donde": "Países Bajos, Italia, Francia, Gran Bretaña y España",
+    "resumen": "No es un estilo, sino un tema: la naturaleza, que pasó de ser el fondo del cuadro a ser el cuadro entero.",
+    "origen": "La palabra inglesa, «landscape», viene del holandés «landschap», que empezó a usarse para los cuadros a principios del siglo XVI. En español, paisaje viene de país.",
+    "mundo": "Los romanos ya pintaban jardines en las paredes de sus casas. Después, durante más de mil años, la naturaleza fue solo el decorado de las escenas sagradas. Volvió con el Renacimiento y triunfó en Holanda, donde la burguesía protestante quería cuadros sin santos para el salón. Las academias, en cambio, lo miraban por encima del hombro: en la lista de temas importantes, el paisaje iba el cuarto de cinco.",
+    "claves": [
+      {
+        "titulo": "¿Ordenado o salvaje?",
+        "texto": "El paisaje clásico compone la naturaleza como un teatro. El romántico te pone delante de un abismo."
+      },
+      {
+        "titulo": "La altura del horizonte",
+        "texto": "Bajo, manda el cielo. Alto, manda la tierra."
+      },
+      {
+        "titulo": "Las figuras",
+        "texto": "Si son diminutas, es que lo importante es el lugar."
+      },
+      {
+        "titulo": "La hora y el tiempo",
+        "texto": "Mira de dónde viene la luz y si acaba de llover."
+      }
+    ],
+    "tecnica": "Durante siglos se tomaban apuntes fuera y se pintaba en el taller. En el XIX se empezó a terminar el cuadro al aire libre. El lejos se consigue con color: cuanto más distante, más azul y más borroso.",
+    "temas": "Montañas, mares, campos, ruinas, ciudades y, sobre todo, la luz.",
+    "dentro": [
+      {
+        "nombre": "El paisaje clásico",
+        "texto": "Claudio de Lorena y Poussin, en la Roma del siglo XVII: templos, árboles y puertos, todo en su sitio."
+      },
+      {
+        "nombre": "El paisaje holandés",
+        "texto": "Campos llanos, nubes y ciudades vistas de lejos, como la Delft de Vermeer."
+      },
+      {
+        "nombre": "El paisaje romántico",
+        "texto": "Friedrich, Turner, Constable y, en España, Pérez Villaamil y Rigalt: ruinas, tormentas y emoción."
+      },
+      {
+        "nombre": "El paisaje realista",
+        "texto": "Carlos de Haes llevó a sus alumnos a pintar al monte. Martín Rico y Muñoz Degrain, cada uno por su lado, buscaron la luz de Granada y la de Venecia."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-011",
+        "mira": "Un hombre de espaldas frente a un mar de niebla."
+      },
+      {
+        "obra": "obra-205",
+        "mira": "La sombra de la nube sobre la orilla y el sol sobre los tejados del fondo."
+      },
+      {
+        "obra": "obra-005",
+        "mira": "La montaña, pintada por alguien que subió a verla."
+      },
+      {
+        "obra": "obra-015",
+        "mira": "La velocidad: el tren sale de la lluvia hacia nosotros."
+      }
+    ],
+    "antes": {
+      "texto": "En el siglo XVI, pintores como Patinir empezaron a hacer las figuras cada vez más pequeñas.",
+      "estilo": "primitivos-flamencos"
+    },
+    "despues": {
+      "texto": "En el siglo XIX el paisaje pasó a la cabeza, y con él llegaron los impresionistas.",
+      "estilo": "impresionismo"
+    },
+    "donde_ver": "El Prado para los españoles, la National Gallery para Turner y Constable, la Kunsthalle de Hamburgo para Friedrich y el Mauritshuis para Vermeer.",
+    "curiosidad": {
+      "texto": "Hasta 1817 la Academia francesa no tuvo un premio para paisajistas. Lo había pedido un pintor, Valenciennes, que defendía que un árbol bien pintado podía valer tanto como una batalla."
+    },
+    "fuentes": [
+      {
+        "nombre": "Museo Getty, historia del paisaje",
+        "url": "https://www.getty.edu/education/teachers/classroom_resources/curricula/landscapes/background1.html"
+      },
+      {
+        "nombre": "Tate, paisaje",
+        "url": "https://www.tate.org.uk/art/art-terms/landscape"
+      },
+      {
+        "nombre": "Tate, los géneros",
+        "url": "https://www.tate.org.uk/art/art-terms/genres"
+      }
+    ]
+  },
+  {
+    "id": "pintura-clasica",
+    "nombre": "Pintura clásica",
+    "sala": "pintura-clasica",
+    "cuando": "Siglos XVI y XVII",
+    "donde": "Roma, Venecia, Amberes, Toledo, Sevilla y Madrid",
+    "resumen": "Tampoco es un estilo: es una reunión de grandes maestros, de Rafael a Velázquez.",
+    "origen": "«Clásico» es lo que sirve de modelo. En los museos se habla de los «maestros antiguos»: los grandes pintores europeos de antes de 1800, más o menos. «Maestro» era el artesano que había superado el examen de su gremio y podía trabajar por su cuenta y enseñar a otros.",
+    "mundo": "Las obras de esta sala van de principios del siglo XVI a mediados del XVII y pasan por tres momentos: el Alto Renacimiento, el Manierismo y el Barroco. Eran encargos de papas, reyes, conventos y coleccionistas. Felipe II y Felipe IV compraron sin descanso, y por eso hoy tantas están en el Prado.",
+    "claves": [
+      {
+        "titulo": "El tema importa",
+        "texto": "La Academia francesa puso orden en el siglo XVII: primero la historia, la religión y los mitos; después el retrato, las escenas de la vida diaria, el paisaje y, al final, el bodegón."
+      },
+      {
+        "titulo": "La figura humana en el centro",
+        "texto": "Se decía que el hombre era la medida de todas las cosas."
+      },
+      {
+        "titulo": "Composición pensada",
+        "texto": "Triángulos, diagonales y grupos que llevan la vista adonde quiere el pintor."
+      },
+      {
+        "titulo": "Oficio",
+        "texto": "Dibujo, capas, veladuras. Cada uno aprendió años en el taller de otro."
+      }
+    ],
+    "tecnica": "Óleo sobre tabla al principio y sobre lienzo después. Los maestros trabajaban con ayudantes: a menudo ellos hacían el dibujo, las caras y las manos, y el taller, el resto.",
+    "temas": "Mitos, historias sagradas, retratos de poder, batallas y algún bodegón silencioso.",
+    "dentro": [
+      {
+        "nombre": "Renacimiento",
+        "texto": "Rafael y Tiziano: equilibrio, belleza y color."
+      },
+      {
+        "nombre": "Manierismo",
+        "texto": "El Greco, que estira las figuras hasta que parecen arder."
+      },
+      {
+        "nombre": "Barroco",
+        "texto": "Velázquez, Rubens, Murillo, Zurbarán y Ribera: la vida, la fe y la carne."
+      }
+    ],
+    "ver": [
+      {
+        "obra": "obra-057",
+        "mira": "Busca a los reyes: están, pero no donde esperas."
+      },
+      {
+        "obra": "obra-054",
+        "mira": "La piel, hecha con rosas, azules y amarillos."
+      },
+      {
+        "obra": "obra-059",
+        "mira": "El rojo de la seda, que parece crujir."
+      },
+      {
+        "obra": "obra-051",
+        "mira": "Cuatro cacharros en fila, y nada más."
+      }
+    ],
+    "antes": {
+      "texto": "Si quieres empezar por el principio, el Renacimiento explica de dónde sale todo.",
+      "estilo": "renacimiento"
+    },
+    "despues": {
+      "texto": "Durante siglos, aprender a pintar fue copiar estos cuadros. Rubens copió a Tiziano en Madrid, Goya grabó a Velázquez, y Manet y Picasso volvieron a ellos.",
+      "estilo": "siglo-de-oro"
+    },
+    "donde_ver": "El Prado, el Louvre, la National Gallery, el Museo de Historia del Arte de Viena y la Galería de los Maestros Antiguos de Dresde.",
+    "curiosidad": {
+      "texto": "El bodegón era el último de la lista porque no salían personas. Hoy, los de Zurbarán se cuentan entre lo más admirado de todo su siglo.",
+      "obra": "obra-051"
+    },
+    "fuentes": [
+      {
+        "nombre": "Tate, los géneros",
+        "url": "https://www.tate.org.uk/art/art-terms/genres"
+      },
+      {
+        "nombre": "Tate, pintura de historia",
+        "url": "https://www.tate.org.uk/art/art-terms/h/history-painting"
+      },
+      {
+        "nombre": "The Art Story, los maestros antiguos",
+        "url": "https://theartstory.org/definition/old-masters/"
+      },
+      {
+        "nombre": "The Metropolitan Museum of Art, Velázquez",
+        "url": "https://www.metmuseum.org/essays/velazquez-1599-1660"
+      }
+    ]
+  }
+]

@@ -14,9 +14,10 @@ const noche = (cuantas, azar, contadas = []) =>
     return s;
   });
 
-test('hay al menos 30 historias y mucho teatro del Siglo de Oro', () => {
+test('hay al menos 30 historias, y todas tratan de una obra', () => {
   assert.ok(lista.length >= 30);
-  assert.ok(lista.filter((h) => h.arte === 'teatro').length >= 10);
+  for (const h of lista) assert.ok(h.obras?.length || h.sobre, h.id);
+  assert.ok(lista.filter((h) => h.obras?.length).length >= 30);
 });
 test('no se repite ninguna hasta haberlas contado todas, y luego se vuelve a empezar', () => {
   for (const s of [3, 77, 1234, 9999]) {
@@ -28,17 +29,17 @@ test('no se repite ninguna hasta haberlas contado todas, y luego se vuelve a emp
     assert.deepEqual(ultima.contadas, [ultima.historia.id]);
   }
 });
-test('dos seguidas casi nunca son del mismo arte ni de la misma gente', () => {
+test('dos seguidas casi nunca son de la misma gente', () => {
   let juntas = 0;
   let total = 0;
   for (let s = 1; s <= 60; s++) {
     const v = noche(lista.length, dado(s * 101)).map((x) => x.historia);
     for (let i = 1; i < v.length; i++) {
       total++;
-      if (v[i].arte === v[i - 1].arte || v[i].protagonistas.some((p) => v[i - 1].protagonistas.includes(p))) juntas++;
+      if (v[i].protagonistas.some((p) => v[i - 1].protagonistas.includes(p))) juntas++;
     }
   }
-  assert.ok(juntas / total < 0.2, `${Math.round((juntas / total) * 100)} % seguidas parecidas`);
+  assert.ok(juntas / total < 0.05, `${Math.round((juntas / total) * 100)} % seguidas parecidas`);
 });
 test('no siempre empieza por la misma', () => {
   assert.ok(new Set(Array.from({ length: 40 }, (_, i) => siguiente([], lista, dado(i * 7919 + 1)).historia.id)).size > 12);

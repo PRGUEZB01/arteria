@@ -8,6 +8,7 @@ import { Repetida } from '@/ui/repetida';
 import { Textura } from '@/ui/textura';
 import { color } from '@/ui/tema';
 
+import { COLUMNA_TUMBADA } from './medidas';
 import { Vela } from './vela';
 
 type Valor = SharedValue<number>;
@@ -77,6 +78,9 @@ export function SueloYTecho({ x, g }: { x: Valor; g: Geometria }) {
     </View>
   );
 }
+
+/** Con el móvil en horizontal, del suelo solo se ve el filo. */
+export const FiloDeSuelo = ({ alto }: { alto: number }) => <View style={[estilos.franja, { height: alto }]} />;
 
 /** La pared de una obra, con su cornisa y su rodapié. */
 export function Pared({ g }: { g: Geometria }) {
@@ -166,6 +170,17 @@ export function Columna({ g, centro, velas, fuego }: ColumnaProps) {
   );
 }
 
+/** Con el móvil en horizontal, dos columnas enteras, algo más pequeñas y pegadas a la pared: así no se quedan fuera de la pantalla. */
+export function ColumnasTumbadas({ g, velas, fuego }: Omit<ColumnaProps, 'centro'>) {
+  const { centro, escala } = COLUMNA_TUMBADA;
+  const suya = { ...g, arriba: 0, abajo: 0, altoPared: (g.altoPared + 4) / escala - 20 };
+  return [centro, g.vista - centro].map((c) => (
+    <View key={c} style={{ position: 'absolute', left: c - (COLUMNA.ancho / 2) * escala, top: 0, width: COLUMNA.ancho, height: 10, transform: [{ scale: escala }], transformOrigin: '0 0', pointerEvents: 'none' }}>
+      <Columna g={suya} centro={COLUMNA.ancho / 2} velas={velas} fuego={fuego} />
+    </View>
+  ));
+}
+
 /** Polvo suspendido en la luz de los focos. */
 export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
   const quieto = useReducedMotion();
@@ -198,6 +213,7 @@ export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
 
 const estilos = StyleSheet.create({
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
+  franja: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#3a1f10', pointerEvents: 'none' },
   velas: Platform.OS === 'web' ? ({ transition: 'opacity .5s' } as ViewStyle) : {},
   moldura: { position: 'absolute', left: 0, right: 0 },
   sombraCornisa: { position: 'absolute', left: 0, right: 0, height: 34 },

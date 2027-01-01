@@ -11,14 +11,15 @@ import { recorridoCompleto } from '@/data/catalogo';
 import { pantallaCompleta } from '@/features/contemplar/memoria';
 
 import { IconoCerrar, IconoContemplar } from './iconos';
+import { esTumbado } from './ordenador';
 import { color, letra } from './tema';
 
 const RUTAS = { index: '/', explorar: '/explorar', favoritos: '/favoritos', coleccion: '/coleccion' } as const;
-const NOMBRES = { index: 'Inicio', explorar: 'Explorar', favoritos: 'Favoritos', coleccion: 'Mi colección', bar: 'Bar' };
+const NOMBRES = { index: 'Inicio', explorar: 'Explorar', favoritos: 'Favoritos', coleccion: 'Mi colección', estilos: 'Movimientos', bar: 'Bar' };
 type Clave = keyof typeof RUTAS;
 const MUELLE = { damping: 17, stiffness: 170, mass: 0.8 };
 /** Alto del panel: una palabra por línea en el móvil y todas en una fila cuando hay ancho. */
-const ALTO = 474;
+const ALTO = 532;
 const ALTO_EN_FILA = 250;
 
 function Opcion({
@@ -50,7 +51,7 @@ function Opcion({
         onPress={alPulsar}
         style={({ pressed }) => [estilos.pulsable, pressed && { opacity: 0.55 }]}
       >
-        <Text style={[estilos.nombre, enFila && { fontSize: ancho < 860 ? 27 : 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
+        <Text style={[estilos.nombre, enFila && { fontSize: ancho < 860 ? 22 : 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -62,6 +63,8 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
   const { bottom } = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const enFila = width >= 700 || width > height;
+  // Con el móvil en horizontal, más pequeño y en la esquina: en el centro tapaba la sala.
+  const tumbado = esTumbado(width, height);
   const alto = enFila ? ALTO_EN_FILA : ALTO;
   const m = useSharedValue(0);
   const inicio = useSharedValue(0);
@@ -100,7 +103,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
         style={[estilos.panel, { height: alto + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, panel]}
         aria-hidden={!abierto}
       >
-        <View style={[estilos.opciones, enFila && estilos.enFila, enFila && width < 860 && { gap: 26 }]}>
+        <View style={[estilos.opciones, enFila && estilos.enFila, enFila && width < 860 && { columnGap: 22 }]}>
           {state.routes.map((r, i) =>
             r.name in RUTAS ? (
               <Opcion
@@ -117,18 +120,21 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
               />
             ) : null,
           )}
-          {/* El bar no es una pestaña: se entra y se vuelve, como en una sala. */}
-          <Opcion
-            m={m}
-            i={4}
-            clave="bar"
-            activa={false}
-            enFila={enFila}
-            alPulsar={() => {
-              mover(false);
-              router.push('/bar');
-            }}
-          />
+          {/* Ni los movimientos ni el bar son pestañas: se entra y se vuelve, como en una sala. */}
+          {(['estilos', 'bar'] as const).map((clave, i) => (
+            <Opcion
+              key={clave}
+              m={m}
+              i={4 + i}
+              clave={clave}
+              activa={false}
+              enFila={enFila}
+              alPulsar={() => {
+                mover(false);
+                router.push(`/${clave}`);
+              }}
+            />
+          ))}
         </View>
         <Pressable
           accessibilityRole="button"
@@ -144,7 +150,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
         </Pressable>
       </Animated.View>
       <GestureDetector gesture={arrastre}>
-        <Animated.View style={[estilos.medallon, { bottom: bottom + 14 }]}>
+        <Animated.View style={[estilos.medallon, { bottom: bottom + 14 }, tumbado && estilos.medallonTumbado]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={abierto ? 'Cerrar el menú' : 'Abrir el menú'}
@@ -164,12 +170,13 @@ const estilos = StyleSheet.create({
   velo: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(3, 7, 14, 0.72)' },
   panel: { position: 'absolute', left: 0, right: 0, backgroundColor: color.hoja },
   opciones: { paddingTop: 26, paddingHorizontal: 24 },
-  enFila: { flexDirection: 'row', justifyContent: 'center', gap: 48 },
+  enFila: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 40 },
   pulsable: { minHeight: 58, alignItems: 'center', justifyContent: 'center' },
   nombre: { fontFamily: letra.titulo, fontSize: 42, lineHeight: 48, letterSpacing: -1.2, color: color.cal, textAlign: 'center' },
   solo: { flexDirection: 'row', alignSelf: 'center', alignItems: 'center', gap: 10, minHeight: 48, marginTop: 6, marginHorizontal: 24 },
   soloTexto: { fontFamily: letra.textoFuerte, fontSize: 17, lineHeight: 22, color: color.bruma, textAlign: 'center' },
   medallon: { position: 'absolute', alignSelf: 'center', width: 58, height: 58 },
+  medallonTumbado: { alignSelf: undefined, right: 5, bottom: 1, transform: [{ scale: 0.74 }] },
   // Un pomo de latón: lo único dorado que se toca.
   cara: {
     width: 58,

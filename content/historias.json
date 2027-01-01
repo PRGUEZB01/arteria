@@ -1,463 +1,5 @@
 [
   {
-    "id": "corral",
-    "arte": "teatro",
-    "tono": "divertida",
-    "protagonistas": [
-      "publico"
-    ],
-    "introduccion": "¿Cree usted que al teatro se va a estar calladito? ¡Ay, amigo mío! Permítame que le lleve a un corral de comedias.",
-    "narracion": [
-      "Imagine un patio entre casas, a primera hora de la tarde. Delante de las tablas, de pie, los mosqueteros: artesanos, soldados y vendedores que decidían a gritos si la comedia valía o no valía. Las mujeres, arriba, en la cazuela, y con puerta aparte para que nadie se tropezara por casualidad.",
-      "Y a mitad de función, a merendar. En la alojería vendían fruta, barquillos y aloja, que es agua con miel y especias. En verano, ¡con nieve!"
-    ],
-    "contexto": "Hablamos de los siglos XVI y XVII, cuando el teatro era la gran diversión de todos: abajo el zapatero y en los aposentos la nobleza, viendo lo mismo. Se empezaba temprano porque la única lámpara era el sol, y había que terminar antes de que se fuera.",
-    "conexion": "Por eso las comedias corren tanto. Primero música y una loa para hacer callar al patio; entre acto y acto, un entremés de risa; y al final, baile. Un cuadro lo puede uno mirar despacio. Allí, si se aburrían, volaban los pepinos.",
-    "dato": "Y no exagero con los pepinos: el propio Cervantes presume, por escrito, de que sus primeras comedias se representaron sin que nadie se los tirase.",
-    "cierre": "Así que ya ve: si algún día le parece aburrida esta historia, dígamelo con palabras. Que aquí la verdura la pago yo.",
-    "fuentes": [
-      {
-        "nombre": "Bibliotecas de Madrid",
-        "url": "https://bibliotecas.madrid.es/portales/bibliotecas/es/En-portada/Los-espacios-Vitrina-1-/?vgnextfmt=default&vgnextoid=52e6ca6a9ccab610VgnVCM1000001d4a900aRCRD&vgnextchannel=dd0a0b6eb5cb3510VgnVCM1000008a4a900aRCRD"
-      },
-      {
-        "nombre": "Museo Nacional del Teatro",
-        "url": "https://museoteatro.mcu.es/exposicion-permanente/planta-baja/"
-      },
-      {
-        "nombre": "Prólogo de Cervantes a sus Ocho comedias",
-        "url": "https://biblioteca.org.ar/libros/132623.pdf"
-      }
-    ]
-  },
-  {
-    "id": "almagro",
-    "arte": "arquitectura",
-    "tono": "sorprendente",
-    "protagonistas": [
-      "almagro"
-    ],
-    "introduccion": "A ver, acérquese, que le voy a contar cómo se puede perder un teatro entero. Con su escenario y todo.",
-    "narracion": [
-      "En Almagro, en La Mancha, un tal Leonardo de Oviedo levantó en 1628 un corral de comedias dentro de un mesón. Pasaron los años, se acabaron las comedias y aquello volvió a ser posada. Fueron tapando galerías, encalando paredes, partiendo el patio… y se olvidó.",
-      "Hasta que, hacia 1953, alguien empezó a mirar detrás de la cal. ¡Y allí seguía! Las barandillas de la cazuela, los palcos con celosía, los ganchos del toldo."
-    ],
-    "contexto": "De los corrales donde triunfaron Lope y Calderón casi no queda nada: los de Madrid se derribaron para hacer teatros más modernos. El de Almagro se salvó, precisamente, porque nadie sabía que estaba.",
-    "conexion": "Es arquitectura hecha para la palabra: madera, un patio y un balcón que lo mismo era torre que ventana de una dama. El decorado lo ponía el verso.",
-    "dato": "En uno de los vestuarios apareció una baraja entera, de antes de 1700. Es decir, que los cómicos mataban el rato igual que mis parroquianos.",
-    "cierre": "Hoy se vuelve a representar allí, casi cuatro siglos después. Y yo aquí, buscando las gafas toda la mañana y las llevaba puestas.",
-    "fuentes": [
-      {
-        "nombre": "Revista Nacional de Arquitectura, 1955",
-        "url": "https://coam.org/media/Default%20Files/fundacion/biblioteca/revista-arquitectura-100/1946-1958/docs/revista-articulos/revista-nacional-arquitectura-1955-n158-pag24-27.pdf"
-      },
-      {
-        "nombre": "Los Pueblos más Bonitos de España",
-        "url": "https://lospueblosmasbonitosdeespana.org/pueblos/almagro/pois/109?lang=en"
-      }
-    ]
-  },
-  {
-    "id": "principe",
-    "arte": "arquitectura",
-    "tono": "historica",
-    "protagonistas": [
-      "teatro-espanol"
-    ],
-    "introduccion": "¿Sabe usted cuál es el sitio de Madrid donde más veces se ha muerto la gente… de mentira?",
-    "narracion": [
-      "La plaza de Santa Ana. Allí se abrió, el 21 de septiembre de 1583, el corral del Príncipe: un patio con un tablado. Lo llevaba una cofradía, y con parte de la taquilla se hacían obras de caridad. Uno iba a reírse y, de paso, ayudaba a los pobres."
-    ],
-    "contexto": "En 1744 lo derribaron para hacer un teatro a la italiana, con su techo y todo. En 1802 se quemó, y lo rehízo Juan de Villanueva, el mismo arquitecto del Museo del Prado. Y en 1849 le cambiaron el nombre: Teatro Español.",
-    "conexion": "Fíjese qué recorrido: del patio al aire libre a la sala cerrada con telón. El edificio entero cambió porque cambió la manera de mirar. Ya no se iba solo a ver y a gritar; se iba, además, a que le vieran a uno.",
-    "dato": "En Madrid presumen de que es el teatro de Europa que más tiempo lleva dando funciones en el mismo sitio. Cuando abrió, el Globe de Shakespeare no existía todavía.",
-    "cierre": "Más de cuatro siglos levantando el telón. Yo, con esta barra, me conformo con llegar al sábado.",
-    "fuentes": [
-      {
-        "nombre": "Diario del Ayuntamiento de Madrid",
-        "url": "https://diario.madrid.es/blog/2025/03/27/el-teatro-espanol-de-corral-de-comedias-medieval-al-referente-mundial/"
-      },
-      {
-        "nombre": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Teatro_Espa%C3%B1ol_(Madrid)"
-      }
-    ]
-  },
-  {
-    "id": "cervantes",
-    "arte": "teatro",
-    "tono": "cultural",
-    "protagonistas": [
-      "cervantes",
-      "lope"
-    ],
-    "introduccion": "Le voy a hablar de un autor de comedias al que nadie quería estrenar. Un tal Miguel de Cervantes.",
-    "narracion": [
-      "Sí, sí, el del Quijote. De joven había estrenado con cierta fortuna. Luego dejó la pluma, y cuando quiso volver al teatro se encontró el sitio ocupado: «entró luego el monstruo de naturaleza, el gran Lope de Vega, y alzose con la monarquía cómica».",
-      "Lo cuenta él mismo, y con qué elegancia. No halló quien le pidiera una sola comedia, así que las arrinconó en un cofre."
-    ],
-    "contexto": "En 1615, ya viejo, se cansó de esperar y las llevó a la imprenta: «Ocho comedias y ocho entremeses nuevos, nunca representados». Nunca representados, fíjese. Lo puso en la portada, como quien enseña una cicatriz.",
-    "conexion": "Lo curioso es que con «monstruo» le estaba echando un piropo: quería decir prodigio. Aunque algo de pellizco había, que los dos se tenían tomada la medida desde hacía años.",
-    "dato": "Un librero le dijo que de su prosa se podía esperar mucho, pero del verso, nada. ¡Al autor del Quijote! Y él va y lo cuenta en el prólogo.",
-    "cierre": "Hoy sus entremeses se representan por medio mundo. A veces el público llega tarde, amigo mío. Trescientos años tarde, pero llega.",
-    "fuentes": [
-      {
-        "nombre": "Prólogo de Cervantes a sus Ocho comedias",
-        "url": "https://biblioteca.org.ar/libros/132623.pdf"
-      }
-    ]
-  },
-  {
-    "id": "musas",
-    "arte": "teatro",
-    "tono": "sorprendente",
-    "protagonistas": [
-      "lope"
-    ],
-    "introduccion": "Dígame una cosa: ¿cuánto tarda usted en escribir una carta? Porque lo de Lope de Vega no era normal.",
-    "narracion": [
-      "Presumía de que más de cien comedias suyas, «en horas veinticuatro, pasaron de las musas al teatro». Un día. Con sus tres actos, sus amores, su gracioso y todo en verso.",
-      "Y llevaba la cuenta, el muy coqueto. En 1602 decía tener doscientas treinta. En 1609, cuatrocientas ochenta y tres. Años después ya hablaba de novecientas."
-    ],
-    "contexto": "¿Eran tantas? Nadie lo sabe. Muchas se han perdido y otras corrían con su nombre sin ser suyas. Pero hay una razón para tanta prisa: una comedia duraba muy pocos días en cartel, y el público pedía otra.",
-    "conexion": "Pasaba igual en los talleres de los pintores, con encargos a docenas y ayudantes por todas partes. Solemos pensar en el genio esperando a la inspiración. ¡Quia! En el Siglo de Oro se trabajaba a destajo.",
-    "dato": "Y aún le quedó tiempo para novelas, poemas, sonetos y una vida sentimental que daría para otras cincuenta comedias. En 1614, además, se ordenó sacerdote.",
-    "cierre": "¡Ah, el bueno de Lope! Yo tardo más en decidir qué ceno que él en casar a cuatro parejas.",
-    "fuentes": [
-      {
-        "nombre": "Casa Museo Lope de Vega",
-        "url": "https://casamuseolopedevega.org/en/lope-and-his-work/biografia-en"
-      },
-      {
-        "nombre": "Comunidad de Madrid",
-        "url": "https://comunidad.madrid/sites/default/files/doc/cultura/folleto_informativo_lope_de_vega_castellano.pdf"
-      }
-    ]
-  },
-  {
-    "id": "destierro",
-    "arte": "literatura",
-    "tono": "divertida",
-    "protagonistas": [
-      "lope",
-      "elena-osorio"
-    ],
-    "introduccion": "¡Uy, los celos! Si le digo yo que no han cambiado nada con los siglos… Escuche lo que le pasó a Lope por escribir enfadado.",
-    "narracion": [
-      "Era joven y andaba loco por Elena Osorio, hija de un empresario de teatro. Él le daba comedias al padre y ella le daba conversación al poeta. Hasta que Elena prefirió a un señor con bastante más dinero.",
-      "¿Y qué hizo Lope? Versos. Pero unos versos contra ella y toda su familia que corrieron por Madrid como la pólvora. Lo detuvieron, lo juzgaron y lo desterraron de la corte y de Castilla."
-    ],
-    "contexto": "Los libelos eran cosa seria: el honor de una casa se defendía ante el juez. Lope, por cierto, no se fue solo. Antes de marcharse se llevó a Isabel de Urbina, con la que se casó por poderes en mayo de 1588. No perdía el tiempo.",
-    "conexion": "Se fue a Valencia, que tenía un teatro estupendo, y allí siguió escribiendo comedias para Madrid. El castigo acabó siendo una escuela.",
-    "dato": "Lo mejor viene al final. Con casi setenta años, en 1632, publicó La Dorotea, y ahí está otra vez aquella Elena, contada con calma y con ternura. Tardó más de cuarenta años en hacer las paces con su juventud.",
-    "cierre": "Así que ya sabe: si escribe usted enfadado, guarde el papel en un cajón. Y si es en verso, con llave.",
-    "fuentes": [
-      {
-        "nombre": "Casa Museo Lope de Vega",
-        "url": "https://casamuseolopedevega.org/en/lope-and-his-work/biografia-en"
-      },
-      {
-        "nombre": "Biblioteca Virtual Miguel de Cervantes",
-        "url": "https://cervantesvirtual.com/portales/lope_de_vega/autor_cronologia/"
-      }
-    ]
-  },
-  {
-    "id": "calles",
-    "arte": "literatura",
-    "tono": "divertida",
-    "protagonistas": [
-      "lope",
-      "cervantes"
-    ],
-    "introduccion": "Pues mire, esto no lo sabe mucha gente: Madrid tiene dos calles puestas del revés.",
-    "narracion": [
-      "Lope de Vega compró en 1610 una casa en la calle de Francos, y en ella vivió hasta que se murió. ¿Cómo se llama hoy esa calle? Calle de Cervantes. ¿Y dónde enterraron a Cervantes? En las Trinitarias, que están en la calle… de Lope de Vega."
-    ],
-    "contexto": "Eran vecinos de barrio, el de las Letras, donde vivían escritores y cómicos a dos pasos de los corrales. Se conocían bien, se admiraban a ratos y se mordían en verso el resto del tiempo.",
-    "conexion": "Y aún los une otra cosa: una hija de Lope, sor Marcela, era monja en ese mismo convento. Ella también escribió teatro, piezas breves para representarlas entre las hermanas.",
-    "dato": "Cuando murió Lope, el entierro dio un rodeo para pasar por delante del convento, porque ella lo pidió. En 2015 buscaron allí los restos de Cervantes. Encontraron huesos muy mezclados: es posible que algunos sean suyos, pero seguro, seguro, no se sabe.",
-    "cierre": "Toda la vida discutiendo, y ahora se guardan la casa el uno al otro. ¡Esto habría merecido un buen entremés!",
-    "fuentes": [
-      {
-        "nombre": "Casa Museo Lope de Vega",
-        "url": "https://casamuseolopedevega.org/en/lope-and-his-work/biografia-en"
-      },
-      {
-        "nombre": "Turespaña",
-        "url": "https://www.spain.info/es/lugares-interes/iglesia-convento-trinitarias-descalzas/"
-      },
-      {
-        "nombre": "El Independiente",
-        "url": "https://www.elindependiente.com/tendencias/historia/2025/03/17/cervantes-escondido-convento-madrileno-diez-hallazgo-restos/amp/"
-      }
-    ]
-  },
-  {
-    "id": "calderona",
-    "arte": "teatro",
-    "tono": "historica",
-    "protagonistas": [
-      "calderona",
-      "felipe-iv"
-    ],
-    "introduccion": "Baje un poquito la voz, que esta es de amores y de reyes.",
-    "narracion": [
-      "Había en Madrid una actriz, María Calderón. La Calderona, la llamaban. Felipe IV, que era un enamorado del teatro y no solo del teatro, se fijó en ella. En 1629 nació un niño: Juan José de Austria.",
-      "El rey tuvo unos cuantos hijos fuera del matrimonio, pero a este lo reconoció. Y el hijo de la comedianta acabó mandando ejércitos y, al final de su vida, gobernando España."
-    ],
-    "contexto": "Los cómicos vivían en una situación bien rara: los aplaudía la corte entera y, a la vez, los moralistas los ponían de vuelta y media. Se les adoraba en las tablas y se les miraba mal en la calle.",
-    "conexion": "En las Descalzas Reales hay un cuadro que dicen que es su retrato. Dicen. Es una dama ante el espejo, una alegoría de la vanidad, y no está nada claro que sea ella.",
-    "dato": "De ella se cuentan mil cosas: que si el convento, que si se escapó a la sierra. Mucho de eso es leyenda. Lo admiten hasta quienes la estudian: su vida, la de verdad, está todavía por escribir.",
-    "cierre": "Tanto que hablaron de ella, y nadie se paró a preguntarle. ¡Qué monólogo nos hemos perdido!",
-    "fuentes": [
-      {
-        "nombre": "Comunidad de Madrid",
-        "url": "https://www.comunidad.madrid/node/49272"
-      },
-      {
-        "nombre": "Casa Museo Lope de Vega",
-        "url": "https://www.casamuseolopedevega.org/images/PDF/01_Hoja_de_sala_calderona.pdf"
-      },
-      {
-        "nombre": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Mar%C3%ADa_Calder%C3%B3n"
-      }
-    ]
-  },
-  {
-    "id": "actrices",
-    "arte": "teatro",
-    "tono": "historica",
-    "protagonistas": [
-      "actrices"
-    ],
-    "introduccion": "Le hago una pregunta de examen: en tiempos de Shakespeare, ¿quién hacía de Julieta?",
-    "narracion": [
-      "¡Un muchacho! En Inglaterra las mujeres no pisaron los teatros como actrices hasta 1660. En España, para entonces, llevaban más de setenta años haciéndolo.",
-      "Y no fue fácil. En junio de 1586 se lo prohibieron. ¿Y qué cree que hicieron ellas? Protestar por escrito. También protestaron los empresarios, una compañía italiana… y hasta un hospital, que vivía de las entradas."
-    ],
-    "contexto": "En noviembre de 1587 se levantó la prohibición, con una condición muy de la época: que todas estuvieran casadas. De ahí que muchas compañías fueran, en realidad, una familia con baúles.",
-    "conexion": "Eso cambió lo que se escribía. Lope o Tirso sabían que aquel papel lo iba a decir una mujer de carne y hueso, y por eso sus damas discuten, engañan, se disfrazan de hombre y mandan más que el galán.",
-    "dato": "Hubo otro intento de prohibirlas en 1596, y tampoco sirvió de mucho. El público ya no estaba dispuesto a quedarse sin ellas.",
-    "cierre": "Entre el obispo que decía que no y el hospital que necesitaba el dinero, ganó el teatro. Pocas veces he visto yo una enfermería tan oportuna.",
-    "fuentes": [
-      {
-        "nombre": "Estudio sobre la prohibición de las actrices en 1586",
-        "url": "https://core.ac.uk/download/188601618.pdf"
-      },
-      {
-        "nombre": "Corral de Comedias de Alcalá",
-        "url": "https://corraldecomedias.com/curiosidades-teatro-siglo-de-oro/"
-      }
-    ]
-  },
-  {
-    "id": "juan-rana",
-    "arte": "teatro",
-    "tono": "divertida",
-    "protagonistas": [
-      "juan-rana"
-    ],
-    "introduccion": "¿Conoce usted a alguien que le haga reír sin abrir la boca? Pues en Madrid hubo uno, y vivía de eso.",
-    "narracion": [
-      "Se llamaba Cosme Pérez, pero todo el mundo lo llamaba Juan Rana, que era el nombre de su personaje: un alcalde simplón y desconcertado. Un escritor de su tiempo cuenta que le bastaba con salir a escena para que el patio se viniera abajo.",
-      "Le escribieron papeles a medida Calderón y Moreto. Hizo reír a Felipe IV, a los cortesanos y a los mosqueteros, que es bastante más difícil."
-    ],
-    "contexto": "Su reino era el entremés, esa pieza corta que se metía entre acto y acto. Un buen entremés salvaba una comedia mediana, y con él, la salvación estaba asegurada.",
-    "conexion": "Y tiene retrato, cosa rarísima en un cómico de entonces. Está en la Real Academia Española: sale con un mosquete al hombro y una rana en la mano. Velázquez pintaba bufones con la misma seriedad que a los reyes; a Juan Rana lo pintaron con su chiste.",
-    "dato": "En un papel oficial de 1657, donde se ordena que los actores no salgan de la corte, ponen: «Cosme Pérez, que se llama Juan Rana». El personaje se había comido al señor.",
-    "cierre": "Yo aquí llevo años intentándolo con las cejas. De momento, lo más que consigo es que me pidan la cuenta.",
-    "fuentes": [
-      {
-        "nombre": "Calderón y Juan Rana, revista Scriptura",
-        "url": "https://raco.cat/index.php/Scriptura/article/download/95016/142861"
-      },
-      {
-        "nombre": "Bibliotecas de Madrid",
-        "url": "https://bibliotecas.madrid.es/portales/bibliotecas/es/En-portada/Los-espacios-Vitrina-1-/?vgnextfmt=default&vgnextoid=52e6ca6a9ccab610VgnVCM1000001d4a900aRCRD&vgnextchannel=dd0a0b6eb5cb3510VgnVCM1000008a4a900aRCRD"
-      },
-      {
-        "nombre": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Juan_Rana"
-      }
-    ]
-  },
-  {
-    "id": "redoma",
-    "arte": "teatro",
-    "tono": "divertida",
-    "protagonistas": [
-      "alarcon",
-      "lope"
-    ],
-    "introduccion": "Tápese la nariz, que esta historia huele fatal. Y no es una manera de hablar.",
-    "narracion": [
-      "Madrid, 1623. Juan Ruiz de Alarcón estrena El Anticristo. Todo dispuesto, la gente en su sitio… y de pronto un tufo espantoso. Alguien había roto una redoma, un frasco con un mejunje tan apestoso que el público salió corriendo.",
-      "¿Y a quién detuvieron? ¡A Lope de Vega y a Mira de Amescua! Dos glorias de las letras, a la cárcel por sospechosos de tirar una bomba fétida."
-    ],
-    "contexto": "Alarcón tenía muchos enemigos. Había venido de México, tenía el cuerpo contrahecho y, encima, talento. Los demás poetas le gastaban unas bromas crueles que hoy sonrojan. Era un ambiente brillante, sí, pero con muy mala uva.",
-    "conexion": "La respuesta se la dio en sus comedias. En las suyas no gana el más guapo ni el más matón, sino el que dice la verdad. En ese teatro de capa y espada, él puso la conciencia.",
-    "dato": "A Lope y a Mira los soltaron enseguida: los ingredientes del frasco aparecieron en casa de otro, un tal Juan Pablo Rizo.",
-    "cierre": "¡Menudo gremio! Y luego dicen que en mi café se discute. Aquí, como mucho, se nos quema la leche.",
-    "fuentes": [
-      {
-        "nombre": "Biblioteca Virtual Miguel de Cervantes",
-        "url": "https://www.cervantesvirtual.com/portales/juan_ruiz_de_alarcon/autor_biografia/"
-      }
-    ]
-  },
-  {
-    "id": "francia",
-    "arte": "teatro",
-    "tono": "cultural",
-    "protagonistas": [
-      "alarcon",
-      "moreto",
-      "moliere"
-    ],
-    "introduccion": "¿Le gusta el teatro francés? A mí también. Sobre todo cuando lo reconozco.",
-    "narracion": [
-      "En 1644 estrena Corneille en París Le Menteur, El mentiroso, y es un éxito tremendo. ¿De dónde sale? De La verdad sospechosa, de Juan Ruiz de Alarcón: la historia de un joven encantador que miente hasta cuando no le hace falta.",
-      "Veinte años después, en 1664, Molière presenta en los jardines de Versalles, delante de Luis XIV, La princesa de Élide. Pues es El desdén, con el desdén, de Agustín Moreto, vestida de francesa."
-    ],
-    "contexto": "No lo llame usted robo, que entonces nadie lo veía así. Todos tomaban argumentos de todos, y lo que contaba era cómo se volvía a contar. Moreto mismo era un maestro en arreglar comedias ajenas.",
-    "conexion": "Es lo que hacían los pintores al copiar a Tiziano. Rubens lo copió en Madrid, cuadro tras cuadro, y nadie lo llamó ladrón: lo llamaron aprender.",
-    "dato": "El pobre Alarcón tuvo que pelear también en casa: La verdad sospechosa llegó a imprimirse con el nombre de Lope, y él lo denunció en su propio libro.",
-    "cierre": "Una comedia sobre un mentiroso, impresa con el autor cambiado. Si eso no es justicia poética, que venga Dios y lo vea.",
-    "fuentes": [
-      {
-        "nombre": "Molière y Moreto, Firenze University Press",
-        "url": "https://books.fupress.com/chapter/dal-idesdni-di-moreto-ai-iplaisirsi-di-molire/4493"
-      },
-      {
-        "nombre": "Revista Crisol, Universidad de París Nanterre",
-        "url": "https://crisol.parisnanterre.fr/index.php/crisol/article/download/728/809"
-      },
-      {
-        "nombre": "Biblioteca Virtual Miguel de Cervantes",
-        "url": "https://www.cervantesvirtual.com/portales/juan_ruiz_de_alarcon/autor_biografia/"
-      }
-    ]
-  },
-  {
-    "id": "estanque",
-    "arte": "teatro",
-    "tono": "sorprendente",
-    "protagonistas": [
-      "calderon",
-      "felipe-iv"
-    ],
-    "introduccion": "¿Ha remado usted en el estanque del Retiro? Pues ahí donde alquilan las barcas hubo una vez un teatro. ¡En medio del agua!",
-    "narracion": [
-      "Verano de 1635. Calderón estrena El mayor encanto, amor, con Ulises y la maga Circe. El escenario era una isla. Llegaba la diosa del Agua en un carro tirado por monstruos marinos, con veinte ninfas; aparecía la nave de Ulises; y, tras un trueno, surgía un palacio.",
-      "Tenía que ser la noche de San Juan, pero hizo tan malo que hubo que aplazarlo unos días. Duró más de seis horas y acabó a la una de la madrugada."
-    ],
-    "contexto": "El palacio del Buen Retiro estaba recién hecho, y Felipe IV quería deslumbrar. Trajo de Florencia a un ingeniero, Cosme Lotti, que era capaz de hacer volar a los dioses y de encender el mar.",
-    "conexion": "Lotti le propuso el argumento a Calderón, y Calderón le pidió que quitara cosas. Un poeta defendiendo las palabras delante de un señor con poleas: esa discusión sigue abierta en todos los teatros del mundo.",
-    "dato": "Y por esos mismos años, y para ese mismo palacio, pintaba Velázquez Las lanzas. En el Retiro, por aquellos años, no se paraba ni de noche.",
-    "cierre": "¡Qué tiempos aquellos! Ahora, si llueve, se suspende hasta la verbena.",
-    "obras": [
-      "obra-058"
-    ],
-    "fuentes": [
-      {
-        "nombre": "Museo de Historia de Madrid",
-        "url": "https://www.madrid.es/UnidadesDescentralizadas/MuseosMunicipales/MuseoDeHistoriaDeMadrid/Colecciones/LaPiezaDelMes/ElEstanqueRetiro/estanque_retiro_maqueta_WEB_accesible.pdf"
-      },
-      {
-        "nombre": "Biblioteca Virtual Miguel de Cervantes",
-        "url": "https://www.cervantesvirtual.com/nd/ark:/59851/bmc833q3"
-      }
-    ]
-  },
-  {
-    "id": "huesos",
-    "arte": "teatro",
-    "tono": "sorprendente",
-    "protagonistas": [
-      "calderon"
-    ],
-    "introduccion": "Escribió que la vida es sueño. Lo que no sospechaba don Pedro Calderón es lo movido que le iba a salir el descanso.",
-    "narracion": [
-      "Murió en 1681 y estuvo tranquilo, en la parroquia del Salvador, unos ciento sesenta años. Pero iban a derribar la iglesia, y empezó el baile: seis mudanzas, de cementerio en capilla y de capilla en cementerio.",
-      "En 1902 llegó por fin a la iglesia de los Dolores, a una arqueta de mármol. En 1936 la iglesia ardió, y la arqueta desapareció."
-    ],
-    "contexto": "Aquel siglo le tomó mucha afición a sacar en procesión a los difuntos ilustres. A Calderón lo pasearon por Madrid más de una vez, con cortejo y con discursos. Le habría gustado, porque sabía de tramoya.",
-    "conexion": "Y ahora viene lo bueno, que parece escrito por él. En 1964, un sacerdote contó antes de morir que los huesos nunca habían estado en la arqueta, sino escondidos en un nicho de la pared. Y las paredes no se quemaron.",
-    "dato": "Desde 2020 los han buscado con georradar, que mira dentro de los muros. Dieron con un par de puntos sospechosos. Que yo sepa, don Pedro sigue sin aparecer.",
-    "cierre": "Un muerto que se esconde, un secreto en el lecho de muerte y una pared hueca. ¡Eso no es un entierro, eso es una tercera jornada!",
-    "fuentes": [
-      {
-        "nombre": "Público",
-        "url": "https://www.publico.es/culturas/busqueda-restos-calderon-barca-podria-concluir-julio.html"
-      },
-      {
-        "nombre": "Universidad CEU San Pablo",
-        "url": "https://uspceu.com/en/press-room/new/tribute-calderon-barca-340th-anniversary-death"
-      }
-    ]
-  },
-  {
-    "id": "don-juan",
-    "arte": "teatro",
-    "tono": "cultural",
-    "protagonistas": [
-      "don-juan",
-      "tirso"
-    ],
-    "introduccion": "Hoy le presento a un sinvergüenza español que ha dado la vuelta al mundo: don Juan.",
-    "narracion": [
-      "Nació en las tablas, hacia 1616 o 1620, con El burlador de Sevilla. Un caballero que engaña a todas, se ríe de todos y, cuando le hablan del infierno, contesta: «¡Qué largo me lo fiais!». Hasta que convida a cenar a una estatua… y la estatua se presenta.",
-      "Después lo quisieron todos: Molière, Mozart, medio mundo. Y en 1844, nuestro Zorrilla."
-    ],
-    "contexto": "Durante siglos se ha dado por hecho que el autor era Tirso de Molina, un fraile. Hoy no está tan claro: hay estudiosos que se lo discuten y proponen otros nombres. El padre del burlador también se nos escapa.",
-    "conexion": "Lo bonito es comparar los finales. En la obra antigua, la estatua se lo lleva al infierno de la mano. En la de Zorrilla, doña Inés lo salva por amor. Entre una y otra han pasado dos siglos, y se nota.",
-    "dato": "En La Regenta hay un capítulo entero, el dieciséis, en el que Vetusta va a ver el Tenorio. Los señores van a mirarse unos a otros; Ana, en cambio, mira de verdad la función, y ve en ella su propia historia.",
-    "cierre": "De aquella noche prefiero no decirle más, que me toca de cerca. ¿Otro café?",
-    "fuentes": [
-      {
-        "nombre": "Cambridge University Press, sobre la autoría",
-        "url": "https://cambridge.org/core/books/tirso-de-molina/text-with-no-name-the-rise-and-fall-of-tirsos-attribution-of-el-burlador-de-sevilla/6D18781D098AFD523AF1A52249A9FE2D"
-      },
-      {
-        "nombre": "Centro Virtual Cervantes",
-        "url": "https://cvc.cervantes.es/Ensenanza/biblioteca_ele/aepe/pdf/congreso_32/congreso_32_08.pdf"
-      },
-      {
-        "nombre": "El Tenorio en La Regenta",
-        "url": "https://biblioteca.org.ar/libros/89809.pdf"
-      }
-    ]
-  },
-  {
-    "id": "retablo",
-    "arte": "literatura",
-    "tono": "sorprendente",
-    "protagonistas": [
-      "cervantes",
-      "juan-manuel"
-    ],
-    "introduccion": "¿Le contaron de niño lo del emperador desnudo? Pues siéntese, que ese traje se cosió en España.",
-    "narracion": [
-      "En el siglo XIV, don Juan Manuel cuenta en El conde Lucanor que tres pícaros le ofrecen a un rey un paño maravilloso: no puede verlo quien no sea hijo de su padre. Y claro, nadie se atreve a decir que no lo ve.",
-      "En 1615 Cervantes hace algo parecido en un entremés, El retablo de las maravillas. Unos cómicos montan una función en un pueblo donde no hay nada en el escenario. ¡Nada! Pero el que no lo vea será sospechoso de no tener la sangre limpia. Y allí los tiene usted, apartándose de un toro que no está."
-    ],
-    "contexto": "Cuidado, que la broma iba con veneno. En aquella España la limpieza de sangre podía hundirle a uno la vida. Cervantes se ríe del miedo, que es la manera más seria de hablar de él.",
-    "conexion": "Es el teatro mirándose al espejo: un público inventándose la obra. Velázquez también jugó a eso en Las meninas, donde lo más importante está fuera del cuadro y lo pone uno.",
-    "dato": "Andersen publicó El traje nuevo del emperador en 1837, y era un hombre honrado: avisó de que la idea se la debía a un príncipe español, don Juan Manuel.",
-    "cierre": "Por cierto, ¿ve usted ese cuadro tan bueno que tengo ahí, a su espalda? ¿No? Uy. Yo no digo nada.",
-    "obras": [
-      "obra-057"
-    ],
-    "fuentes": [
-      {
-        "nombre": "Revista Impossibilia, Universidad de Granada",
-        "url": "https://revistaseug.ugr.es/index.php/impossibilia/article/download/23097/21784?inline=1"
-      }
-    ]
-  },
-  {
     "id": "breda",
     "arte": "pintura",
     "tono": "cultural",
@@ -514,7 +56,8 @@
         "nombre": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Portrait_of_Pablo_de_Valladolid"
       }
-    ]
+    ],
+    "sobre": "Pablo de Valladolid, de Velázquez"
   },
   {
     "id": "maiquez",
@@ -542,7 +85,8 @@
         "nombre": "Museo del Prado",
         "url": "https://www.museodelprado.es/en/the-collection/artist/wd/39568a17-81b5-4d6f-84fa-12db60780812"
       }
-    ]
+    ],
+    "sobre": "Isidoro Máiquez, de Goya"
   },
   {
     "id": "casilda",
@@ -575,7 +119,8 @@
         "nombre": "Universidad de Navarra, sobre la comedia de Tirso",
         "url": "https://dadun.unav.edu/handle/10171/34552"
       }
-    ]
+    ],
+    "sobre": "Santa Casilda, de Zurbarán"
   },
   {
     "id": "dafne",
@@ -844,7 +389,8 @@
         "nombre": "National Geographic",
         "url": "https://www.nationalgeographic.com/history/history-magazine/article/laocoon-and-his-sons-michelangelo"
       }
-    ]
+    ],
+    "sobre": "Laocoonte y sus hijos"
   },
   {
     "id": "verones",
@@ -871,38 +417,8 @@
         "nombre": "Universidad de Lancaster",
         "url": "https://www.lancaster.ac.uk/fass/ruskin/empi/notes/iveron02.htm"
       }
-    ]
-  },
-  {
-    "id": "roldana",
-    "arte": "escultura",
-    "tono": "historica",
-    "protagonistas": [
-      "roldana"
     ],
-    "introduccion": "Le hablo de una mujer que se casó contra la voluntad de su padre, trabajó para dos reyes y murió pidiendo limosna. Y todo con un formón en la mano.",
-    "narracion": [
-      "Luisa Roldán, la Roldana. Sevilla, 1652. Aprendió a tallar en el taller de su padre, que era un maestro. A los diecinueve años quiso casarse con un aprendiz; el padre dijo que no, y ella fue al juez. El juez la sacó de casa y se casó el día de Navidad.",
-      "En 1692 Carlos II la nombró escultora de cámara. La primera mujer que lo fue en España."
-    ],
-    "contexto": "Sonaba muy bien, pero el sueldo tardó tres años en llegar y luego se pagaba tarde y mal. Los archivos guardan sus cartas al rey, pidiendo que la ayuden.",
-    "conexion": "Hacía santos de tamaño natural y también grupitos de barro, pequeños, delicadísimos, con ángeles que se ríen. Son teatro de mesa: en un palmo le monta a usted una escena entera, con su luz y sus secundarios.",
-    "dato": "Durante mucho tiempo, alguna obra suya no se le reconoció. En Los Ángeles tienen un San Ginés de ella, y una historiadora tuvo que viajar a España para dejar las cosas en su sitio. Y el mismo mes en que murió, en 1706, la academia de Roma la hacía académica.",
-    "cierre": "Las buenas noticias, para los artistas, siempre llegan con el correo de mañana.",
-    "fuentes": [
-      {
-        "nombre": "Galería de las Colecciones Reales",
-        "url": "https://www.galeriadelascoleccionesreales.es/en/author/roldan-luisa--la-roldana-/c0fa237f-6087-4f95-a3d8-afa4cbe11445"
-      },
-      {
-        "nombre": "Museo Getty",
-        "url": "https://www.getty.edu/art/exhibitions/roldana/index.html"
-      },
-      {
-        "nombre": "Getty, sobre el San Ginés",
-        "url": "https://www.getty.edu/news/the-breathtaking-realism-of-a-17th-century-statue"
-      }
-    ]
+    "sobre": "Banquete en casa de Leví, del Veronés"
   },
   {
     "id": "sofonisba",
@@ -927,93 +443,436 @@
     "fuentes": []
   },
   {
-    "id": "huevo",
-    "arte": "arquitectura",
-    "tono": "divertida",
+    "id": "infanta",
+    "arte": "pintura",
+    "tono": "cultural",
     "protagonistas": [
-      "brunelleschi"
+      "velazquez",
+      "felipe-iv",
+      "margarita"
     ],
-    "introduccion": "¿Tiene usted un huevo a mano? ¿No? Da igual, se lo cuento sin él.",
+    "introduccion": "¿Ha entrado alguna vez en un cuarto y se han vuelto todos a mirarle? Pues eso es Las meninas.",
     "narracion": [
-      "Florencia, 1418. La catedral lleva más de un siglo en obras y tiene un agujero enorme en el techo. Nadie sabe cómo taparlo. Convocan un concurso y se presenta un orfebre con mal genio, Filippo Brunelleschi, que dice: «Yo lo hago. Y sin andamio desde el suelo».",
-      "Le piden que explique cómo. Y él, que no se fiaba ni de su sombra, contesta con un reto: que hará la cúpula quien consiga poner un huevo de pie."
+      "Una sala del Alcázar de Madrid. La infanta Margarita, sus damas, un perro medio dormido… y a la izquierda, Velázquez, con el pincel en la mano, delante de un lienzo enorme. ¿Y qué está pintando? ¡Ah! Del lienzo solo nos deja ver la espalda.",
+      "Ahora mire al fondo. Hay un espejo y en él, un poco borrosos, están los reyes: Felipe IV y Mariana de Austria. Para reflejarse ahí tendrían que estar justo donde está usted. Así que, mientras lo mira, le han prestado el sitio del rey."
     ],
-    "contexto": "Nadie pudo. Brunelleschi le dio un golpecito en la base y lo plantó. «¡Así lo hace cualquiera!», protestaron. «Y también la cúpula, si os enseño los planos». Esto lo cuenta Vasari, que escribió más de cien años después y era muy de adornar. Tómelo como un cuento con buena cáscara.",
-    "conexion": "Lo que no es cuento es la cúpula. Dos cáscaras, una dentro de otra, con los ladrillos puestos en espiga para que se sujetaran solos mientras subían. Y para subirlo todo inventó sus propias máquinas. Por cierto, también las hizo para el teatro de las iglesias, con ángeles que volaban.",
-    "dato": "La empezó en 1420 y en 1436 se consagró la catedral. Más de cuatro millones de ladrillos. Sigue siendo la mayor cúpula de ladrillo del mundo.",
-    "cierre": "Así que, cuando alguien le diga que lo suyo es facilísimo, ya sabe. Déjele el huevo.",
-    "fuentes": [
-      {
-        "nombre": "National Geographic",
-        "url": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
-      },
-      {
-        "nombre": "PBS, Los Médici",
-        "url": "https://www.pbs.org/empires/medici/renaissance/brunelleschi.html"
-      },
-      {
-        "nombre": "World History Encyclopedia",
-        "url": "https://www.worldhistory.org/Filippo_Brunelleschi/"
-      }
-    ]
+    "contexto": "Y nadie es inventado: de casi todos se sabe el nombre. Hasta del que se asoma a la puerta del fondo, que uno no sabe si entra o se va. Es José Nieto, aposentador de la reina.",
+    "conexion": "Fíjese en Velázquez: no pinta, piensa. Tiene el pincel parado. El Prado lo ve como una defensa de su oficio: la pintura se hace con la cabeza, y no solo con la mano.",
+    "dato": "El cuadro estuvo mucho tiempo en el despacho del rey, donde lo veían cuatro. Goya lo grabó. Y desde que se abrió el Prado lo ve todo el mundo: Picasso le dedicó decenas de versiones.",
+    "cierre": "Yo, cuando lo miro, me pongo derecho. Por si me están pintando a mí.",
+    "obras": [
+      "obra-057"
+    ],
+    "fuentes": []
   },
   {
-    "id": "prado",
-    "arte": "arquitectura",
+    "id": "espejo",
+    "arte": "pintura",
     "tono": "sorprendente",
     "protagonistas": [
-      "villanueva"
+      "van-eyck",
+      "arnolfini"
     ],
-    "introduccion": "¿Y si le digo que el Museo del Prado no se hizo para los cuadros? Se hizo para los minerales.",
+    "introduccion": "¿Usted firma en las paredes de las casas adonde va de visita? Pues hubo un pintor que sí.",
     "narracion": [
-      "Como lo oye. Carlos III le encargó el edificio a Juan de Villanueva en 1785, para el Gabinete de Historia Natural: piedras, animales disecados y fósiles. Al lado, el Jardín Botánico; más arriba, el Observatorio. Una colina entera dedicada a la ciencia.",
-      "Y entonces llegaron las tropas de Napoleón, y aquella maravilla a medio terminar quedó hecha una ruina."
+      "Brujas, 1434. Un matrimonio recibe en su habitación. Y encima del espejo, con una letra preciosa, pone en latín: «Jan van Eyck estuvo aquí». No dice «lo pintó». Dice que estuvo.",
+      "Ahora acérquese a ese espejo. Es redondo y muy pequeño, y dentro está la habitación entera vista por detrás, con dos personas que entran por la puerta. Y en el marco, diminutas, diez escenas de la Pasión de Cristo."
     ],
-    "contexto": "Fue después de la guerra cuando se pensó en llenarlo de pintura. Puso mucho empeño la reina Isabel de Braganza, pero murió antes de verlo abierto.",
-    "conexion": "Quizá por eso se está tan bien dentro. Villanueva había pensado en galerías largas y luz clara, para mirar despacio y comparar. Lo que sirve para un mineral sirve para un Velázquez.",
-    "dato": "Abrió el 19 de noviembre de 1819 con 311 cuadros, todos de pintores españoles. Era solo una quinta parte de lo que había en los almacenes.",
-    "cierre": "Me gusta pensar en algún despistado que entrase aquel día preguntando por los fósiles. Y que se quedase con Goya, claro.",
-    "fuentes": [
-      {
-        "nombre": "Museo de Historia de Madrid",
-        "url": "https://madrid.es/UnidadesDescentralizadas/MuseosMunicipales/MuseoDeHistoriaDeMadrid/EspecialInformativo/COLECCIONES/LaPiezaDelMes/Rotonda%20Museo%20del%20Prado/ficheros/Rotonda_WEB3.pdf"
-      },
-      {
-        "nombre": "Universidad Complutense de Madrid",
-        "url": "https://www.ucm.es/data/cont/docs/1609-2020-04-21-Sab%C3%ADas%20que...%20Bicentenario%20de%20la%20inauguraci%C3%B3n%20del%20Museo%20del%20Prado.pdf"
-      },
-      {
-        "nombre": "Museo Nacional de Ciencias Naturales",
-        "url": "https://www.mncn.csic.es/sites/default/files/2019-12/12Prado.pdf"
-      }
-    ]
+    "contexto": "Él es, probablemente, Giovanni Arnolfini, un mercader italiano instalado en Brujas. Durante años se dijo que aquello era una boda. Hoy la National Gallery ya no lo cree: son dos señores en su casa, y ya es bastante.",
+    "conexion": "Y ella no está esperando un niño, que es lo que pregunta todo el mundo. Se recoge la tela del vestido, como hacían entonces las damas. Lo digo por si va usted con amigos: quedará estupendamente.",
+    "dato": "El cuadro fue de Felipe II y estuvo en el palacio de Madrid. Hay quien cree que allí lo vio Velázquez, y que de ese espejito salió el de Las meninas. Demostrado no está, pero es una idea muy bonita.",
+    "cierre": "Aquí puede firmar si quiere, pero en el libro de visitas. La pared la acabo de encalar.",
+    "obras": [
+      "obra-061"
+    ],
+    "fuentes": []
   },
   {
-    "id": "obispo",
-    "arte": "literatura",
+    "id": "cordero",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "van-eyck",
+      "jueces-justos"
+    ],
+    "introduccion": "Le voy a hablar de un cuadro con más viajes que yo, y ninguno por gusto. Dicen que es la obra más robada de la historia.",
+    "narracion": [
+      "Es el retablo de Gante, un mueble enorme de tablas que se abren y se cierran como puertas. En el centro, un cordero sobre un altar, y gente que llega de las cuatro esquinas a adorarlo. Se lo llevaron los franceses. Más tarde, los nazis, que lo escondieron en una mina de sal.",
+      "Y entre unos y otros, en 1934, desapareció una de las tablas, Los jueces justos. ¡Una tabla entera, de una catedral!"
+    ],
+    "contexto": "Lo empezó Hubert van Eyck, que murió pronto, y lo terminó su hermano Jan en 1432. Se hizo para San Bavón, en Gante, y después de tanto trote ahí sigue, en la misma casa.",
+    "conexion": "Y la tentación se entiende. Mire la hierba: hay docenas de plantas distintas, y muchas se pueden reconocer. Van Eyck lo consiguió con capas de óleo finísimas, casi transparentes, que dejan pasar la luz.",
+    "dato": "La tabla de los jueces no ha aparecido todavía. Casi un siglo buscándola, y nada.",
+    "cierre": "Si algún día encuentra usted detrás de un armario a unos señores a caballo, pintados en una tabla, haga el favor de avisar en Gante.",
+    "obras": [
+      "obra-165"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "puertas",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "el-bosco",
+      "felipe-ii"
+    ],
+    "introduccion": "El jardín de las delicias lo conoce todo el mundo abierto. ¿Y cerrado? ¿Lo ha visto usted cerrado?",
+    "narracion": [
+      "Pues cerrado es casi todo gris. Se ve el mundo en el tercer día de la Creación, cuando todavía no había nadie a quien pedirle un café. Y entonces se abren las puertas y, ¡pum!, sale el color. Tuvo que ser un golpe de efecto tremendo.",
+      "A la izquierda, el Paraíso. En el centro, cientos de personas desnudas entre frutas gigantes y pájaros enormes. Y a la derecha, el infierno, donde un arpa, un laúd y una zanfoña se han vuelto instrumentos de tortura."
+    ],
+    "contexto": "Tiene forma de retablo de iglesia, pero lo encargó Engelberto de Nassau, probablemente para su palacio de Bruselas. Allí lo vio un viajero en 1517. Imagine la sobremesa.",
+    "conexion": "¿Qué quiere decir? El Prado ve una historia sobre el pecado: un placer que dura lo que una fresa, y luego el castigo. Otros creen que El Bosco no regaña a nadie, y que solo se pregunta qué hacemos aquí.",
+    "dato": "El duque de Alba se lo quedó a la fuerza en 1568. Y en 1591 lo compró Felipe II y lo mandó a El Escorial. El rey más serio de Europa, con el cuadro más loco del mundo.",
+    "cierre": "Yo, del infierno, me quedo con los músicos. Tengo un vecino con una trompeta que va haciendo méritos.",
+    "obras": [
+      "obra-067"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "calavera",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "holbein",
+      "dinteville"
+    ],
+    "introduccion": "Este cuadro hay que mirarlo mal. De frente no se entiende: hay que pegarse a la pared.",
+    "narracion": [
+      "Los embajadores, de Holbein. Dos hombres jóvenes y ricos, con sus pieles y sus terciopelos, junto a un mueble lleno de relojes, globos y libros. Y a sus pies, una mancha alargada, como si se hubiera derramado algo.",
+      "Pues váyase a la derecha, muy cerca del cuadro, y mire de lado. La mancha se encoge, toma forma… y es una calavera."
+    ],
+    "contexto": "Estamos en Londres, en 1533. El de la izquierda es Jean de Dinteville, embajador de Francia; el otro, su amigo Georges de Selve, que era obispo. Y Enrique VIII, a punto de romper con Roma. ¡Menudo año para ser diplomático!",
+    "conexion": "Lo fino es esto: para ver bien la calavera hay que dejar de ver a los embajadores. O ellos o ella. La muerte está ahí todo el rato, aunque no la miremos.",
+    "dato": "Y hay más cosas escondidas. El laúd tiene una cuerda rota, que es señal de desacuerdo. Y arriba, a la izquierda, casi tapado por la cortina, asoma un crucifijo de plata.",
+    "cierre": "Desde que lo sé, las manchas del mantel las miro de lado. De momento, todas eran café.",
+    "obras": [
+      "obra-175"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "panuelo",
+    "arte": "pintura",
+    "tono": "cultural",
+    "protagonistas": [
+      "el-greco",
+      "jorge-manuel"
+    ],
+    "introduccion": "¿Dónde firmaría usted si fuera un padre orgulloso? El Greco lo tuvo clarísimo: en el bolsillo del niño.",
+    "narracion": [
+      "Es El entierro del conde de Orgaz. Abajo, a la izquierda, hay un niño que señala la escena. Es Jorge Manuel, el hijo del pintor. Y del bolsillo le asoma un pañuelo con la firma de su padre y un año, 1578, que es el de su nacimiento.",
+      "Lo que señala no es cualquier cosa. Dos santos, san Agustín y san Esteban, han bajado del cielo para enterrar con sus manos a un caballero de Toledo."
+    ],
+    "contexto": "El caballero era Gonzalo Ruiz, señor de Orgaz, que murió en 1323 y había ayudado mucho a la iglesia de Santo Tomé. El párroco encargó el cuadro en 1586, y sigue en la misma iglesia.",
+    "conexion": "Los señores de negro que miran son gente de la época del Greco, asistiendo a un milagro de dos siglos y medio antes. Como si mañana pintaran a mis parroquianos en la batalla de Lepanto.",
+    "dato": "Busque el alma del difunto: sube por el centro, pequeña como un bebé, por un paso estrecho entre las nubes. Y entre los caballeros, uno nos mira de frente. Podría ser el propio Greco.",
+    "cierre": "Hay padres que llevan la foto del hijo en la cartera. Este llevó al hijo entero a la inmortalidad.",
+    "obras": [
+      "obra-082"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "tasacion",
+    "arte": "pintura",
+    "tono": "divertida",
+    "protagonistas": [
+      "el-greco",
+      "catedral-de-toledo"
+    ],
+    "introduccion": "A ver qué le parece este cliente: encarga un cuadro, protesta, paga menos de la mitad… y se lo queda para siempre.",
+    "narracion": [
+      "Toledo, 1577. El Greco acaba de llegar de Italia y la catedral le pide un cuadro para la sacristía: El expolio, cuando le quitan la túnica a Jesús. Y él pinta un rojo que parece una llama, rodeado de cabezas y de lanzas.",
+      "Pues no les hizo gracia. Que había cabezas más altas que la de Cristo. Que las tres Marías no tenían que estar ahí. ¡Y a ver quién pagaba eso!"
+    ],
+    "contexto": "El Greco pidió unos 900 ducados. Cobró menos de la mitad. Era recién llegado, y la catedral era la catedral.",
+    "conexion": "Pero mire bien el cuadro. Las cabezas siguen por encima. Las tres Marías siguen abajo, a la izquierda. Cobró menos, sí, pero no borró a nadie.",
+    "dato": "Y el tema estaba muy bien elegido. La sacristía es donde los curas se visten para la misa. Mientras ellos se ponían la ropa, tenían delante a un hombre al que se la quitaban.",
+    "cierre": "Allí sigue, en la misma sacristía, más de cuatro siglos después. Para no gustarles, hay que ver lo que lo han cuidado.",
+    "obras": [
+      "obra-155"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "fresquera",
+    "arte": "pintura",
+    "tono": "divertida",
+    "protagonistas": [
+      "sanchez-cotan"
+    ],
+    "introduccion": "Yo tengo una nevera que hace un ruido infernal. La de este cuadro, en cambio, es silenciosísima.",
+    "narracion": [
+      "Lo pintó Sánchez Cotán en 1602: un cardo, zanahorias, limones, manzanas y unas aves, en una especie de ventana de piedra. ¿Y por qué cuelgan algunas cosas de un hilo? Porque aquello es una fresquera, la nevera de entonces. En el aire, la comida duraba más."
+    ],
+    "contexto": "Es uno de los primeros bodegones de España. Hasta entonces la comida salía en los cuadros como salimos los camareros en las películas: al fondo. Aquí, un cardo recibe la misma atención que un santo.",
+    "conexion": "Mire la luz: fuerte, de lado, y el fondo negro. El Prado subraya lo pronto que es, 1602, para ese contraste. Es el mismo que haría famoso a Caravaggio, pero con verdura.",
+    "dato": "Un año después de pintarlo lo dejó todo y se metió en los cartujos. De bodegones suyos solo se conocen seis.",
+    "cierre": "Si mira el cardo un buen rato, acaba pareciéndole hermoso. A mí me pasa con la cafetera.",
+    "obras": [
+      "obra-083"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "cartujos",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "zurbaran",
+      "san-hugo"
+    ],
+    "introduccion": "¿Cuánto es lo más que se ha dormido usted delante de un plato? Estos señores le ganan: cuarenta y cinco días.",
+    "narracion": [
+      "Lo pintó Zurbarán para la Cartuja de Sevilla. Cuenta la leyenda que el obispo san Hugo mandó carne a san Bruno y a los primeros cartujos. Se pusieron a discutir si debían comerla… y se quedaron dormidos en la mesa.",
+      "Cuando por fin despertaron, ya era Cuaresma. Y la carne se había vuelto ceniza."
+    ],
+    "contexto": "Lo tomaron como una señal, y los cartujos no volvieron a comerla. El cuadro estaba en la sacristía para que nadie lo olvidara. Era, digamos, el reglamento de la casa, pero bien pintado.",
+    "conexion": "Y qué difícil es. Los hábitos son blancos, el mantel es claro y todos van iguales. A cada monje lo distingue solo con sombras. No hay rayos ni ángeles: el milagro se nota en que nadie se mueve.",
+    "dato": "En la mesa hay un bodegón entero, con sus cuencos, sus panes y sus jarras en fila. Y san Hugo es el que mira los platos, apoyado en el bastón, sin dar crédito.",
+    "cierre": "Aquí también se me ha dormido algún parroquiano, pero a la Cuaresma no llega ninguno. Cierro yo antes.",
+    "obras": [
+      "obra-090"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "anatomia",
+    "arte": "pintura",
     "tono": "historica",
     "protagonistas": [
-      "clarin",
-      "vetusta"
+      "rembrandt",
+      "aris-kindt"
     ],
-    "introduccion": "Esta es de mi tierra. ¿Sabía usted que a Vetusta la riñó un obispo?",
+    "introduccion": "¿Pagaría usted por ver una clase de medicina? En Ámsterdam se pagaba. Una vez al año, y en invierno.",
     "narracion": [
-      "Vetusta no está en los mapas, ya lo sabe: la inventó Leopoldo Alas, «Clarín», mirando a Oviedo. La Regenta salió en dos tomos, en 1884 y 1885. Y en la ciudad, claro, todo el mundo empezó a buscarse en sus páginas.",
-      "El obispo de verdad, Martínez Vigil, sacó una carta contra la novela. Que estaba «saturada de erotismo», decía, y que se burlaba de la religión."
+      "Enero de 1632. El doctor Tulp da la lección pública de anatomía. Con unas pinzas levanta los tendones del brazo, y con la otra mano enseña cómo se mueven los dedos. Siete colegas se asoman para no perderse nada.",
+      "El muerto tenía nombre: Aris Kindt. Era un ladrón, y lo habían ahorcado ese mismo día."
     ],
-    "contexto": "Era una España en la que una novela podía ser un escándalo público. Se discutía en el casino, en la sacristía y, me temo, detrás de alguna barra. Clarín, además, era catedrático allí mismo: se cruzaba con sus personajes al ir a clase.",
-    "conexion": "Flaubert había pasado por lo mismo en Francia con Madame Bovary, y lo llevaron ante el juez. Dos novelas sobre una mujer que se ahoga en una ciudad pequeña, y las dos veces se ofendió la ciudad.",
-    "dato": "¿Y cómo acabó? Clarín le escribió al obispo en mayo de 1885. Y, mire usted por dónde, desde aquella carta se trataron con respeto y se siguieron escribiendo durante años.",
-    "cierre": "Yo de Vetusta le puedo contar el olor a lluvia y poco más. Lo que pasó en la novela, mejor léalo. Y no me pregunte cómo termina lo mío.",
-    "fuentes": [
-      {
-        "nombre": "Gazeta de Antropología, Universidad de Granada",
-        "url": "https://www.ugr.es/~pwlac/G04_07JoseManuel_Gomez_Tabanera.html"
-      },
-      {
-        "nombre": "Encyclopedia.com",
-        "url": "https://encyclopedia.com/arts/culture-magazines/la-regenta-judges-wife"
-      }
-    ]
+    "contexto": "El gremio de cirujanos le encargó el cuadro a un joven que acababa de llegar a la ciudad, un tal Rembrandt. Los retratos de grupo solían ser una fila de caras, como en las fotos de boda. Él los puso a moverse.",
+    "conexion": "Haga la prueba: ¿quién mira al muerto? Casi nadie. Uno mira la mano, otro el libro, otro nos mira a nosotros. La luz, en cambio, cae toda sobre él. Rembrandt no quiso que se nos olvidara.",
+    "dato": "En 2006 unos médicos repitieron la disección para ver si había pintado mal el brazo. Dijeron que algo sí. Luego llegó otro estudio y le dio la razón a él. Casi cuatro siglos y siguen corrigiéndole el examen.",
+    "cierre": "Rembrandt quería hacerse un nombre, y con este cuadro lo consiguió. Kindt también, el pobre, y sin haberlo pedido.",
+    "obras": [
+      "obra-178"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "pudin",
+    "arte": "pintura",
+    "tono": "divertida",
+    "protagonistas": [
+      "vermeer"
+    ],
+    "introduccion": "A este cuadro le pusieron mal el nombre. Se llama La lechera, y la señora no es lechera.",
+    "narracion": [
+      "Es una criada de cocina. Está echando leche en un cuenco, despacito, junto a la ventana. Y ya está. No pasa nada más, y no hay quien deje de mirarla."
+    ],
+    "contexto": "¿Y qué prepara? Lo más probable es que sea un pudin con pan duro: mire la mesa, llena de trozos de pan. En aquella casa no se tiraba nada, y así debe ser.",
+    "conexion": "Vermeer puso en ese pan cientos de puntitos claros, y parece que la luz lo está tocando. Y en la pared, que no tiene nada, hay de todo: grises, manchas, un clavo y la sombra del clavo.",
+    "dato": "Abajo, en los azulejos, hay un Cupido chiquitito, y al lado un brasero para calentarse los pies. Hay quien dice que es una broma, una pista de en qué está pensando ella. Yo no pregunto.",
+    "cierre": "Pintó a una criada con la atención que otros guardaban para una reina. Desde que lo sé, sirvo la leche con más respeto.",
+    "obras": [
+      "obra-179"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "tapada",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "masaccio",
+      "vasari"
+    ],
+    "introduccion": "En Florencia hay una capilla que no existe. Se ve perfectamente, pero no se puede entrar.",
+    "narracion": [
+      "Es La Trinidad, de Masaccio. Uno llega a Santa Maria Novella, mira el muro y ve una bóveda que se mete varios metros hacia dentro. Se acerca, alarga la mano… y es una pared lisa. Está pintada."
+    ],
+    "contexto": "Masaccio tenía unos veinticinco años, y las reglas de la perspectiva se acababan de descubrir. Se cree que le ayudó su amigo Brunelleschi, el de la cúpula. Murió poco después: le dio tiempo a cambiar la pintura y a poco más.",
+    "conexion": "Y ahora, el disgusto. Hacia 1570, Vasari puso un altar delante y la dejó tapada. Tres siglos estuvo detrás de un mueble. No volvió a verse hasta 1860.",
+    "dato": "El esqueleto de abajo tardó todavía más, y las dos partes no se juntaron hasta 1952. Encima hay una frase que quita el apetito: «Yo fui lo que tú eres, y tú serás lo que yo soy».",
+    "cierre": "Una obra maestra detrás de un altar. Yo, por si acaso, voy a mirar qué tengo detrás de la alacena.",
+    "obras": [
+      "obra-169"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "bolitas",
+    "arte": "pintura",
+    "tono": "divertida",
+    "protagonistas": [
+      "watteau",
+      "alumnos-de-dibujo"
+    ],
+    "introduccion": "¿Sabe usted con qué se puede atacar una obra maestra? Con miga de pan.",
+    "narracion": [
+      "El cuadro es la Peregrinación a la isla de Citera, de Watteau: parejas elegantes, sedas y una barca con amorcillos. En la Revolución francesa aquello olía a aristócrata. Y colgaba, precisamente, en la Academia donde estudiaban los alumnos de dibujo.",
+      "Pues los alumnos, indignados, le tiraban bolitas de pan. ¡Y no fue lo peor! Un discípulo de David llegó a atacarlo. Hubo que guardarlo en un almacén, por su bien."
+    ],
+    "contexto": "Y eso que había hecho historia. En 1717, la Academia no sabía en qué casilla ponerlo y se inventó una, la «fiesta galante»: gente bien vestida que pasea y se enamora al aire libre. Con él empieza el Rococó.",
+    "conexion": "Mire las tres parejas de la derecha, de una en una. La primera sigue sentada. En la segunda, él ayuda a ella a levantarse. En la tercera ya se van, y ella vuelve la cabeza. Es una sola despedida contada en tres pasos.",
+    "dato": "Salió del almacén hacia 1816. Y hasta bien entrado el siglo XIX fue el único Watteau del Louvre: a aquel mundo de sedas costó mucho perdonarlo.",
+    "cierre": "Hoy cuelga tan tranquilo. Y las bolitas de pan, en mi casa, solo para los gorriones.",
+    "obras": [
+      "obra-105"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "banera",
+    "arte": "pintura",
+    "tono": "historica",
+    "protagonistas": [
+      "millais",
+      "siddall"
+    ],
+    "introduccion": "La próxima vez que se le enfríe el baño, acuérdese de Elizabeth Siddall.",
+    "narracion": [
+      "Tenía diecinueve años y posaba para Millais. Hacía de Ofelia, la de Hamlet, flotando en el río. Como al río no la iba a tirar, la metió vestida en una bañera, con unas lámparas debajo para calentar el agua.",
+      "Un día las lámparas se apagaron, y ella cayó enferma. A Millais le llegó la cuenta del médico."
+    ],
+    "contexto": "El río, en cambio, es de verdad: el Hogsmill, al sur de Londres. Allí se pasó unos cinco meses copiando las plantas una a una. Están tan bien que se pueden reconocer todas.",
+    "conexion": "Y las flores hablan. El sauce es el amor abandonado; las ortigas, el dolor; las margaritas, la inocencia; los pensamientos, el amor en vano. Cuentan la historia entera sin decir palabra.",
+    "dato": "Lo curioso es que en el teatro esta escena no se ve. La cuenta la reina: Ofelia cae al agua fuera del escenario. Lo que tenemos en la cabeza, cuando pensamos en ella, suele ser este cuadro.",
+    "cierre": "Pobre muchacha. Y ahora, si me disculpa, voy a echarle un ojo a la caldera.",
+    "obras": [
+      "obra-123"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "leon",
+    "arte": "pintura",
+    "tono": "divertida",
+    "protagonistas": [
+      "bonheur",
+      "el-cid"
+    ],
+    "introduccion": "¿Conoce a alguien que haya salido de un almacén gracias a miles de desconocidos? Yo sí, y es un león.",
+    "narracion": [
+      "Se llama El Cid y lo pintó Rosa Bonheur en 1879. Nos mira de frente, serio, sin rugir, como quien espera a que uno termine de hablar. Un marchante lo regaló al Prado, y el Prado… lo guardó.",
+      "Casi siempre estuvo en los almacenes. Hasta que en 2017 un diseñador, Luis Pastor, pidió en Twitter que lo sacaran. Se sumaron miles de personas, y desde 2019 se puede ver."
+    ],
+    "contexto": "Bonheur fue una de las pintoras más famosas de su siglo y la primera artista que recibió la Legión de Honor. Para ir a las ferias de ganado había pedido un permiso que la dejaba vestir pantalones.",
+    "conexion": "Ella creía que los animales tenían alma, y se le nota. Esto no es un cuadro de caza: es un retrato, con la cabeza a la altura de nuestros ojos, como el de cualquier señor importante.",
+    "dato": "Y no lo pintó de oídas. Llegó a tener leones en su casa, un pequeño castillo junto al bosque de Fontainebleau. Imagínese al cartero.",
+    "cierre": "Yo he tenido parroquianos con peor cara y, desde luego, con menos melena.",
+    "obras": [
+      "obra-132"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "amanecer",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "monet",
+      "leroy"
+    ],
+    "introduccion": "¿Sabe a qué hora nació el impresionismo? Hay un astrónomo que dice que hacia las siete y media de la mañana.",
+    "narracion": [
+      "Impresión, sol naciente. Monet lo pintó de una vez, desde la ventana de su hotel, en El Havre: niebla, unos barcos que son manchas y un sol naranja. Donald Olson estudió el sol y las mareas de aquel puerto, y propone una fecha: el 13 de noviembre de 1872.",
+      "En 1874 lo enseñó en París. Le pidieron un título y, como aquello no podía pasar por una vista de El Havre, dijo: «Impresión»."
+    ],
+    "contexto": "Un crítico, Louis Leroy, se burló y los llamó a todos «impresionistas». Era para reírse de ellos. Y ellos, en vez de enfadarse, se lo quedaron de apellido.",
+    "conexion": "Mire el sol. Es lo que más llama, ¿verdad? Pues casi no es más claro que el cielo. Brilla porque es un naranja puesto al lado de un gris azulado. La luz la pone usted con los ojos.",
+    "dato": "Y tiene su parte de novela: en 1985 lo robaron del museo a punta de pistola. Apareció cinco años después, en Córcega.",
+    "cierre": "A las siete y media levanto yo la persiana, y muchos días también hay niebla. Pero a mí solo me sale el café.",
+    "obras": [
+      "obra-136"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "lapiz",
+    "arte": "pintura",
+    "tono": "sorprendente",
+    "protagonistas": [
+      "munch"
+    ],
+    "introduccion": "En una esquina de El grito hay una frase escrita a lápiz. Y no es muy amable.",
+    "narracion": [
+      "Está arriba, a la izquierda, tan floja que casi no se ve. Dice, en noruego: «Solo puede haberlo pintado un loco». ¿Quién tuvo la ocurrencia? Pues, según un estudio de la letra, el propio Munch."
+    ],
+    "contexto": "La idea le vino de un paseo con dos amigos. El cielo se puso rojo como la sangre, y sintió un grito que atravesaba la naturaleza. Lo apuntó en 1892 y al año siguiente lo pintó. El sitio existe: es el fiordo de Oslo, visto desde una colina.",
+    "conexion": "Así que a lo mejor la figura no grita. A lo mejor se tapa los oídos para no oír. Mírelo otra vez pensando en eso, y verá cómo cambia.",
+    "dato": "En 1994 se lo llevaron del museo, y apareció ese mismo año. Y tiene hermanos: Munch hizo otra versión pintada, dos al pastel y una litografía.",
+    "cierre": "Que lo llamen a uno loco y lo apunte él mismo en la esquina del cuadro… Eso es humor del bueno, o muchas ganas de desahogarse.",
+    "obras": [
+      "obra-151"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "carbonero",
+    "arte": "pintura",
+    "tono": "divertida",
+    "protagonistas": [
+      "rousseau",
+      "picasso"
+    ],
+    "introduccion": "Este cuadro está hoy en Nueva York, en el MoMA. Antes estuvo en casa de un carbonero.",
+    "narracion": [
+      "Es La gitana dormida, de Henri Rousseau. Se ganaba la vida cobrando impuestos a las mercancías que entraban en París, y empezó a pintar en serio pasados los cuarenta. Los críticos se reían de él.",
+      "Quiso venderle el cuadro a su pueblo, Laval. Que no, que gracias. Y se le perdió la pista hasta 1924, cuando apareció en casa de un vendedor de carbón."
+    ],
+    "contexto": "Tan raro era que hubo quien lo creyó falso. Rousseau no había ido a ninguna escuela: pintaba plano, limpio y quieto, como nadie le había enseñado. Y a los pintores jóvenes, Picasso entre ellos, les encantaba.",
+    "conexion": "Mire qué escena. Una mujer duerme en el desierto, a la luz de la luna. Un león se acerca, la huele… y no le hace nada. Él mismo lo explicó así: el león la nota, pero no la devora.",
+    "dato": "Las rayas del vestido, las cuerdas de la mandolina y la melena van todas al mismo compás. Por eso hay tanto silencio ahí dentro. Mucho antes que los surrealistas, este señor ya sabía pintar un sueño.",
+    "cierre": "El pueblo que dijo que no todavía se estará tirando de los pelos. Yo, si me ofrecen un cuadro, digo que sí. Y luego ya veremos dónde lo cuelgo.",
+    "obras": [
+      "obra-198"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "adele",
+    "arte": "pintura",
+    "tono": "historica",
+    "protagonistas": [
+      "klimt",
+      "adele",
+      "altmann"
+    ],
+    "introduccion": "Voy a contarle por qué a una señora con nombre y apellidos la llamaron La dama de oro.",
+    "narracion": [
+      "Se llamaba Adele Bloch-Bauer, y tenía en Viena un salón donde se reunían músicos, escritores y políticos. Klimt trabajó unos cuatro años en su retrato, hizo más de cien dibujos y puso láminas de oro y de plata.",
+      "La familia era judía. Los nazis les quitaron el cuadro, y en Viena lo enseñaron con otro título: La dama de oro. Así no había que decir su nombre."
+    ],
+    "contexto": "Muchos años después, una sobrina, Maria Altmann, decidió reclamarlo. Pleiteó hasta que, en 2006, lo recuperó.",
+    "conexion": "Mírelo sabiendo esto. El vestido, el sillón y la pared se funden en un solo brillo. Y en medio, una cara y unas manos enlazadas, un poco nerviosas. Debajo de tanto oro hay una persona.",
+    "dato": "Se vendió por 135 millones de dólares, y hoy está en la Neue Galerie de Nueva York, con su nombre puesto. Hasta hicieron una película.",
+    "cierre": "El oro luce mucho, no digo que no. Pero el nombre, amigo mío, el nombre no se toca.",
+    "obras": [
+      "obra-197"
+    ],
+    "fuentes": []
+  },
+  {
+    "id": "firma",
+    "arte": "escultura",
+    "tono": "cultural",
+    "protagonistas": [
+      "miguel-angel"
+    ],
+    "introduccion": "¿Cuántas obras cree que firmó Miguel Ángel en toda su vida? Una. Esta.",
+    "narracion": [
+      "La Piedad, la de San Pedro. Su nombre está en la cinta que le cruza el pecho a la Virgen. Tenía veintitrés años cuando aceptó el encargo, de un cardenal francés que la quería para su tumba."
+    ],
+    "contexto": "Él mismo fue a las canteras de Carrara a elegir el mármol. Y tuvo que resolver un problema de los gordos: cómo se pone a un hombre hecho y derecho en las rodillas de una mujer.",
+    "conexion": "¿El truco? La falda. La ensanchó hasta hacer una montaña, y el cuerpo descansa encima. Y fíjese en la cara de ella: parece más joven que su hijo. Unos dicen que es la pureza. Otros, que es el recuerdo de cuando lo tenía en brazos de niño.",
+    "dato": "En 1972 un hombre la golpeó con un martillo. La restauraron, y desde entonces se ve detrás de un cristal.",
+    "cierre": "Firmar una sola vez, y acertar. Yo le firmo todos los días al del pan, y no vea usted la letra que me sale.",
+    "obras": [
+      "obra-200"
+    ],
+    "fuentes": []
   }
 ]

@@ -1,3 +1,20 @@
+/** Con el móvil en horizontal, las salas que se ven a la vez: el resto, deslizando hacia abajo (decisión de Pablo, modelo «Inicio 1»). */
+export const EN_FILA = 3;
+/** Lo que ocupa a cada lado la columna. */
+const COLUMNA = 84;
+/** Centro de la puerta `i` de una fila de `total`, en una pared de ese ancho. */
+export const centroDe = (i: number, total: number, ancho: number) => Math.round(COLUMNA + ((ancho - COLUMNA * 2) / total) * (i + 0.5));
+/** Medidas de las puertas de una fila con el móvil en horizontal: `arriba` es el sitio del foco, y debajo caben el nombre en dos líneas y los años. */
+export function enFila(total: number, ancho: number, visto: number) {
+  const tramo = (ancho - COLUMNA * 2) / total;
+  const letra = Math.min(20, Math.max(16, tramo / 9.2));
+  const texto = Math.ceil(letra * 1.1) * 2 + 28;
+  // De tres en tres, la tabla del bar cuelga en el hueco que queda entre dos cuadros. De cuatro en cuatro no lo hay, y va por encima.
+  const arriba = total > EN_FILA ? 58 : 32;
+  const w = Math.round(Math.min(tramo - (total > EN_FILA ? 26 : 46), 240));
+  return { tramo, letra, arriba, w, h: Math.round(Math.min(visto - arriba - texto, w * 1.25)) };
+}
+
 /** Lo que ocupa el texto de una puerta: su nombre en dos líneas, el siglo y los años. */
 const TEXTO = 101;
 const RODAPIE = 28;

@@ -22,6 +22,8 @@ export interface PropsAmpliable {
   descripcion: string;
   /** Si la tabla acaba en arco: ver `Obra.arco`. */
   arco?: number[];
+  /** La foto entera deja que un dedo suba la pantalla que tiene debajo; ampliada, el dedo la recorre. Solo en la web. */
+  deslizable?: boolean;
 }
 
 const entre = (min: number, v: number, max: number) => {

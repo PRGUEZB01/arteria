@@ -17,18 +17,18 @@ import { cercania, geometriaDe, type Geometria } from '@/ui/geometria';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
 import { Letrero } from '@/ui/letrero';
-import { useOrdenador } from '@/ui/ordenador';
+import { esTumbado, useOrdenador } from '@/ui/ordenador';
 import { ambito, Capa, Recorrido, web } from '@/ui/recorrido';
 import { color } from '@/ui/tema';
 import { Textura } from '@/ui/textura';
 
-import { Columna, Pared, Polvo, SueloYTecho, type Velas } from './ambiente';
+import { Columna, ColumnasTumbadas, FiloDeSuelo, Pared, Polvo, SueloYTecho, type Velas } from './ambiente';
 import { ElegirHoja } from './elegir-hoja';
 import { conVelas, luzDe, sitioObjeto } from './luces';
 import { LuzPropia } from './luz-propia';
-import { alturas, ANCHO_TRAMO, colocar, sitioLetrero } from './medidas';
+import { alturas, ANCHO_TRAMO, colocar, LADO_TUMBADO, sitioCartela, sitioLetrero } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
-import { type MedidasVentana, medirVentanas, tieneVentanas, Ventanas } from './ventanas';
+import { type MedidasVentana, medirVentanas, tieneVentanas, VENTANA_TUMBADA, Ventanas } from './ventanas';
 
 /** Obras a cada lado que se ven dibujadas. */
 const CERCA = 2;
@@ -45,12 +45,16 @@ export interface HuecoSala {
   alto: number;
   /** Desde el techo hasta el suelo. */
   altoPared: number;
+  /** Móvil en horizontal. */
+  tumbado: boolean;
 }
 /** El foco del que cuelga algo: su centro y su tamaño (1 es el del dibujo de `Lampara`). */
 export interface DelFoco {
   x: number;
   escala: number;
   activa: boolean;
+  /** Con el móvil en horizontal, el ancho de la pared: cada puerta tiene su foco y lo que cuelga va entre dos. */
+  entre?: number;
 }
 
 export interface Estancia {
@@ -72,6 +76,7 @@ interface PaginaProps {
   lateral: number;
   ventanas: MedidasVentana | null;
   ordenador: boolean;
+  tumbado: boolean;
   /** La que se está viendo: las demás no reciben toques. */
   activa: boolean;
   /** La que se está viendo o una de las dos de al lado. Solo en ellas arde el fuego y cae la lluvia. */
@@ -84,11 +89,12 @@ interface PaginaProps {
 }
 
 /** Una parada de la sala: su pared, con la luz y la obra en un solo dibujo, la columna de su derecha y lo que hay en el suelo. */
-const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas, ordenador, activa, vecina, velas, nombre, abajo, alAbrir }: PaginaProps) {
+const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas, ordenador, tumbado, activa, vecina, velas, nombre, abajo, alAbrir }: PaginaProps) {
   const { obra } = estancia;
   const { vista, altoPared, paso } = g;
   const alto = g.alto - g.techo;
-  const sitio = obra && colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto, altoPared, lateral, ordenador });
+  const sitio = obra && colocar(obra, { ancho: ordenador || tumbado ? vista : Math.min(vista, ANCHO_TRAMO), alto, altoPared, lateral, ordenador, tumbado });
+  const centroX = sitio?.tumbada?.centroX ?? vista / 2;
   /** Algo que está más cerca que la pared (`k`, comparado con ella), y por eso pasa más deprisa. */
   const masCerca = (contenido: ReactNode, k: number, toques?: ViewStyle) => (
     <Capa
@@ -111,30 +117,34 @@ const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas,
     : { centroY: alto * 0.42, anchoObra: Math.min(vista * 0.9, 900), altoObra: alto * 0.56 };
   // Algunas obras tienen su propia luz y, en el suelo, un objeto que sale en ellas.
   const propia = sitio && luzDe(obra);
-  const objeto = sitio && propia?.objeto && sitioObjeto(propia.objeto, sitio, { obra, ancho: vista, alto, altoPared, ordenador });
-  const luz = { x: vista / 2, alto, ...zona, sueloY: sitio ? altoPared : undefined };
+  const objeto = sitio && !tumbado && propia?.objeto && sitioObjeto(propia.objeto, sitio, { obra, ancho: vista, alto, altoPared, ordenador });
+  const luz = { x: centroX, alto, ...zona, sueloY: sitio ? altoPared : undefined };
   const toques = activa ? estilos.libre : estilos.quieta;
-  const deAltavoz = !obra && sitioAltavoz({ alto, altoSuelo: alto - altoPared, abajo, ancha: vista >= 900 });
+  const deAltavoz = !obra && sitioAltavoz({ alto, altoSuelo: alto - altoPared, abajo, ancha: vista >= 900, tumbado });
   return (
     <>
       <View style={[toques, ENTERA]}>
         <Pared g={g} />
         {/* La del foco no pasa de su pared. La que es propia de una obra se funde en el suelo con la de al lado. */}
         <View style={[estilos.luces, !propia && { overflow: 'hidden' }, !sitio && { opacity: 0.5 }]}>
-          {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto} /> : <Foco {...luz} />}
+          {/* Tumbado, las puertas del inicio traen cada una su foco. */}
+          {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto || undefined} /> : (sitio || !tumbado) && <Foco {...luz} />}
         </View>
+        {/* Detrás de lo que se toca: la flecha de bajar va delante de una columna. */}
+        {tumbado && !ventanas && <ColumnasTumbadas g={g} velas={velas} fuego={vecina} />}
         {obra && sitio ? (
-          <View style={{ position: 'absolute', top: sitio.arriba, left: (vista - sitio.luz.ancho) / 2, width: sitio.luz.ancho, pointerEvents: 'box-none' }}>
+          <View style={{ position: 'absolute', top: sitio.arriba, left: centroX - sitio.luz.ancho / 2, width: sitio.luz.ancho, pointerEvents: 'box-none' }}>
             <ObraExpuesta obra={obra} sitio={sitio} activa={activa} alAbrir={alAbrir} />
           </View>
         ) : (
-          <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared })}</View>
+          <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared, tumbado })}</View>
         )}
-        {estancia.cuelga?.({ x: vista / 2, escala: escalaFoco(zona.centroY, zona.altoObra), activa })}
+        {estancia.cuelga?.(tumbado ? { x: vista / 2, escala: 0.64, activa, entre: vista } : { x: vista / 2, escala: escalaFoco(zona.centroY, zona.altoObra), activa })}
         {ventanas && (ventanas.pared || vecina) && <Ventanas m={ventanas} altoPared={altoPared} altoSala={alto} />}
       </View>
       {/* En Retratos, entre obra y obra está el muro de las ventanas. */}
-      {!ventanas?.pared &&
+      {!tumbado &&
+        !ventanas?.pared &&
         [...(indice ? [] : [-1]), 1].map((lado) => (
           <Fragment key={lado}>{masCerca(<Columna g={g} centro={(vista + lado * paso) / 2} velas={velas} fuego={vecina} />, vista / paso)}</Fragment>
         ))}
@@ -171,18 +181,22 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
   const { ancho: vista, alto } = hueco;
   const obras = estancias.flatMap((e) => e.obra ?? []);
   const ordenador = useOrdenador() && obras.length > 0;
-  const { techo, altoSuelo, altoSala, altoPared } = alturas(alto, margen.top, ordenador);
+  const tumbado = esTumbado(vista, alto);
+  const { techo, altoSuelo, altoSala, altoPared } = alturas(alto, margen.top, ordenador, tumbado);
   const ultimo = estancias.length - 1;
-  const lateral = tieneVentanas(sala) ? PARA_VENTANA : 0;
+  const lateral = tieneVentanas(sala) ? (tumbado ? VENTANA_TUMBADA : PARA_VENTANA) : 0;
   const ventanas =
     lateral && alto > 0
       ? medirVentanas(
-          obras.map((obra) => colocar(obra, { ancho: ordenador ? vista : Math.min(vista, ANCHO_TRAMO), alto: altoSala, altoPared, lateral, ordenador })),
+          obras.map((obra) => colocar(obra, { ancho: ordenador || tumbado ? vista : Math.min(vista, ANCHO_TRAMO), alto: altoSala, altoPared, lateral, ordenador, tumbado })),
           vista,
           altoPared,
         )
       : null;
   const g = geometriaDe({ vista, alto, techo, altoPared, ordenador, paradas: estancias.length });
+  const cartela = sitioCartela(vista, altoPared, lateral);
+  /** Con el móvil en horizontal, los botones de la obra van debajo de su cartela. */
+  const deCartela = tumbado ? { left: cartela.izquierda, right: cartela.derecha, bottom: cartela.pie } : undefined;
   const velas = !estancias.some((e) => conVelas(e.obra)) ? 'ninguna' : conVelas(estancias[actual]?.obra) ? 'encendidas' : 'apagadas';
 
   // Sin prisa: preparar la obra siguiente no debe frenar el paso de la que llega.
@@ -271,7 +285,7 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
     <View style={[estilos.sala, ambito(g)]} onLayout={medir}>
       {alto > 0 && (
         <>
-          <SueloYTecho x={x} g={g} />
+          {tumbado ? <FiloDeSuelo alto={altoSuelo} /> : <SueloYTecho x={x} g={g} />}
           <Recorrido
             lista={lista}
             x={x}
@@ -296,6 +310,7 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
                     lateral={lateral}
                     ventanas={ventanas}
                     ordenador={ordenador}
+                    tumbado={tumbado}
                     activa={i === actual}
                     vecina={Math.abs(i - actual) <= 1}
                     velas={velas}
@@ -311,24 +326,24 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
           <Polvo ancho={vista} alto={alto} />
           {obras.length > 0 ? (
             <>
-              <ElegirHoja obras={obras} actual={actual} abajo={margen.bottom} alto={alto} alElegir={saltar} />
-              <View style={[estilos.ojo, { top: margen.top + (alto < 480 ? -5 : 7) }]}>
+              <ElegirHoja obras={obras} actual={actual} abajo={margen.bottom} alto={alto} sitio={deCartela} alElegir={saltar} />
+              <View style={[estilos.ojo, { top: margen.top + (tumbado ? -3 : 7) }, tumbado && { right: Math.max(LADO_TUMBADO, lateral) }]}>
                 <BotonContemplar obra={(estancias[actual].obra ?? obras[0]).id} sala={sala} />
               </View>
             </>
           ) : (
             <>
               {/* El medallón del menú ocupa el centro de abajo. */}
-              <View style={[estilos.puntos, { bottom: margen.bottom + 92 }]}>
+              <View style={[estilos.puntos, { bottom: tumbado ? 4 : margen.bottom + 92 }]}>
                 {estancias.map((e, i) => (
                   <View key={e.id} style={[estilos.punto, i === actual && estilos.puntoActual]} />
                 ))}
               </View>
-              {actual === 0 && <BotonInstalar arriba={margen.top + (alto < 480 ? -12 : 0)} />}
+              {actual === 0 && !tumbado && <BotonInstalar arriba={margen.top} />}
             </>
           )}
-          <AccionesObra obra={estancias[actual]?.obra} juntas={vista >= 900} abajo={margen.bottom + 21} />
-          {vista >= 900 && (
+          <AccionesObra obra={estancias[actual]?.obra} juntas={vista >= 900 && !tumbado} abajo={margen.bottom + 21} sitio={deCartela} />
+          {vista >= 900 && !tumbado && (
             <View style={estilos.mandos}>
               <BotonRedondo etiqueta="Anterior" alPulsar={() => ir(actual - 1)} desactivado={actual === 0}>
                 <IconoAnterior tinta={color.cal} />

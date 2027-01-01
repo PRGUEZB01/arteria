@@ -89,6 +89,31 @@ interface Grupo {
   en_catalogo: string[];
 }
 export type Movimiento = Grupo;
+/** La explicación de un movimiento. Sale de `content/estilos.json`. */
+export interface Estilo {
+  id: string;
+  nombre: string;
+  /** Sala que explica. */
+  sala: string;
+  /** Si la sala reúne dos movimientos, cuáles de las etiquetas de sus fichas son de este. */
+  en?: string[];
+  cuando: string;
+  donde: string;
+  resumen: string;
+  origen: string;
+  mundo: string;
+  claves: { titulo: string; texto: string }[];
+  tecnica: string;
+  temas: string;
+  dentro: { nombre: string; texto: string }[];
+  /** Obras de la app en las que se ve, con lo que hay que mirar. La primera es la que preside la página. */
+  ver: { obra: string; mira: string }[];
+  antes: { texto: string; estilo?: string };
+  despues: { texto: string; estilo?: string };
+  donde_ver: string;
+  curiosidad: { texto: string; obra?: string };
+  fuentes: { nombre: string; url: string }[];
+}
 /** Museo o iglesia donde está la obra, aunque sea propiedad de otro. */
 export interface Museo extends Grupo {
   ciudad: string;
@@ -237,7 +262,7 @@ export interface ObraCompleta extends Omit<Obra, 'artista' | 'imagen'> {
 /** Una de las historias que cuenta don Víctor en el bar. Están en `content/historias.json`. */
 export interface Historia {
   id: string;
-  arte: 'teatro' | 'pintura' | 'escultura' | 'arquitectura' | 'literatura';
+  arte: 'pintura' | 'escultura';
   tono: 'divertida' | 'sorprendente' | 'historica' | 'cultural';
   protagonistas: string[];
   introduccion: string;
@@ -246,6 +271,8 @@ export interface Historia {
   conexion?: string;
   dato: string;
   cierre: string;
+  /** La obra de la que trata, si no está en la app. */
+  sobre?: string;
   /** Obras de la app de las que habla: sus fuentes ya están en `fuentes.json`. */
   obras?: string[];
   fuentes: { nombre: string; url: string }[];

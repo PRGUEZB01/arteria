@@ -5,10 +5,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { datosDeSala, filtrosDe } from '@/data/salas';
 import { BotonSonido } from '@/features/musica/boton-sonido';
+import { LADO_TUMBADO } from '@/features/sala/medidas';
 import { Sala } from '@/features/sala/sala';
+import { tieneVentanas, VENTANA_TUMBADA } from '@/features/sala/ventanas';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { IconoAnterior, IconoGaleria } from '@/ui/iconos';
-import { useOrdenador } from '@/ui/ordenador';
+import { useOrdenador, useTumbado } from '@/ui/ordenador';
 import { color, letra } from '@/ui/tema';
 
 /** Una sala para recorrer: las cuatro de la casa, un museo, una búsqueda, las favoritas o una sala propia. */
@@ -16,8 +18,10 @@ export default function SalaCategoria() {
   const { categoria } = useLocalSearchParams<{ categoria: string }>();
   const router = useRouter();
   const { top } = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const ordenador = useOrdenador();
+  const tumbado = useTumbado();
+  const lado = tieneVentanas(categoria) ? VENTANA_TUMBADA : LADO_TUMBADO;
   // Las obras se fijan al entrar: si quitas una de favoritos mientras paseas, la sala no se descoloca.
   const [datos] = useState(() => {
     const d = datosDeSala(categoria);
@@ -30,15 +34,15 @@ export default function SalaCategoria() {
   return (
     <View style={{ flex: 1 }}>
       <Sala estancias={datos.estancias} sala={categoria} nombre={datos.nombre} />
-      <View style={[estilos.cabecera, { top: top + (height < 480 ? -5 : 7) }]}>
+      <View style={[estilos.cabecera, { top: top + (tumbado ? -3 : 7) }, tumbado && { left: lado, right: lado + 46 }]}>
         <View style={estilos.juntos}>
           <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
             <IconoAnterior tinta={color.cal} />
           </BotonRedondo>
           <BotonSonido />
         </View>
-        {/* En el ordenador lo dice el letrero de pie; aquí queda solo para los lectores de pantalla. */}
-        <Text style={[estilos.titulo, nombre, ordenador && { opacity: 0 }]} accessibilityRole="header" numberOfLines={nombre === estilos.menor ? 2 : 1}>
+        {/* En el ordenador lo dice el letrero de pie, y con el móvil en horizontal ahí está el foco: queda solo para los lectores de pantalla. */}
+        <Text style={[estilos.titulo, nombre, (ordenador || tumbado) && { opacity: 0 }]} accessibilityRole="header" numberOfLines={nombre === estilos.menor ? 2 : 1}>
           {datos.nombre}
         </Text>
         {'sala' in filtrosDe(categoria) ? (

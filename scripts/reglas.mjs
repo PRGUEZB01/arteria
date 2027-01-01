@@ -163,18 +163,38 @@ export function revisarPieza(p, compositores) {
 const PARTES = ['introduccion', 'contexto', 'dato', 'cierre'];
 /** Lo que cabe en el bocadillo de don Víctor en un móvil. */
 export const LARGO_PARLAMENTO = 360;
-/** Una historia del bar: con todas sus partes, sin parrafadas y con alguna fuente que no sea Wikipedia, propia o de una obra de la app. */
+/** Una historia del bar: trata de una obra (`obras` si está en la app, `sobre` si no), con todas sus partes, sin parrafadas y con alguna fuente que no sea Wikipedia. */
 export function revisarHistoria(h, conFuentes) {
   const e = [];
   for (const p of PARTES) if (!h[p]?.trim()) e.push(`falta: ${p}`);
   if (!h.narracion?.length) e.push('falta la narración');
-  if (!['teatro', 'pintura', 'escultura', 'arquitectura', 'literatura'].includes(h.arte)) e.push(`arte desconocido: ${h.arte}`);
+  if (!h.obras?.length && !h.sobre?.trim()) e.push('no trata de ninguna obra');
+  if (!['pintura', 'escultura'].includes(h.arte)) e.push(`arte desconocido: ${h.arte}`);
   if (!['divertida', 'sorprendente', 'historica', 'cultural'].includes(h.tono)) e.push(`tono desconocido: ${h.tono}`);
   if (!h.protagonistas?.length) e.push('no dice de quién habla');
   for (const t of [...PARTES.map((p) => h[p]), ...(h.narracion ?? []), h.conexion]) if (t?.length > LARGO_PARLAMENTO) e.push(`parlamento de ${t.length} letras; caben ${LARGO_PARLAMENTO}: «${t.slice(0, 40)}…»`);
   if (h.fuentes?.some((f) => !f.nombre || !esWeb(f.url))) e.push('hay una fuente sin nombre o sin enlace');
   if (h.obras?.some((o) => !conFuentes.has(o))) e.push('habla de una obra que no está en la app');
   if (!h.obras?.length && !h.fuentes?.some((f) => !f.url.includes('wikipedia.org'))) e.push('necesita una fuente que no sea Wikipedia');
+  return e;
+}
+
+const DE_ESTILO = ['nombre', 'cuando', 'donde', 'resumen', 'origen', 'mundo', 'tecnica', 'temas', 'donde_ver'];
+/** La explicación de un movimiento: con todos sus apartados, obras que estén en la app y al menos dos fuentes que no sean Wikipedia. */
+export function revisarEstilo(x, visibles, ids) {
+  const e = DE_ESTILO.filter((p) => !x[p]?.trim()).map((p) => `falta: ${p}`);
+  if (![...SALAS_MOVIMIENTO, 'paisajismo', 'pintura-clasica'].includes(x.sala)) e.push(`explica una sala que no tiene explicación: ${x.sala}`);
+  if (!(x.claves?.length >= 4)) e.push('necesita al menos cuatro claves para reconocerlo');
+  if (!(x.ver?.length >= 3)) e.push('necesita al menos tres obras para verlo');
+  for (const t of [...(x.claves ?? []), ...(x.dentro ?? [])]) if (!(t.titulo ?? t.nombre)?.trim() || !t.texto?.trim()) e.push('hay una clave o un camino sin texto');
+  for (const v of x.ver ?? []) if (!visibles.has(v.obra) || !v.mira?.trim()) e.push(`la obra ${v.obra} no está en la app o no dice qué mirar`);
+  if (x.curiosidad?.obra && !visibles.has(x.curiosidad.obra)) e.push(`la curiosidad habla de ${x.curiosidad.obra}, que no está en la app`);
+  if (!x.curiosidad?.texto?.trim()) e.push('falta la curiosidad');
+  for (const p of ['antes', 'despues']) {
+    if (!x[p]?.texto?.trim()) e.push(`falta: ${p}`);
+    if (x[p]?.estilo && !ids.includes(x[p].estilo)) e.push(`lleva a un movimiento que no existe: ${x[p].estilo}`);
+  }
+  if (!(x.fuentes?.filter((f) => f.nombre && esWeb(f.url) && !f.url.includes('wikipedia.org')).length >= 2)) e.push('necesita dos fuentes que no sean Wikipedia');
   return e;
 }
 

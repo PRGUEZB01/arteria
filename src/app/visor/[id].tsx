@@ -1,6 +1,6 @@
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { type ComponentRef, useEffect, useRef } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,11 +10,14 @@ import { ImagenAmpliable } from '@/features/visor/imagen-ampliable';
 import { Boton } from '@/ui/boton';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { useDialogo } from '@/ui/dialogo';
-import { IconoCerrar } from '@/ui/iconos';
+import { IconoBajar, IconoCerrar } from '@/ui/iconos';
+import { esTumbado } from '@/ui/ordenador';
 import { Placa } from '@/ui/placa';
 import { color, letra } from '@/ui/tema';
 
-/** Ventana flotante para ver una obra de cerca. */
+const web = (estilo: object) => (Platform.OS === 'web' ? (estilo as ViewStyle) : null);
+
+/** Ventana flotante para ver una obra de cerca. Con el móvil en horizontal, la obra ocupa toda la pantalla y sus datos están debajo (decisión de Pablo). */
 export default function Visor() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
@@ -33,12 +36,49 @@ export default function Visor() {
   const lateral = width >= 640 && width > height;
   const bajo = height < 480;
   const hueco = width < 600 || bajo ? 10 : 32;
+  const tumbado = Platform.OS === 'web' && esTumbado(width, height);
+  const pagina = useRef<ComponentRef<typeof ScrollView>>(null);
+
+  const foto = vista && (
+    <ImagenAmpliable
+      fuente={vista.pieza.fuente}
+      miniatura={vista.pieza.miniatura}
+      proporcion={vista.pieza.proporcion}
+      descripcion={`${vista.pieza.titulo}, ${vista.autor}`}
+      arco={vista.pieza.arco}
+      deslizable={tumbado}
+    />
+  );
+  const datos = vista && (
+    <>
+      <Placa dentro={estilos.placa}>
+        <Text style={estilos.titulo} accessibilityRole="header">
+          {vista.pieza.titulo}
+        </Text>
+        <Text style={estilos.artista}>{vista.autor}</Text>
+        {vista.lineas.filter(Boolean).map((l) => (
+          <Text key={l} style={estilos.linea}>
+            {l}
+          </Text>
+        ))}
+        <View style={estilos.enlaces}>
+          <Boton texto="Leer ficha" principal alPulsar={() => router.dismissTo(vista.ficha)} />
+          {vista.fichaMuseo && (
+            <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={estilos.enlace}>
+              Ver la página del museo
+            </Link>
+          )}
+        </View>
+      </Placa>
+      {vista.derechos.autor_fotografia && <Text style={estilos.credito}>Fotografía: {vista.derechos.autor_fotografia}</Text>}
+    </>
+  );
 
   return (
     <View
       style={[
         estilos.fondo,
-        {
+        !tumbado && {
           paddingTop: margen.top + hueco,
           paddingBottom: margen.bottom + hueco,
           paddingLeft: margen.left + hueco,
@@ -47,42 +87,29 @@ export default function Visor() {
       ]}
     >
       <Pressable style={StyleSheet.absoluteFill} onPress={cerrar} aria-hidden tabIndex={-1} />
-      <Animated.View {...dialogo} entering={ZoomIn.duration(320)} style={[estilos.ventana, lateral && estilos.ventanaLateral]}>
+      <Animated.View {...dialogo} entering={ZoomIn.duration(320)} style={[estilos.ventana, tumbado ? estilos.ventanaEntera : lateral && estilos.ventanaLateral]}>
         {vista ? (
-          <>
-            <ImagenAmpliable
-              fuente={vista.pieza.fuente}
-              miniatura={vista.pieza.miniatura}
-              proporcion={vista.pieza.proporcion}
-              descripcion={`${vista.pieza.titulo}, ${vista.autor}`}
-              arco={vista.pieza.arco}
-            />
-            <ScrollView
-              style={[estilos.datos, lateral && estilos.datosLateral, lateral && bajo && { width: 300 }]}
-              contentContainerStyle={lateral ? estilos.contenidoLateral : estilos.contenido}
-            >
-              <Placa dentro={estilos.placa}>
-                <Text style={estilos.titulo} accessibilityRole="header">
-                  {vista.pieza.titulo}
-                </Text>
-                <Text style={estilos.artista}>{vista.autor}</Text>
-                {vista.lineas.filter(Boolean).map((l) => (
-                  <Text key={l} style={estilos.linea}>
-                    {l}
-                  </Text>
-                ))}
-                <View style={estilos.enlaces}>
-                  <Boton texto="Leer ficha" principal alPulsar={() => router.dismissTo(vista.ficha)} />
-                  {vista.fichaMuseo && (
-                    <Link href={vista.fichaMuseo as `https://${string}`} target="_blank" style={estilos.enlace}>
-                      Ver la página del museo
-                    </Link>
-                  )}
+          tumbado ? (
+            <ScrollView ref={pagina} style={[{ flex: 1 }, web({ scrollSnapType: 'y mandatory' })]} showsVerticalScrollIndicator={false}>
+              <View style={[{ height }, web({ scrollSnapAlign: 'start' })]}>
+                {foto}
+                <View style={[estilos.baja, { left: margen.left + 10 }]}>
+                  <Boton compacto texto="Desliza" icono={IconoBajar} alPulsar={() => pagina.current?.scrollToEnd({ animated: true })} />
                 </View>
-              </Placa>
-              {vista.derechos.autor_fotografia && <Text style={estilos.credito}>Fotografía: {vista.derechos.autor_fotografia}</Text>}
+              </View>
+              <View style={[estilos.contenidoTumbado, { minHeight: height * 0.8 }, web({ scrollSnapAlign: 'end' })]}>{datos}</View>
             </ScrollView>
-          </>
+          ) : (
+            <>
+              {foto}
+              <ScrollView
+                style={[estilos.datos, lateral && estilos.datosLateral, lateral && bajo && { width: 300 }]}
+                contentContainerStyle={lateral ? estilos.contenidoLateral : estilos.contenido}
+              >
+                {datos}
+              </ScrollView>
+            </>
+          )
         ) : (
           <View style={estilos.contenido}>
             <Text style={estilos.titulo}>Esta obra no está en la colección</Text>
@@ -102,6 +129,9 @@ const estilos = StyleSheet.create({
   fondo: { flex: 1, backgroundColor: 'rgba(5, 10, 19, 0.86)' },
   ventana: { flex: 1, width: '100%', maxWidth: 1280, alignSelf: 'center', backgroundColor: color.hoja, overflow: 'hidden' },
   ventanaLateral: { flexDirection: 'row' },
+  ventanaEntera: { maxWidth: undefined },
+  baja: { position: 'absolute', bottom: 14 },
+  contenidoTumbado: { justifyContent: 'center', width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 20, paddingVertical: 24 },
   datos: { flexGrow: 0, flexShrink: 0, maxHeight: '55%' },
   datosLateral: { width: 360, maxHeight: '100%' },
   contenido: { padding: 14 },

@@ -88,6 +88,10 @@ export default function Creditos() {
             recortes tienen la misma licencia que ella. En la música, salvo en El Archiduque, se ha igualado el volumen.
           </Text>
           <Text style={personalEstilos.nota}>
+            Los textos, también los de «Interpretación artística», los redacta una inteligencia artificial a partir de las fuentes que se enlazan al final de
+            cada ficha: museos, catálogos y publicaciones. No los firma ningún especialista.
+          </Text>
+          <Text style={personalEstilos.nota}>
             Los marcos son un adorno, no los originales de los cuadros. Algunos se han hecho con inteligencia artificial.
           </Text>
         </View>

@@ -23,11 +23,11 @@ function BotonGuardar({ obra }: { obra: ObraCompleta }) {
 }
 
 /** Botones de la obra que se está viendo en la sala, al alcance del pulgar y sin tapar el cuadro. */
-export function AccionesObra({ obra, juntas, abajo }: { obra?: ObraCompleta; juntas: boolean; abajo: number }) {
+export function AccionesObra({ obra, juntas, abajo, sitio }: { obra?: ObraCompleta; juntas: boolean; abajo: number; sitio?: { left: number; right: number } }) {
   if (!obra) return null;
   return (
     <View
-      style={[estilos.fila, { bottom: abajo }, juntas ? { justifyContent: 'flex-start', gap: 8 } : { justifyContent: 'space-between' }]}>
+      style={[estilos.fila, { bottom: abajo }, juntas ? { justifyContent: 'flex-start', gap: 8 } : { justifyContent: 'space-between' }, sitio]}>
       <BotonGuardar obra={obra} />
       {/* Con `key`, el latido de una obra no pasa a la siguiente. */}
       <Corazon key={obra.id} obra={obra} redondo />

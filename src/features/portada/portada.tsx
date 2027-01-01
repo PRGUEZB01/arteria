@@ -4,23 +4,25 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { CATEGORIAS, type DatosPuerta, epocaDe, MOVIMIENTOS_EN_SALA, obraPorId, piezaDeObra } from '@/data/catalogo';
+import { estilosDeSala } from '@/data/estilos';
 import type { Pieza } from '@/data/tipos';
 import type { HuecoSala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Cuadro } from '@/ui/cuadro';
+import { Foco } from '@/ui/foco';
 import { IconoBajar } from '@/ui/iconos';
 import { Marco } from '@/ui/marco';
 import { useOrdenador } from '@/ui/ordenador';
 import { dejarDePrecargar, precargarPantallas, precargarSala, precargarSalas } from '@/ui/precarga';
 import { color, letra, TOPE_LETRA } from '@/ui/tema';
 
-import { repartir } from './reparto';
+import { centroDe, EN_FILA, enFila, repartir } from './reparto';
 
 const GROSOR = 13;
 /** Lo que tapan el foco y la tabla del bar, por arriba, y el rodapié, por abajo, en una pantalla de pie. */
 const [FOCO, RODAPIE] = [102, 34];
-/** Lo que bajan las puertas en un móvil tumbado para no quedar detrás de la tabla. */
-const APARTE = 40;
+/** El rodapié que se talla en la pared, que no se tapa. */
+const MOLDURA = 28;
 
 /** Las puertas de la casa llevan marco dorado, también la de esculturas. */
 const dorada = (p: Pieza): Pieza => (p.marco === 'moderno' ? { ...p, marco: 'gallones' } : p);
@@ -35,22 +37,31 @@ interface PuertaProps {
   ancho: number;
   /** Líneas de texto bajo el nombre: dos si hay sitio (siglo y años) o solo los años. */
   lineas?: number;
+  /** Tamaño de la letra del nombre. */
+  letraNombre?: number;
 }
 
-/** La puerta de una sala: una de sus obras, su nombre y las fechas que cubre. */
-function Puerta({ sala, w, h, orden, ancho, lineas = 2 }: PuertaProps) {
+/** La puerta de una sala: su obra lleva a la sala, y su nombre, a la explicación del movimiento (Retratos y Esculturas no la tienen). */
+function Puerta({ sala, w, h, orden, ancho, lineas = 2, letraNombre = w < 156 ? 19 : 23 }: PuertaProps) {
   const obra = obraPorId(sala.portada);
   const { siglos, anios } = epocaDe(sala.id);
+  const estilo = estilosDeSala(sala.id)[0];
   return (
-    <Animated.View entering={FadeInDown.delay(200 + Math.min(orden, 5) * 110).duration(600)} style={{ width: w }}>
-      <Link href={{ pathname: '/sala/[categoria]', params: { categoria: sala.id } }} asChild>
-        <Pressable style={estilos.puerta} onPressIn={() => precargarSala(sala.id, ancho)}>
-          {obra && (
-            <View style={{ height: h, justifyContent: 'flex-end' }}>
-              <Cuadro pieza={dorada(piezaDeObra(obra))} ancho={w} alto={h} grosor={GROSOR} />
-            </View>
-          )}
-          <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.categoria, w < 156 && { fontSize: 19 }]}>
+    <Animated.View entering={FadeInDown.delay(200 + Math.min(orden, 5) * 110).duration(600)} style={[estilos.puerta, { width: w }]}>
+      {obra && (
+        <Link href={{ pathname: '/sala/[categoria]', params: { categoria: sala.id } }} asChild>
+          <Pressable accessibilityLabel={`Entrar en la sala ${sala.nombre}`} style={{ height: h, justifyContent: 'flex-end' }} onPressIn={() => precargarSala(sala.id, ancho)}>
+            <Cuadro pieza={dorada(piezaDeObra(obra))} ancho={w} alto={h} grosor={GROSOR} />
+          </Pressable>
+        </Link>
+      )}
+      <Link href={estilo ? { pathname: '/estilo/[id]', params: { id: estilo.id } } : { pathname: '/sala/[categoria]', params: { categoria: sala.id } }} asChild>
+        <Pressable
+          accessibilityLabel={estilo ? `${sala.nombre}, ${anios}. Conocer el movimiento` : `Entrar en la sala ${sala.nombre}, ${anios}`}
+          onPressIn={estilo ? undefined : () => precargarSala(sala.id, ancho)}
+          style={({ pressed }) => [estilos.rotulo, pressed && { opacity: 0.6 }]}
+        >
+          <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.categoria, { fontSize: letraNombre, lineHeight: Math.ceil(letraNombre * 1.12) }, estilo && estilos.conoce]}>
             {sala.nombre.replace('Siglo de Oro', 'Siglo\u00a0de\u00a0Oro')}
           </Text>
           {lineas > 1 && (
@@ -64,6 +75,23 @@ function Puerta({ sala, w, h, orden, ancho, lineas = 2 }: PuertaProps) {
         </Pressable>
       </Link>
     </Animated.View>
+  );
+}
+
+/** Con el móvil en horizontal: una fila de puertas, cada una con su foco, que ocupa la pared entera. */
+function Fila({ salas, ancho, visto, desde }: { salas: DatosPuerta[]; ancho: number; visto: number; desde: number }) {
+  const { arriba, w, h, letra: tamano, tramo } = enFila(salas.length, ancho, visto);
+  return (
+    <View style={[{ height: visto, width: ancho, overflow: 'hidden' }, PAGINA]}>
+      {salas.map((s, i) => (
+        <Foco key={s.id} x={centroDe(i, salas.length, ancho)} alto={visto} centroY={arriba + h / 2} anchoObra={w} altoObra={h} />
+      ))}
+      {salas.map((s, i) => (
+        <View key={s.id} style={[estilos.enFila, { left: centroDe(i, salas.length, ancho) - tramo / 2, width: tramo, top: arriba }]}>
+          <Puerta sala={s} orden={desde + i} {...{ w, h, ancho }} lineas={1} letraNombre={tamano} />
+        </View>
+      ))}
+    </View>
   );
 }
 
@@ -86,6 +114,11 @@ function usePrecarga(salas: DatosPuerta[], ancho: number) {
   }, [salas, ancho, visible]);
 }
 
+/** Con el móvil en horizontal se baja de fila en fila, sin quedarse a medias. */
+const PAGINA = Platform.OS === 'web' ? ({ scrollSnapAlign: 'start', scrollSnapStop: 'always' } as ViewStyle) : null;
+const POR_PAGINAS = Platform.OS === 'web' ? ({ scrollSnapType: 'y mandatory', overscrollBehaviorY: 'contain' } as ViewStyle) : null;
+const FILAS = Array.from({ length: Math.ceil(MOVIMIENTOS_EN_SALA.length / EN_FILA) }, (_, i) => MOVIMIENTOS_EN_SALA.slice(i * EN_FILA, (i + 1) * EN_FILA));
+
 /** Las obras se desvanecen al llegar a la cornisa y al rodapié, en vez de cortarse. */
 const DESVANECER =
   Platform.OS === 'web'
@@ -93,7 +126,7 @@ const DESVANECER =
     : null;
 
 /** Entrada de la casa: las salas por movimientos. Si no caben en la pared, se recorren hacia abajo. */
-export function PortadaMovimientos({ ancho, alto, altoPared }: HuecoSala) {
+export function PortadaMovimientos({ ancho, alto, altoPared, tumbado }: HuecoSala) {
   const ordenador = useOrdenador();
   const visible = useIsFocused();
   const caja = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -102,8 +135,11 @@ export function PortadaMovimientos({ ancho, alto, altoPared }: HuecoSala) {
   const [alFinal, setAlFinal] = useState(false);
   usePrecarga(MOVIMIENTOS_EN_SALA, ancho);
 
-  const { columnas, w, h, arriba, abajo, entre, visto, largo } = repartir(MOVIMIENTOS_EN_SALA.length, { ancho, altoPared, ordenador });
-  const sobra = largo - visto;
+  const reparto = repartir(MOVIMIENTOS_EN_SALA.length, { ancho, altoPared, ordenador });
+  const { columnas, w, h, arriba, abajo, entre } = reparto;
+  const visto = tumbado ? altoPared - MOLDURA : reparto.visto;
+  const sobra = tumbado ? visto * (FILAS.length - 1) : reparto.largo - visto;
+  const bajon = tumbado ? visto : h + 60;
 
   // Al volver de una sala, la pared sigue por donde se dejó: algunos navegadores la devuelven arriba.
   useLayoutEffect(() => {
@@ -120,9 +156,10 @@ export function PortadaMovimientos({ ancho, alto, altoPared }: HuecoSala) {
       <ScrollView
         ref={caja}
         // Si cabe todo no hay nada que desvanecer.
-        style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: visto }, sobra > 0 && DESVANECER]}
+        style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: visto }, tumbado ? POR_PAGINAS : sobra > 0 && DESVANECER]}
         contentContainerStyle={{ minHeight: visto }}
         showsVerticalScrollIndicator={false}
+        pagingEnabled={tumbado && Platform.OS !== 'web'}
         // En la web no se puede desactivar: también impediría pasar de lado. Si cabe todo, no hay nada que recorrer.
         scrollEnabled={Platform.OS === 'web' || sobra > 0}
         scrollEventThrottle={32}
@@ -132,22 +169,26 @@ export function PortadaMovimientos({ ancho, alto, altoPared }: HuecoSala) {
           setAlFinal(contentOffset.y + layoutMeasurement.height > contentSize.height - 24);
         }}
       >
-        <View style={[estilos.pared, { minHeight: visto, paddingTop: arriba, paddingBottom: abajo }]}>
-          <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
-            {MOVIMIENTOS_EN_SALA.map((s, i) => (
-              <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho }} />
-            ))}
+        {tumbado ? (
+          FILAS.map((salas, i) => <Fila key={salas[0].id} salas={salas} ancho={ancho} visto={visto} desde={i * EN_FILA} />)
+        ) : (
+          <View style={[estilos.pared, { minHeight: visto, paddingTop: arriba, paddingBottom: abajo }]}>
+            <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
+              {MOVIMIENTOS_EN_SALA.map((s, i) => (
+                <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho }} />
+              ))}
+            </View>
           </View>
-        </View>
+        )}
       </ScrollView>
       {sobra > 8 && !alFinal && (
-        <View style={[estilos.bajar, { top: altoPared - 40 }]}>
-          <BotonRedondo sobreFoto etiqueta="Ver más salas hacia abajo" alPulsar={() => caja.current?.scrollTo({ y: bajado.current + h + 60, animated: true })}>
+        <View style={[estilos.bajar, { top: altoPared - 40 }, tumbado && estilos.bajarTumbado]}>
+          <BotonRedondo sobreFoto etiqueta="Ver más salas hacia abajo" alPulsar={() => caja.current?.scrollTo({ y: bajado.current + bajon, animated: true })}>
             <IconoBajar tinta={color.luz} />
           </BotonRedondo>
         </View>
       )}
-      {alto >= 440 && (
+      {!tumbado && (
         <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.aviso}>
           {ordenador ? 'Pulsa la flecha para ver más salas' : 'Desliza a un lado para ver más salas'}
         </Text>
@@ -157,23 +198,23 @@ export function PortadaMovimientos({ ancho, alto, altoPared }: HuecoSala) {
 }
 
 /** Al lado, las cuatro primeras salas. */
-export function Portada({ ancho, alto, altoPared }: HuecoSala) {
+export function Portada({ ancho, alto, altoPared, tumbado }: HuecoSala) {
   usePrecarga(CATEGORIAS, ancho);
+  if (tumbado) return <Fila salas={CATEGORIAS} ancho={ancho} visto={altoPared - MOLDURA} desde={0} />;
   const apaisado = ancho > alto;
   const columnas = apaisado ? 4 : 2;
   const w = Math.min((ancho - 76) / columnas - 14, apaisado ? 210 : 190);
-  // De pie se cuelgan entre la tabla del bar y el rodapié, para aprovechar toda la pared. Tumbado y bajo, se apartan de ella.
-  const bajo = alto < 480;
+  // De pie se cuelgan entre la tabla del bar y el rodapié, para aprovechar toda la pared.
   const entre = altoPared < 430 ? 10 : 22;
   const rodapie = altoPared < 430 ? 20 : RODAPIE;
-  const altoUtil = apaisado ? alto - 158 - (bajo ? APARTE : 0) : altoPared - FOCO - rodapie - entre;
+  const altoUtil = apaisado ? alto - 158 : altoPared - FOCO - rodapie - entre;
   const hueco = altoUtil / Math.ceil(CATEGORIAS.length / columnas);
   const texto = (n: number) => 43 + 19 * n;
   // En pantallas bajas se quita una línea antes que encoger las obras.
   const lineas = hueco - texto(2) >= Math.min(w * 1.05, 150) ? 2 : 1;
   const h = Math.max(70, Math.min(w * 1.25, hueco - texto(lineas)));
   return (
-    <View style={apaisado ? [estilos.centro, bajo && { paddingTop: APARTE }] : [estilos.colgadas, { height: altoPared, paddingBottom: rodapie }]}>
+    <View style={apaisado ? estilos.centro : [estilos.colgadas, { height: altoPared, paddingBottom: rodapie }]}>
       <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
         {CATEGORIAS.map((s, i) => (
           <Puerta key={s.id} sala={s} orden={i} {...{ w, h, ancho, lineas }} />
@@ -184,13 +225,15 @@ export function Portada({ ancho, alto, altoPared }: HuecoSala) {
 }
 
 /** Al final: un marco iluminado y vacío para la sección que está por llegar. */
-export function SeccionMusica({ ancho, alto }: HuecoSala) {
-  const bajo = alto < 480;
-  const w = Math.round(Math.min(ancho * 0.72, 460, alto * (bajo ? 0.68 : 0.8)));
-  const h = Math.round(w * (bajo ? 0.46 : 0.78));
+export function SeccionMusica({ ancho, alto, altoPared, tumbado }: HuecoSala) {
+  // Con el móvil en horizontal, debajo de la tabla del bar.
+  const arriba = 62;
+  const w = Math.round(tumbado ? Math.min(ancho - 240, 460) : Math.min(ancho * 0.72, 460, alto * 0.8));
+  const h = Math.round(tumbado ? Math.min(altoPared - MOLDURA - arriba - 14, w * 0.5) : w * 0.78);
   return (
-    <View style={[estilos.centro, bajo && { paddingTop: APARTE + 12 }]}>
-      <Marco ancho={w} alto={h} grosor={26} modelo="laurel">
+    <View style={tumbado ? [estilos.enFila, { left: 0, right: 0, top: arriba }] : estilos.centro}>
+      {tumbado && <Foco x={ancho / 2} alto={altoPared} centroY={h / 2} anchoObra={w} altoObra={h} />}
+      <Marco ancho={tumbado ? w - 52 : w} alto={tumbado ? h - 52 : h} grosor={26} modelo="laurel">
         <View style={estilos.lienzo}>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.seccion} accessibilityRole="header">
             Sección de música
@@ -210,8 +253,14 @@ const estilos = StyleSheet.create({
   pared: { alignItems: 'center', justifyContent: 'center' },
   rejilla: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14 },
   puerta: { alignItems: 'center' },
+  rotulo: { alignItems: 'center', paddingTop: 8, paddingHorizontal: 2 },
+  enFila: { position: 'absolute', alignItems: 'center' },
+  /** Sobre el medallón del menú. */
+  bajarTumbado: { left: 'auto', right: 10, top: 'auto', bottom: 62 },
   bajar: { position: 'absolute', left: 0, right: 0, alignItems: 'center', pointerEvents: 'box-none' },
-  categoria: { fontFamily: letra.titulo, fontSize: 23, lineHeight: 26, letterSpacing: -0.5, color: color.cal, marginTop: 10, textAlign: 'center' },
+  categoria: { fontFamily: letra.titulo, letterSpacing: -0.5, color: color.cal, textAlign: 'center' },
+  /** Con una raya fina, como los demás enlaces: su nombre lleva a la explicación. */
+  conoce: { textDecorationLine: 'underline', textDecorationColor: '#a8843f', ...(Platform.OS === 'web' && { textDecorationThickness: 1, textUnderlineOffset: 4 }) },
   aviso: { position: 'absolute', left: 0, right: 0, bottom: 108, paddingHorizontal: 108, fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: '#cdd7e4', textAlign: 'center', pointerEvents: 'none' },
   epoca: { fontFamily: letra.texto, fontSize: 15, lineHeight: 19, color: color.oroClaro, textAlign: 'center' },
   lienzo: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 18, backgroundColor: color.hoja },

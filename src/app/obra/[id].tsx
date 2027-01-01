@@ -14,6 +14,7 @@ import {
   relacionadasCon,
   sigloDe,
 } from '@/data/catalogo';
+import { estiloDeObra } from '@/data/estilos';
 import { anotarVisita, useEnMiColeccion } from '@/data/guardado';
 import { idDeGrupo } from '@/data/salas';
 import type { ObraCompleta } from '@/data/tipos';
@@ -68,6 +69,7 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
   const museo = museoDe(obra);
   const movimiento = movimientoDe(obra);
   const siglo = sigloDe(obra);
+  const estilo = estiloDeObra(obra);
   const grupo = (campo: Campo, valor: string) => ({ pathname: '/grupo/[id]', params: { id: idDeGrupo(campo, valor) } }) as const;
   const irAlArtista = { pathname: '/artista/[id]', params: { id: artista.id } } as const;
   return (
@@ -121,10 +123,21 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
             <Text style={ficha.texto}>{textos.curiosidad}</Text>
           </Apartado>
           <Apartado titulo="Interpretación artística">
-            <Text style={[ficha.nota, { marginTop: -4, marginBottom: 8 }]}>Es una lectura de especialistas, no un dato comprobable.</Text>
+            <Text style={[ficha.nota, { marginTop: -4, marginBottom: 8 }]}>Es una forma de leer la obra, no un dato comprobable.</Text>
             <Text style={ficha.texto}>{textos.interpretacion}</Text>
           </Apartado>
         </>
+      )}
+
+      {estilo && (
+        <Apartado titulo={estilo.nombre}>
+          <Text style={ficha.texto}>{estilo.resumen}</Text>
+          <View style={ficha.enlaces}>
+            <Link href={{ pathname: '/estilo/[id]', params: { id: estilo.id } }} style={ficha.boton}>
+              Conocer este movimiento
+            </Link>
+          </View>
+        </Apartado>
       )}
 
       {(movimiento || siglo) && (

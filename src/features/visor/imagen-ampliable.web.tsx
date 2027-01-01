@@ -21,7 +21,7 @@ const lejos = (a: Punto, b: Punto) => Math.hypot(a.x - b.x, a.y - b.y);
  * Los gestos, escritos directamente sobre la foto, sin pasar por React: un dibujo por fotograma y nada más. Reglas, decididas por Pablo:
  * la foto solo cambia de tamaño con dos dedos, la rueda o los botones, y al soltarla se queda exactamente donde está.
  */
-function manejar(caja: HTMLElement, pintar: (v: Vista) => void, sinMovimiento: () => boolean) {
+function manejar(caja: HTMLElement, pintar: (v: Vista) => void, sinMovimiento: () => boolean, deslizable = false) {
   let vista = ENTERA;
   let m: Medidas = { ancho: 1, alto: 1, hueco: { ancho: 1, alto: 1 } };
   const dedos = new Map<number, Punto>();
@@ -174,6 +174,9 @@ function manejar(caja: HTMLElement, pintar: (v: Vista) => void, sinMovimiento: (
   };
   /** Que el navegador no amplíe la página ni la arrastre a la vez. */
   const impedir = (e: Event) => e.cancelable && e.preventDefault();
+  const impedirToque = (e: TouchEvent) => {
+    if (!deslizable || vista.escala > 1.02 || e.touches.length > 1) impedir(e);
+  };
 
   const oidos: [string, (e: never) => void][] = [
     ['pointerdown', baja],
@@ -182,7 +185,7 @@ function manejar(caja: HTMLElement, pintar: (v: Vista) => void, sinMovimiento: (
     ['pointercancel', sube],
     ['wheel', rueda],
     ['dblclick', doble],
-    ['touchmove', impedir],
+    ['touchmove', impedirToque],
     ['gesturestart', impedir],
     ['contextmenu', impedir],
     ['dragstart', impedir],
@@ -208,7 +211,7 @@ function manejar(caja: HTMLElement, pintar: (v: Vista) => void, sinMovimiento: (
  * Foto que se amplía con dos dedos, la rueda del ratón o los botones, y se recorre arrastrándola. Se mueve la propia imagen, sin nada
  * alrededor: así el teléfono la guarda en su tarjeta gráfica con toda su definición y la mueve sin volver a dibujarla.
  */
-export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, arco }: PropsAmpliable) {
+export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, arco, deslizable }: PropsAmpliable) {
   const caja = useRef<HTMLDivElement>(null);
   const lamina = useRef<HTMLDivElement>(null);
   const mando = useRef<ReturnType<typeof manejar> | null>(null);
@@ -230,17 +233,18 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
       const hojas = conArco ? [lamina.current!] : (Array.from(lamina.current!.children) as HTMLElement[]);
       for (const h of hojas) h.style.transform = que;
       nodo.style.cursor = escala > 1.01 ? 'grab' : 'auto';
+      nodo.style.touchAction = deslizable && escala <= 1.02 ? 'pan-y' : 'none';
     };
-    const m = manejar(nodo, pintar, () => calma.current);
+    const m = manejar(nodo, pintar, () => calma.current, deslizable);
     mando.current = m;
     return () => {
       mando.current = null;
       m.soltar();
     };
-  }, [conArco]);
+  }, [conArco, deslizable]);
   useEffect(() => {
     if (ancho) mando.current?.medidas({ ancho, alto, hueco });
-  }, [ancho, alto, hueco, conArco]);
+  }, [ancho, alto, hueco, conArco, deslizable]);
 
   // La grande se prepara aparte y aparece ya lista, para que no dé un tirón a mitad de un gesto.
   const grande = Asset.fromModule(fuente).uri;
@@ -260,7 +264,7 @@ export function ImagenAmpliable({ fuente, miniatura, proporcion, descripcion, ar
   return (
     <View style={estilos.zona}>
       <View style={estilos.caja} onLayout={(e) => setHueco({ ancho: e.nativeEvent.layout.width, alto: e.nativeEvent.layout.height })}>
-        <div ref={caja} style={ZONA_DE_GESTOS}>
+        <div ref={caja} style={deslizable ? ZONA_DESLIZABLE : ZONA_DE_GESTOS}>
           <div ref={lamina} style={{ position: 'relative', width: ancho, height: alto, flex: 'none', willChange: conArco ? 'transform' : undefined }}>
             <img src={Asset.fromModule(miniatura).uri} alt="" draggable={false} style={hoja} />
             {lista && <img src={grande} alt={descripcion} draggable={false} decoding="sync" style={hoja} />}
@@ -294,6 +298,7 @@ const ZONA_DE_GESTOS = {
   WebkitUserSelect: 'none',
   WebkitTouchCallout: 'none',
 } as React.CSSProperties;
+const ZONA_DESLIZABLE = { ...ZONA_DE_GESTOS, touchAction: 'pan-y', overscrollBehavior: 'auto' } as React.CSSProperties;
 const estilos = StyleSheet.create({
   zona: { flex: 1 },
   caja: { flex: 1, overflow: 'hidden', backgroundColor: '#070d18' },

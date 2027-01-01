@@ -53,20 +53,23 @@ function Dicho({ texto, letra, alAcabar, children }: { texto: string; letra: num
   );
 }
 
-/** Las obras de las que ha hablado, con su marco. Al tocar una se abre su ficha, y al volver sigue la charla. */
-function Obras({ ids, medidas }: { ids: string[]; medidas: { ancho: number; altura: number } }) {
+/**
+ * Las obras de las que ha hablado, con su marco. Al tocar una se abre su ficha, y al volver sigue la charla.
+ * `alLado`: con el móvil en horizontal no caben debajo de la frase, y van a su derecha con el título al lado.
+ */
+function Obras({ ids, medidas, alLado }: { ids: string[]; medidas: { ancho: number; altura: number }; alLado: boolean }) {
   const obras = ids.flatMap((id) => obraPorId(id) ?? []);
-  const w = Math.floor(Math.min((medidas.ancho - 56) / obras.length - 12, 190));
+  const w = alLado ? (obras.length > 1 ? 104 : 150) : Math.floor(Math.min((medidas.ancho - 56) / obras.length - 12, 190));
   // Lo que ocupan la frase (una línea si es ancho), el título, los puntos y el botón.
-  const h = Math.max(62, medidas.altura - (medidas.altura < 260 ? 158 : medidas.ancho > 600 ? 206 : 232));
+  const h = Math.max(62, medidas.altura - (alLado ? 92 : medidas.ancho > 600 ? 206 : 232));
   return (
-    <Animated.View entering={FadeInDown.delay(250).duration(420)} style={estilos.obras}>
+    <Animated.View entering={FadeInDown.delay(250).duration(420)} style={[estilos.obras, alLado && estilos.obrasAlLado]}>
       {obras.map((obra) => (
         // `asChild` no pasa los estilos que son una función: por eso este es fijo.
         <Link key={obra.id} href={{ pathname: '/obra/[id]', params: { id: obra.id } }} asChild>
-          <Pressable accessibilityLabel={`Ver ${obra.titulo}`} style={{ width: w, alignItems: 'center', justifyContent: 'flex-end' }}>
+          <Pressable accessibilityLabel={`Ver ${obra.titulo}`} style={alLado ? estilos.enLinea : { width: w, alignItems: 'center', justifyContent: 'flex-end' }}>
             <Cuadro pieza={piezaDeObra(obra)} ancho={w} alto={h} grosor={9} />
-            <Text maxFontSizeMultiplier={TOPE_LETRA} numberOfLines={2} style={[estilosPapel.fuerte, estilos.titulo]}>
+            <Text maxFontSizeMultiplier={TOPE_LETRA} numberOfLines={alLado ? 4 : 2} style={[estilosPapel.fuerte, estilos.titulo, alLado && { marginTop: 0, maxWidth: obras.length > 1 ? 84 : 130 }]}>
               {obra.titulo_corto ?? obra.titulo}
             </Text>
           </Pressable>
@@ -123,10 +126,11 @@ export function Bocadillo({ texto, obras, atento, medidas, parte, opciones, abaj
           <IconoCerrar tinta={papel.tinta} />
         </Pressable>
       </View>
-      <Animated.View key={texto} entering={FadeIn.duration(180)} style={[estilos.dentro, bajo && { paddingTop: 20 }]} aria-live="polite">
+      <Animated.View key={texto} entering={FadeIn.duration(180)} style={[estilos.dentro, bajo && { paddingTop: 20 }, bajo && obras.length > 0 && estilos.fila]} aria-live="polite">
         <Dicho texto={texto} letra={obras.length && !bajo ? Math.min(cuerpo, 19) : cuerpo} alAcabar={alAcabar}>
-          {obras.length > 0 && <Obras ids={obras} medidas={medidas} />}
+          {obras.length > 0 && !bajo && <Obras ids={obras} medidas={medidas} alLado={false} />}
         </Dicho>
+        {obras.length > 0 && bajo && <Obras ids={obras} medidas={medidas} alLado />}
       </Animated.View>
       <View style={[estilos.pie, bajo && { paddingBottom: 6 }]}>
         {parte && (
@@ -171,6 +175,9 @@ const estilos = StyleSheet.create({
   centro: { flexGrow: 1, justifyContent: 'center', paddingVertical: 4, width: '100%', maxWidth: 720, alignSelf: 'center' },
   todo: { ...StyleSheet.absoluteFill },
   obras: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 12, marginTop: 10 },
+  fila: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingRight: 46 },
+  obrasAlLado: { marginTop: 0, alignItems: 'center', gap: 18 },
+  enLinea: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   titulo: { fontSize: 15, lineHeight: 18, marginTop: 6, textAlign: 'center', textDecorationLine: 'underline' },
   pie: { alignItems: 'center', gap: 9, paddingTop: 6, paddingBottom: 15 },
   puntos: { flexDirection: 'row', gap: 7 },

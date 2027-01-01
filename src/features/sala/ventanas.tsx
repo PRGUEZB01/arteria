@@ -14,6 +14,8 @@ export const tieneVentanas = (sala: string) => CON_VENTANAS.includes(sala);
 
 /** Ancho libre, a cada lado, a partir del que la ventana cabe de frente. Con menos va en la pared lateral, en ángulo. */
 const DE_FRENTE = 150;
+/** Con el móvil en horizontal, las ventanas ocupan el sitio de las columnas. */
+export const VENTANA_TUMBADA = 112;
 /** Mitad de la pilastra que separa dos obras cuando las ventanas van en ángulo. */
 const PILASTRA = 7;
 /** Aire entre el marco del cuadro y la pared lateral. */
@@ -60,6 +62,10 @@ export interface MedidasVentana {
 
 /** Todas las ventanas de una sala son iguales, así que se miden con la obra que menos sitio deja. */
 export function medirVentanas(sitios: Colocacion[], vista: number, altoPared: number): MedidasVentana {
+  if (sitios[0].tumbada) {
+    const alto = Math.round(Math.min(altoPared * 0.64, 240));
+    return { lado: VENTANA_TUMBADA, ancho: 84, alto, arriba: Math.round((altoPared - alto) / 2), pared: null };
+  }
   const lado = Math.floor(Math.min(...sitios.map((s) => vista / 2 - s.ocupa)));
   if (lado >= DE_FRENTE) {
     const cabe = lado * (sitios[0].amplia ? 0.7 : 0.62);

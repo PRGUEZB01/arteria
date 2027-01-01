@@ -20,17 +20,19 @@ interface Props {
   abajo: number;
   alto: number;
   alElegir: (indice: number) => void;
+  /** Con el móvil en horizontal va debajo de la cartela, y no en el centro. */
+  sitio?: { left: number; right: number };
 }
 
 /** «3 de 26»: al tocarlo se abre la lista de la sala, para ir directo a una obra sin pasar por las demás. */
 export function ElegirHoja(props: Props) {
-  const { obras, actual, abajo } = props;
+  const { obras, actual, abajo, sitio } = props;
   const [abierta, setAbierta] = useState(false);
   const cuantas = `${actual + 1} de ${obras.length}`;
-  if (obras.length < 2) return <Text style={[estilos.cuenta, estilos.sitio, { bottom: abajo + 32 }]}>{cuantas}</Text>;
+  if (obras.length < 2) return <Text style={[estilos.cuenta, estilos.sitio, { bottom: abajo + 32 }, sitio]}>{cuantas}</Text>;
   return (
     <>
-      <View style={[estilos.sitio, { bottom: abajo + 21, pointerEvents: 'box-none' }]}>
+      <View style={[estilos.sitio, { bottom: abajo + 21, pointerEvents: 'box-none' }, sitio]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${cuantas}. Elegir obra`}
@@ -50,10 +52,10 @@ export function ElegirHoja(props: Props) {
   );
 }
 
-function Lista({ obras, actual, abajo, alto, alElegir, cerrar }: Props & { cerrar: () => void }) {
+function Lista({ obras, actual, abajo, alto, sitio, alElegir, cerrar }: Props & { cerrar: () => void }) {
   const caja = useRef<ComponentRef<typeof ScrollView>>(null);
   const dialogo = useDialogo('Elegir obra', cerrar);
-  const cabe = Math.min(obras.length * FILA, alto * 0.62, alto - 150);
+  const cabe = sitio ? Math.min(obras.length * FILA, alto - 28) : Math.min(obras.length * FILA, alto * 0.62, alto - 150);
   // Se abre por la obra que se está viendo.
   useEffect(() => {
     caja.current?.scrollTo({ y: Math.max(0, actual * FILA - (cabe - FILA) / 2), animated: false });
@@ -62,7 +64,7 @@ function Lista({ obras, actual, abajo, alto, alElegir, cerrar }: Props & { cerra
   return (
     <View style={estilos.todo}>
       <Pressable accessibilityLabel="Cerrar la lista" onPress={cerrar} style={estilos.fondo} />
-      <Animated.View entering={FadeInDown.duration(220)} style={[estilos.hoja, { bottom: abajo + 70 }]} {...dialogo}>
+      <Animated.View entering={FadeInDown.duration(220)} style={[estilos.hoja, { bottom: sitio ? 14 : abajo + 70 }]} {...dialogo}>
         <ScrollView ref={caja} style={{ height: cabe }} showsVerticalScrollIndicator={false}>
           {obras.map((o, i) => (
             <Pressable

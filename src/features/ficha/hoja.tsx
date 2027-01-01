@@ -24,11 +24,13 @@ interface Props {
   escenario: (hueco: { ancho: number; alto: number; techo: number }) => ReactNode;
   /** Uno o dos botones redondos. */
   derecha?: ReactNode;
+  /** Qué parte del alto ocupa la pieza en el móvil. */
+  parte?: number;
   children: ReactNode;
 }
 
 /** Ficha con una pieza iluminada arriba y una hoja que sube por encima al deslizar. En pantallas anchas van lado a lado. */
-export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
+export function HojaFicha({ titulo, escenario, derecha, parte = 0.7, children }: Props) {
   const router = useRouter();
   const margen = useSafeAreaInsets();
   const [hueco, medir] = useHueco();
@@ -37,7 +39,7 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
   const quieto = useReducedMotion();
   const { ancho, alto } = hueco;
   const lateral = ancho >= 860 || (ancho > alto && ancho >= 640);
-  const escena = lateral ? alto : Math.round(alto * 0.7);
+  const escena = lateral ? alto : Math.round(alto * parte);
 
   // La pieza se queda atrás y se oscurece mientras la hoja sube por encima.
   const fondo = useAnimatedStyle(() => {
@@ -89,7 +91,7 @@ export function HojaFicha({ titulo, escenario, derecha, children }: Props) {
         </Animated.ScrollView>
       </View>
       <Animated.View
-        style={[estilos.barra, { height: margen.top + 58, left: lateral ? anchoEscena : 0 }, barra]}
+        style={[estilos.barra, { height: margen.top + 58, left: lateral ? anchoEscena : 0 }, lateral && { paddingLeft: 16, paddingRight: derecha ? 104 : 16 }, barra]}
         aria-hidden>
         <Animated.Text style={[estilos.barraTitulo, rotulo]} numberOfLines={1}>
           {titulo}
