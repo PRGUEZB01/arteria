@@ -4,28 +4,21 @@
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-mancorbo-pass-in-picos-de-europa/f1ffd402-ad09-40f5-82e6-5fe0929bddb1",
     "obra": "obra-005",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion", "destacable"]
-  },
-  {
-    "id": "hispanopedia-haes",
-    "nombre": "Hispanopedia, que cita a Barón y Díez (2007)",
-    "url": "https://es.hispanopedia.com/wiki/La_canal_de_Mancorbo_en_los_Picos_de_Europa",
-    "obra": "obra-005",
-    "respalda": ["curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion", "destacable", "contexto", "curiosidad"]
   },
   {
     "id": "mnac-ruinas",
     "nombre": "Museu Nacional d'Art de Catalunya",
     "url": "https://www.museunacional.cat/en/node/38806",
     "obra": "obra-003",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
   },
   {
     "id": "gec-rigalt",
     "nombre": "Gran Enciclopèdia Catalana",
     "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-rigalt-i-farriols",
     "obra": "obra-003",
-    "respalda": ["verificado", "curiosidad"]
+    "respalda": ["verificado", "curiosidad", "destacable", "contexto"]
   },
   {
     "id": "santander-rigalt",
@@ -33,6 +26,13 @@
     "url": "https://www.fundacionbancosantander.com/en/culture/art/banco-santander-collection/landscape-with-ruins",
     "obra": "obra-003",
     "respalda": ["interpretacion", "destacable"]
+  },
+  {
+    "id": "r1-003-1",
+    "nombre": "Blog del Museu Nacional d'Art de Catalunya, dibujos del siglo XIX",
+    "url": "https://blog.museunacional.cat/es/el-latido-de-la-naturaleza-dibujos-del-siglo-xix-de-las-colecciones-del-museu-nacional/",
+    "obra": "obra-003",
+    "respalda": ["destacable", "interpretacion"]
   },
   {
     "id": "prado-cristo",
@@ -185,37 +185,57 @@
     "id": "f5-001-1",
     "nombre": "Agencia Estatal de Meteorología, «La meteorología en el Museo del Prado»",
     "url": "https://aemetblog.es/2019/04/16/la-meteorologia-en-el-museo-del-prado-precipitacion-primera-parte/",
-    "obra": "obra-001"
+    "obra": "obra-001",
+    "respalda": ["destacable", "curiosidad"]
   },
   {
     "id": "f5-001-2",
     "nombre": "Museo del Prado, exposición de 2025",
     "url": "https://www.museodelprado.es/en/whats-on/exhibition/the-painter-antonio-muoz-degrain-1840---1924/f55650bd-c397-4266-f8b2-22e4bd9c3a93",
-    "obra": "obra-001"
+    "obra": "obra-001",
+    "respalda": ["interpretacion"]
   },
   {
     "id": "f5-001-3",
     "nombre": "El Independiente",
     "url": "https://www.elindependiente.com/tendencias/arte/2025/06/30/el-prado-recupera-la-sinceridad-del-arte-de-munoz-degrain/",
-    "obra": "obra-001"
+    "obra": "obra-001",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "r1-001-1",
+    "nombre": "Museo Carmen Thyssen Málaga, Antonio Muñoz Degrain",
+    "url": "https://www.carmenthyssenmalaga.org/en/artista/54",
+    "obra": "obra-001",
+    "respalda": ["contexto"]
   },
   {
     "id": "f5-002-1",
     "nombre": "Museo del Prado, presentación de la exposición",
     "url": "https://www.museodelprado.es/en/whats-on/new/the-museo-del-prado-presents-a-show-dedicated-to/896f55f2-062c-83f8-056f-4fdb65d392f4",
-    "obra": "obra-002"
+    "obra": "obra-002",
+    "respalda": ["destacable", "contexto", "interpretacion"]
   },
   {
     "id": "f5-002-2",
     "nombre": "Cualia",
     "url": "https://cualia.es/antonio-munoz-degrain-prado-exposicion/",
-    "obra": "obra-002"
+    "obra": "obra-002",
+    "respalda": ["contexto"]
   },
   {
     "id": "f5-002-3",
     "nombre": "El Independiente",
     "url": "https://www.elindependiente.com/tendencias/arte/2025/06/30/el-prado-recupera-la-sinceridad-del-arte-de-munoz-degrain/",
-    "obra": "obra-002"
+    "obra": "obra-002",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r1-002-1",
+    "nombre": "Museo del Prado, El estudio de Muñoz Degrain en Valencia, de Domingo Marqués",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/interior-of-muoz-degrains-valencia-studio/0b10e9e9-81af-4b3a-9d4b-9884c8d0fc20",
+    "obra": "obra-002",
+    "respalda": ["curiosidad"]
   },
   {
     "id": "f5-004-1",
@@ -227,43 +247,78 @@
     "id": "f5-004-2",
     "nombre": "Gran Enciclopèdia Catalana",
     "url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/lluis-rigalt-i-farriols",
-    "obra": "obra-004"
+    "obra": "obra-004",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-004-1",
+    "nombre": "Museu Nacional d'Art de Catalunya, Paisaje con bosque",
+    "url": "https://www.museunacional.cat/en/node/34467",
+    "obra": "obra-004",
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto"]
   },
   {
     "id": "f5-006-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/un-barco-naufragado/c566d208-06e4-4ff5-a587-7388bf507c7d",
-    "obra": "obra-006"
+    "obra": "obra-006",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-006-1",
+    "nombre": "Museo del Prado, Carlos de Haes",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/haes-carlos-de/1e7197fc-e941-418b-a0c9-4ce34ce633e9",
+    "obra": "obra-006",
+    "respalda": ["destacable", "interpretacion"]
   },
   {
     "id": "f5-007-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/desembocadura-del-bidasoa/777a2a51-f293-4b1d-abab-3d121718fd8f",
-    "obra": "obra-007"
+    "obra": "obra-007",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-007-1",
+    "nombre": "Museo del Prado, exposición El paisajista Martín Rico",
+    "url": "https://www.museodelprado.es/en/whats-on/new/the-landscape-painter-martin-rico/7759cd30-02f1-4353-a6d8-1f1c3c2bcf18",
+    "obra": "obra-007",
+    "respalda": ["destacable", "contexto"]
   },
   {
     "id": "f5-008-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/la-torre-de-las-damas-en-la-alhambra-de-granada/e21ff526-9877-4726-a7d6-ee28eae8ff27",
-    "obra": "obra-008"
+    "obra": "obra-008",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-009-1",
     "nombre": "Afundación, Castillo de Gaucín de 1848",
     "url": "https://bus.afundacion.org/es/coleccion/obra/22880828_castillo_de_gaucin",
-    "obra": "obra-009"
-  },
-  {
-    "id": "f5-009-2",
-    "nombre": "ARTEHISTORIA, Castillo de Gaucín",
-    "url": "https://www.artehistoria.com/obras/castillo-de-gaucin",
-    "obra": "obra-009"
+    "obra": "obra-009",
+    "respalda": ["contexto", "interpretacion"]
   },
   {
     "id": "f5-009-3",
     "nombre": "Salvador Martín, sobre los cuadros del castillo",
     "url": "http://www.salvadormartin.nom.es/index.php/mi-gaucin/77-apuntes-pictoricos-sobre-el-castillo-de-gaucin",
-    "obra": "obra-009"
+    "obra": "obra-009",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "r1-009-2",
+    "nombre": "Museo Nacional de Bellas Artes de Buenos Aires, Explosión de una locomotora",
+    "url": "https://www.bellasartes.gob.ar/coleccion/obra/2802/",
+    "obra": "obra-009",
+    "respalda": ["fecha", "inventario", "contexto"]
+  },
+  {
+    "id": "r1-009-1",
+    "nombre": "Larousse, Jenaro Pérez Villaamil",
+    "url": "https://www.larousse.fr/encyclopedie/peinture/P%C3%A9rez_Villaamil/153797",
+    "obra": "obra-009",
+    "respalda": ["destacable", "curiosidad"]
   },
   {
     "id": "f5-010-1",
@@ -275,7 +330,15 @@
     "id": "f5-010-2",
     "nombre": "Miguel Moliné, en Bitácora Almendrón",
     "url": "https://www.almendron.com/blog/genaro-perez-villaamil-vista-de-la-ciudad-de-fraga-y-su-puente-colgante/",
-    "obra": "obra-010"
+    "obra": "obra-010",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "r1-010-1",
+    "nombre": "Museo del Romanticismo en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/view-of-city-of-fraga-and-its-hanging-bridge-jenaro-p%C3%A9rez-villaamil/5wGGw_mpeCyV2w",
+    "obra": "obra-010",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-011-1",
@@ -284,88 +347,158 @@
     "obra": "obra-011"
   },
   {
-    "id": "f5-011-2",
-    "nombre": "Caspar David Friedrich, cronología",
-    "url": "https://cdfriedrich.de/chronik/wanderer-ueber-dem-nebelmeer/",
-    "obra": "obra-011"
+    "id": "r1-011-1",
+    "nombre": "Cronología de Caspar David Friedrich, texto de Markus Bertsch (Hamburgo, 2023)",
+    "url": "https://cdfriedrich.de/en/chronicle/wanderer-ueber-dem-nebelmeer/",
+    "obra": "obra-011",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-013-1",
     "nombre": "National Gallery, Londres",
     "url": "https://www.nationalgallery.org.uk/paintings/the-hay-wain",
-    "obra": "obra-013"
+    "obra": "obra-013",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-013-1",
+    "nombre": "National Gallery, catálogo de la pintura británica (Judy Egerton)",
+    "url": "https://nationalgallery.org.uk/paintings/catalogues/egerton-2000/the-hay-wain",
+    "obra": "obra-013",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-014-1",
     "nombre": "National Gallery, Londres",
     "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-the-fighting-temeraire",
-    "obra": "obra-014"
+    "obra": "obra-014",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-014-2",
+    "nombre": "National Gallery, El Temerario en el billete de 20 libras",
+    "url": "https://nationalgallery.org.uk/national-gallerys-iconic-work-featured-on-new-bank-of-england-20-note",
+    "obra": "obra-014",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "r1-014-1",
+    "nombre": "National Gallery, catálogo de la pintura británica (Judy Egerton)",
+    "url": "https://nationalgallery.org.uk/paintings/catalogues/egerton-2000/the-fighting-temeraire",
+    "obra": "obra-014",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-017-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/el-bufon-calabacillas/f5b4b198-ea59-480e-b30b-8e599cda31db",
-    "obra": "obra-017"
+    "obra": "obra-017",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-017-1",
+    "nombre": "Museo de Arte de Cleveland, Retrato del bufón Calabazas",
+    "url": "https://www.clevelandart.org/print/art/1965.15",
+    "obra": "obra-017",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-019-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-family-of-carlos-iv/f47898fc-aa1c-48f6-a779-71759e417e74",
-    "obra": "obra-019"
+    "obra": "obra-019",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-021-1",
     "nombre": "Biblioteca Nacional de España, «Carolina Coronado»",
     "url": "https://bne.es/sites/default/files/repositorio-archivos/Carolina_Coronado_web.pdf",
-    "obra": "obra-021"
+    "obra": "obra-021",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r1-021-2",
+    "nombre": "Museo del Prado, Federico de Madrazo",
+    "url": "https://www.museodelprado.es/en/the-collection/artist/wd/9bdb1678-fdd4-47bb-92e3-6833fadc8a50",
+    "obra": "obra-021",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "r1-021-1",
+    "nombre": "Dialnet, estudio sobre Carolina Coronado",
+    "url": "https://dialnet.unirioja.es/descarga/articulo/3852159.pdf",
+    "obra": "obra-021",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-021-2",
     "nombre": "Wikipedia, ficha del cuadro",
     "url": "https://es.wikipedia.org/wiki/Carolina_Coronado_(pintura)",
-    "obra": "obra-021"
+    "obra": "obra-021",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-022-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/maria-figueroa-dressed-as-a-menina/84098414-73df-4eeb-816f-e785e14b263c",
-    "obra": "obra-022"
+    "obra": "obra-022",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-023-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-painter-aureliano-de-beruete/0bc4ec93-9594-4fa8-9059-23ea971e457b",
-    "obra": "obra-023"
+    "obra": "obra-023",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-025-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/carlos-v-en-la-batalla-de-muhlberg/e7c91aaa-b849-478c-a857-0bb58a6b6729",
-    "obra": "obra-025"
+    "obra": "obra-025",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r1-025-1",
+    "nombre": "Galería de las Colecciones Reales, armadura de Mühlberg",
+    "url": "https://www.galeriadelascoleccionesreales.es/en/artwork/armadura-de-muhlberg-para-caballeria/4f992b88-118f-44fd-9d8e-9e59293c6463",
+    "obra": "obra-025",
+    "respalda": ["curiosidad"]
   },
   {
     "id": "f5-026-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/autorretrato/abc62514-eb24-4c67-9843-8a8505fe1b61",
-    "obra": "obra-026"
+    "obra": "obra-026",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r1-026-1",
+    "nombre": "Museo Metropolitano, Diego Velázquez",
+    "url": "https://www.metmuseum.org/essays/velazquez-1599-1660",
+    "obra": "obra-026",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-028-1",
     "nombre": "National Gallery, Londres",
     "url": "https://www.nationalgallery.org.uk/paintings/rembrandt-self-portrait-at-the-age-of-63",
-    "obra": "obra-028"
+    "obra": "obra-028",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-029-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/endymion-porter-and-anthony-van-dyck/4f405157-fc39-45bd-a82f-6e70e978968b",
-    "obra": "obra-029"
+    "obra": "obra-029",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-030-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/el-pintor-martin-ryckaert/0fd24dd4-e199-4611-99f7-2e792a17714f",
-    "obra": "obra-030"
+    "obra": "obra-030",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-031-1",
@@ -5335,13 +5468,6 @@
     "respalda": ["fecha", "contexto"]
   },
   {
-    "id": "f8-017-1",
-    "nombre": "Wikipedia, El bufón Calabacillas",
-    "url": "https://en.wikipedia.org/wiki/The_Jester_Calabacillas_(Madrid)",
-    "obra": "obra-017",
-    "respalda": ["contexto"]
-  },
-  {
     "id": "f8-018-1",
     "nombre": "Wikipedia, La condesa de Chinchón",
     "url": "https://en.wikipedia.org/wiki/The_Countess_of_Chinchon",
@@ -5416,7 +5542,7 @@
     "nombre": "David Freedberg, los retratos de Van Dyck en el Prado",
     "url": "https://arthistory.columbia.edu/sites/default/files/content/faculty/pdfs/freedberg/Van Dyck's Portraits in the Prado.pdf",
     "obra": "obra-030",
-    "respalda": ["contexto"]
+    "respalda": ["contexto", "destacable", "interpretacion"]
   },
   {
     "id": "f8-032-1",
