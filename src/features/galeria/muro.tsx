@@ -50,6 +50,7 @@ function Tarjeta({
   ancho,
   pie,
   corazon,
+  busqueda,
   scroll,
   arriba,
   vista,
@@ -58,6 +59,7 @@ function Tarjeta({
   ancho: number;
   pie: number;
   corazon?: boolean;
+  busqueda?: boolean;
   scroll: SharedValue<number>;
   arriba: number;
   vista: number;
@@ -78,7 +80,7 @@ function Tarjeta({
   const [w, h] = [ancho - GROSOR * 2, alto - GROSOR * 2];
   return (
     <Animated.View style={[{ position: 'absolute', top: y, width: ancho, height: alto + pie + (largo ? RENGLON : 0) }, estilo]}>
-      <Link href={{ pathname: '/obra/[id]', params: { id: obra.id } }} asChild>
+      <Link href={{ pathname: '/obra/[id]', params: busqueda ? { id: obra.id, desde: 'busqueda' } : { id: obra.id } }} asChild>
         <Pressable>
           <Marco ancho={w} alto={h} grosor={GROSOR} modelo={pieza.marco}>
             <Foto pieza={pieza} ancho={w} alto={h} />
@@ -112,10 +114,12 @@ interface Props {
   vista: number;
   /** Enseña el corazón debajo de cada obra. Solo en Favoritos, para poder quitarlas; en las demás está en la ficha. */
   corazon?: boolean;
+  /** Son el resultado de buscar obras: su ficha propone otras parecidas al final. */
+  busqueda?: boolean;
 }
 
 /** Obras colgadas en columnas, cada una entera y con su proporción. */
-export function Muro({ obras, contenido, scroll, arriba, vista, corazon }: Props) {
+export function Muro({ obras, contenido, scroll, arriba, vista, corazon, busqueda }: Props) {
   const pie = PIE + (corazon ? CORAZON : 0);
   const cerca = useCerca(scroll, arriba, vista);
   const columnas = contenido >= 970 ? 4 : contenido >= 610 ? 3 : 2;
@@ -126,7 +130,7 @@ export function Muro({ obras, contenido, scroll, arriba, vista, corazon }: Props
       {repartir(obras, Math.max(1, Math.min(columnas, obras.length)), ancho, pie).map((pila, i) => (
         <View key={i} style={{ width: ancho, height: pila.alto }}>
           {pila.obras.filter((c) => cerca(c.y, c.alto + pie)).map((c) => (
-            <Tarjeta key={c.obra.id} colgado={c} ancho={ancho} pie={pie} corazon={corazon} scroll={scroll} arriba={arriba} vista={vista} />
+            <Tarjeta key={c.obra.id} colgado={c} ancho={ancho} pie={pie} corazon={corazon} busqueda={busqueda} scroll={scroll} arriba={arriba} vista={vista} />
           ))}
         </View>
       ))}

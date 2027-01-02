@@ -133,7 +133,7 @@ export function Galeria({ id, titulo, detalle, izquierda }: Props) {
             </View>
             {obras.length > 0 ? (
               <>
-                <Muro obras={obras} contenido={contenido} scroll={scroll} arriba={cabecera} vista={hueco.alto} />
+                <Muro obras={obras} contenido={contenido} scroll={scroll} arriba={cabecera} vista={hueco.alto} busqueda />
                 {!soloMenciones && !conMenciones && mencionan.length > 0 && (
                   <Boton
                     texto={

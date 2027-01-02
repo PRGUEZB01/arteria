@@ -58,11 +58,11 @@ function Acciones({ obra }: { obra: ObraCompleta }) {
   );
 }
 
-function Contenido({ obra }: { obra: ObraCompleta }) {
+function Contenido({ obra, busqueda }: { obra: ObraCompleta; busqueda: boolean }) {
   const textos = fichaDe(obra.id);
   const { artista } = obra;
   const autor = obra.atribucion ?? artista.nombre;
-  const cercanas = relacionadasCon(obra);
+  const cercanas = busqueda ? relacionadasCon(obra) : [];
   const otras = obrasDeArtista(artista.id).filter((o) => o.id !== obra.id);
   // El número de inventario y las medidas se guardan para comprobar los datos, pero no se enseñan.
   const sin = (obra.sin_contrastar ?? []).filter((s) => s === 'fecha' || s === 'tecnica');
@@ -123,7 +123,9 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
             <Text style={ficha.texto}>{textos.curiosidad}</Text>
           </Apartado>
           <Apartado titulo="Interpretación artística">
-            <Text style={[ficha.nota, { marginTop: -4, marginBottom: 8 }]}>Es una forma de leer la obra, no un dato comprobable.</Text>
+            <Text style={[ficha.nota, { marginTop: -4, marginBottom: 8 }]}>
+              Este apartado lo ha escrito una inteligencia artificial. Es una forma de leer la obra, no un dato comprobable.
+            </Text>
             <Text style={ficha.texto}>{textos.interpretacion}</Text>
           </Apartado>
         </>
@@ -140,7 +142,7 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
         </Apartado>
       )}
 
-      {(movimiento || siglo) && (
+      {busqueda && (movimiento || siglo) && (
         <Apartado titulo="Más obras como esta">
           <View style={[ficha.enlaces, { marginTop: 0 }]}>
             {movimiento && (
@@ -167,22 +169,27 @@ function Contenido({ obra }: { obra: ObraCompleta }) {
             Ver sus relaciones
           </Link>
         </View>
-        {otras.length > 0 && <ObrasEnFila obras={otras} />}
+        {otras.length > 0 && <ObrasEnFila obras={otras} busqueda={busqueda} />}
       </Apartado>
-      <Apartado titulo="Sigue por aquí">
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={ficha.seguidas}>
-          <ObrasEnFila obras={cercanas.map((c) => c.obra)} motivos={cercanas.map((c) => c.motivo)} seguidas />
-        </ScrollView>
-      </Apartado>
+      {busqueda && (
+        <Apartado titulo="Sigue por aquí">
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={ficha.seguidas}>
+            <ObrasEnFila obras={cercanas.map((c) => c.obra)} motivos={cercanas.map((c) => c.motivo)} seguidas busqueda />
+          </ScrollView>
+        </Apartado>
+      )}
 
       <SaberMas derechos={obra.derechos} fichaMuseo={obra.ficha_museo} fuentes={fuentesDe(obra.id)} />
     </>
   );
 }
 
-/** Ficha completa: la obra arriba y, al deslizar, la hoja con todo lo que se sabe de ella. */
+/**
+ * Ficha completa: la obra arriba y, al deslizar, la hoja con todo lo que se sabe de ella. Las propuestas para seguir
+ * («Más obras como esta» y «Sigue por aquí») solo salen si se viene de buscar obras; desde una sala, no.
+ */
 export default function FichaObra() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, desde } = useLocalSearchParams<{ id: string; desde?: string }>();
   const obra = obraPorId(id);
   useEffect(() => {
     if (obra) anotarVisita(obra.id);
@@ -198,7 +205,7 @@ export default function FichaObra() {
           <BotonContemplar obra={obra.id} sala="todas" />
         </View>
       }>
-      <Contenido obra={obra} />
+      <Contenido obra={obra} busqueda={desde === 'busqueda'} />
     </HojaFicha>
   );
 }

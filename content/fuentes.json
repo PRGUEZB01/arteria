@@ -39,7 +39,7 @@
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/recumbent-christ/d44dce28-7d9b-402a-bd43-b713a3c5742b",
     "obra": "obra-037",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion", "destacable"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "verificado", "interpretacion", "destacable", "contexto"]
   },
   {
     "id": "ace-cristo",
@@ -507,16 +507,32 @@
     "obra": "obra-031"
   },
   {
+    "id": "r2-031-2",
+    "nombre": "Louvre, recorrido «Bringing marble to life»",
+    "url": "https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/bringing-marble-to-life",
+    "obra": "obra-031",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r2-031-1",
+    "nombre": "Louvre, ficha de L'Amour et Psyché à demi couchée",
+    "url": "https://collections.louvre.fr/en/ark:/53355/cl010091976",
+    "obra": "obra-031",
+    "respalda": ["fecha", "contexto"]
+  },
+  {
     "id": "f5-031-2",
     "nombre": "The Metropolitan Museum of Art, modelo de yeso",
     "url": "https://www.metmuseum.org/art/collection/search/188954",
-    "obra": "obra-031"
+    "obra": "obra-031",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
   },
   {
-    "id": "f5-031-3",
-    "nombre": "Tienda del Louvre, medidas",
-    "url": "https://boutique.louvre.fr/fr/product/52037-psyche-ranimee-par-le-baiser-de-amour-affiches-art-encadrees.html",
-    "obra": "obra-031"
+    "id": "r2-031-3",
+    "nombre": "Art in Context, análisis de la obra",
+    "url": "https://artincontext.org/psyche-revived-by-cupids-kiss-by-antonio-canova/",
+    "obra": "obra-031",
+    "respalda": ["destacable", "curiosidad"]
   },
   {
     "id": "f5-031-4",
@@ -528,55 +544,92 @@
     "id": "f5-033-1",
     "nombre": "Thorvaldsens Museum, catálogo",
     "url": "https://kataloget.thorvaldsensmuseum.dk/en/A822",
-    "obra": "obra-033"
+    "obra": "obra-033",
+    "respalda": ["fecha", "tecnica", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-033-1",
+    "nombre": "Arte del siglo XIX en facsímil, Jasón",
+    "url": "https://19thcenturyart-facos.com/artwork/jason-golden-fleece",
+    "obra": "obra-033",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-033-2",
     "nombre": "Archivo del Thorvaldsens Museum, «Jason and the Hope commission»",
     "url": "https://arkivet.thorvaldsensmuseum.dk/articles/jason-and-the-hope-commission",
-    "obra": "obra-033"
+    "obra": "obra-033",
+    "respalda": ["destacable", "contexto", "curiosidad"]
   },
   {
-    "id": "f5-034-1",
-    "nombre": "Archivo del Thorvaldsens Museum, cronología de 1817",
-    "url": "https://arkivet.thorvaldsensmuseum.dk/chronology/1817",
-    "obra": "obra-034"
+    "id": "r2-034-2",
+    "nombre": "European Traveler, los Ganimedes del Thorvaldsens Museum",
+    "url": "https://www.european-traveler.com/denmark/see-ganymede-sculptures-in-the-thorvaldsens-museum-in-copenhagen/",
+    "obra": "obra-034",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "r2-034-1",
+    "nombre": "Thorvaldsens Museum, ficha de Ganimedes",
+    "url": "https://kataloget.thorvaldsensmuseum.dk/en/A44",
+    "obra": "obra-034",
+    "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-034-2",
     "nombre": "Registro tridimensional de la obra, Zenodo",
     "url": "https://zenodo.org/records/10326373",
-    "obra": "obra-034"
+    "obra": "obra-034",
+    "respalda": ["contexto"]
   },
   {
     "id": "f5-035-1",
     "nombre": "Museo Nacional de Escultura, sala 8",
     "url": "https://www.cultura.gob.es/mnescultura/visitanos/prepara-tu-visita/recorrido-sonoro/sala8.html",
-    "obra": "obra-035"
+    "obra": "obra-035",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-035-2",
+    "nombre": "Catedral de Segovia, la obra de Juan de Juni",
+    "url": "https://catedralsegovia.es/artecomentado-sobre-la-obra-de-juan-de-juni-en-la-catedral/",
+    "obra": "obra-035",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r2-035-1",
+    "nombre": "Museo Nacional de Escultura en Google Arts & Culture",
+    "url": "https://artsandculture.google.com/asset/the-burial-of-christ/5wEXlcuoh6tZfg",
+    "obra": "obra-035",
+    "respalda": ["destacable", "contexto", "interpretacion"]
   },
   {
     "id": "f5-035-2",
     "nombre": "Miguel Moliné, en Bitácora Almendrón",
     "url": "https://www.almendron.com/blog/juan-de-juni-entierro-de-cristo/",
-    "obra": "obra-035"
-  },
-  {
-    "id": "f5-035-3",
-    "nombre": "Ceán Bermúdez, Entierro de Cristo",
-    "url": "https://ceanbermudez.es/wiki/Entierro_de_Cristo_-_Juni,_Juan_de",
-    "obra": "obra-035"
+    "obra": "obra-035",
+    "respalda": ["destacable", "contexto", "interpretacion"]
   },
   {
     "id": "f5-036-1",
     "nombre": "Valladolid Cofrade, Cofradía de las Angustias",
     "url": "https://www.valladolidcofrade.com/cofradias-vallisoletanas-2/cofradia-de-ntra-sra-de-las-angustias",
-    "obra": "obra-036"
+    "obra": "obra-036",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
-    "id": "f5-036-2",
-    "nombre": "El Justiciero del Duero, sobre la cofradía y la imagen",
-    "url": "https://eljusticierodelduero.com/la-cofradia-y-la-imagen-de-nuestra-senora-de-las-angustias-79/",
-    "obra": "obra-036"
+    "id": "r2-036-2",
+    "nombre": "Valladolid Cofrade, Juan de Juni",
+    "url": "https://www.valladolidcofrade.com/cofradias-vallisoletanas/cofradia-de-ntra-sra-de-las-angustias?view=article&id=103%3Ajuan-de-juni&catid=84%3Aimagineros-pasos",
+    "obra": "obra-036",
+    "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "r2-036-1",
+    "nombre": "Biografías y Vidas, Juan de Juni",
+    "url": "https://www.biografiasyvidas.com/biografia/j/juni.htm",
+    "obra": "obra-036",
+    "respalda": ["interpretacion"]
   },
   {
     "id": "f5-036-3",
@@ -588,13 +641,36 @@
     "id": "f5-038-1",
     "nombre": "Museo Nacional de Escultura, sala 3",
     "url": "https://www.cultura.gob.es/mnescultura/visitanos/prepara-tu-visita/recorrido-sonoro/sala3.html",
-    "obra": "obra-038"
+    "obra": "obra-038",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "r2-038-3",
+    "nombre": "Diario de Valladolid, los imprescindibles del Museo Nacional de Escultura",
+    "url": "https://www.diariodevalladolid.es/cultura/240812/232089/imprescindibles-museo-nacional-escultura.html",
+    "obra": "obra-038",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r2-038-2",
+    "nombre": "IES Jorge Juan, comentario del San Sebastián",
+    "url": "https://www.iesjorgejuan.es/sites/default/files/dp8/departamentos/geografiaehistoria/materiales/historiadelarte/comentario_berruguete_san_sebastian.pdf",
+    "obra": "obra-038",
+    "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r2-038-1",
+    "nombre": "National Gallery of Art, el retablo de San Benito",
+    "url": "https://nga.gov/features/berruguete-san-benito.html",
+    "obra": "obra-038",
+    "respalda": ["contexto"]
   },
   {
     "id": "f5-038-2",
     "nombre": "J. M. Travieso, en Domvs Pvcelae",
     "url": "https://domuspucelae.blogspot.com/2011/01/visita-virtual-san-sebastian-la.html",
-    "obra": "obra-038"
+    "obra": "obra-038",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-038-3",
@@ -603,70 +679,81 @@
     "obra": "obra-038"
   },
   {
-    "id": "f5-038-4",
-    "nombre": "Centro de Estudios Europa Hispánica",
-    "url": "https://www.ceeh.es/wp-content/uploads/2019/09/berruguete_washington_pags.pdf",
-    "obra": "obra-038"
+    "id": "r2-039-2",
+    "nombre": "La túnica de Neso, Berruguete ante el Laocoonte",
+    "url": "https://latunicadeneso.wordpress.com/2017/07/29/berruguete-ante-el-hechizo-del-laocoonte/",
+    "obra": "obra-039",
+    "respalda": ["interpretacion"]
   },
   {
-    "id": "f5-038-5",
-    "nombre": "Smarthistory, sobre el retablo",
-    "url": "https://smarthistory.org/?p=50127",
-    "obra": "obra-038"
-  },
-  {
-    "id": "f5-039-1",
-    "nombre": "Museo Nacional de Escultura, sala 5",
-    "url": "https://www.cultura.gob.es/mnescultura/visitanos/prepara-tu-visita/recorrido-sonoro/sala5.html",
-    "obra": "obra-039"
+    "id": "r2-039-1",
+    "nombre": "National Gallery of Art, el retablo de San Benito",
+    "url": "https://nga.gov/features/berruguete-san-benito.html",
+    "obra": "obra-039",
+    "respalda": ["contexto", "curiosidad"]
   },
   {
     "id": "f5-039-2",
     "nombre": "National Gallery of Art, Washington",
     "url": "https://nga.gov/features/slideshows/berruguete-renaissance-spain.html",
-    "obra": "obra-039"
+    "obra": "obra-039",
+    "respalda": ["destacable", "contexto"]
   },
   {
     "id": "f5-039-3",
     "nombre": "Smarthistory",
     "url": "https://smarthistory.org/?p=50127",
-    "obra": "obra-039"
-  },
-  {
-    "id": "f5-039-4",
-    "nombre": "Fundación Universitaria Española, fichero iconográfico",
-    "url": "https://ficonofue.fuesp.com/ficha/6055",
-    "obra": "obra-039"
+    "obra": "obra-039",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-040-1",
     "nombre": "Musée du Louvre, dosier sobre Miguel Ángel y Rodin",
     "url": "https://api-www.louvre.fr/sites/default/files/2026-04/EXE_DOSSIER_PEDAGOGIQUE_MICHELANGE_RODIN.pdf",
-    "obra": "obra-040"
+    "obra": "obra-040",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
   },
   {
-    "id": "f5-040-2",
-    "nombre": "Musée du Louvre, recorrido por las esculturas",
-    "url": "https://api-www.louvre.fr/sites/default/files/2026-02/EXE_DOSSIER_PARCOURS_SCULPTURES.pdf",
-    "obra": "obra-040"
+    "id": "r2-040-2",
+    "nombre": "Louvre, recorrido «Prisonniers à jamais de leur création»",
+    "url": "https://www.louvre.fr/decouvrir/les-parcours-de-visite/chefs-d-oeuvre-du-louvre/prisonniers-a-jamais-de-leur-creation",
+    "obra": "obra-040",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
   },
   {
-    "id": "f5-040-3",
-    "nombre": "Histoire de l’art",
-    "url": "https://histoire-de-l-art.fr/oeuvres/esclave-mourant-michel-ange",
-    "obra": "obra-040"
+    "id": "r2-040-1",
+    "nombre": "Louvre, la restauración de los Esclavos",
+    "url": "https://www.louvre.fr/decouvrir/vie-du-musee/les-esclaves-de-michel-ange-retrouvent-leur-eclat",
+    "obra": "obra-040",
+    "respalda": ["fecha", "contexto"]
   },
   {
     "id": "f5-041-1",
     "nombre": "Musea Brugge",
     "url": "https://collectie.museabrugge.be/en/collection/work/id/OLV_0001_VI",
-    "obra": "obra-041"
+    "obra": "obra-041",
+    "respalda": ["contexto", "curiosidad"]
   },
   {
     "id": "f5-041-2",
     "nombre": "Smarthistory",
     "url": "https://smarthistory.org/?p=87641",
-    "obra": "obra-041"
+    "obra": "obra-041",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-041-2",
+    "nombre": "Universidad de Bluffton, Madonna de Brujas",
+    "url": "https://homepages.bluffton.edu/~SULLIVANM/belgium/bruges/michelangelo/madonna.html",
+    "obra": "obra-041",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r2-041-1",
+    "nombre": "TheCollector, la Madonna de Brujas",
+    "url": "https://www.thecollector.com/madonna-bruges/",
+    "obra": "obra-041",
+    "respalda": ["destacable", "contexto"]
   },
   {
     "id": "f5-041-3",
@@ -678,25 +765,57 @@
     "id": "f5-043-1",
     "nombre": "National Gallery of Art, Washington",
     "url": "https://www.nga.gov/artworks/46201-monsignor-francesco-barberini",
-    "obra": "obra-043"
+    "obra": "obra-043",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-047-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-shepherds/4fb170c0-d4cf-4c3e-8293-a8d7152aff78",
-    "obra": "obra-047"
+    "obra": "obra-047",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r2-047-1",
+    "nombre": "Museo del Prado, lectura fácil de La adoración de los pastores",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-adoration-of-the-shepherds-el-greco/655cb61b-111c-c080-0350-461f51ce8667",
+    "obra": "obra-047",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-048-1",
     "nombre": "Enciclopedia del Museo del Prado, por Enrique Valdivieso",
     "url": "https://www.museodelprado.es/aprende/enciclopedia/voz/inmaculada-concepcion-de-los-venerables-la-murillo/6bb0aadc-4b8d-48d7-a14f-ca4d45a11e6d",
-    "obra": "obra-048"
+    "obra": "obra-048",
+    "respalda": ["contexto", "interpretacion"]
   },
   {
-    "id": "f5-049-1",
-    "nombre": "Real Academia de Bellas Artes de San Fernando, «Poder y cultura»",
-    "url": "https://www.poderycultura.es/obra/12",
-    "obra": "obra-049"
+    "id": "r2-048-1",
+    "nombre": "Museo del Prado, La Inmaculada de los Venerables",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/76179d81-beaf-4f9e-9a05-ef92340a00d1",
+    "obra": "obra-048",
+    "respalda": ["fecha", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-049-3",
+    "nombre": "The Objective, la colección de Isabel de Farnesio en el Prado",
+    "url": "https://theobjective.com/cultura/arte/2025-12-30/prado-intereses-deuda-isabel-farnesio/",
+    "obra": "obra-049",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r2-049-2",
+    "nombre": "Universidad de Sevilla, la iconografía del Buen Pastor niño",
+    "url": "https://institucional.us.es/revistas/arte/29/17-Nerea%20V%20Perez.pdf",
+    "obra": "obra-049",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-049-1",
+    "nombre": "Acción Cultural Española, El buen pastor de Murillo",
+    "url": "https://www.accioncultural.es/es/obra-convidada-el-buen-pastor-de-murillo-mostra-espanha-2024",
+    "obra": "obra-049",
+    "respalda": ["contexto"]
   },
   {
     "id": "f5-049-2",
@@ -705,10 +824,11 @@
     "obra": "obra-049"
   },
   {
-    "id": "f5-050-1",
-    "nombre": "Smartify, con datos del Museo del Prado",
-    "url": "https://app.smartify.org/es-ES/objects/francisco-de-zurbaran-agnus-dei",
-    "obra": "obra-050"
+    "id": "r2-050-1",
+    "nombre": "Museo del Prado, Agnus Dei",
+    "url": "https://www.museodelprado.es/en/the-collection/art-work/agnus-dei/795b841a-ec81-4d10-bd8b-0c7a870e327b",
+    "obra": "obra-050",
+    "respalda": ["fecha", "destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-050-2",
@@ -720,7 +840,8 @@
     "id": "f5-051-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/bodegon-con-cacharros/bdd71dfb-cde5-440e-87a2-48d8c64060dd",
-    "obra": "obra-051"
+    "obra": "obra-051",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-052",
@@ -733,19 +854,43 @@
     "id": "f5-053-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/martirio-de-san-felipe/a221ea0e-d38c-4018-be83-af9119458701",
-    "obra": "obra-053"
+    "obra": "obra-053",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f5-055-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-garden-of-love/8c9e39be-c70c-403a-a386-e7609e7af236",
-    "obra": "obra-055"
+    "obra": "obra-055",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r2-055-2",
+    "nombre": "Waddesdon Manor, El jardín del Amor",
+    "url": "https://waddesdon.org.uk/the-collection/item/?id=590",
+    "obra": "obra-055",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r2-055-1",
+    "nombre": "Museo Metropolitano, Antoine Watteau",
+    "url": "https://www.metmuseum.org/essays/antoine-watteau-1684-1721",
+    "obra": "obra-055",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-056-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/coleccion/obra-de-arte/la-bacanal-de-los-andrios/c5309744-5826-48ac-890e-038336907c52",
-    "obra": "obra-056"
+    "obra": "obra-056",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r2-056-1",
+    "nombre": "Nationalmuseum de Estocolmo, la copia de Rubens",
+    "url": "https://artsandculture.google.com/asset/pQEsnekNNILWPQ",
+    "obra": "obra-056",
+    "respalda": ["destacable"]
   },
   {
     "id": "f5-057",
@@ -765,7 +910,8 @@
     "id": "f5-060-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/wd/828f13e3-5a4e-4107-b0a4-5607d17dfd66",
-    "obra": "obra-060"
+    "obra": "obra-060",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "artista-haes-1",
@@ -1471,6 +1617,13 @@
     "respalda": ["destacable"]
   },
   {
+    "id": "r2-062-1",
+    "nombre": "Secret Images, El Descendimiento",
+    "url": "https://secretimages.org/2019/06/17/descent-from-the-cross-rogier-van-der-weyden/",
+    "obra": "obra-062",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-062-4",
     "nombre": "Wikipedia, que cita a Von Simson",
     "url": "https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_(van_der_Weyden)",
@@ -2156,6 +2309,20 @@
     "respalda": ["destacable"]
   },
   {
+    "id": "r2-086-2",
+    "nombre": "The History of Art, el retrato de Zola de Manet",
+    "url": "https://www.thehistoryofart.org/edouard-manet/portrait-of-emlie-zola/",
+    "obra": "obra-086",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r2-086-1",
+    "nombre": "Museos de Arte de Harvard, el grabado de Goya",
+    "url": "https://harvardartmuseums.org/collections/object/277863",
+    "obra": "obra-086",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-086-3",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus",
@@ -2219,6 +2386,13 @@
     "respalda": ["destacable", "curiosidad"]
   },
   {
+    "id": "r2-089-1",
+    "nombre": "DailyArt Magazine, Niños comiendo uvas y melón",
+    "url": "https://www.dailyartmagazine.com/bartolome-esteban-murillo-masterpiece-story/",
+    "obra": "obra-089",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
     "id": "obra-089-3",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Children_Eating_Grapes_and_a_Melon",
@@ -2266,6 +2440,13 @@
     "url": "https://www.museodelprado.es/en/easy-to-read/the-spinners-or-the-fable-of-arachne-velazquez/bcfdd8b9-34e7-5b4a-eb4f-ede688342dde",
     "obra": "obra-091",
     "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r2-091-1",
+    "nombre": "Artdaily, el Prado recupera la composición original de Las hilanderas",
+    "url": "https://artdaily.com/news/137654/The-Museo-Nacional-del-Prado-recovers-Vel-zquez-original-composition-for-The-Spinners",
+    "obra": "obra-091",
+    "respalda": ["contexto"]
   },
   {
     "id": "obra-091-2",
@@ -2563,6 +2744,20 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "interpretacion"]
   },
   {
+    "id": "r2-095-2",
+    "nombre": "Museo del Prado, lectura fácil de La Vista",
+    "url": "https://www.museodelprado.es/en/easy-to-read/the-sense-of-sight-from-the-series-the-five/0e035ee8-a20b-27fc-cd6e-747e6ab88528",
+    "obra": "obra-095",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
+    "id": "r2-095-1",
+    "nombre": "Christie's, copias de Los cinco sentidos del Prado",
+    "url": "https://www.christies.com.cn/lot/lot-3105132",
+    "obra": "obra-095",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-095-3",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Five_Senses_(series)",
@@ -2619,6 +2814,20 @@
     "respalda": ["destacable", "contexto"]
   },
   {
+    "id": "r2-098-2",
+    "nombre": "The Spectator, The genius of Frans Hals",
+    "url": "https://spectator.com/article/the-genius-of-frans-hals/",
+    "obra": "obra-098",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r2-098-1",
+    "nombre": "Smartify, The Laughing Cavalier",
+    "url": "https://smartify.org/artworks/frans-hals-the-laughing-cavalier",
+    "obra": "obra-098",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
     "id": "obra-098-3",
     "nombre": "Wikipedia, que cita a Pieter Biesboer",
     "url": "https://en.wikipedia.org/wiki/Laughing_Cavalier",
@@ -2673,6 +2882,20 @@
     "url": "https://www.rijksmuseum.nl/en/collection/SK-C-5",
     "obra": "obra-101",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-101-2",
+    "nombre": "DailyArt Magazine, quince cosas sobre La ronda de noche",
+    "url": "https://www.dailyartmagazine.com/15-things-you-may-not-know-about-the-night-watch-by-rembrandt/",
+    "obra": "obra-101",
+    "respalda": ["curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r2-101-1",
+    "nombre": "Rijksmuseum, diez cosas sobre La ronda de noche",
+    "url": "https://www.rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+    "obra": "obra-101",
+    "respalda": ["contexto", "curiosidad"]
   },
   {
     "id": "obra-101-2",
@@ -2794,6 +3017,13 @@
     "respalda": ["destacable", "contexto"]
   },
   {
+    "id": "r2-106-1",
+    "nombre": "Kunsthistorisches Museum de Viena, Venecia como escenario",
+    "url": "https://largeprint.khm.at/en/canaletto-bellotto/venice-a-stage",
+    "obra": "obra-106",
+    "respalda": ["interpretacion"]
+  },
+  {
     "id": "obra-107-1",
     "nombre": "Musée du Louvre",
     "url": "https://collections.louvre.fr/en/ark:/53355/cl010066602",
@@ -2850,6 +3080,13 @@
     "respalda": ["destacable"]
   },
   {
+    "id": "r2-109-1",
+    "nombre": "Wallace Collection, el encargo de El columpio",
+    "url": "https://www.wallacecollection.org/explore/explore-in-depth/fragonards-the-swing/origins-of-the-swing/the-commission/",
+    "obra": "obra-109",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
     "id": "obra-109-3",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Swing_(Fragonard)",
@@ -2890,6 +3127,13 @@
     "url": "https://www.museodelprado.es/en/the-collection/artist/luis-egidio-melendez/9bcadfb7-1f31-41e1-acac-479afdfa496b",
     "obra": "obra-111",
     "respalda": ["contexto"]
+  },
+  {
+    "id": "r2-111-1",
+    "nombre": "Museo del Prado, lectura fácil del bodegón",
+    "url": "https://www.museodelprado.es/en/easy-to-read/still-life-with-salmon-lemon-and-three-vessels/c6799f34-aa93-ffff-af00-5ed1bd0502a6",
+    "obra": "obra-111",
+    "respalda": ["contexto", "interpretacion"]
   },
   {
     "id": "obra-112-1",
@@ -3306,6 +3550,13 @@
     "respalda": ["destacable", "contexto", "interpretacion"]
   },
   {
+    "id": "r2-118-1",
+    "nombre": "TheCollector, La balsa de la Medusa",
+    "url": "https://www.thecollector.com/raft-medusa-explaining-gericault-masterpiece/",
+    "obra": "obra-118",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-118-3",
     "nombre": "Wikipedia, Théodore Géricault",
     "url": "https://en.wikipedia.org/wiki/Th%C3%A9odore_G%C3%A9ricault",
@@ -3318,6 +3569,20 @@
     "url": "https://fundaciongoyaenaragon.es/obra/perro-semihundido/671?print=1",
     "obra": "obra-119",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r2-119-2",
+    "nombre": "TheCollector, las Pinturas negras de Goya",
+    "url": "https://www.thecollector.com/francisco-goya-black-paintings-madness/",
+    "obra": "obra-119",
+    "respalda": ["contexto"]
+  },
+  {
+    "id": "r2-119-1",
+    "nombre": "Goya en el Prado, las Pinturas negras",
+    "url": "https://www.goyaenelprado.es/obras/ficha/goya/dos-frailes/-tx_gbgonline_pi1[gopdfexport]-on.pdf",
+    "obra": "obra-119",
+    "respalda": ["contexto", "curiosidad"]
   },
   {
     "id": "obra-119-2",
@@ -3402,6 +3667,13 @@
     "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
     "obra": "obra-124",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-124-1",
+    "nombre": "Pinacoteca de Brera, descripción de El beso",
+    "url": "https://pinacotecabrera.org/wp-content/uploads/2026/06/SALA-38-Il-Bacio-di-F.-Hayez-DescriVedendo-TESTO.pdf",
+    "obra": "obra-124",
+    "respalda": ["curiosidad", "interpretacion"]
   },
   {
     "id": "obra-124-2",
@@ -3542,6 +3814,13 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r2-126-1",
+    "nombre": "Universitat Oberta de Catalunya, El ángelus",
+    "url": "https://www.uoc.edu/ca/blogs/extreballadors/el-museu-dorsay-a-casa-13-jean-francois-millet-langelus",
+    "obra": "obra-126",
+    "respalda": ["interpretacion"]
+  },
+  {
     "id": "obra-126-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Angelus_(painting)",
@@ -3570,6 +3849,13 @@
     "respalda": ["interpretacion"]
   },
   {
+    "id": "r2-127-1",
+    "nombre": "National Gallery of Art, pintura y fotografía",
+    "url": "https://www.nga.gov/content/dam/ngaweb/Education/teachers/teacher-institute-2014/painting-photography-handout.pdf",
+    "obra": "obra-127",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-128-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/queen-isabella-the-catholic-dictating-her-will/907d2c98-eb35-4f1b-a39d-65bff0322faa",
@@ -3589,6 +3875,13 @@
     "url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_4056/index.php?lang=en",
     "obra": "obra-129",
     "respalda": ["fecha", "tecnica", "destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r2-129-1",
+    "nombre": "Bowdoin College, The Barge Haulers",
+    "url": "https://courses.bowdoin.edu/russian-2240-spring-2020/bsclark/the-barge-haulers/",
+    "obra": "obra-129",
+    "respalda": ["curiosidad", "interpretacion"]
   },
   {
     "id": "obra-129-2",
@@ -3680,6 +3973,13 @@
     "url": "https://www.museodelprado.es/en/easy-to-read/execution-of-torrijos-and-his-companions-on-the/dfdfd5e6-c08e-b958-b2cc-a4121e7912e3",
     "obra": "obra-133",
     "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r2-133-1",
+    "nombre": "Revista Arts, los retratos del cuadro de Gisbert",
+    "url": "https://mdpi.com/2076-0752/11/2/44",
+    "obra": "obra-133",
+    "respalda": ["destacable", "curiosidad"]
   },
   {
     "id": "obra-133-3",
@@ -3870,6 +4170,27 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
   },
   {
+    "id": "r2-137-3",
+    "nombre": "Museo Metropolitano, Bailarinas practicando en la barra",
+    "url": "https://www.metmuseum.org/art/collection/search/436139",
+    "obra": "obra-137",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r2-137-2",
+    "nombre": "Museo Metropolitano, Edgar Degas",
+    "url": "https://www.metmuseum.org/ja/essays/edgar-degas-1834-1917-painting-and-drawing",
+    "obra": "obra-137",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "r2-137-1",
+    "nombre": "Museo de Orsay, La clase de danza",
+    "url": "https://www.musee-orsay.fr/it/opere/la-classe-de-danse-1151",
+    "obra": "obra-137",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-137-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Ballet_Class_(Degas,_Mus%C3%A9e_d%27Orsay)",
@@ -3891,6 +4212,13 @@
     "respalda": ["contexto"]
   },
   {
+    "id": "r2-138-1",
+    "nombre": "World History Encyclopedia, Mujer con sombrilla",
+    "url": "https://www.worldhistory.org/image/15617/woman-with-parasol-by-monet/",
+    "obra": "obra-138",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-138-3",
     "nombre": "World History Encyclopedia",
     "url": "https://www.worldhistory.org/Claude%5FMonet/",
@@ -3910,6 +4238,13 @@
     "url": "https://www.larousse.fr/encyclopedie/oeuvre/Moulin_de_la_Galette/126778",
     "obra": "obra-139",
     "respalda": ["destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r2-139-1",
+    "nombre": "Smarthistory, Moulin de la Galette",
+    "url": "https://smarthistory.org/?p=3425",
+    "obra": "obra-139",
+    "respalda": ["destacable", "interpretacion"]
   },
   {
     "id": "obra-139-3",
@@ -5584,7 +5919,7 @@
     "nombre": "Smarthistory, Murillo",
     "url": "https://smarthistory.org/?p=55732",
     "obra": "obra-048",
-    "respalda": ["contexto", "curiosidad"]
+    "respalda": ["contexto", "curiosidad", "destacable", "interpretacion"]
   },
   {
     "id": "f8-051-1",

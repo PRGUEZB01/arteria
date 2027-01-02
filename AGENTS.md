@@ -2,7 +2,7 @@
 
 - Contenido: solo obras reales. No se inventan datos; si falta uno, se dice. Las obras, los retratos y los datos nunca se generan con IA. Los adornos (marcos y, si Pablo los trae, columnas, hiedras o fondos) sí pueden estar pintados con IA cuando los encarga él: decisión suya del 30-12-2026. «Créditos» dice que los marcos son un adorno y que algunos están hechos así.
 - Una obra entra en la app cuando su `estado` es `contrastada`, es decir, comprobada en la ficha del museo. `npm run validar` lo exige.
-- Cada obra que se muestra necesita ficha en `content/fichas.json` y al menos una fuente en `content/fuentes.json`. La interpretación va siempre aparte de los datos, y no se presenta como opinión de especialistas: la redacta la IA a partir de las fuentes, y así lo dicen los Créditos. Lo que no se haya podido comprobar en el museo se anota en `sin_contrastar`; la ficha avisa si es la fecha o la técnica.
+- Cada obra que se muestra necesita ficha en `content/fichas.json` y al menos una fuente en `content/fuentes.json`. La interpretación va siempre aparte de los datos, y no se presenta como opinión de especialistas: la redacta la IA a partir de las fuentes, y así lo dicen los Créditos. La propia ficha lo avisa bajo el título «Interpretación artística» (petición de Pablo, 2-1-2027). Lo que no se haya podido comprobar en el museo se anota en `sin_contrastar`; la ficha avisa si es la fecha o la técnica.
 - Cada artista con obra en la app necesita lectura rápida y al menos una fuente que no sea Wikipedia. La biografía completa va en `content/biografias.json` y pide dos.
 - Creencias: nunca se deducen de la nacionalidad, la época o los temas de sus cuadros. Se citan pruebas o se usa la frase «No consta información suficiente sobre sus creencias personales.».
 - Si dos fuentes se contradicen, se sigue la del museo propietario y se avisa en `nota`.
@@ -64,6 +64,7 @@
 - Cada pared, con su luz, su cuadro y su cartela, es un solo dibujo que el móvil mueve entero (`Pagina` en `sala.tsx`). Aparte solo van la columna, las llamas, la lluvia y lo que está en el suelo, cada uno en una capa de su tamaño. Un `<canvas>` a la vista, un `will-change` o una animación metidos en medio lo parten en trozos, y entonces la sala se ralentiza y aparecen huecos sin pintar: por eso la luz se pinta en un lienzo oculto y se enseña como imagen (`Pintura` en `luz.web.tsx`).
 - Los degradados de los dibujos llevan nombre único con `useIdentificador`. Si se repite, desaparecen al ocultarse otra pantalla.
 - Favoritos, salas propias y visitas viven solo en el dispositivo, bajo la clave `arteria.personal` (`src/data/guardado.ts`). La clave no se cambia nunca. Si cambia la forma de los datos, `leer` en `src/data/personal.ts` tiene que entender también la anterior, con su prueba.
+- «Más obras como esta» y «Sigue por aquí» solo salen en la ficha si se llega buscando obras (Explorar y los listados por museo, movimiento o siglo): `Muro` y `ObrasEnFila` con `busqueda` añaden `desde=busqueda` al enlace. Desde una sala, el bar, un artista o un enlace suelto, no (petición de Pablo, 2-1-2027).
 - Al compartir una obra se envía su texto y el enlace de la ficha oficial del museo.
 - La app es gratuita, de solo consulta y sin cuentas de usuario.
 - Si una página del Prado pide comprobar que no eres un robot, no se intenta pasar: se busca el dato en otra fuente fiable.
