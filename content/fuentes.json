@@ -4275,6 +4275,13 @@
     "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-141-1",
+    "nombre": "Smarthistory, Clavel, lirio, lirio, rosa",
+    "url": "https://smarthistory.org/john-singer-sargent-carnation-lily-lily-rose",
+    "obra": "obra-141",
+    "respalda": ["curiosidad", "interpretacion"]
+  },
+  {
     "id": "obra-141-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Carnation,_Lily,_Lily,_Rose",
@@ -4511,6 +4518,13 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-145-1",
+    "nombre": "Nineteenth-Century Art Worldwide, la Esfinge de Moreau",
+    "url": "https://19thc-artworldwide.org/spring08/interrogating-gustave-moreaus-sphinx-myth-as-artistic-metaphor-at-the-1864-salon",
+    "obra": "obra-145",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
     "id": "obra-145-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Oedipus_and_the_Sphinx",
@@ -4530,6 +4544,13 @@
     "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism",
     "obra": "obra-146",
     "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "r3-146-1",
+    "nombre": "Artnet, tres cosas sobre La Grande Jatte",
+    "url": "https://news.artnet.com/art-world/three-things-seurats-a-sunday-on-la-grande-jatte-2127114",
+    "obra": "obra-146",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-146-3",
@@ -4637,6 +4658,27 @@
     "respalda": ["destacable", "contexto"]
   },
   {
+    "id": "r3-152-3",
+    "nombre": "Hyperallergic, la compra de Catar",
+    "url": "https://hyperallergic.com/46511/qatar-paul-cezanne-card-players/",
+    "obra": "obra-152",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-152-2",
+    "nombre": "Mental Floss, Los jugadores de cartas",
+    "url": "https://www.mentalfloss.com/art/15-things-you-should-know-about-cezannes-card-players",
+    "obra": "obra-152",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r3-152-1",
+    "nombre": "Museo Metropolitano, Los jugadores de cartas de Cézanne",
+    "url": "https://www.metmuseum.org/ja/essays/cezannes-card-players",
+    "obra": "obra-152",
+    "respalda": ["contexto"]
+  },
+  {
     "id": "obra-152-3",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Card_Players",
@@ -4670,6 +4712,13 @@
     "url": "https://www.belvedere.at/en/stories/who-was-gustav-klimt",
     "obra": "obra-154",
     "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "r3-154-1",
+    "nombre": "Belvedere en Google Arts & Culture, El beso",
+    "url": "https://artsandculture.google.com/story/zQURmESPplFKJQ",
+    "obra": "obra-154",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-154-3",
@@ -4801,11 +4850,25 @@
     "respalda": ["destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-155-1",
+    "nombre": "The History of Art, El expolio",
+    "url": "https://www.thehistoryofart.org/es/el-greco/el-expolio/",
+    "obra": "obra-155",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
     "id": "obra-156-1",
     "nombre": "National Galleries of Scotland",
     "url": "https://www.nationalgalleries.org/art-and-artists/5531/old-woman-cooking-egg",
     "obra": "obra-156",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r3-156-1",
+    "nombre": "Colección Frick, Vieja friendo huevos",
+    "url": "https://frick.org/exhibitions/scottish/velazquez",
+    "obra": "obra-156",
+    "respalda": ["destacable", "interpretacion"]
   },
   {
     "id": "obra-156-2",
@@ -4827,6 +4890,13 @@
     "url": "https://www.museodelprado.es/en/the-collection/artist/wd/a2954442-f080-45d1-be5e-8367ffffb4e7",
     "obra": "obra-157",
     "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "r3-157-1",
+    "nombre": "Dominicos de Escocia, Cristo abrazando a san Bernardo",
+    "url": "https://scotland.op.org/ribaltas-christ-embracing-st-bernard/",
+    "obra": "obra-157",
+    "respalda": ["contexto", "interpretacion"]
   },
   {
     "id": "obra-157-3",
@@ -4871,6 +4941,13 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
   },
   {
+    "id": "r3-159-1",
+    "nombre": "Biografías y Vidas, el Cristo de Velázquez",
+    "url": "https://www.biografiasyvidas.com/monografia/velazquez/cuadros10.htm",
+    "obra": "obra-159",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
     "id": "obra-159-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Christ_Crucified_(Vel%C3%A1zquez)",
@@ -4896,7 +4973,7 @@
     "nombre": "National Gallery, Londres",
     "url": "https://www.nationalgallery.org.uk/paintings/diego-velazquez-the-toilet-of-venus-the-rokeby-venus",
     "obra": "obra-161",
-    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad"]
+    "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-161-2",
@@ -4911,6 +4988,27 @@
     "url": "https://www.arte.it/work_of_art/portrait-of-pope-innocent-x-106",
     "obra": "obra-162",
     "respalda": ["fecha", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r3-162-3",
+    "nombre": "The Art Newspaper, el papa de Velázquez y los de Bacon",
+    "url": "https://www.theartnewspaper.com/2022/06/23/velazquezs-pope-eclipses-bacons-silly-screamers",
+    "obra": "obra-162",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-162-2",
+    "nombre": "Revista Razón y Fe, el retrato de Inocencio X",
+    "url": "https://revistas.comillas.edu/index.php/razonyfe/article/download/20817/18389/48587",
+    "obra": "obra-162",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r3-162-1",
+    "nombre": "Artble, Retrato de Inocencio X",
+    "url": "https://www.artble.com/artists/diego_velazquez/paintings/portrait_of_pope_innocent_x",
+    "obra": "obra-162",
+    "respalda": ["destacable", "curiosidad"]
   },
   {
     "id": "obra-162-2",
@@ -4962,6 +5060,20 @@
     "respalda": ["destacable", "contexto"]
   },
   {
+    "id": "r3-164-2",
+    "nombre": "Museo Metropolitano, La vocación de san Mateo",
+    "url": "https://www.metmuseum.org/art/collection/search/846784",
+    "obra": "obra-164",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r3-164-1",
+    "nombre": "Smarthistory, Juan de Pareja",
+    "url": "https://smarthistory.org/?p=75246",
+    "obra": "obra-164",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-206-1",
     "nombre": "Museo del Prado",
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-sacred-form/ad971ea3-12e1-4238-b081-8d2e0eb5e741",
@@ -5004,6 +5116,20 @@
     "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-165-2",
+    "nombre": "Smarthistory, El retablo de Gante",
+    "url": "https://smarthistory.org/?p=20242",
+    "obra": "obra-165",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
+    "id": "r3-165-1",
+    "nombre": "Museo Metropolitano, El retablo de Gante",
+    "url": "https://www.metmuseum.org/de/essays/the-ghent-altarpiece",
+    "obra": "obra-165",
+    "respalda": ["contexto", "interpretacion"]
+  },
+  {
     "id": "obra-166-1",
     "nombre": "Galería Uffizi",
     "url": "https://www.uffizi.it/en/artworks/adoration-of-the-shepherds-with-angels-and-saints-recto-annunciation-verso",
@@ -5032,6 +5158,27 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable"]
   },
   {
+    "id": "r3-167-3",
+    "nombre": "Museo Metropolitano, Pieter Bruegel el Viejo",
+    "url": "https://www.metmuseum.org/essays/pieter-bruegel-the-elder-ca-1525-1569",
+    "obra": "obra-167",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-167-2",
+    "nombre": "Kunsthistorisches Museum en Google Arts & Culture, La torre de Babel",
+    "url": "https://artsandculture.google.com/story/aQVBEanLkGnCGQ",
+    "obra": "obra-167",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r3-167-1",
+    "nombre": "Smarthistory, La torre de Babel",
+    "url": "https://smarthistory.org/pieter-bruegel-the-elder-the-tower-of-babel",
+    "obra": "obra-167",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-167-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Tower_of_Babel_(Bruegel)",
@@ -5044,6 +5191,20 @@
     "url": "https://www.khm.at/en/artworks/hunters-in-the-snow-winter-327",
     "obra": "obra-168",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "destacable", "contexto"]
+  },
+  {
+    "id": "r3-168-2",
+    "nombre": "Artnet, el cuadro en la película Solaris",
+    "url": "https://news.artnet.com/art-world/as-seen-on-solaris-tarkovsky-bruegel-2453923",
+    "obra": "obra-168",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-168-1",
+    "nombre": "Smarthistory, Los cazadores en la nieve",
+    "url": "https://smarthistory.org/?p=4872",
+    "obra": "obra-168",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-168-2",
@@ -5067,6 +5228,20 @@
     "respalda": ["tecnica"]
   },
   {
+    "id": "r3-169-2",
+    "nombre": "Lumen Learning, La Trinidad de Masaccio",
+    "url": "https://courses.lumenlearning.com/suny-arthistory2/chapter/masaccios-holy-trinity/",
+    "obra": "obra-169",
+    "respalda": ["destacable"]
+  },
+  {
+    "id": "r3-169-1",
+    "nombre": "Smarthistory, La Trinidad de Masaccio",
+    "url": "https://uen.pressbooks.pub/arth2720/chapter/masaccio-holy-trinity/",
+    "obra": "obra-169",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-170-1",
     "nombre": "Galería Uffizi",
     "url": "https://www.uffizi.it/en/artworks/botticelli-spring",
@@ -5088,6 +5263,27 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "destacable", "contexto"]
   },
   {
+    "id": "r3-171-3",
+    "nombre": "Museo del Cenacolo Vinciano, guía de la visita",
+    "url": "https://cenacolovinciano.org/wp-content/uploads/2024/11/Depliant-Cenacolo-ENG.pdf",
+    "obra": "obra-171",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r3-171-2",
+    "nombre": "Discovering da Vinci, conservación de La última cena",
+    "url": "https://discoveringdavinci.com/works/paintings/last-supper/conservation.html",
+    "obra": "obra-171",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-171-1",
+    "nombre": "Smarthistory, La última cena",
+    "url": "https://smarthistory.org/?p=1558",
+    "obra": "obra-171",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
     "id": "obra-171-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)",
@@ -5107,6 +5303,13 @@
     "url": "https://en.wikipedia.org/wiki/Stanza_della_Segnatura",
     "obra": "obra-172",
     "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r3-172-1",
+    "nombre": "Lumen Learning, La escuela de Atenas",
+    "url": "https://courses.lumenlearning.com/suny-arthistory2/chapter/school-of-athens/",
+    "obra": "obra-172",
+    "respalda": ["curiosidad", "interpretacion"]
   },
   {
     "id": "obra-173-1",
@@ -5179,6 +5382,27 @@
     "respalda": ["destacable", "contexto", "interpretacion"]
   },
   {
+    "id": "r3-177-3",
+    "nombre": "Finestre sull’Arte, los Rubens de la catedral de Amberes",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/rubens-in-flanders-the-four-great-masterpieces-in-antwerp-cathedral",
+    "obra": "obra-177",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r3-177-2",
+    "nombre": "Atlas Obscura, Nello y Patrasche",
+    "url": "https://www.atlasobscura.com/places/nello-and-patrasche",
+    "obra": "obra-177",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-177-1",
+    "nombre": "The Brussels Times, Rubens",
+    "url": "https://brusselstimes.com/1353644/nobody-rocked-the-baroque-like-peter-paul-rubens",
+    "obra": "obra-177",
+    "respalda": ["curiosidad"]
+  },
+  {
     "id": "obra-177-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_(Rubens,_1612%E2%80%931614)",
@@ -5191,6 +5415,20 @@
     "url": "https://www.mauritshuis.nl/en/press-releases/time-travel-to-rembrandt-s-anatomy-lesson-with-the-mauritshuis-and-nationale-nederlanden",
     "obra": "obra-178",
     "respalda": ["destacable"]
+  },
+  {
+    "id": "r3-178-2",
+    "nombre": "Smarthistory, La lección de anatomía",
+    "url": "https://smarthistory.org/?p=967",
+    "obra": "obra-178",
+    "respalda": ["destacable", "interpretacion"]
+  },
+  {
+    "id": "r3-178-1",
+    "nombre": "Universidad de Leiden, La lección de anatomía",
+    "url": "https://www.universiteitleiden.nl/en/dossiers/rembrandt-and-leiden-university/seven-canvases/the-anatomy-lesson-of-dr-nicolaes-tulp",
+    "obra": "obra-178",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-178-2",
@@ -5235,6 +5473,13 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-181-1",
+    "nombre": "Smarthistory, El juramento de los Horacios",
+    "url": "https://smarthistory.org/?p=7478",
+    "obra": "obra-181",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-181-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Oath_of_the_Horatii",
@@ -5247,6 +5492,13 @@
     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-naked-maja/65953b93-323e-48fe-98cb-9d4b15852b18",
     "obra": "obra-182",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r3-182-1",
+    "nombre": "DailyArt Magazine, La maja desnuda y la Inquisición",
+    "url": "https://www.dailyartmagazine.com/nude-maja-inquisition/",
+    "obra": "obra-182",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-182-2",
@@ -5263,6 +5515,20 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
   },
   {
+    "id": "r3-183-2",
+    "nombre": "Fundación Goya en Aragón, El dos de mayo",
+    "url": "https://fundaciongoyaenaragon.es/obra/el-dos-de-mayo-de-1808/178?print=1",
+    "obra": "obra-183",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r3-183-1",
+    "nombre": "Goya en el Prado, El 2 de mayo",
+    "url": "https://www.goyaenelprado.es/obras/ficha/goya/el-2-de-mayo-de-1808-en-madrid-o-la-lucha-con-los-mamelucos/-tx_gbgonline_pi1[gopdfexport]-on.pdf",
+    "obra": "obra-183",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
     "id": "obra-183-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/The_Second_of_May_1808",
@@ -5277,6 +5543,20 @@
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario"]
   },
   {
+    "id": "r3-184-2",
+    "nombre": "Artnet, Saturno devorando a su hijo",
+    "url": "https://news.artnet.com/art-world/francisco-goya-saturn-devouring-his-son-2705066",
+    "obra": "obra-184",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r3-184-1",
+    "nombre": "Smarthistory, Saturno devorando a su hijo",
+    "url": "https://smarthistory.org/goya-saturn-devouring-one-of-his-sons",
+    "obra": "obra-184",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-184-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Saturn_Devouring_His_Son",
@@ -5289,6 +5569,13 @@
     "url": "https://collections.louvre.fr/en/ark:/53355/cl010065757",
     "obra": "obra-185",
     "respalda": ["fecha", "tecnica", "dimensiones", "inventario", "contexto", "curiosidad"]
+  },
+  {
+    "id": "r3-185-1",
+    "nombre": "Smarthistory, La muerte de Sardanápalo",
+    "url": "https://smarthistory.org/delacroix-the-death-of-sardanapalus",
+    "obra": "obra-185",
+    "respalda": ["destacable", "contexto", "interpretacion"]
   },
   {
     "id": "obra-185-2",
@@ -5310,6 +5597,34 @@
     "url": "https://metmuseum.org/TOAH/HD/rlsm/hd_rlsm.htm",
     "obra": "obra-186",
     "respalda": ["destacable", "contexto"]
+  },
+  {
+    "id": "r3-186-4",
+    "nombre": "Cave SA, Madame Pommery",
+    "url": "https://www.cavesa.ch/en/definition/madame-pommery",
+    "obra": "obra-186",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-186-3",
+    "nombre": "Smarthistory, Las espigadoras",
+    "url": "https://uen.pressbooks.pub/arth2720/chapter/millet-the-gleaners/",
+    "obra": "obra-186",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
+    "id": "r3-186-2",
+    "nombre": "Rivage de Bohème, Las espigadoras",
+    "url": "https://www.rivagedeboheme.fr/pages/arts/oeuvres/millet-des-glaneuses-1857.html",
+    "obra": "obra-186",
+    "respalda": ["curiosidad"]
+  },
+  {
+    "id": "r3-186-1",
+    "nombre": "Museo de Orsay en Google Arts & Culture, Las espigadoras",
+    "url": "https://artsandculture.google.com/asset/GgHsT2RumWxbtw",
+    "obra": "obra-186",
+    "respalda": ["destacable", "contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-187-1",
@@ -5361,6 +5676,20 @@
     "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-190-2",
+    "nombre": "Smartify, Olympia",
+    "url": "https://smartify.org/artworks/edouard-manet-olympia",
+    "obra": "obra-190",
+    "respalda": ["interpretacion"]
+  },
+  {
+    "id": "r3-190-1",
+    "nombre": "Smarthistory, Olympia",
+    "url": "https://smarthistory.org/?p=4484",
+    "obra": "obra-190",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-190-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Olympia_(Manet)",
@@ -5389,6 +5718,13 @@
     "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-192-1",
+    "nombre": "NPR, El almuerzo de los remeros",
+    "url": "https://www.npr.org/2017/10/26/559515290/guess-who-renoir-was-in-love-with-in-luncheon-of-the-boating-party",
+    "obra": "obra-192",
+    "respalda": ["curiosidad", "interpretacion"]
+  },
+  {
     "id": "obra-192-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Luncheon_of_the_Boating_Party",
@@ -5415,6 +5751,20 @@
     "url": "https://www.europeana.eu/item/2063609/ES_280_012",
     "obra": "obra-194",
     "respalda": ["fecha", "tecnica", "dimensiones", "destacable"]
+  },
+  {
+    "id": "r3-194-2",
+    "nombre": "The History of Art, Paseo a la orilla del mar",
+    "url": "https://www.thehistoryofart.org/es/joaquin-sorolla/paseo-a-la-orilla-del-mar/",
+    "obra": "obra-194",
+    "respalda": ["destacable", "curiosidad"]
+  },
+  {
+    "id": "r3-194-1",
+    "nombre": "Busca Biografías, el verano feliz de Sorolla",
+    "url": "https://www.buscabiografias.com/temas/joaquin-sorolla-verano-felicidad/",
+    "obra": "obra-194",
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-194-2",
@@ -5459,6 +5809,13 @@
     "respalda": ["fecha", "tecnica", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-197-1",
+    "nombre": "Neue Galerie en Google Arts & Culture, Adele Bloch-Bauer I",
+    "url": "https://artsandculture.google.com/story/fQWRgy-UV1Ge2g",
+    "obra": "obra-197",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-197-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Portrait_of_Adele_Bloch-Bauer_I",
@@ -5471,6 +5828,13 @@
     "url": "https://www.moma.org/visit/accessibility/meetme/modules/module_six.html",
     "obra": "obra-198",
     "respalda": ["fecha", "destacable"]
+  },
+  {
+    "id": "r3-198-1",
+    "nombre": "Artnet, los mitos de La gitana dormida",
+    "url": "https://news.artnet.com/art-world/untangling-the-myths-behind-henri-rousseau-eccentric-masterpiece-2724971?amp=1",
+    "obra": "obra-198",
+    "respalda": ["curiosidad", "interpretacion"]
   },
   {
     "id": "obra-198-2",
@@ -5494,6 +5858,13 @@
     "respalda": ["fecha", "destacable", "contexto", "curiosidad"]
   },
   {
+    "id": "r3-199-1",
+    "nombre": "Smarthistory, David",
+    "url": "https://smarthistory.org/?p=4158",
+    "obra": "obra-199",
+    "respalda": ["destacable", "contexto", "interpretacion"]
+  },
+  {
     "id": "obra-199-2",
     "nombre": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
@@ -5513,6 +5884,13 @@
     "url": "https://core100.columbia.edu/article/pieta-michelangelo-buonarrot",
     "obra": "obra-200",
     "respalda": ["fecha", "tecnica", "destacable", "contexto"]
+  },
+  {
+    "id": "r3-200-1",
+    "nombre": "Smarthistory, La Piedad",
+    "url": "https://smarthistory.org/michelangelo-pieta",
+    "obra": "obra-200",
+    "respalda": ["destacable", "curiosidad", "interpretacion"]
   },
   {
     "id": "obra-201-1",
@@ -5550,6 +5928,13 @@
     "respalda": ["fecha", "destacable"]
   },
   {
+    "id": "r3-202-1",
+    "nombre": "Encyclopedia.com, Gian Lorenzo Bernini",
+    "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/gian-lorenzo-bernini",
+    "obra": "obra-202",
+    "respalda": ["contexto", "curiosidad"]
+  },
+  {
     "id": "obra-202-3",
     "nombre": "Wikipedia, Santa Maria della Vittoria",
     "url": "https://en.wikipedia.org/wiki/Santa_Maria_della_Vittoria,_Rome",
@@ -5576,6 +5961,13 @@
     "url": "https://artsandculture.google.com/asset/self-portrait/9gFw_1Vou2CkwQ",
     "obra": "obra-204",
     "respalda": ["fecha", "tecnica", "destacable", "curiosidad", "interpretacion"]
+  },
+  {
+    "id": "r3-204-1",
+    "nombre": "National Gallery of Art, los últimos autorretratos de Van Gogh",
+    "url": "https://www.nga.gov/stories/articles/understanding-van-gogh-through-one-his-final-self-portraits",
+    "obra": "obra-204",
+    "respalda": ["contexto", "interpretacion"]
   },
   {
     "id": "obra-204-2",
@@ -6136,7 +6528,7 @@
     "nombre": "Smarthistory, La tempestad",
     "url": "https://smarthistory.org/giorgione-the-tempest",
     "obra": "obra-173",
-    "respalda": ["contexto", "curiosidad"]
+    "respalda": ["contexto", "curiosidad", "interpretacion"]
   },
   {
     "id": "f8-173-2",

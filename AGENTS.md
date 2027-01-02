@@ -65,6 +65,7 @@
 - Los degradados de los dibujos llevan nombre único con `useIdentificador`. Si se repite, desaparecen al ocultarse otra pantalla.
 - Favoritos, salas propias y visitas viven solo en el dispositivo, bajo la clave `arteria.personal` (`src/data/guardado.ts`). La clave no se cambia nunca. Si cambia la forma de los datos, `leer` en `src/data/personal.ts` tiene que entender también la anterior, con su prueba.
 - «Más obras como esta» y «Sigue por aquí» solo salen en la ficha si se llega buscando obras (Explorar y los listados por museo, movimiento o siglo): `Muro` y `ObrasEnFila` con `busqueda` añaden `desde=busqueda` al enlace. Desde una sala, el bar, un artista o un enlace suelto, no (petición de Pablo, 2-1-2027).
+- Fuentes (repaso terminado el 2-1-2027): los cuatro apartados de las 206 obras (destacable, contexto, curiosidad e interpretación) tienen al menos una fuente que no es Wikipedia, y los textos de las que se repasaron se compararon con la foto. Una obra nueva entra igual: cada fuente lleva `respalda` solo con lo que de verdad confirma.
 - Al compartir una obra se envía su texto y el enlace de la ficha oficial del museo.
 - La app es gratuita, de solo consulta y sin cuentas de usuario.
 - Si una página del Prado pide comprobar que no eres un robot, no se intenta pasar: se busca el dato en otra fuente fiable.
