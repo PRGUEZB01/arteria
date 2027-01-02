@@ -1,7 +1,7 @@
 /** Con el móvil en horizontal, las salas que se ven a la vez: el resto, deslizando hacia abajo (decisión de Pablo, modelo «Inicio 1»). */
 export const EN_FILA = 3;
-/** Lo que ocupa a cada lado la columna. */
-const COLUMNA = 84;
+/** Lo que ocupa a cada lado la media columna, con su vela. */
+const COLUMNA = 54;
 /** Centro de la puerta `i` de una fila de `total`, en una pared de ese ancho. */
 export const centroDe = (i: number, total: number, ancho: number) => Math.round(COLUMNA + ((ancho - COLUMNA * 2) / total) * (i + 0.5));
 /** Medidas de las puertas de una fila con el móvil en horizontal: `arriba` es el sitio del foco y de la tabla del bar que cuelga de él, y debajo caben el nombre en dos líneas y los años. */

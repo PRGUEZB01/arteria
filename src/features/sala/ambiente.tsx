@@ -8,7 +8,7 @@ import { Repetida } from '@/ui/repetida';
 import { Textura } from '@/ui/textura';
 import { color } from '@/ui/tema';
 
-import { COLUMNA_TUMBADA } from './medidas';
+import { ESCALA_COLUMNA } from './medidas';
 import { Vela } from './vela';
 
 type Valor = SharedValue<number>;
@@ -182,7 +182,7 @@ export function Columna({ g, centro, velas, fuego, aparta = 0 }: ColumnaProps) {
 
 /** Con el móvil en horizontal, la columna es algo más pequeña y va pegada a la pared. */
 export function ColumnaTumbada({ g, centro, ...resto }: ColumnaProps) {
-  const { escala } = COLUMNA_TUMBADA;
+  const escala = ESCALA_COLUMNA;
   const suya = { ...g, arriba: 0, abajo: 0, altoPared: (g.altoPared + 4) / escala - 20 };
   return (
     <View style={{ position: 'absolute', left: centro - (COLUMNA.ancho / 2) * escala, top: 0, width: COLUMNA.ancho, height: 10, transform: [{ scale: escala }], transformOrigin: '0 0', pointerEvents: 'none' }}>

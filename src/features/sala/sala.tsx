@@ -26,7 +26,7 @@ import { Columna, ColumnaTumbada, FiloDeSuelo, Pared, Polvo, SueloYTecho, type V
 import { ElegirHoja } from './elegir-hoja';
 import { conVelas, luzDe, sitioObjeto } from './luces';
 import { LuzPropia } from './luz-propia';
-import { alturas, ANCHO_TRAMO, colocar, COLUMNA_TUMBADA, LADO_TUMBADO, sitioCartela, sitioLetrero } from './medidas';
+import { alturas, ANCHO_TRAMO, colocar, LADO_TUMBADO, sitioCartela, sitioLetrero } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
 import { type MedidasVentana, medirVentanas, tieneVentanas, VENTANA_TUMBADA, Ventanas } from './ventanas';
 
@@ -143,15 +143,8 @@ const Pagina = memo(function Pagina({ estancia, siguiente, indice, x, g, lateral
             estancia.luces?.(hueco)
           )}
         </View>
-        {/* Con el móvil en horizontal, una sola columna justo en la unión de las dos paredes: en cada obra se ve la mitad. Tapa el cambio de luz de una sala a otra. */}
-        {tumbado &&
-          sitio &&
-          !ventanas &&
-          [...(indice ? [] : [0]), vista].map((c) => (
-            <ColumnaTumbada key={c} g={g} centro={c} velas={velasDe(c ? 1 : -1)} fuego={vecina} />
-          ))}
-        {/* En el inicio se ven enteras. Van detrás de lo que se toca: la flecha de bajar está delante de una. */}
-        {tumbado && !sitio && [COLUMNA_TUMBADA.centro, vista - COLUMNA_TUMBADA.centro].map((c) => <ColumnaTumbada key={c} g={g} centro={c} velas={velasDe(1)} fuego={vecina} />)}
+        {/* Con el móvil en horizontal, una sola columna justo en la unión de las dos paredes: en cada una se ve la mitad. Tapa el cambio de luz, y va detrás de lo que se toca. */}
+        {tumbado && !ventanas && [...(indice ? [] : [0]), vista].map((c) => <ColumnaTumbada key={c} g={g} centro={c} velas={velasDe(c ? 1 : -1)} fuego={vecina} />)}
         {obra && sitio ? (
           <View style={{ position: 'absolute', top: sitio.arriba, left: centroX - sitio.luz.ancho / 2, width: sitio.luz.ancho, pointerEvents: 'box-none' }}>
             <ObraExpuesta obra={obra} sitio={sitio} activa={activa} sala={nombre} alAbrir={alAbrir} />

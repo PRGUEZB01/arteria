@@ -38,8 +38,8 @@ test('con el móvil en horizontal, las puertas de una fila caben entre las colum
     for (const total of [EN_FILA, 4]) {
       const { w, h, tramo } = enFila(total, ancho, visto);
       assert.ok(h >= 80 && w < tramo, `${ancho} ${total}`);
-      assert.ok(centroDe(0, total, ancho) - w / 2 >= 84);
-      assert.ok(centroDe(total - 1, total, ancho) + w / 2 <= ancho - 84);
+      assert.ok(centroDe(0, total, ancho) - w / 2 >= 54);
+      assert.ok(centroDe(total - 1, total, ancho) + w / 2 <= ancho - 54);
     }
 });
 

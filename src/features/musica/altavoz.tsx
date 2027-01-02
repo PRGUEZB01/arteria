@@ -24,7 +24,7 @@ interface Hueco {
 /** Dónde se apoya en el suelo, a la izquierda y algo apartado de la columna: medidas de la caja y distancia de sus patas al borde de abajo. */
 export function sitioAltavoz({ alto, altoSuelo, abajo, ancha, tumbado }: Hueco) {
   // Con el móvil en horizontal, junto a la columna de la izquierda y sin llegar a los nombres de las salas.
-  if (tumbado) return { izquierda: 62, abajo: 5, ancho: 30, alto: 60 };
+  if (tumbado) return { izquierda: 46, abajo: 5, ancho: 30, alto: 60 };
   // En pantallas bajas no cabe entre el suelo y los botones: se pone al lado.
   const baja = alto < 430;
   const pie = baja ? abajo + 16 : Math.max(abajo + 76, altoSuelo - (ancha ? 88 : 80));

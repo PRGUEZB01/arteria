@@ -72,9 +72,9 @@ export function alturas(alto: number, margenArriba: number, ordenador = false, t
 }
 
 const SUELO_TUMBADO = 14;
-/** Con el móvil en horizontal: lo que asoma a cada lado de una sala la media columna, y cuánto más pequeña es la columna. */
+/** Con el móvil en horizontal: lo que asoma a cada lado la media columna, y cuánto más pequeña es. */
 export const LADO_TUMBADO = 46;
-export const COLUMNA_TUMBADA = { centro: 36, escala: 0.74 };
+export const ESCALA_COLUMNA = 0.74;
 /** Alto de los botones que van debajo de la cartela. */
 const BOTONES = 48;
 
