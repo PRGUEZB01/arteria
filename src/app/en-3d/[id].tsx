@@ -44,7 +44,7 @@ function EnSala({ bulto, titulo, detalle, vista, alto, margenArriba }: EscenaPro
       <Polvo ancho={vista} alto={alto} />
       <View style={[estilos.fondo, { top: techo }]}>
         {[-1, 1].map((lado) => (
-          <Columna key={lado} g={g} centro={(vista + lado * g.paso) / 2} velas="encendidas" fuego />
+          <Columna key={lado} g={g} centro={(vista + lado * g.paso) / 2} velas={{ izquierda: true, derecha: true }} fuego />
         ))}
       </View>
     </>

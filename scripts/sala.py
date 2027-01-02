@@ -196,9 +196,7 @@ def pulir(n, llamas=None, x=None, y=None, fuerza=1.0):
     color = color / (1 + .30 * color); return np.clip(color, 0, 1) ** (1 / 2.05)
 
 
-def aplique(detalle=8):
-    """Aplique de bronce dorado: un balaustre torneado, dos brazos en curva con su voluta y los platillos de las velas."""
-    x, y = lienzo(AW, AH, detalle); x = x - AW / 2; y = y - PLATO; ax = np.abs(x); b = Bronce(ax, y)      # y = 0 en el platillo; se talla media pieza.
+def tallar_aplique(b, ax, y, brazos=True):
     # Rosetón que lo sujeta a la columna.
     for r0, r1, h in ((0, 14.6, 1.0), (11.2, 13.6, 2.6), (0, 9.6, 2.2)):
         d = np.hypot(ax, y - 55); medio, w = (r0 + r1) / 2, (r1 - r0) / 2
@@ -206,13 +204,13 @@ def aplique(detalle=8):
         else: k = suave(.72, 1, d / r1) * 1.2; b.pon(d < r1, np.full_like(ax, h), ax / np.maximum(d, 1e-6) * k, (y - 55) / np.maximum(d, 1e-6) * k, np.ones_like(ax))
     a = np.arctan2(y - 55, ax); paso = np.pi / 15; q = (np.round(a / paso)) * paso; px, py = 12.4 * np.cos(q), 55 + 12.4 * np.sin(q); d = np.hypot(ax - px, y - py); z = np.sqrt(np.clip(1.25 ** 2 - d * d, 0, None)); b.pon(d < 1.25, z + 4.2, ax - px, y - py, z)
     # Brazos: bajan, se abren y suben hasta el platillo; la voluta nace de ellos sin que se note la unión.
-    brazo = np.concatenate([bezier([(4, 60), (12, 79), (31, 82), (38.5, 61)]), bezier([(38.5, 61), (42.6, 49), (43.2, 34), (BRAZO, 15)])[1:]]); u = np.linspace(0, 1, len(brazo))
-    t = np.linspace(0, 1, 5000); ang = np.pi * .70 - t * 1.72 * 2 * np.pi; rad = 14.6 * (1 - t) ** 1.55 + .6; rizo = np.stack([21.8 + rad * np.cos(ang), 60.2 + rad * np.sin(ang)], 1)
-    b.tubo(rizo, 2.3 - 1.25 * t, 5, 1.0); d = np.hypot(ax - 21.8, y - 60.2); z = np.sqrt(np.clip(2.3 ** 2 - d * d, 0, None)); b.pon(d < 2.3, z + 6.6, ax - 21.8, y - 60.2, z)
-    zarcillo = bezier([(35.5, 68), (42, 74), (50, 71), (49.5, 64.5)]); b.tubo(zarcillo, np.linspace(1.9, .75, 2400), 7); d = np.hypot(ax - 49.3, y - 63.4); z = np.sqrt(np.clip(1.75 ** 2 - d * d, 0, None)); b.pon(d < 1.75, z + 8, ax - 49.3, y - 63.4, z)
-    b.tubo(brazo, 3.0 - .95 * suave(0, .9, u), 6, 6)
+    if brazos: brazo = np.concatenate([bezier([(4, 60), (12, 79), (31, 82), (38.5, 61)]), bezier([(38.5, 61), (42.6, 49), (43.2, 34), (BRAZO, 15)])[1:]]); u = np.linspace(0, 1, len(brazo))
+    if brazos: t = np.linspace(0, 1, 5000); ang = np.pi * .70 - t * 1.72 * 2 * np.pi; rad = 14.6 * (1 - t) ** 1.55 + .6; rizo = np.stack([21.8 + rad * np.cos(ang), 60.2 + rad * np.sin(ang)], 1)
+    if brazos: b.tubo(rizo, 2.3 - 1.25 * t, 5, 1.0); d = np.hypot(ax - 21.8, y - 60.2); z = np.sqrt(np.clip(2.3 ** 2 - d * d, 0, None)); b.pon(d < 2.3, z + 6.6, ax - 21.8, y - 60.2, z)
+    if brazos: zarcillo = bezier([(35.5, 68), (42, 74), (50, 71), (49.5, 64.5)]); b.tubo(zarcillo, np.linspace(1.9, .75, 2400), 7); d = np.hypot(ax - 49.3, y - 63.4); z = np.sqrt(np.clip(1.75 ** 2 - d * d, 0, None)); b.pon(d < 1.75, z + 8, ax - 49.3, y - 63.4, z)
+    if brazos: b.tubo(brazo, 3.0 - .95 * suave(0, .9, u), 6, 6)
     # Nudos del brazo y balaustre del centro.
-    b.torno(BRAZO + .75, [(26.4, 1.9), (27.4, 3.0), (28.4, 3.5), (29.4, 3.0), (30.4, 1.9)], 12)
+    if brazos: b.torno(BRAZO + .75, [(26.4, 1.9), (27.4, 3.0), (28.4, 3.5), (29.4, 3.0), (30.4, 1.9)], 12)
     b.torno(0, [(-1, 0), (.2, 1.5), (2, 2.3), (3.8, 1.5), (5, 1.0), (6.6, 1.5), (10, 4.0), (14.5, 5.7), (19, 4.9), (22, 2.9), (23, 2.7), (24, 4.3), (25.2, 4.9), (26.4, 4.3), (27.4, 2.8), (30, 2.9), (35, 6.6), (40, 8.7), (44, 8.2), (47, 6.0),
                 (48.4, 5.6), (49.4, 7.6), (50.8, 8.5), (52.2, 8.0), (54, 7.4), (57, 7.6), (60, 7.2), (62, 7.8), (63.4, 8.4), (64.8, 7.4), (66, 5.6), (68, 6.3), (72, 6.6), (80, 4.6), (87, 2.5), (89, 2.2), (90, 3.3), (91.2, 3.8), (92.4, 3.2), (93.4, 1.7),
                 (94.4, 1.6), (96.6, 3.0), (98.8, 3.1), (101, 1.8), (103.4, .5), (104.4, 0)], 9, 0)
@@ -220,16 +218,26 @@ def aplique(detalle=8):
         m = (y > tramo[0]) & (y < tramo[1]) & (b.z > 9) & (ax < 9.2); r = np.maximum(np.hypot(ax, b.z - 9), 1e-3); t2 = np.arctan2(ax, b.z - 9); g = h * np.sin(2 * k * t2) * suave(tramo[0], tramo[0] + 4, y) * (1 - suave(tramo[1] - 4, tramo[1], y)) * m
         b.n[..., 0] += g * np.cos(t2); b.n[..., 2] -= g * np.sin(t2) * .6
     # Portavelas y platillo, torneados.
-    b.torno(BRAZO, [(2.6, 9.8), (3.6, 6.4), (4.6, 3.6), (5.4, 3.0), (6.2, 4.4), (7.2, 5.0), (8.2, 4.4), (9.0, 3.0), (10.2, 3.2), (12.2, 4.3), (14.4, 4.0), (16.4, 2.6), (17.4, 2.2), (18.0, 3.0), (18.8, 3.3), (19.6, 2.9), (20.4, 1.9)], 13)
-    b.torno(BRAZO, [(-1.0, 12.9), (-.3, 14.0), (.5, 14.1), (1.2, 13.2), (2.2, 11.0), (3.0, 8.8)], 13)
+    if brazos: b.torno(BRAZO, [(2.6, 9.8), (3.6, 6.4), (4.6, 3.6), (5.4, 3.0), (6.2, 4.4), (7.2, 5.0), (8.2, 4.4), (9.0, 3.0), (10.2, 3.2), (12.2, 4.3), (14.4, 4.0), (16.4, 2.6), (17.4, 2.2), (18.0, 3.0), (18.8, 3.3), (19.6, 2.9), (20.4, 1.9)], 13)
+    if brazos: b.torno(BRAZO, [(-1.0, 12.9), (-.3, 14.0), (.5, 14.1), (1.2, 13.2), (2.2, 11.0), (3.0, 8.8)], 13)
+    return b
+
+
+def aplique(detalle=8, uno=False):
+    """Aplique de bronce dorado: un balaustre torneado, dos brazos en curva con su voluta y los platillos de las velas.
+    `uno`: solo con el brazo de la izquierda, para la columna que separa una sala con velas de otra sin ellas."""
+    x, y = lienzo(AW, AH, detalle); x = x - AW / 2; y = y - PLATO; ax = np.abs(x); b = Bronce(ax, y)      # y = 0 en el platillo; se talla media pieza.
+    b = tallar_aplique(b, ax, y)
+    if uno: solo = tallar_aplique(Bronce(ax, y), ax, y, False); m = x > 0; b.z[m] = solo.z[m]; b.n[m] = solo.n[m]
+    lados = (-1,) if uno else (-1, 1); queda = (x < 0) if uno else np.ones(x.shape)
     n = b.n / np.linalg.norm(b.n, axis=2, keepdims=True); n[..., 0] *= np.where(x < 0, -1, 1); z = b.z; hay = z > -50
-    rgb = pulir(n, [(-BRAZO, -26), (BRAZO, -26)], x, y)
+    rgb = pulir(n, [(s * BRAZO, -26) for s in lados], x, y)
     # Unas piezas se hacen sombra a otras.
     base = np.where(hay, z, 0); tapa = sum(k * np.clip(gaussian_filter(base, s * detalle) - base, 0, None) for s, k in ((.7, .20), (2.0, .10), (4.5, .035))); lado = np.clip(gaussian_filter(np.roll(base, int(2.4 * detalle), 0), 1.2 * detalle) - base - 1.5, 0, None) * .045
     rgb = rgb * np.exp(-(tapa + lado) * .62)[..., None]; a = gaussian_filter(hay.astype(float), .9)
     lleno = np.stack([gaussian_filter(rgb[..., k] * hay, 2.5) for k in range(3)], -1) / np.maximum(gaussian_filter(hay.astype(float), 2.5), 1e-3)[..., None]; rgb = np.where(hay[..., None], rgb, lleno)
     # Boca del platillo, vista un poco desde arriba, con la luz de la llama dentro.
-    w = ax - BRAZO; e = np.hypot(w / 13.9, (y + .7) / 2.6); boca = np.clip((1 - e) * 12, 0, 1); d = np.hypot(w / 12.2, (y + .55) / 1.75)
+    w = ax - BRAZO; e = np.hypot(w / 13.9, (y + .7) / 2.6); boca = np.clip((1 - e) * 12, 0, 1) * queda; d = np.hypot(w / 12.2, (y + .55) / 1.75)
     dentro = np.array([1.0, .80, .43]) * (.55 + .42 * np.exp(-(w / 7.5) ** 2) + .10 * suave(.4, 1, d) * (y > -.55))[..., None]; filo = np.array([1.0, .93, .70]) * (.80 + .20 * (y < -.7))[..., None]
     tono = np.where(d[..., None] < 1, dentro, filo); rgb = rgb * (1 - boca[..., None]) + tono * boca[..., None]; a = np.maximum(a, boca)
     # Sombra sobre la madera: una pegada al metal y otra más ancha.
@@ -239,12 +247,12 @@ def aplique(detalle=8):
     al = np.maximum(a, sombra * (1 - a)); rgb = rgb * (a / np.maximum(al, 1e-3))[..., None]
     # Las dos velas, una reflejada, apoyadas en el platillo.
     cera = Image.open(D + 'cera.webp').convert('RGBA').resize((round(19 * detalle), round(48 * detalle)), Image.LANCZOS)
-    for s in (-1, 1):
+    for s in lados:
         c = np.asarray(cera if s < 0 else cera.transpose(Image.FLIP_LEFT_RIGHT)).astype(float) / 255; ch, cw = c.shape[:2]
         x0 = round((AW / 2 + s * BRAZO - 9.5) * detalle); y0 = round((PLATO + .5 - 48) * detalle)
         ca = c[..., 3:]; zona = (slice(y0, y0 + ch), slice(x0, x0 + cw))
         nuevo = ca[..., 0] + al[zona] * (1 - ca[..., 0]); rgb[zona] = (c[..., :3] * ca + rgb[zona] * (al[zona] * (1 - ca[..., 0]))[..., None]) / np.maximum(nuevo, 1e-3)[..., None]; al[zona] = nuevo
-    guardar('aplique.webp', rgb, al, detalle, 4, 92)
+    guardar('aplique-uno.webp' if uno else 'aplique.webp', rgb, al, detalle, 4, 92)
 
 
 # ---- Cornisa y rodapié: van con la pared, así que se repiten cada 160 puntos como ella
@@ -377,7 +385,7 @@ def casetones(detalle=6, final=3):
 
 
 if __name__ == '__main__':
-    fila, detalle = columna(); luz_en_madera(fila, detalle); aplique()
+    fila, detalle = columna(); luz_en_madera(fila, detalle); aplique(); aplique(uno=True)
     tira('cornisa.webp', 26, cornisa, lambda x, y: ((y > 5.1) & (y < 7.1)) | ((y > 14.2) & (y < 24.9)), sube=.84)
     tira('rodapie.webp', 28, rodapie, lambda x, y: (y > 3.1) & (y < 6.1), sube=.72)
     parque(); casetones(); letrero()

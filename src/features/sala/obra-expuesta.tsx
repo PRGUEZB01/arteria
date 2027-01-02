@@ -7,6 +7,7 @@ import { Cartela } from '@/ui/cartela';
 import { Foto } from '@/ui/foto';
 import { Marco } from '@/ui/marco';
 
+import { CartelSala } from './cartel-sala';
 import { autorEnCartela, type Colocacion, enCartela, SEPARACION } from './medidas';
 
 interface Props {
@@ -14,12 +15,14 @@ interface Props {
   sitio: Colocacion;
   /** Si es la que se está mirando. */
   activa: boolean;
+  /** Nombre de la sala, que con el móvil en horizontal va encima de la cartela. */
+  sala?: string;
   /** La sala decide qué obra se abre: siempre la que está en el centro. */
   alAbrir: (que: 'visor' | 'obra') => void;
 }
 
 /** Una obra en su sitio, con su marco y su cartela. Al pulsarla se abre el visor. */
-export function ObraExpuesta({ obra, sitio, activa, alAbrir }: Props) {
+export function ObraExpuesta({ obra, sitio, activa, sala, alAbrir }: Props) {
   const { foto, alLado } = sitio;
   const abrir = (que: 'visor' | 'obra') => (e: { preventDefault: () => void }) => {
     e.preventDefault();
@@ -61,6 +64,7 @@ export function ObraExpuesta({ obra, sitio, activa, alAbrir }: Props) {
       )}
       {sitio.tumbada && (
         <View style={[estilos.tumbada, { left: sitio.tumbada.izquierda, top: sitio.tumbada.arriba, height: sitio.tumbada.alto }]}>
+          {sala && <CartelSala nombre={sala} ancho={sitio.anchoCartela} />}
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
               <Cartela titulo={titulo} detalle={detalle} ancho={sitio.anchoCartela} lineas={5} />

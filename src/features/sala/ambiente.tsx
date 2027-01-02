@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { PixelRatio, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue, useReducedMotion } from 'react-native-reanimated';
 
@@ -109,12 +108,15 @@ export function Pared({ g }: { g: Geometria }) {
 
 /** Medidas de las piezas que talla `scripts/sala.py`. */
 const COLUMNA = { ancho: 116, capitel: 104, basa: 96, reflejo: 34, luz: 330 };
-const APLIQUE = { ancho: 132, alto: 170, platillo: 62, brazo: 42 };
+const APLIQUE = { ancho: 132, alto: 170, platillo: 62, brazo: 42, roseton: 15 };
 /** De la llama al platillo donde se apoya su vela. */
 const LLAMA = 66;
 
-/** `apagadas` las esconde poco a poco, en la sala que tiene obras con velas y obras sin ellas. */
-export type Velas = 'encendidas' | 'apagadas' | 'ninguna';
+/** A qué lados de la columna hay vela: cada una es de la obra a la que da. */
+export interface Velas {
+  izquierda: boolean;
+  derecha: boolean;
+}
 
 interface ColumnaProps {
   g: Geometria;
@@ -123,15 +125,19 @@ interface ColumnaProps {
   velas: Velas;
   /** El fuego solo se dibuja en las que se pueden llegar a ver. */
   fuego: boolean;
-  /** Envuelve las velas, para que se vayan apagando al pasar. */
-  capa?: (velas: ReactNode) => ReactNode;
+  /** Con una sola vela, lo que el aplique se aparta del centro de la columna hacia su lado. */
+  aparta?: number;
 }
 
 /** Dónde se apoya una columna: algo por delante de la pared, lo que le toca por pasar más deprisa que ella. */
 export const pieColumna = ({ arriba, abajo, altoPared, paso, vista }: Geometria) => Math.max(altoPared + 20, arriba + (abajo * paso) / vista);
 
-/** Columna de nogal con capitel dorado y, casi siempre, un aplique de dos velas. Está quieta: solo se mueve el fuego. */
-export function Columna({ g, centro, velas, fuego, capa = (c) => c }: ColumnaProps) {
+/** Columna de nogal con capitel dorado y, casi siempre, un aplique de dos velas. Si solo hay velas en la sala de uno de sus lados, el aplique tiene un brazo, el de ese lado. Está quieta: solo se mueve el fuego. */
+export function Columna({ g, centro, velas, fuego, aparta = 0 }: ColumnaProps) {
+  const lados = [velas.izquierda && -1, velas.derecha && 1].filter((l) => l !== false);
+  // Solo hacia un lado: el aplique de un brazo, que el dibujo lleva a la izquierda.
+  const unico = lados.length === 1 ? lados[0] : 0;
+  const eje = COLUMNA.ancho / 2 + unico * aparta;
   // Las piezas encajan justas, en puntos enteros de la pantalla: si se pisan o dejan hueco, se ve una raya en la unión.
   const justo = PixelRatio.roundToNearestPixel;
   const arriba = -10;
@@ -149,25 +155,26 @@ export function Columna({ g, centro, velas, fuego, capa = (c) => c }: ColumnaPro
       {pieza(require('@/assets/ambiente/columna-fuste.webp'), { top: justo(capitel), height: h + reflejo - justo(capitel) - justo(basa + reflejo) })}
       {pieza(require('@/assets/ambiente/columna-capitel.webp'), { top: 0, height: justo(capitel) })}
       {pieza(require('@/assets/ambiente/columna-basa.webp'), { top: h + reflejo - justo(basa + reflejo), height: justo(basa + reflejo) })}
-      {velas !== 'ninguna' && capa(
-        <View style={[StyleSheet.absoluteFill, estilos.velas, { opacity: velas === 'encendidas' ? 1 : 0 }]}>
+      {lados.length > 0 && (
+        <View style={StyleSheet.absoluteFill}>
           {/* Lo que las velas alumbran en la madera, sin salirse del fuste. */}
           <View style={{ position: 'absolute', left: 0, width: ancho, top: capitel - 22, bottom: basa + reflejo - 38, overflow: 'hidden' }}>
-            {pieza(require('@/assets/ambiente/columna-luz.webp'), { top: y - LLAMA - luz / 2 - capitel + 22, height: luz })}
+            {pieza(require('@/assets/ambiente/columna-luz.webp'), { left: unico * 18, top: y - LLAMA - luz / 2 - capitel + 22, height: luz })}
           </View>
-          {pieza(require('@/assets/ambiente/aplique.webp'), {
-            left: (ancho - APLIQUE.ancho) / 2,
+          {pieza(unico ? require('@/assets/ambiente/aplique-uno.webp') : require('@/assets/ambiente/aplique.webp'), {
+            left: eje - APLIQUE.ancho / 2,
             width: APLIQUE.ancho,
             top: y - APLIQUE.platillo,
             height: APLIQUE.alto,
+            ...(unico > 0 && { transform: [{ scaleX: -1 }] }),
           })}
           {fuego &&
-            [-1, 1].map((lado, i) => (
-              <View key={lado} style={{ position: 'absolute', left: ancho / 2 + lado * APLIQUE.brazo, top: y }}>
+            lados.map((lado, i) => (
+              <View key={lado} style={{ position: 'absolute', left: eje + lado * APLIQUE.brazo, top: y }}>
                 <Vela n={i} />
               </View>
             ))}
-        </View>,
+        </View>
       )}
     </View>
   );
@@ -179,7 +186,8 @@ export function ColumnaTumbada({ g, centro, ...resto }: ColumnaProps) {
   const suya = { ...g, arriba: 0, abajo: 0, altoPared: (g.altoPared + 4) / escala - 20 };
   return (
     <View style={{ position: 'absolute', left: centro - (COLUMNA.ancho / 2) * escala, top: 0, width: COLUMNA.ancho, height: 10, transform: [{ scale: escala }], transformOrigin: '0 0', pointerEvents: 'none' }}>
-      <Columna g={suya} centro={COLUMNA.ancho / 2} {...resto} />
+      {/* En la sala sin velas se ve la otra mitad de la columna: el aplique no debe asomar en ella. */}
+      <Columna g={suya} centro={COLUMNA.ancho / 2} aparta={APLIQUE.roseton} {...resto} />
     </View>
   );
 }
@@ -217,7 +225,6 @@ export function Polvo({ ancho, alto }: { ancho: number; alto: number }) {
 const estilos = StyleSheet.create({
   fondo: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   franja: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#3a1f10', pointerEvents: 'none' },
-  velas: Platform.OS === 'web' ? ({ transition: 'opacity .5s' } as ViewStyle) : {},
   moldura: { position: 'absolute', left: 0, right: 0 },
   sombraCornisa: { position: 'absolute', left: 0, right: 0, height: 34 },
   /** Los casetones empiezan a contarse desde la pared. */

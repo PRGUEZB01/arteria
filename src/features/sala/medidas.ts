@@ -78,29 +78,18 @@ export const COLUMNA_TUMBADA = { centro: 36, escala: 0.74 };
 /** Alto de los botones que van debajo de la cartela. */
 const BOTONES = 48;
 
-/** Con el móvil en horizontal, el letrero de pie va en la esquina, entre la cartela y la columna. Si le quitaría demasiado sitio a la obra, no se pone. */
-export function letreroTumbado(ancho: number, altoPared: number, lateral = 0) {
-  const lado = Math.max(LADO_TUMBADO, lateral);
-  if (ancho - lado * 2 < 470) return null;
-  const altura = entre(200, altoPared * 0.7, 262);
-  const k = altura / 274;
-  const x = Math.round(ancho - lado - 6 - 66 * k);
-  return { x, pie: altoPared + 7, altura, izquierda: Math.round(x - 52 * k) };
-}
-
 /** Con el móvil en horizontal, el sitio de la cartela y de sus botones es el mismo en todas las obras. */
 export function sitioCartela(ancho: number, altoPared: number, lateral = 0) {
-  const letrero = letreroTumbado(ancho, altoPared, lateral);
-  const fuera = letrero ? ancho - letrero.izquierda + 8 : Math.max(LADO_TUMBADO, lateral) + 8;
-  const cartela = entre(150, ancho * 0.22, 210);
+  const fuera = Math.max(LADO_TUMBADO, lateral) + 15;
+  const cartela = entre(150, ancho * 0.25, 230);
   const abajo = altoPared - RODAPIE - 4 - BOTONES;
-  return { izquierda: ancho - fuera - cartela, derecha: fuera, ancho: cartela, arriba: 46, abajo, pie: RODAPIE + SUELO_TUMBADO + 4 };
+  return { izquierda: ancho - fuera - cartela, derecha: fuera, ancho: cartela, arriba: 38, abajo, pie: RODAPIE + SUELO_TUMBADO + 4 };
 }
 
 /** Con el móvil en horizontal: la obra todo lo grande que cabe, a la izquierda, y la cartela a la derecha. */
 function colocarTumbada(obra: ObraCompleta, { ancho, altoPared, lateral = 0 }: Tramo): Colocacion {
   const c = sitioCartela(ancho, altoPared, lateral);
-  const [desde, hasta] = [Math.max(LADO_TUMBADO, lateral) + 8, c.izquierda - 14];
+  const [desde, hasta] = [Math.max(LADO_TUMBADO, lateral) + 8, c.izquierda - 18];
   const [techo, suelo] = [42, altoPared - RODAPIE - 5];
   const g = obra.categoria === 'esculturas' ? 20 : 16;
   const foto = encajar(obra.derechos.ancho / obra.derechos.alto, hasta - desde - g * 2, suelo - techo - g * 2);

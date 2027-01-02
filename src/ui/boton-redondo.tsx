@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet, type ViewStyle } from 'react-native';
+
+/** Sombra de los iconos que caen sobre una pared que puede ser muy clara: sin ella no se ven. */
+export const CONTRALUZ = Platform.OS === 'web' ? ({ filter: 'drop-shadow(0 0 2px rgba(3, 8, 16, .9)) drop-shadow(0 1px 3px rgba(3, 8, 16, .75))' } as ViewStyle) : null;
 
 interface Props {
   etiqueta: string;

@@ -8,7 +8,7 @@ import { BotonSonido } from '@/features/musica/boton-sonido';
 import { LADO_TUMBADO } from '@/features/sala/medidas';
 import { Sala } from '@/features/sala/sala';
 import { tieneVentanas, VENTANA_TUMBADA } from '@/features/sala/ventanas';
-import { BotonRedondo } from '@/ui/boton-redondo';
+import { BotonRedondo, CONTRALUZ } from '@/ui/boton-redondo';
 import { IconoAnterior, IconoGaleria } from '@/ui/iconos';
 import { useOrdenador, useTumbado } from '@/ui/ordenador';
 import { color, letra } from '@/ui/tema';
@@ -34,7 +34,7 @@ export default function SalaCategoria() {
   return (
     <View style={{ flex: 1 }}>
       <Sala estancias={datos.estancias} sala={categoria} nombre={datos.nombre} />
-      <View style={[estilos.cabecera, { top: top + (tumbado ? -3 : 7) }, tumbado && { left: lado, right: lado + 46 }]}>
+      <View style={[estilos.cabecera, { top: top + (tumbado ? -3 : 7) }, tumbado && [CONTRALUZ, { left: lado, right: lado + 46 }]]}>
         <View style={estilos.juntos}>
           <BotonRedondo etiqueta="Volver" alPulsar={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
             <IconoAnterior tinta={color.cal} />
