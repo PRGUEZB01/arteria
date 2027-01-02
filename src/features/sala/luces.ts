@@ -3,9 +3,9 @@ import type { ObraCompleta } from '@/data/tipos';
 
 /**
  * Salas en las que cada cuadro tiene su propia luz: la que está pintada en él. Llega desde donde llega en la obra, a la hora
- * que es en la obra. En Impresionismo y luz hay además, en el suelo, un objeto pequeño que también sale en ella; Postimpresionismo y
- * simbolismo solo lleva la luz, porque así lo pidió Pablo. Todo va por detrás o a un lado: nada tapa
- * el cuadro, nada se mueve y nada se puede pulsar. Los objetos se modelan con `scripts/objetos.py`.
+ * que es en la obra. Hay además, en el suelo, un objeto pequeño que también sale en ella: lo llevan todas, porque Pablo echó de
+ * menos los que faltaban. Todo va por detrás o a un lado: nada tapa el cuadro, nada se mueve y nada se puede pulsar. Los objetos
+ * se modelan con `scripts/objetos.py` y `scripts/objetos_pintores.py`.
  */
 export type Escena = 'ventana' | 'amanecer' | 'ensayo' | 'mediodia' | 'arboleda' | 'cabaret' | 'farolillos' | 'agua' | 'noche' | 'playa'
   // Postimpresionismo y simbolismo
@@ -47,26 +47,26 @@ const LUCES: Record<string, LuzDeObra> = {
   'obra-142': { escena: 'agua', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/jarra.webp'), proporcion: 1.12, alto: 0.94, pie: 0.88 } },
   'obra-143': { escena: 'noche', objeto: { dibujo: require('@/assets/ambiente/objetos/farola.webp'), proporcion: 0.74, alto: 0.8, pie: 0.86 } },
   'obra-144': { escena: 'playa', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/caracola.webp'), proporcion: 1.26, alto: 0.76, pie: 0.82 } },
-  'obra-189': { escena: 'claro' },
-  'obra-190': { escena: 'alcoba', foco: 'centro' },
+  'obra-189': { escena: 'claro', objeto: { dibujo: require('@/assets/ambiente/objetos/cesta.webp'), proporcion: 1.70, alto: 0.62, pie: 0.81 } },
+  'obra-190': { escena: 'alcoba', foco: 'centro', objeto: { dibujo: require('@/assets/ambiente/objetos/ramo.webp'), proporcion: 0.93, alto: 0.98, pie: 0.89 } },
   'obra-191': { escena: 'lluvia', foco: 'centro', objeto: HALLADO.farola },
   'obra-192': { escena: 'toldo', objeto: HALLADO.sombrero },
-  'obra-193': { escena: 'estanque' },
+  'obra-193': { escena: 'estanque', objeto: { dibujo: require('@/assets/ambiente/objetos/nenufar.webp'), proporcion: 1.89, alto: 0.62, pie: 0.81 } },
   'obra-194': { escena: 'playa', foco: 'izquierda', objeto: HALLADO.sombrilla },
-  'obra-145': { escena: 'desfiladero', foco: 'izquierda', velas: true },
-  'obra-146': { escena: 'puntos' },
-  'obra-147': { escena: 'provenza', foco: 'derecha' },
-  'obra-148': { escena: 'amarillo', foco: 'izquierda' },
-  'obra-149': { escena: 'estrellas' },
-  'obra-150': { escena: 'gas', foco: 'suelo' },
-  'obra-151': { escena: 'ocaso' },
-  'obra-152': { escena: 'taberna', foco: 'centro' },
-  'obra-153': { escena: 'selva' },
-  'obra-154': { escena: 'oro', foco: 'centro' },
-  'obra-195': { escena: 'terraza' },
-  'obra-196': { escena: 'dormitorio', foco: 'izquierda' },
-  'obra-197': { escena: 'mosaico', foco: 'centro' },
-  'obra-198': { escena: 'luna' },
+  'obra-145': { escena: 'desfiladero', foco: 'izquierda', velas: true, objeto: { dibujo: require('@/assets/ambiente/objetos/urna.webp'), proporcion: 0.78, alto: 1, pie: 0.94 } },
+  'obra-146': { escena: 'puntos', objeto: { dibujo: require('@/assets/ambiente/objetos/sombrilla-roja.webp'), proporcion: 1.21, alto: 0.95, pie: 0.86 } },
+  'obra-147': { escena: 'provenza', foco: 'derecha', objeto: { dibujo: require('@/assets/ambiente/objetos/pino.webp'), proporcion: 0.83, alto: 1, pie: 0.91 } },
+  'obra-148': { escena: 'amarillo', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/girasoles.webp'), proporcion: 1.04, alto: 1, pie: 0.96 } },
+  'obra-149': { escena: 'estrellas', objeto: { dibujo: require('@/assets/ambiente/objetos/cipres.webp'), proporcion: 0.58, alto: 1, pie: 0.92 } },
+  'obra-150': { escena: 'gas', foco: 'suelo', objeto: { dibujo: require('@/assets/ambiente/objetos/chistera.webp'), proporcion: 0.80, alto: 1, pie: 0.92 } },
+  'obra-151': { escena: 'ocaso', objeto: { dibujo: require('@/assets/ambiente/objetos/velero.webp'), proporcion: 1.58, alto: 0.82, pie: 0.88 } },
+  'obra-152': { escena: 'taberna', foco: 'centro', objeto: { dibujo: require('@/assets/ambiente/objetos/fieltro.webp'), proporcion: 1.20, alto: 0.98, pie: 0.89 } },
+  'obra-153': { escena: 'selva', objeto: { dibujo: require('@/assets/ambiente/objetos/mangos.webp'), proporcion: 2.54, alto: 0.55, pie: 0.80 } },
+  'obra-154': { escena: 'oro', foco: 'centro', objeto: { dibujo: require('@/assets/ambiente/objetos/prado.webp'), proporcion: 0.94, alto: 1, pie: 0.91 } },
+  'obra-195': { escena: 'terraza', objeto: { dibujo: require('@/assets/ambiente/objetos/cafe.webp'), proporcion: 0.91, alto: 1, pie: 0.88 } },
+  'obra-196': { escena: 'dormitorio', foco: 'izquierda', objeto: { dibujo: require('@/assets/ambiente/objetos/silla.webp'), proporcion: 0.83, alto: 1, pie: 0.91 } },
+  'obra-197': { escena: 'mosaico', foco: 'centro', objeto: { dibujo: require('@/assets/ambiente/objetos/joyero.webp'), proporcion: 0.86, alto: 1, pie: 0.90 } },
+  'obra-198': { escena: 'luna', objeto: { dibujo: require('@/assets/ambiente/objetos/mandolina.webp'), proporcion: 0.94, alto: 1, pie: 0.94 } },
 };
 /** Si las columnas llevan velas encendidas mientras se mira esa obra. */
 export const conVelas = (obra?: { id: string }) => !obra || !LUCES[obra.id] || Boolean(LUCES[obra.id].velas);

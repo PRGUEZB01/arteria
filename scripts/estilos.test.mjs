@@ -42,3 +42,9 @@ test('con el móvil en horizontal, las puertas de una fila caben entre las colum
       assert.ok(centroDe(total - 1, total, ancho) + w / 2 <= ancho - 84);
     }
 });
+
+test('en las salas con luz propia, cada obra lleva su objeto', () => {
+  const luces = readFileSync(new URL('../src/features/sala/luces.ts', import.meta.url), 'utf8').match(/^ {2}'obra-\d+': .*$/gm);
+  assert.ok(luces.length >= 30);
+  assert.deepEqual(luces.filter((l) => !l.includes('objeto:')), []);
+});

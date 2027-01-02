@@ -18,9 +18,13 @@ const RUTAS = { index: '/', explorar: '/explorar', favoritos: '/favoritos', cole
 const NOMBRES = { index: 'Inicio', explorar: 'Explorar', favoritos: 'Favoritos', coleccion: 'Mi colección', estilos: 'Movimientos', bar: 'Bar' };
 type Clave = keyof typeof RUTAS;
 const MUELLE = { damping: 17, stiffness: 170, mass: 0.8 };
-/** Alto del panel: una palabra por línea en el móvil y todas en una fila cuando hay ancho. */
+/** Alto del panel: una palabra por línea en el móvil y todas en una fila cuando hay ancho. Con el móvil en horizontal, lo justo para el texto. */
 const ALTO = 532;
 const ALTO_EN_FILA = 250;
+const ALTO_TUMBADO = 158;
+/** Cuántas opciones hay, y lo que tarda cada una en salir. */
+const OPCIONES = 6;
+const TRAS = 0.076;
 
 function Opcion({
   m,
@@ -37,10 +41,10 @@ function Opcion({
   enFila: boolean;
   alPulsar: () => void;
 }) {
-  // Cada palabra sube un poco después que la anterior.
+  // Cada palabra sube un poco después que la anterior, y la última llega cuando el panel está arriba del todo.
   const { width: ancho } = useWindowDimensions();
   const estilo = useAnimatedStyle(() => {
-    const t = interpolate(m.get(), [i * 0.09, 0.62 + i * 0.09], [0, 1], Extrapolation.CLAMP);
+    const t = interpolate(m.get(), [i * TRAS, 1 - (OPCIONES - 1 - i) * TRAS], [0, 1], Extrapolation.CLAMP);
     return { opacity: t, transform: [{ translateY: (1 - t) * 48 }] };
   });
   return (
@@ -51,7 +55,7 @@ function Opcion({
         onPress={alPulsar}
         style={({ pressed }) => [estilos.pulsable, pressed && { opacity: 0.55 }]}
       >
-        <Text style={[estilos.nombre, enFila && { fontSize: ancho < 860 ? 22 : 32 }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
+        <Text style={[estilos.nombre, enFila && { fontSize: Math.min(32, Math.max(18, ancho / 31)) }, activa && { color: color.luz }]}>{NOMBRES[clave]}</Text>
       </Pressable>
     </Animated.View>
   );
@@ -65,7 +69,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
   const enFila = width >= 700 || width > height;
   // Con el móvil en horizontal, más pequeño y en la esquina: en el centro tapaba la sala.
   const tumbado = esTumbado(width, height);
-  const alto = enFila ? ALTO_EN_FILA : ALTO;
+  const alto = tumbado ? ALTO_TUMBADO : enFila ? ALTO_EN_FILA : ALTO;
   const m = useSharedValue(0);
   const inicio = useSharedValue(0);
 
@@ -100,7 +104,7 @@ export function MenuMedallon({ state }: BottomTabBarProps) {
         <Pressable style={StyleSheet.absoluteFill} onPress={() => mover(false)} aria-hidden tabIndex={-1} />
       </Animated.View>
       <Animated.View
-        style={[estilos.panel, { height: alto + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, panel]}
+        style={[estilos.panel, { height: alto + bottom + 40, bottom: -40, pointerEvents: abierto ? 'auto' : 'none' }, tumbado && estilos.panelTumbado, panel]}
         aria-hidden={!abierto}
       >
         <View style={[estilos.opciones, enFila && estilos.enFila, enFila && width < 860 && { columnGap: 22 }]}>
@@ -169,6 +173,8 @@ const estilos = StyleSheet.create({
   todo: { ...StyleSheet.absoluteFill, pointerEvents: 'box-none', overflow: 'hidden' },
   velo: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(3, 7, 14, 0.72)' },
   panel: { position: 'absolute', left: 0, right: 0, backgroundColor: color.hoja },
+  /** Con un filo de latón, como el de las cartelas. */
+  panelTumbado: { borderTopWidth: 2, borderTopColor: color.oro },
   opciones: { paddingTop: 26, paddingHorizontal: 24 },
   enFila: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 40 },
   pulsable: { minHeight: 58, alignItems: 'center', justifyContent: 'center' },

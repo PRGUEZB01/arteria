@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { PixelRatio, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { type SharedValue, useReducedMotion } from 'react-native-reanimated';
 
@@ -122,13 +123,15 @@ interface ColumnaProps {
   velas: Velas;
   /** El fuego solo se dibuja en las que se pueden llegar a ver. */
   fuego: boolean;
+  /** Envuelve las velas, para que se vayan apagando al pasar. */
+  capa?: (velas: ReactNode) => ReactNode;
 }
 
 /** Dónde se apoya una columna: algo por delante de la pared, lo que le toca por pasar más deprisa que ella. */
 export const pieColumna = ({ arriba, abajo, altoPared, paso, vista }: Geometria) => Math.max(altoPared + 20, arriba + (abajo * paso) / vista);
 
 /** Columna de nogal con capitel dorado y, casi siempre, un aplique de dos velas. Está quieta: solo se mueve el fuego. */
-export function Columna({ g, centro, velas, fuego }: ColumnaProps) {
+export function Columna({ g, centro, velas, fuego, capa = (c) => c }: ColumnaProps) {
   // Las piezas encajan justas, en puntos enteros de la pantalla: si se pisan o dejan hueco, se ve una raya en la unión.
   const justo = PixelRatio.roundToNearestPixel;
   const arriba = -10;
@@ -146,7 +149,7 @@ export function Columna({ g, centro, velas, fuego }: ColumnaProps) {
       {pieza(require('@/assets/ambiente/columna-fuste.webp'), { top: justo(capitel), height: h + reflejo - justo(capitel) - justo(basa + reflejo) })}
       {pieza(require('@/assets/ambiente/columna-capitel.webp'), { top: 0, height: justo(capitel) })}
       {pieza(require('@/assets/ambiente/columna-basa.webp'), { top: h + reflejo - justo(basa + reflejo), height: justo(basa + reflejo) })}
-      {velas !== 'ninguna' && (
+      {velas !== 'ninguna' && capa(
         <View style={[StyleSheet.absoluteFill, estilos.velas, { opacity: velas === 'encendidas' ? 1 : 0 }]}>
           {/* Lo que las velas alumbran en la madera, sin salirse del fuste. */}
           <View style={{ position: 'absolute', left: 0, width: ancho, top: capitel - 22, bottom: basa + reflejo - 38, overflow: 'hidden' }}>
@@ -164,21 +167,21 @@ export function Columna({ g, centro, velas, fuego }: ColumnaProps) {
                 <Vela n={i} />
               </View>
             ))}
-        </View>
+        </View>,
       )}
     </View>
   );
 }
 
-/** Con el móvil en horizontal, dos columnas enteras, algo más pequeñas y pegadas a la pared: así no se quedan fuera de la pantalla. */
-export function ColumnasTumbadas({ g, velas, fuego }: Omit<ColumnaProps, 'centro'>) {
-  const { centro, escala } = COLUMNA_TUMBADA;
+/** Con el móvil en horizontal, la columna es algo más pequeña y va pegada a la pared. */
+export function ColumnaTumbada({ g, centro, ...resto }: ColumnaProps) {
+  const { escala } = COLUMNA_TUMBADA;
   const suya = { ...g, arriba: 0, abajo: 0, altoPared: (g.altoPared + 4) / escala - 20 };
-  return [centro, g.vista - centro].map((c) => (
-    <View key={c} style={{ position: 'absolute', left: c - (COLUMNA.ancho / 2) * escala, top: 0, width: COLUMNA.ancho, height: 10, transform: [{ scale: escala }], transformOrigin: '0 0', pointerEvents: 'none' }}>
-      <Columna g={suya} centro={COLUMNA.ancho / 2} velas={velas} fuego={fuego} />
+  return (
+    <View style={{ position: 'absolute', left: centro - (COLUMNA.ancho / 2) * escala, top: 0, width: COLUMNA.ancho, height: 10, transform: [{ scale: escala }], transformOrigin: '0 0', pointerEvents: 'none' }}>
+      <Columna g={suya} centro={COLUMNA.ancho / 2} {...resto} />
     </View>
-  ));
+  );
 }
 
 /** Polvo suspendido en la luz de los focos. */

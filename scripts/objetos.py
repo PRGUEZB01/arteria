@@ -231,14 +231,19 @@ def sombrero():
     b = 2.9; tubo([(.20 * C(b) - .06, .20 * S(b), .90), (.20 * C(b) - .055, .20 * S(b), .955), (.20 * C(b), .20 * S(b), .985), (.20 * C(b) + .045, .20 * S(b), .945), (.20 * C(b) + .042, .20 * S(b), .85), (.20 * C(b) + .035, .20 * S(b), .12)], .0085, cana); esfera(.0105, (.20 * C(b) + .035, .20 * S(b), .11), laton, (1, 1, 2))
     return dict(luz=(-.6, -.8, 1.3), color='#ffeec4', fuerza=1.6, ambiente=.6)
 
-def compotera():
-    """Velador de mármol con las mandarinas en su frutero de cristal y una botella de champán, como en la barra del cuadro."""
+def velador():
+    """Mesa de café: tablero de mármol con su aro de latón y pie de hierro. El tablero queda a .62."""
     marmol = material('#ece7df', .16, capa=.6); n, l, p = nodos(marmol); co = n.new('ShaderNodeTexCoord'); r = n.new('ShaderNodeTexNoise'); r.inputs['Scale'].default_value = 5; r.inputs['Detail'].default_value = 10; r.inputs['Distortion'].default_value = 2.2; v = rampa(n, (.44, '#efeae2'), (.497, '#8d8a88'), (.53, '#f1ece5')); l.new(co.outputs['Object'], r.inputs['Vector']); l.new(r.outputs['Fac'], v.inputs['Fac']); l.new(v.outputs['Color'], p.inputs['Base Color'])
-    hierro = pintado('#15181d', '#5b4a3a', .28, .42, 8); laton = material('#c99d4f', .24, 1); cristal = vidrio(); piel = material('#ee7d16', .34, relieve=('ruido', 120, .3, 0)); hoja = material('#33602c', .42, capa=.3); verde = vidrio('#2f5a35'); oro = material('#d9ab4c', .33, 1, relieve=('ruido', 60, .55, 0)); etiqueta = material('#f0e3c4', .7)
+    hierro = pintado('#15181d', '#5b4a3a', .28, .42, 8); laton = material('#c99d4f', .24, 1)
     torno([(0, .62), (.262, .62), (.270, .614), (.270, .598), (.262, .592), (0, .592)], marmol, n=100); torno([(.271, .588), (.275, .592), (.275, .612), (.271, .616)], laton, n=100)
     torno([(.0, .592), (.10, .59), (.10, .58), (.03, .565), (.022, .50), (.040, .46), (.024, .42), (.020, .26), (.034, .22), (.055, .19), (.03, .15), (.04, .12), (0, .10)], hierro, n=48)
     for i in range(3):
         a = i * 2 * PI / 3 + .35; q = lambda r, z: (r * C(a), r * S(a), z); tubo([q(.02, .16), q(.08, .20), q(.13, .14), q(.17, .06), q(.225, .035), q(.25, .02)], .0145, hierro); esfera(.021, q(.25, .02), hierro, (1.2, 1.2, .9)); tubo([q(.03, .44), q(.075, .49), q(.12, .56), q(.16, .585)], .008, hierro)
+
+def compotera():
+    """Velador de mármol con las mandarinas en su frutero de cristal y una botella de champán, como en la barra del cuadro."""
+    cristal = vidrio(); piel = material('#ee7d16', .34, relieve=('ruido', 120, .3, 0)); hoja = material('#33602c', .42, capa=.3); verde = vidrio('#2f5a35'); oro = material('#d9ab4c', .33, 1, relieve=('ruido', 60, .55, 0)); etiqueta = material('#f0e3c4', .7)
+    velador()
     F = [torno([(.0, .0), (.070, .0), (.073, .006), (.03, .018), (.012, .04), (.018, .065), (.011, .085), (.022, .10), (.09, .125), (.128, .165), (.140, .215), (.146, .232), (.142, .234), (.135, .215), (.122, .170), (.085, .134), (.0, .112)], cristal, n=96, deforma=lambda q, a, v: Vector((q.x, q.y, q.z + .006 * max(0, (q.z - .2) / .03) * abs(S(a * 10)))))]
     m = .046
     for k, q in enumerate([(.068 * C(a), .068 * S(a), .182) for a in np.linspace(0, 2 * PI, 7)[:-1]] + [(0, 0, .165)] + [(.050 * C(a + .5), .050 * S(a + .5), .248) for a in np.linspace(0, 2 * PI, 5)[:-1]] + [(0, .0, .312)]):
@@ -354,12 +359,12 @@ def caracola():
 OBJETOS = {f.__name__: f for f in (cuna, barca, regadera, sombrilla, sombrero, compotera, farolillos, jarra, farola, caracola)}
 
 
-def blanquear(origen, destino):
-    """La sombrilla de Paseo a orillas del mar es la misma, con la tela blanca: se cambia el verde y se dejan sus luces y sus sombras."""
+def reteñir(origen, destino, oscuro=(112, 118, 150), claro=(255, 249, 236)):
+    """La sombrilla de Paseo a orillas del mar es la misma, con la tela blanca, y la de La Grande Jatte, roja: se cambia el verde y se dejan sus luces y sus sombras."""
     from PIL import Image
     a = np.asarray(Image.open(f'{SALIDA}{origen}.webp').convert('RGBA')).astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
     verde = (np.clip((g - np.maximum(r, b) - 5) / 9, 0, 1) * np.clip((a[..., 3] - 60) / 60, 0, 1))[..., None]; v = np.clip((g / 175) ** .62, 0, 1)[..., None]
-    a[..., :3] = a[..., :3] * (1 - verde) + (np.array([112, 118, 150]) * (1 - v) + np.array([255, 249, 236]) * v) * verde
+    a[..., :3] = a[..., :3] * (1 - verde) + (np.array(oscuro) * (1 - v) + np.array(claro) * v) * verde
     Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA').save(f'{SALIDA}{destino}.webp', quality=88, alpha_quality=90, method=6)
 
 

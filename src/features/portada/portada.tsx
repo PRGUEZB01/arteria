@@ -9,7 +9,7 @@ import type { Pieza } from '@/data/tipos';
 import type { HuecoSala } from '@/features/sala/sala';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { Cuadro } from '@/ui/cuadro';
-import { Foco } from '@/ui/foco';
+import { Foco, focoTumbado } from '@/ui/foco';
 import { IconoBajar } from '@/ui/iconos';
 import { Marco } from '@/ui/marco';
 import { useOrdenador } from '@/ui/ordenador';
@@ -78,14 +78,30 @@ function Puerta({ sala, w, h, orden, ancho, lineas = 2, letraNombre = w < 156 ? 
   );
 }
 
-/** Con el móvil en horizontal: una fila de puertas, cada una con su foco, que ocupa la pared entera. */
-function Fila({ salas, ancho, visto, desde }: { salas: DatosPuerta[]; ancho: number; visto: number; desde: number }) {
-  const { arriba, w, h, letra: tamano, tramo } = enFila(salas.length, ancho, visto);
+/** Con el móvil en horizontal: lo que ocupan por arriba el foco y la tabla del bar que cuelga de él. */
+const bajoElFoco = (altoPared: number) => Math.round(88 * focoTumbado(altoPared)) + 4;
+
+/** Con el móvil en horizontal: los focos de una fila de puertas. Están fijos en el techo; lo que se desliza son los cuadros. */
+export function LucesDeFila({ total = EN_FILA, ancho, altoPared }: HuecoSala & { total?: number }) {
+  const visto = altoPared - MOLDURA;
+  const arriba = bajoElFoco(altoPared);
+  const { w, h } = enFila(total, ancho, visto, arriba);
+  return (
+    <View style={{ height: visto, width: ancho, overflow: 'hidden' }}>
+      {Array.from({ length: total }, (_, i) => (
+        <Foco key={i} x={centroDe(i, total, ancho)} alto={visto} centroY={arriba + h / 2} anchoObra={w} altoObra={h} escala={focoTumbado(altoPared)} />
+      ))}
+    </View>
+  );
+}
+
+/** Con el móvil en horizontal: una fila de puertas, que ocupa la pared entera. */
+function Fila({ salas, ancho, altoPared, desde }: { salas: DatosPuerta[]; ancho: number; altoPared: number; desde: number }) {
+  const visto = altoPared - MOLDURA;
+  const arriba = bajoElFoco(altoPared);
+  const { w, h, letra: tamano, tramo } = enFila(salas.length, ancho, visto, arriba);
   return (
     <View style={[{ height: visto, width: ancho, overflow: 'hidden' }, PAGINA]}>
-      {salas.map((s, i) => (
-        <Foco key={s.id} x={centroDe(i, salas.length, ancho)} alto={visto} centroY={arriba + h / 2} anchoObra={w} altoObra={h} />
-      ))}
       {salas.map((s, i) => (
         <View key={s.id} style={[estilos.enFila, { left: centroDe(i, salas.length, ancho) - tramo / 2, width: tramo, top: arriba }]}>
           <Puerta sala={s} orden={desde + i} {...{ w, h, ancho }} lineas={1} letraNombre={tamano} />
@@ -125,6 +141,10 @@ const DESVANECER =
     ? ({ maskImage: 'linear-gradient(to bottom, transparent 16px, #000 50px, #000 calc(100% - 40px), transparent)', overscrollBehaviorY: 'contain' } as ViewStyle)
     : null;
 
+/** Lo mismo con el móvil en horizontal, donde están más cerca de la una y del otro. */
+const DESVANECER_TUMBADO =
+  Platform.OS === 'web' ? ({ maskImage: 'linear-gradient(to bottom, transparent 27px, #000 48px, #000 calc(100% - 5px), transparent)' } as ViewStyle) : null;
+
 /** Entrada de la casa: las salas por movimientos. Si no caben en la pared, se recorren hacia abajo. */
 export function PortadaMovimientos({ ancho, alto, altoPared, tumbado }: HuecoSala) {
   const ordenador = useOrdenador();
@@ -156,7 +176,7 @@ export function PortadaMovimientos({ ancho, alto, altoPared, tumbado }: HuecoSal
       <ScrollView
         ref={caja}
         // Si cabe todo no hay nada que desvanecer.
-        style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: visto }, tumbado ? POR_PAGINAS : sobra > 0 && DESVANECER]}
+        style={[{ position: 'absolute', left: 0, right: 0, top: 0, height: visto }, tumbado ? [POR_PAGINAS, DESVANECER_TUMBADO] : sobra > 0 && DESVANECER]}
         contentContainerStyle={{ minHeight: visto }}
         showsVerticalScrollIndicator={false}
         pagingEnabled={tumbado && Platform.OS !== 'web'}
@@ -170,7 +190,7 @@ export function PortadaMovimientos({ ancho, alto, altoPared, tumbado }: HuecoSal
         }}
       >
         {tumbado ? (
-          FILAS.map((salas, i) => <Fila key={salas[0].id} salas={salas} ancho={ancho} visto={visto} desde={i * EN_FILA} />)
+          FILAS.map((salas, i) => <Fila key={salas[0].id} salas={salas} ancho={ancho} altoPared={altoPared} desde={i * EN_FILA} />)
         ) : (
           <View style={[estilos.pared, { minHeight: visto, paddingTop: arriba, paddingBottom: abajo }]}>
             <View style={[estilos.rejilla, { maxWidth: (w + 14) * columnas, rowGap: entre }]}>
@@ -200,7 +220,7 @@ export function PortadaMovimientos({ ancho, alto, altoPared, tumbado }: HuecoSal
 /** Al lado, las cuatro primeras salas. */
 export function Portada({ ancho, alto, altoPared, tumbado }: HuecoSala) {
   usePrecarga(CATEGORIAS, ancho);
-  if (tumbado) return <Fila salas={CATEGORIAS} ancho={ancho} visto={altoPared - MOLDURA} desde={0} />;
+  if (tumbado) return <Fila salas={CATEGORIAS} ancho={ancho} altoPared={altoPared} desde={0} />;
   const apaisado = ancho > alto;
   const columnas = apaisado ? 4 : 2;
   const w = Math.min((ancho - 76) / columnas - 14, apaisado ? 210 : 190);
@@ -224,15 +244,23 @@ export function Portada({ ancho, alto, altoPared, tumbado }: HuecoSala) {
   );
 }
 
+/** Con el móvil en horizontal, el marco de la música va debajo de la tabla del bar. */
+function musicaTumbada(ancho: number, altoPared: number) {
+  const arriba = bajoElFoco(altoPared) + 4;
+  const w = Math.round(Math.min(ancho - 240, 460));
+  return { arriba, w, h: Math.round(Math.min(altoPared - MOLDURA - arriba - 14, w * 0.5)) };
+}
+export function LuzDeMusica({ ancho, altoPared }: HuecoSala) {
+  const { arriba, w, h } = musicaTumbada(ancho, altoPared);
+  return <Foco x={ancho / 2} alto={altoPared} centroY={arriba + h / 2} anchoObra={w} altoObra={h} escala={focoTumbado(altoPared)} />;
+}
+
 /** Al final: un marco iluminado y vacío para la sección que está por llegar. */
 export function SeccionMusica({ ancho, alto, altoPared, tumbado }: HuecoSala) {
-  // Con el móvil en horizontal, debajo de la tabla del bar.
-  const arriba = 62;
-  const w = Math.round(tumbado ? Math.min(ancho - 240, 460) : Math.min(ancho * 0.72, 460, alto * 0.8));
-  const h = Math.round(tumbado ? Math.min(altoPared - MOLDURA - arriba - 14, w * 0.5) : w * 0.78);
+  const ancha = Math.round(Math.min(ancho * 0.72, 460, alto * 0.8));
+  const { arriba, w, h } = tumbado ? musicaTumbada(ancho, altoPared) : { arriba: 0, w: ancha, h: Math.round(ancha * 0.78) };
   return (
     <View style={tumbado ? [estilos.enFila, { left: 0, right: 0, top: arriba }] : estilos.centro}>
-      {tumbado && <Foco x={ancho / 2} alto={altoPared} centroY={h / 2} anchoObra={w} altoObra={h} />}
       <Marco ancho={tumbado ? w - 52 : w} alto={tumbado ? h - 52 : h} grosor={26} modelo="laurel">
         <View style={estilos.lienzo}>
           <Text maxFontSizeMultiplier={TOPE_LETRA} style={estilos.seccion} accessibilityRole="header">

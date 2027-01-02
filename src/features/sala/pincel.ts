@@ -13,6 +13,8 @@ export interface Pincel {
   W: number;
   H: number;
   P: number;
+  /** Centro del cuadro. Con el móvil en horizontal no es el de la sala: la cartela va a su lado. */
+  X: number;
   /** El cuadro, con su marco. */
   o: { x: number; y: number; w: number; h: number };
   /** El objeto del suelo, si lo hay. */
@@ -178,7 +180,7 @@ export function tintar({ c, W, H, P }: Pincel, arriba: Tinte, abajo: Tinte, suel
  * Lo que da cuerpo a la sala: la sombra bajo la cornisa, el rincón entre la pared y el suelo, y la penumbra que crece al
  * alejarse del cuadro. Sin ella la luz parece un papel pegado.
  */
-export function volumen({ c, W, H, P, o }: Pincel, k = 1) {
+export function volumen({ c, W, H, P, X, o }: Pincel, k = 1) {
   const sombra = (y0: number, y1: number, a: number, b: number) => {
     const g = c.createLinearGradient(0, y0, 0, y1);
     for (let i = 0; i <= 4; i++) g.addColorStop(i / 4, tono('#04060c', k * (a + (b - a) * (1 - (1 - i / 4) ** 2))));
@@ -189,7 +191,7 @@ export function volumen({ c, W, H, P, o }: Pincel, k = 1) {
   sombra(P - RODAPIE - Math.min(110, P * 0.2), P - RODAPIE, 0, 0.34);
   sombra(P, P + Math.min(46, (H - P) * 0.3), 0.55, 0);
   // Penumbra de los lados, en la pared y en el suelo
-  const [cx, cy] = [W / 2, o.y + o.h * 0.5];
+  const [cx, cy] = [X, o.y + o.h * 0.5];
   const r = Math.max(W * 0.72, P * 0.78);
   c.save();
   c.translate(cx, cy);

@@ -12,7 +12,7 @@ import { Altavoz, sitioAltavoz } from '@/features/musica/altavoz';
 import { AccionesObra } from '@/features/personal/acciones-obra';
 import { BotonRedondo } from '@/ui/boton-redondo';
 import { deslizar } from '@/ui/deslizar';
-import { escalaFoco, Foco } from '@/ui/foco';
+import { escalaFoco, Foco, focoTumbado } from '@/ui/foco';
 import { cercania, geometriaDe, type Geometria } from '@/ui/geometria';
 import { useHueco } from '@/ui/hueco';
 import { IconoAnterior, IconoSiguiente } from '@/ui/iconos';
@@ -22,11 +22,11 @@ import { ambito, Capa, Recorrido, web } from '@/ui/recorrido';
 import { color } from '@/ui/tema';
 import { Textura } from '@/ui/textura';
 
-import { Columna, ColumnasTumbadas, FiloDeSuelo, Pared, Polvo, SueloYTecho, type Velas } from './ambiente';
+import { Columna, ColumnaTumbada, FiloDeSuelo, Pared, Polvo, SueloYTecho, type Velas } from './ambiente';
 import { ElegirHoja } from './elegir-hoja';
 import { conVelas, luzDe, sitioObjeto } from './luces';
 import { LuzPropia } from './luz-propia';
-import { alturas, ANCHO_TRAMO, colocar, LADO_TUMBADO, sitioCartela, sitioLetrero } from './medidas';
+import { alturas, ANCHO_TRAMO, colocar, COLUMNA_TUMBADA, LADO_TUMBADO, letreroTumbado, sitioCartela, sitioLetrero } from './medidas';
 import { ObraExpuesta } from './obra-expuesta';
 import { type MedidasVentana, medirVentanas, tieneVentanas, VENTANA_TUMBADA, Ventanas } from './ventanas';
 
@@ -53,8 +53,8 @@ export interface DelFoco {
   x: number;
   escala: number;
   activa: boolean;
-  /** Con el móvil en horizontal, el ancho de la pared: cada puerta tiene su foco y lo que cuelga va entre dos. */
-  entre?: number;
+  /** Móvil en horizontal. */
+  tumbado: boolean;
 }
 
 export interface Estancia {
@@ -62,6 +62,8 @@ export interface Estancia {
   obra?: ObraCompleta;
   /** Contenido propio, como la portada. Recibe el hueco disponible. */
   contenido?: (hueco: HuecoSala) => ReactNode;
+  /** Con el móvil en horizontal, los focos de ese contenido. Están fijos en la pared, por detrás de las columnas. */
+  luces?: (hueco: HuecoSala) => ReactNode;
   /** Algo que cuelga del foco, por delante de lo que hay en la pared. */
   cuelga?: (foco: DelFoco) => ReactNode;
 }
@@ -70,6 +72,8 @@ type Abrir = (que: 'visor' | 'obra') => void;
 
 interface PaginaProps {
   estancia: Estancia;
+  /** La obra que hay al otro lado de la columna. */
+  siguiente?: ObraCompleta;
   indice: number;
   x: SharedValue<number>;
   g: Geometria;
@@ -89,7 +93,7 @@ interface PaginaProps {
 }
 
 /** Una parada de la sala: su pared, con la luz y la obra en un solo dibujo, la columna de su derecha y lo que hay en el suelo. */
-const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas, ordenador, tumbado, activa, vecina, velas, nombre, abajo, alAbrir }: PaginaProps) {
+const Pagina = memo(function Pagina({ estancia, siguiente, indice, x, g, lateral, ventanas, ordenador, tumbado, activa, vecina, velas, nombre, abajo, alAbrir }: PaginaProps) {
   const { obra } = estancia;
   const { vista, altoPared, paso } = g;
   const alto = g.alto - g.techo;
@@ -119,6 +123,23 @@ const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas,
   const propia = sitio && luzDe(obra);
   const objeto = sitio && !tumbado && propia?.objeto && sitioObjeto(propia.objeto, sitio, { obra, ancho: vista, alto, altoPared, ordenador });
   const luz = { x: centroX, alto, ...zona, sueloY: sitio ? altoPared : undefined };
+  const hueco = { ancho: vista, alto, altoPared, tumbado };
+  const deLetrero = nombre && tumbado ? letreroTumbado(vista, altoPared, lateral) : null;
+  /** Una columna entre dos obras: lleva velas si las llevan las dos. Si solo las lleva la que se mira, se apagan al pasar. */
+  const alPasar = (suyas: ReactNode) => (
+    <Capa
+      x={x}
+      mueve="velas"
+      segun="parada"
+      calcular={(v) => {
+        'worklet';
+        return { opacity: Math.max(0, 1 - Math.abs(indice - v / vista) / 0.44) };
+      }}
+      style={StyleSheet.absoluteFill}
+    >
+      {suyas}
+    </Capa>
+  );
   const toques = activa ? estilos.libre : estilos.quieta;
   const deAltavoz = !obra && sitioAltavoz({ alto, altoSuelo: alto - altoPared, abajo, ancha: vista >= 900, tumbado });
   return (
@@ -126,20 +147,34 @@ const Pagina = memo(function Pagina({ estancia, indice, x, g, lateral, ventanas,
       <View style={[toques, ENTERA]}>
         <Pared g={g} />
         {/* La del foco no pasa de su pared. La que es propia de una obra se funde en el suelo con la de al lado. */}
-        <View style={[estilos.luces, !propia && { overflow: 'hidden' }, !sitio && { opacity: 0.5 }]}>
-          {/* Tumbado, las puertas del inicio traen cada una su foco. */}
-          {propia ? <LuzPropia {...luz} luz={propia} objeto={objeto || undefined} /> : (sitio || !tumbado) && <Foco {...luz} />}
+        <View style={[estilos.luces, (!propia || tumbado) && { overflow: 'hidden' }, !sitio && !tumbado && { opacity: 0.5 }]}>
+          {propia ? (
+            <LuzPropia {...luz} ancho={vista} luz={propia} objeto={objeto || undefined} />
+          ) : sitio || !tumbado ? (
+            <Foco {...luz} />
+          ) : (
+            estancia.luces?.(hueco)
+          )}
         </View>
-        {/* Detrás de lo que se toca: la flecha de bajar va delante de una columna. */}
-        {tumbado && !ventanas && <ColumnasTumbadas g={g} velas={velas} fuego={vecina} />}
+        {/* Con el móvil en horizontal, una sola columna justo en la unión de las dos paredes: en cada obra se ve la mitad. Tapa el cambio de luz de una sala a otra. */}
+        {tumbado &&
+          sitio &&
+          !ventanas &&
+          [...(indice ? [] : [0]), vista].map((c) => (
+            <ColumnaTumbada key={c} g={g} centro={c} velas={conVelas(obra) ? 'encendidas' : 'ninguna'} fuego={vecina} capa={c && !conVelas(siguiente) ? alPasar : undefined} />
+          ))}
+        {/* En el inicio se ven enteras. Van detrás de lo que se toca: la flecha de bajar está delante de una. */}
+        {tumbado && !sitio && [COLUMNA_TUMBADA.centro, vista - COLUMNA_TUMBADA.centro].map((c) => <ColumnaTumbada key={c} g={g} centro={c} velas={velas} fuego={vecina} />)}
         {obra && sitio ? (
           <View style={{ position: 'absolute', top: sitio.arriba, left: centroX - sitio.luz.ancho / 2, width: sitio.luz.ancho, pointerEvents: 'box-none' }}>
             <ObraExpuesta obra={obra} sitio={sitio} activa={activa} alAbrir={alAbrir} />
           </View>
         ) : (
-          <View style={toques}>{estancia.contenido?.({ ancho: vista, alto, altoPared, tumbado })}</View>
+          <View style={toques}>{estancia.contenido?.(hueco)}</View>
         )}
-        {estancia.cuelga?.(tumbado ? { x: vista / 2, escala: 0.64, activa, entre: vista } : { x: vista / 2, escala: escalaFoco(zona.centroY, zona.altoObra), activa })}
+        {estancia.cuelga?.({ x: vista / 2, escala: tumbado ? focoTumbado(altoPared) : escalaFoco(zona.centroY, zona.altoObra), activa, tumbado })}
+        {/* Con el móvil en horizontal, el letrero de pie va en la esquina, pegado a la pared. */}
+        {deLetrero && <Letrero nombre={nombre!} {...deLetrero} pequeno />}
         {ventanas && (ventanas.pared || vecina) && <Ventanas m={ventanas} altoPared={altoPared} altoSala={alto} />}
       </View>
       {/* En Retratos, entre obra y obra está el muro de las ventanas. */}
@@ -304,6 +339,7 @@ export function Sala({ estancias, sala, nombre }: { estancias: Estancia[]; sala:
                 <View style={[estilos.libre, { top: techo, display: cerca ? 'flex' : 'none' }]}>
                   <Pagina
                     estancia={estancias[i]}
+                    siguiente={estancias[i + 1]?.obra}
                     indice={i}
                     x={x}
                     g={g}

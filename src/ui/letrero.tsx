@@ -26,21 +26,21 @@ function repartir(palabras: string[], n: number) {
   }
 }
 
-/** La letra más grande con la que cabe el nombre, en tres líneas como mucho. */
-function componer(nombre: string) {
+/** La letra más grande con la que cabe el nombre, en tres líneas como mucho. `cabe`: el ancho que hay para él, contado en letras de media. */
+function componer(nombre: string, cabe: number) {
   const palabras = nombre.split(' ');
   const larga = Math.max(...palabras.map((p) => p.length));
   // A cada letra le toca, de media, algo más de medio cuerpo de ancho.
-  const enLineas = (n: number) => Math.min(104 / 0.56 / Math.max(larga, repartir(palabras, n)), [25, 21.5, 16][n - 1]);
+  const enLineas = (n: number) => Math.min(cabe / Math.max(larga, repartir(palabras, n)), [25, 21.5, 16][n - 1]);
   const lineas = [1, 2, 3].reduce((mejor, n) => (n <= palabras.length && enLineas(n) > enLineas(mejor) + 1 ? n : mejor), 1);
   return Math.max(11, enLineas(lineas));
 }
 
 /** Letrero de pie, de latón, con el nombre de la sala grabado. `x` y `pie` dicen en qué punto del suelo se apoya. */
-export function Letrero({ nombre, x, pie, altura }: { nombre: string; x: number; pie: number; altura: number }) {
+export function Letrero({ nombre, x, pie, altura, pequeno }: { nombre: string; x: number; pie: number; altura: number; /** En el móvil, la letra apura el panel para que se lea. */ pequeno?: boolean }) {
   const k = altura / ALTURA;
   const { panel } = DIBUJO;
-  const cuerpo = componer(nombre);
+  const cuerpo = componer(nombre, pequeno ? 113 / 0.52 : 104 / 0.56);
   const dibujo = { width: DIBUJO.ancho * k, height: DIBUJO.alto * k };
   return (
     <View style={[estilos.letrero, { ...dibujo, left: Math.round(x - DIBUJO.eje * k), top: Math.round(pie - DIBUJO.pie * k) }]} aria-hidden>
@@ -53,7 +53,7 @@ export function Letrero({ nombre, x, pie, altura }: { nombre: string; x: number;
             top: (panel.centro - panel.alto / 2) * k,
             width: panel.ancho * k,
             height: panel.alto * k,
-            paddingHorizontal: 9 * k,
+            paddingHorizontal: (pequeno ? 4 : 9) * k,
             // Girado hacia la obra y echado hacia atrás, igual que el dibujo.
             transform: [{ perspective: panel.ojo * k }, { rotateY: `${panel.giro}deg` }, { rotateX: `${panel.caida}deg` }],
           },

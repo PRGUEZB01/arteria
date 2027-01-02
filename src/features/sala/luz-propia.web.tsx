@@ -38,7 +38,7 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
       c.fillStyle = g;
       c.fillRect(x, 0, 26, P);
     }
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, o.w * 1.15, 0.5, '#f4f1e6');
+    p.haz(p.X - o.w * 0.36, 40, p.X, o.y + o.h * 0.6, o.w * 1.15, 0.5, '#f4f1e6');
     mancha(p, W * 0.22, P + (H - P) * 0.4, W * 0.5, (H - P) * 0.5, '#eef2f5', 0.3);
   },
   /** Impresión, sol naciente: niebla fría, un sol naranja muy bajo y su reflejo roto en el suelo. */
@@ -69,7 +69,7 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
         c.lineTo(x + u * 0.36, y + u * 0.84);
         c.fill();
       }
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2 + o.w * 0.05, o.y + o.h * 0.65, o.w * 1.05, 0.55, '#ffeec2');
+    p.haz(p.X - o.w * 0.36, 40, p.X + o.w * 0.05, o.y + o.h * 0.65, o.w * 1.05, 0.55, '#ffeec2');
     for (let k = 0; k < 3; k++) {
       const [x, a] = [W * 0.34 + k * u * 1.0, H - P];
       c.fillStyle = tono('#fff0c6', 0.2);
@@ -90,7 +90,7 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
       mancha(p, x * W, P * (0.06 + 0.7 * y), Math.min(150, W * 0.26) * r, Math.min(56, P * 0.075) * r, '#ffffff', 0.38);
     }
     mancha(p, W * 1.02, -P * 0.04, W * 0.9, P * 0.95, '#fff4cf', 0.75);
-    p.haz(W / 2 + o.w * 0.36, 40, W / 2 - o.w * 0.04, o.y + o.h * 0.65, o.w * 1.2, 0.7, '#fff6da');
+    p.haz(p.X + o.w * 0.36, 40, p.X - o.w * 0.04, o.y + o.h * 0.65, o.w * 1.2, 0.7, '#fff6da');
     mancha(p, W * 0.5, P + (H - P) * 0.36, W * 0.72, (H - P) * 0.55, '#e6e08c', 0.34);
   },
   /** Baile en el Moulin de la Galette: el sol se cuela entre las hojas y lo llena todo de manchas. */
@@ -119,12 +119,12 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     const { W, H, P, o } = p;
     velo(p, ['#05070f', 0.62], ['#0a0a12', 0.34], ['#050303', 0.42]);
     for (const l of [-1, 1]) {
-      const x = W / 2 + l * apartado(W, o.w);
-      p.haz(x, P - 8, W / 2 + l * o.w * 0.14, o.y - P * 0.06, o.w * 0.95, 0.85, '#ffdc9a');
+      const x = p.X + l * apartado(W, o.w);
+      p.haz(x, P - 8, p.X + l * o.w * 0.14, o.y - P * 0.06, o.w * 0.95, 0.85, '#ffdc9a');
       mancha(p, x, P - 2, o.w * 0.3, 40, '#ffe3a8', 0.6);
       mancha(p, x, P + (H - P) * 0.16, o.w * 0.34, (H - P) * 0.2, '#ffcf80', 0.34);
       const g = globo(W, o.w, o.y);
-      mancha(p, W / 2 + l * g.x, g.y, g.r * 7, g.r * 7, '#dfe8ff', 0.5);
+      mancha(p, p.X + l * g.x, g.y, g.r * 7, g.r * 7, '#dfe8ff', 0.5);
     }
   },
   /** Clavel, lirio, lirio, rosa: anochecer morado. Solo alumbran los farolillos. */
@@ -137,14 +137,14 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     mancha(p, x0, s.y - s.h * 0.35, s.h * 1.05, s.h * 0.95, '#ffd9a0', 0.55);
     mancha(p, x0, s.y + 6, r * 0.8, (H - P) * 0.36, '#ff9a50', 0.42);
     // Otros más lejos, entre las flores
-    for (const [x, y, k] of [[0.9, 0.14, 1], [0.08, 0.2, 0.8], [0.7, 0.05, 0.6]]) mancha(p, W * (s.x < W / 2 ? x : 1 - x), P * y, 120 * k, 105 * k, '#ff8f86', 0.36);
+    for (const [x, y, k] of [[0.9, 0.14, 1], [0.08, 0.2, 0.8], [0.7, 0.05, 0.6]]) mancha(p, W * (s.x < p.X ? x : 1 - x), P * y, 120 * k, 105 * k, '#ff8f86', 0.36);
   },
   /** El baño del niño: claridad de mañana, y el agua de la palangana que baila en la pared. */
   agua: (p) => {
     const { c, W, H, P, o, s, agua } = p;
     velo(p, ['#a9b59c', 0.3], ['#b9c2b4', 0.24], ['#5a4a34', 0.14]);
     mancha(p, W * 0.2, 0, W * 0.9, P * 0.9, '#f7f3df', 0.46);
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, o.w * 1.3, 0.55, '#fff3d6');
+    p.haz(p.X - o.w * 0.36, 40, p.X, o.y + o.h * 0.6, o.w * 1.3, 0.55, '#fff3d6');
     // La red de luz se recorta con un óvalo que se deshace
     const [ax, ay, rx, ry] = [s.x + s.w * 0.1, P * 0.82, Math.max(150, s.w * 1.1), Math.max(110, P * 0.24)];
     const lienzo = document.createElement('canvas');
@@ -183,7 +183,7 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     const { c, W, H, P, o, agua } = p;
     velo(p, ['#e8c58c', 0.42], ['#dcc09a', 0.44], ['#8fa9bb', 0.42]);
     mancha(p, -W * 0.02, -P * 0.02, W * 1.05, P * 1.05, '#fff2c8', 0.85);
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2 + o.w * 0.04, o.y + o.h * 0.65, o.w * 1.2, 0.8, '#fff3cc');
+    p.haz(p.X - o.w * 0.36, 40, p.X + o.w * 0.04, o.y + o.h * 0.65, o.w * 1.2, 0.8, '#fff3cc');
     mancha(p, W * 0.4, P + (H - P) * 0.3, W * 0.8, (H - P) * 0.6, '#fff0cc', 0.4);
     // El agua, tumbada en el suelo y más suave en lo bajo de la pared
     const u = Math.max(170, W * 0.2);
@@ -205,7 +205,7 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
       const x = ancho * (0.1 + 0.95 * azar(i, 5) * (0.45 + (0.6 * (i >> 1)) / 13));
       mancha(p, l ? W - x : x, P * ((i >> 1) / 12.5), ancho * (0.5 + 0.5 * azar(i, 6)), P * (0.09 + 0.08 * azar(i, 7)), '#060b0c', 0.42, 0.3);
     }
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, Math.max(o.w * 1.7, 300), 0.62, '#e9e6d6');
+    p.haz(p.X - o.w * 0.36, 40, p.X, o.y + o.h * 0.6, Math.max(o.w * 1.7, 300), 0.62, '#e9e6d6');
     mancha(p, W * 0.5, P + (H - P) * 0.35, W * 0.5, (H - P) * 0.5, '#a9b7b0', 0.2);
   },
   /** En el Moulin Rouge: penumbra verdosa, y la luz que sube desde abajo, naranja a un lado y verde al otro. */
@@ -213,21 +213,21 @@ const ESCENAS: Record<Escena, (p: Pincel) => void> = {
     const { W, H, P, o } = p;
     velo(p, ['#0d1b13', 0.7], ['#2b2510', 0.5], ['#080805', 0.52]);
     const d = apartado(W, o.w);
-    p.haz(W / 2 - d, P - 8, W / 2 - o.w * 0.2, o.y - P * 0.06, o.w * 0.95, 0.8, '#f0a63e');
-    p.haz(W / 2 + d, P - 8, W / 2 + o.w * 0.26, o.y - P * 0.06, o.w * 0.95, 0.95, '#a6f0c0');
-    mancha(p, W / 2 - d, P, o.w * 0.34, 44, '#ffc267', 0.6);
-    mancha(p, W / 2 + d, P, o.w * 0.34, 44, '#c6ffd8', 0.65);
+    p.haz(p.X - d, P - 8, p.X - o.w * 0.2, o.y - P * 0.06, o.w * 0.95, 0.8, '#f0a63e');
+    p.haz(p.X + d, P - 8, p.X + o.w * 0.26, o.y - P * 0.06, o.w * 0.95, 0.95, '#a6f0c0');
+    mancha(p, p.X - d, P, o.w * 0.34, 44, '#ffc267', 0.6);
+    mancha(p, p.X + d, P, o.w * 0.34, 44, '#c6ffd8', 0.65);
     mancha(p, W * 1.0, P * 0.86, Math.max(W * 0.4, 220), P * 0.5, '#6fd69a', 0.36);
     mancha(p, 0, P * 0.8, Math.max(W * 0.4, 220), P * 0.5, '#c9772a', 0.34);
-    for (const [x, t] of [[-1, '#ffb04e'], [1, '#8fe6b0']] as [number, string][]) reflejo(p, W / 2 + x * d, 40, t, 0.6, 12 + x);
+    for (const [x, t] of [[-1, '#ffb04e'], [1, '#8fe6b0']] as [number, string][]) reflejo(p, p.X + x * d, 40, t, 0.6, 12 + x);
   },
   /** Los jugadores de cartas: una taberna a oscuras y una sola lámpara encima de la mesa. */
   taberna: (p) => {
     const { W, H, P, o } = p;
     velo(p, ['#0e0704', 0.74], ['#2a1509', 0.5], ['#090402', 0.56]);
-    p.haz(W / 2, 40, W / 2, o.y + o.h * 0.8, o.w * 1.35, 0.95, '#ffbf6a');
-    mancha(p, W / 2, o.y + o.h * 0.42, o.w * 0.95, o.h * 0.95, '#e08a3c', 0.42);
-    mancha(p, W / 2, P + (H - P) * 0.3, o.w * 0.72, (H - P) * 0.42, '#d0622a', 0.5);
+    p.haz(p.X, 40, p.X, o.y + o.h * 0.8, o.w * 1.35, 0.95, '#ffbf6a');
+    mancha(p, p.X, o.y + o.h * 0.42, o.w * 0.95, o.h * 0.95, '#e08a3c', 0.42);
+    mancha(p, p.X, P + (H - P) * 0.3, o.w * 0.72, (H - P) * 0.42, '#d0622a', 0.5);
   },
 };
 
@@ -279,14 +279,14 @@ function Globo({ x, y, r }: { x: number; y: number; r: number }) {
   );
 }
 
-export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, sueloY = alto, capa = sinCapa }: LuzPropiaProps) {
-  const W = x * 2;
+export function LuzPropia({ luz, objeto, x, ancho: W = x * 2, alto, centroY, anchoObra, altoObra, sueloY = alto, capa = sinCapa }: LuzPropiaProps) {
   const escala = Math.max(0.5, Math.min(1.12, (centroY - altoObra / 2 - 6) / LAMPARA.alto));
   const lado = luz.foco === 'izquierda' ? -1 : luz.foco === 'derecha' ? 1 : 0;
-  const lampara = x + lado * anchoObra * 0.36;
-  const clave = JSON.stringify([luz.escena, W, alto, sueloY, centroY, anchoObra, altoObra, objeto]);
+  // Con el móvil en horizontal, el foco no se mete debajo de los botones de la esquina.
+  const lampara = Math.max(x + lado * anchoObra * 0.36, W === x * 2 ? 0 : Math.min(x, 166));
+  const clave = JSON.stringify([luz.escena, W, x, alto, sueloY, centroY, anchoObra, altoObra, objeto]);
   const pinta = async (c: CanvasRenderingContext2D) => {
-    const [escena, w, h, pared, cy, ow, oh, s] = JSON.parse(clave) as [Escena, number, number, number, number, number, number, LuzPropiaProps['objeto']];
+    const [escena, w, X, h, pared, cy, ow, oh, s] = JSON.parse(clave) as [Escena, number, number, number, number, number, number, number, LuzPropiaProps['objeto']];
     const [cono, agua] = await Promise.all([cargar(require('@/assets/ambiente/luz-cono.png')), cargar(require('@/assets/ambiente/luz-agua.png'))]);
     const d = detalleDe(escena, w);
     c.setTransform(d, 0, 0, d, w * VUELO * d, 0);
@@ -310,7 +310,7 @@ export function LuzPropia({ luz, objeto, x, alto, centroY, anchoObra, altoObra, 
       c.drawImage(tintado, -abre * 0.32, 0, abre * 0.64, largo * 0.8);
       c.restore();
     };
-    ESCENAS[escena]({ c, W: w, H: h, P: pared, o: { x: (w - ow) / 2, y: cy - oh / 2, w: ow, h: oh }, s: s ? { x: s.x, y: s.y, w: s.ancho, h: s.alto } : { x: w / 2, y: pared, w: 0, h: 0 }, haz, agua, ...superficies(c, w, h, pared) });
+    ESCENAS[escena]({ c, W: w, H: h, P: pared, X, o: { x: X - ow / 2, y: cy - oh / 2, w: ow, h: oh }, s: s ? { x: s.x, y: s.y, w: s.ancho, h: s.alto } : { x: X, y: pared, w: 0, h: 0 }, haz, agua, ...superficies(c, w, h, pared) });
     // Fuera de la pantalla se deshace: al pasar, la luz de una obra se funde con la de la siguiente.
     const g = c.createLinearGradient(-w * VUELO, 0, w * (1 + VUELO), 0);
     const borde = VUELO / (1 + 2 * VUELO);

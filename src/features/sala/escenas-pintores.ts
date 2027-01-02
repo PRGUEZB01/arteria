@@ -123,7 +123,7 @@ export const PINTORES = {
       }
     }, 2);
     mancha(p, W * 0.96, P * 0.06, Math.max(W * 0.7, 400), P * 0.85, '#ffe6b8', 0.46);
-    p.haz(W / 2 + o.w * 0.36, 40, W / 2, o.y + o.h * 0.62, o.w * 1.15, 0.55, '#fff0cf');
+    p.haz(p.X + o.w * 0.36, 40, p.X, o.y + o.h * 0.62, o.w * 1.15, 0.55, '#fff0cf');
     p.suelo((s) => s.mancha(-W * 0.06, s.fondo * 0.26, W * 0.42, '#ffeec4', 0.4), 0);
     volumen(p, 0.9);
   },
@@ -140,7 +140,7 @@ export const PINTORES = {
       }
     }, 3);
     mancha(p, W * 0.36, o.y + o.h * 0.18, Math.max(W * 0.66, 400), P * 0.72, '#fff4b4', 0.62);
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, o.w * 1.35, 0.7, '#fffbd6');
+    p.haz(p.X - o.w * 0.36, 40, p.X, o.y + o.h * 0.6, o.w * 1.35, 0.7, '#fffbd6');
     // La luz de la ventana, tumbada en el suelo
     p.suelo((s) => {
       for (const [a, b] of [[-0.2, 0.02], [0.06, 0.28]]) {
@@ -178,7 +178,7 @@ export const PINTORES = {
     }, 1);
     for (const [x, y, r] of astros) mancha(p, W * x, P * y, 74 * r * u, 74 * r * u, '#fff0a0', 0.62);
     mancha(p, W * 0.92, P * 0.17, 116 * u, 116 * u, '#ffcb45', 0.74);
-    mancha(p, W * 0.5, o.y + o.h * 0.5, o.w * 0.9, o.h * 0.9, '#8fb6ee', 0.32);
+    mancha(p, p.X, o.y + o.h * 0.5, o.w * 0.9, o.h * 0.9, '#8fb6ee', 0.32);
     brillos(p, ['#6f9ade', '#a9c8ee', '#3f68b8'], 0.34, Math.round(W * 0.16), 60, 70);
     p.suelo((s) => {
       for (const [x, , r] of astros) s.mancha((x - 0.5) * W, s.fondo * 0.3, 40 * r, '#ffeaa0', 0.3);
@@ -202,7 +202,7 @@ export const PINTORES = {
       for (let i = 0; i < 34; i++) onda(c, P * (0.03 + 0.017 * i) + 8 * azar(i, 2), (20 + 14 * azar(i, 1)) * u, (7 + 12 * azar(i, 3)) * u, rojos[i % 6], 0.1 + 0.2 * azar(i, 4), 0.4 + i * 0.075 + azar(i, 5) * 0.24);
       for (let i = 0; i < 20; i++) onda(c, P * (0.6 + 0.021 * i), (15 + 10 * azar(i, 6)) * u, (6 + 9 * azar(i, 7)) * u, ['#5a86b6', '#1a2d50', '#86a3b8', '#355a90'][i % 4], 0.1 + 0.18 * azar(i, 8), 3 + i * 0.11);
     }, 2);
-    mancha(p, W * 0.5, o.y + o.h * 0.4, o.w * 1.05, o.h * 0.8, '#ffb070', 0.24);
+    mancha(p, p.X, o.y + o.h * 0.4, o.w * 1.05, o.h * 0.8, '#ffb070', 0.24);
     brillos(p, ['#ff7a3a', '#ffb45e', '#b8431f'], 0.3, Math.round(W * 0.14), 30, 90);
     p.suelo((s) => s.mancha(0, s.fondo * 0.3, W * 0.42, '#ff8a4a', 0.34), 0);
     volumen(p, 0.85);
@@ -229,7 +229,7 @@ export const PINTORES = {
       }
     }, 2);
     for (const x of [0, W]) mancha(p, x, CORNISA, Math.max(W * 0.32, 180), Math.max(P * 0.36, 150), '#ffc53a', 0.8);
-    mancha(p, W * 0.5, o.y + o.h * 0.55, o.w * 0.62, Math.max(o.h * 1.1, 180), '#e9a347', 0.4);
+    mancha(p, p.X, o.y + o.h * 0.55, o.w * 0.62, Math.max(o.h * 1.1, 180), '#e9a347', 0.4);
     p.suelo((s) => {
       for (let i = 0; i < 70; i++) s.mancha((azar(i, 21) - 0.5) * W * 1.3, s.fondo * azar(i, 22), 14 + 26 * azar(i, 23), elige(['#2c93a8', '#e0a040', '#0a3644'], azar(i, 24)), 0.26);
       s.mancha(0, s.fondo * 0.25, W * 0.36, '#e6a24a', 0.42);
@@ -274,8 +274,8 @@ export const PINTORES = {
           trazo(c, [[cae(0), 0], [cae(P * 0.5), P * 0.5], [cae(P), P]], i % 2 ? '#4f7a56' : '#0d1c14', 0.46 * (1 - i / 16), 13);
         }
     }, 2);
-    p.haz(W / 2, 40, W / 2, o.y + o.h * 0.7, o.w * 1.5, 0.85, '#fff4e0');
-    mancha(p, W / 2, o.y + o.h * 0.5, o.w * 0.85, o.h * 0.95, '#ecd9bc', 0.36);
+    p.haz(p.X, 40, p.X, o.y + o.h * 0.7, o.w * 1.5, 0.85, '#fff4e0');
+    mancha(p, p.X, o.y + o.h * 0.5, o.w * 0.85, o.h * 0.95, '#ecd9bc', 0.36);
     p.suelo((s) => s.mancha(0, s.fondo * 0.26, W * 0.38, '#f0dcc0', 0.44), 0);
     volumen(p, 1);
   },
@@ -296,7 +296,7 @@ export const PINTORES = {
     }, 1);
     brillos(p, ['#f4f0e4', '#c9ccd4'], 0.4, 60, 41, 34, -W * 0.18, 60);
     brillos(p, ['#f4f0e4', '#aeb3bd'], 0.36, 60, 47, 40, W * 0.24, 90);
-    p.haz(W / 2, 40, W / 2, o.y + o.h * 0.7, o.w * 1.3, 0.4, '#fbf8ee');
+    p.haz(p.X, 40, p.X, o.y + o.h * 0.7, o.w * 1.3, 0.4, '#fbf8ee');
     volumen(p, 0.85);
   },
   /** El almuerzo de los remeros: el sol que pasa por un toldo de rayas y se queda flotando en la terraza. */
@@ -336,7 +336,7 @@ export const PINTORES = {
         trazo(c, [[x, y], [x + 4 * (azar(i, 4) - 0.5), y + l]], elige(['#a9cf7a', '#3f7a4a', '#8fc0b0', '#dfe8a0', '#6f8fc0'], azar(i, 5)), 0.12 + 0.2 * azar(i, 6), 7);
       }
     }, 2);
-    mancha(p, W * 0.5, o.y + o.h * 0.3, Math.max(W * 0.56, 360), P * 0.66, '#eef4cf', 0.36);
+    mancha(p, p.X, o.y + o.h * 0.3, Math.max(W * 0.56, 360), P * 0.66, '#eef4cf', 0.36);
     p.suelo(({ c, fondo, punto: en }) => {
       for (let i = 0; i < 46; i++) {
         const [x, y, e] = en((azar(i, 11) - 0.5) * W * 1.3, fondo * (0.08 + 0.9 * azar(i, 12)));
@@ -368,7 +368,7 @@ export const PINTORES = {
     }, 2);
     mancha(p, W * 0.04, P * 0.42, Math.max(W * 0.5, 280), P * 0.72, '#ffc83a', 0.78);
     for (const [x, y, r] of [[0.68, 0.12, 0.7], [0.84, 0.2, 0.9], [0.95, 0.11, 0.7], [0.93, 0.36, 0.6], [0.6, 0.07, 0.5]]) mancha(p, W * x, CORNISA + P * y, 40 * r * u, 40 * r * u, '#fff3b8', 0.9);
-    mancha(p, W * 0.5, o.y + o.h * 0.5, o.w * 0.9, o.h * 0.8, '#ffe08a', 0.24);
+    mancha(p, p.X, o.y + o.h * 0.5, o.w * 0.9, o.h * 0.8, '#ffe08a', 0.24);
     p.suelo(({ c, fondo, punto: en }) => {
       for (let v = 3, j = 0; v < fondo; v += 12, j++)
         for (let q = -W * 0.8 + (j % 2) * 11, i = 0; q < W * 0.8; q += 22, i++) {
@@ -394,7 +394,7 @@ export const PINTORES = {
       }
     }, 3);
     mancha(p, W * 0.1, P * 0.3, Math.max(W * 0.62, 380), P * 0.8, '#f6f3c8', 0.56);
-    p.haz(W / 2 - o.w * 0.36, 40, W / 2, o.y + o.h * 0.6, o.w * 1.25, 0.55, '#fdfbe4');
+    p.haz(p.X - o.w * 0.36, 40, p.X, o.y + o.h * 0.6, o.w * 1.25, 0.55, '#fdfbe4');
     p.suelo(({ c, fondo, punto: en }) => {
       // Tablas que van hacia la pared
       for (let u = -W, i = 0; u < W; u += 34, i++) {
@@ -425,7 +425,7 @@ export const PINTORES = {
     const [x, y] = [W * (W > 900 ? 0.86 : 0.82), Math.max(CORNISA + 46 * u, P * 0.14)];
     mancha(p, x, y, 150 * u, 150 * u, '#dfe8e0', 0.4);
     mancha(p, x, y, 40 * u, 40 * u, '#fdfbea', 0.95, 0.5);
-    mancha(p, W * 0.5, o.y + o.h * 0.5, o.w * 0.8, o.h * 1.1, '#bcd4d4', 0.3);
+    mancha(p, p.X, o.y + o.h * 0.5, o.w * 0.8, o.h * 1.1, '#bcd4d4', 0.3);
     p.suelo(({ c, fondo, punto: en }) => {
       // Las ondas que deja el viento en la arena
       for (let v = 8; v < fondo; v += 13) {
@@ -445,10 +445,10 @@ export const PINTORES = {
 function dorada(p: Pincel, flores: boolean) {
   const { W, P, o } = p;
   tintar(p, ['#4a3510', 0.6], ['#6e4f14', 0.54], ['#6a4c16', 0.42], ['#1d1606', 0.5]);
-  p.haz(W / 2, 40, W / 2, o.y + o.h * 0.7, o.w * 1.6, 0.78, '#ffe08a');
-  mancha(p, W / 2, o.y + o.h * 0.5, Math.max(o.w * 1.1, 310), o.h * 1.05, '#ffcf5a', 0.46);
+  p.haz(p.X, 40, p.X, o.y + o.h * 0.7, o.w * 1.6, 0.78, '#ffe08a');
+  mancha(p, p.X, o.y + o.h * 0.5, Math.max(o.w * 1.1, 310), o.h * 1.05, '#ffcf5a', 0.46);
   p.pared((c) => {
-    const cerca = (x: number) => 1 - Math.min(1, Math.abs(x - W / 2) / (W * 0.62));
+    const cerca = (x: number) => 1 - Math.min(1, Math.abs(x - p.X) / (W * 0.62));
     if (flores)
       for (let i = 0; i < Math.min(2600, (W * P) / 330); i++) {
         const x = deLado(W, azar(i, 2));

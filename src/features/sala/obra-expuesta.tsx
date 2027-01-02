@@ -63,7 +63,7 @@ export function ObraExpuesta({ obra, sitio, activa, alAbrir }: Props) {
         <View style={[estilos.tumbada, { left: sitio.tumbada.izquierda, top: sitio.tumbada.arriba, height: sitio.tumbada.alto }]}>
           <Link href={ficha} asChild onPress={abrir('obra')}>
             <Pressable accessibilityLabel={leer}>
-              <Cartela titulo={titulo} detalle={detalle} ancho={sitio.anchoCartela} lineas={3} />
+              <Cartela titulo={titulo} detalle={detalle} ancho={sitio.anchoCartela} lineas={5} />
             </Pressable>
           </Link>
         </View>

@@ -10,20 +10,22 @@ interface Props {
   /** Con la letra menor y sin límite de líneas, para el ordenador. */
   pequena?: boolean;
   sinLeer?: boolean;
-  /** Líneas que puede ocupar el título. */
+  /** Líneas que puede ocupar el título, y otras tantas el autor con la fecha. */
   lineas?: number;
 }
 
 /** Ficha breve enmarcada que acompaña a cada obra: qué es, de quién y la entrada a la ficha completa. */
 export function Cartela({ titulo, detalle, ancho, pequena, sinLeer, lineas = pequena ? 4 : 2 }: Props) {
   const k = Math.max(1, ancho / 180);
+  // Con sitio para más líneas, los textos largos se leen enteros con la letra algo menor.
+  const justa = !pequena && lineas > 2 && titulo.length + detalle.length > 54;
   return (
     <Placa style={{ width: ancho }}>
       <View style={estilos.datos}>
-        <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.titulo, pequena && { fontSize: 17 * k, lineHeight: 19 * k }]} numberOfLines={lineas}>
+        <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.titulo, pequena && { fontSize: 17 * k, lineHeight: 19 * k }, justa && { fontSize: 17, lineHeight: 19 }]} numberOfLines={lineas}>
           {titulo}
         </Text>
-        <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.detalle, pequena && { fontSize: 13 * k, lineHeight: 17 * k }]} numberOfLines={pequena ? 3 : 2}>
+        <Text maxFontSizeMultiplier={TOPE_LETRA} style={[estilos.detalle, pequena && { fontSize: 13 * k, lineHeight: 17 * k }, justa && { fontSize: 14, lineHeight: 17 }]} numberOfLines={pequena ? 3 : lineas}>
           {detalle}
         </Text>
       </View>

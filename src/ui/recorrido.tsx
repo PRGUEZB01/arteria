@@ -47,6 +47,8 @@ const FOTOGRAMAS = {
   techo: `0%{${plano(0, true)}}100%{${plano(1, true)}}`,
   encender:
     '0%{opacity:0;transform:scale(.9)}15%{opacity:0}37.5%{opacity:.8}50%{opacity:1;transform:scale(1)}62.5%{opacity:.8}85%{opacity:0}100%{opacity:0;transform:scale(.9)}',
+  // Las velas de la obra que se mira: a medio camino de la siguiente ya no se ven.
+  velas: '0%{opacity:0}28%{opacity:0}50%{opacity:1}72%{opacity:0}100%{opacity:0}',
   altavoz: Array.from({ length: POSTURAS }, (_, i) => {
     // Cada postura dura lo mismo, y la del medio cae justo con la obra en su sitio.
     const desde = Math.max(0, ((i - 0.5) / (POSTURAS - 1)) * 100);

@@ -15,6 +15,8 @@ interface Props {
   altoObra: number;
   /** Altura a la que empieza el suelo, para dejar en él el reflejo. */
   sueloY?: number;
+  /** Tamaño del proyector. Si no se dice, el que cabe encima de la obra. */
+  escala?: number;
   /** Envuelve la luz, para que se encienda y se apague al pasar. */
   capa?: (luz: ReactNode, style: ViewStyle, clave: string) => ReactNode;
 }
@@ -28,16 +30,40 @@ export const sinCapa = (luz: ReactNode, style: ViewStyle, clave: string) => (
 /** Medidas del proyector y altura a la que queda su lente. */
 export const LAMPARA = { ancho: 48, alto: 54, lente: 47 };
 
+/** Del techo, el florón y la tija de latón. De ahí cuelgan los proyectores y, donde no hay ninguno, el soporte de la tabla del bar. */
+const FLORON = 'M-11 0H11V2.4C11 5 7 6 3.4 6.2H-3.4C-7 6 -11 5 -11 2.4Z';
+const ORO = ['#4d3714', '#b98f45', '#fff0c4', '#c29a52', '#80602a', '#3b2a0f'];
+const metal = (id: string, tonos: string[]) => (
+  <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+    {tonos.map((t, i) => (
+      <Stop key={i} offset={i / (tonos.length - 1)} stopColor={t} />
+    ))}
+  </LinearGradient>
+);
+
+/** Soporte de latón que baja del techo con dos anillas, a la misma altura que los tornillos del proyector: de ellas cuelgan unas cadenas. */
+export function Soporte({ x, escala }: { x: number; escala: number }) {
+  const id = useIdentificador();
+  const w = LAMPARA.ancho * escala;
+  return (
+    <View style={{ position: 'absolute', left: x - w / 2, top: 0, pointerEvents: 'none' }}>
+      <Svg width={w} height={34 * escala} viewBox={`${-LAMPARA.ancho / 2} 0 ${LAMPARA.ancho} 34`}>
+        <Defs>{metal(`${id}o`, ORO)}</Defs>
+        <Path d={FLORON} fill={`url(#${id}o)`} />
+        <Rect x={-2} y={6} width={4} height={10} fill={`url(#${id}o)`} />
+        <Path d="M-17.5 20.6C-17.5 18.4 -16.6 17.6 -14.6 17.4L-4.4 15.6H4.4L14.6 17.4C16.6 17.6 17.5 18.4 17.5 20.6C17.5 22.2 16.6 22.8 15.2 22.8C13.8 22.8 13 22.2 12.6 21.2L4 20.4H-4L-12.6 21.2C-13 22.2 -13.8 22.8 -15.2 22.8C-16.6 22.8 -17.5 22.2 -17.5 20.6Z" fill={`url(#${id}o)`} />
+        <Path d="M-14.6 18.1L-4.4 16.4H4.4L14.6 18.1" fill="none" stroke="#fff0c4" strokeWidth={0.8} strokeOpacity={0.75} />
+        {[-15.2, 15.2].map((a) => (
+          <Ellipse key={a} cx={a} cy={25.6} rx={2.5} ry={3.1} fill="none" stroke={`url(#${id}o)`} strokeWidth={1.7} />
+        ))}
+      </Svg>
+    </View>
+  );
+}
+
 /** Proyector de museo: soporte de latón, cuerpo negro torneado con aletas, aro dorado y lente encendida. */
 export function Lampara({ x, escala, gira = 0 }: { x: number; escala: number; /** Grados que se inclina hacia un lado. */ gira?: number }) {
   const id = useIdentificador();
-  const metal = (n: string, tonos: string[]) => (
-    <LinearGradient id={id + n} x1="0" y1="0" x2="1" y2="0">
-      {tonos.map((t, i) => (
-        <Stop key={i} offset={i / (tonos.length - 1)} stopColor={t} />
-      ))}
-    </LinearGradient>
-  );
   // Inclinado ocupa más sitio a los lados.
   const caja = gira ? LAMPARA.ancho * 1.7 : LAMPARA.ancho;
   const w = caja * escala;
@@ -45,8 +71,8 @@ export function Lampara({ x, escala, gira = 0 }: { x: number; escala: number; /*
     <View style={{ position: 'absolute', left: x - w / 2, top: 0 }}>
       <Svg width={w} height={LAMPARA.alto * escala} viewBox={`${-caja / 2} 0 ${caja} ${LAMPARA.alto}`}>
         <Defs>
-          {metal('n', ['#04060a', '#1b222d', '#5c6675', '#2a323e', '#10151d', '#04060a'])}
-          {metal('o', ['#4d3714', '#b98f45', '#fff0c4', '#c29a52', '#80602a', '#3b2a0f'])}
+          {metal(`${id}n`, ['#04060a', '#1b222d', '#5c6675', '#2a323e', '#10151d', '#04060a'])}
+          {metal(`${id}o`, ORO)}
           <RadialGradient id={`${id}l`} cx="50%" cy="42%" r="60%">
             <Stop offset="0" stopColor="#ffffff" />
             <Stop offset="0.45" stopColor="#fff1cc" />
@@ -54,7 +80,7 @@ export function Lampara({ x, escala, gira = 0 }: { x: number; escala: number; /*
           </RadialGradient>
         </Defs>
         {/* Florón del techo y tija */}
-        <Path d="M-11 0H11V2.4C11 5 7 6 3.4 6.2H-3.4C-7 6 -11 5 -11 2.4Z" fill={`url(#${id}o)`} />
+        <Path d={FLORON} fill={`url(#${id}o)`} />
         <Rect x={-1.8} y={6} width={3.6} height={9} fill={`url(#${id}o)`} />
         <G transform={`rotate(${gira} 0 15)`}>
           {/* Horquilla que sujeta el cuerpo */}
@@ -77,14 +103,15 @@ export function Lampara({ x, escala, gira = 0 }: { x: number; escala: number; /*
   );
 }
 
+/** Con el móvil en horizontal, el tamaño de los focos del inicio y de la tabla del bar: el mismo en todas las paradas. */
+export const focoTumbado = (altoPared: number) => Math.max(0.5, Math.min(0.76, altoPared / 515));
 /** Tamaño del proyector. Con poca altura se encoge, para no tocar el marco. */
 export const escalaFoco = (centroY: number, altoObra: number) => Math.max(0.5, Math.min(1.12, (centroY - altoObra / 2 - 6) / LAMPARA.alto));
 
 /** Foco del techo y la luz que deja en la pared y en el suelo, siempre por detrás de la obra. */
-export function Foco({ x, alto, centroY, anchoObra, altoObra, sueloY, capa = sinCapa }: Props) {
+export function Foco({ x, alto, centroY, anchoObra, altoObra, sueloY, escala = escalaFoco(centroY, altoObra), capa = sinCapa }: Props) {
   const rx = Math.min(anchoObra * 1.02, 650);
   const suelo = sueloY === undefined ? 0 : alto - sueloY;
-  const escala = escalaFoco(centroY, altoObra);
   const lente = LAMPARA.lente * escala;
   // Todo se coloca dentro de una caja que va de donde empieza la luz a donde acaba.
   const arriba = Math.min(0, Math.floor(centroY - altoObra * 1.01));
